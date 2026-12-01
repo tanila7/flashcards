@@ -1,5 +1,5 @@
 window.PROFH={
-'yfs5fr.q8iikv':{g:'C'},
+'yfs5fr.q8iikv':{g:'C',done:['b1']},
 '12631yf.1knwhlc':{g:'C'},
 '160b0ng.1kw9wrh':{g:'C'},
 'ptk1ge.1now9qv':{g:'C'},
@@ -17,7 +17,7 @@ window.PROFH={
 '1rpxor0.mfqmy8':{g:'C',done:['b1','b2','a0','a1']},
 'sy8tvv.uuuqxx':{g:'C',done:['b1','b2','b3','a0','a1','l1','tri','c0']},
 '17p681k.10orcza':{g:'C',done:['b1','b2']},
-'1ymys6m.4dfij8':{g:'C'},
+'1ymys6m.4dfij8':{g:'C',done:['b1','b2','a0']},
 'mqmg7g.1oxus6w':{g:'B',done:['b1','b2','b3','a0','a1','l1','l2','l3','tri','tri3','c0','cm','c1','c2','c3','c4','cz','c5']},
 'bbgrlm.1x6kl3q':{g:'D',done:['b1','b2','b3','tri1','tri2'],mast:['tri1','tri2']},
 'zf22f1.7tphcw':{g:'A',done:['b1','b2']},
