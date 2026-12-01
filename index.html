@@ -1195,11 +1195,12 @@ function genColor(){
 const SYMOPTS=[{k:'line',t:'double-sided arrow'},{k:'ray',t:'one arrow'},{k:'seg',t:'bar'},{k:'',t:'nothing'}];
 function symIcon(k){return k?NT(k,'&nbsp;&nbsp;&nbsp;'):'';}
 function busyName(){
-  const ask=pick(['line','ray','segment']);const C=pickColor();const L=letters(12);const Ls=[...L];const nm=()=>[Ls.shift(),Ls.shift()];
+  const ask=pick(['line','ray','segment']);const C=pickColor();const L=letters(12);const Ls=[...L];const nm=()=>{const x=Ls.shift(),y=Ls.shift();return Math.random()<.5?[x,y]:[y,x];};/* letters in alphabetical or reverse order, at random */
   const hi={line:nm(),ray:nm(),segment:nm()};const blacks=[0,1,2].map(()=>({t:pick(['line','ray','segment']),n:nm()}));
   const mk=(t,[a,b],col,g)=>{const o={col,w:col?3.6:2.6};
     if(t==='line')return G(g,[E.line(P(-58,0),P(58,0),o),pt(P(-26,0),a,P(0,-1)),pt(P(26,0),b,P(0,-1))]);
-    if(t==='ray')return G(g,[E.ray(P(-50,0),P(58,0),o),pt(P(-50,0),a,P(0,-1)),pt(P(8,0),b,P(0,-1))]);
+    /* rays point right-to-left: the name (endpoint first) then reads against the usual left-to-right habit */
+    if(t==='ray')return G(g,[E.ray(P(50,0),P(-58,0),o),pt(P(50,0),a,P(0,-1)),pt(P(-8,0),b,P(0,-1))]);
     return G(g,[E.seg(P(-48,0),P(48,0),o),pt(P(-48,0),a,P(0,-1)),pt(P(48,0),b,P(0,-1))]);};
   const items=[['line',hi.line,C.c,'h-line'],['ray',hi.ray,C.c,'h-ray'],['segment',hi.segment,C.c,'h-segment'],...blacks.map((x,k)=>[x.t,x.n,null,'k'+k])];
   const cells=shuffle([P(85,70),P(250,70),P(415,70),P(85,205),P(250,205),P(415,205)]);
@@ -2573,7 +2574,7 @@ function genLenNotation(){const L=letters(6);const [a,b]=[L[0],L[1]];const n=ri(
   return {kind:'two',q:`Write in geometry language: <b>the length of segment ${NO(a+b)} is ${n} inches</b>.`,fig:'',build:true,suffix:` = ${n}`,
     partA:{label:'1. The letters',opts:lets.map(NO),ok:[lets.indexOf(a+b),lets.indexOf(b+a)]},
     partB:{label:'2. The symbol on top',opts:SYMOPTS.map(o=>`${symIcon(o.k)} ${o.t}`),ok:[none]},
-    back:`<div style="text-align:center"><div class="buildbox" style="display:inline-block">${NO(a+b)} = ${n}</div><span style="font-size:22px;color:#667;margin:0 14px;vertical-align:middle">or</span><div class="buildbox" style="display:inline-block">${NO(b+a)} = ${n}</div></div>`+EXP('',`The length is a number, so there is <b>no bar on top</b>. With the bar, ${SEG(a+b)} means the segment itself: "the length of ${SEG(a+b)} is ${n} inches".<br>Also, when we say <b>segment ${NO(a+b)}</b>, we don't have to put anything on top, because we already said "segment".`),
+    back:`<div style="text-align:center"><div class="buildbox" style="display:inline-block">${NO(a+b)} = ${n}</div><span style="font-size:22px;color:#667;margin:0 14px;vertical-align:middle">or</span><div class="buildbox" style="display:inline-block">${NO(b+a)} = ${n}</div></div>`+EXP('',`The length is a number, so there is <b>no bar on top</b>. With the bar, ${SEG(a+b)} means the segment itself: "the length of ${SEG(a+b)} is ${n} inches".<br>Also, when we say <b>"segment ${NO(a+b)}"</b>, we don't have to put anything on top, because we already said "segment".`),
     explainWrong:(aOk,bOk)=>!aOk&&bOk?`Right symbol! But check the letters: the segment is ${NO(a+b)}.`:aOk&&!bOk?'Right letters! But a length is a number, so no symbol on top.':'',
     ansText:`${a+b} = ${n} or ${b+a} = ${n}`};}
 
@@ -3858,6 +3859,7 @@ const UPDATES=[
   {n:15,step:'tri1',who:'teacher',specs:()=>[T_EXN]},
   {n:16,step:'c0',who:'teacher',specs:()=>['A','B','C','D'].map((x,n)=>S_('Sequence '+x,()=>genSeqCard(n<3)))},
   {n:18,step:'b3',who:'teacher',specs:()=>[...notation,SPEC_BY_ID['Which line is perpendicular to a?'],SPEC_BY_ID['Don\'t trust your eyes'],SPEC_BY_ID['Is ray AB the same as ray BA?']].filter(Boolean)},
+  {n:23,step:'b2',who:'teacher',specs:()=>[SPEC_BY_ID['Write the length'],SPEC_BY_ID['Name: line/ray/segment']].filter(Boolean)},
   {n:22,step:'b2',who:'teacher',specs:()=>[SPEC_BY_ID['Name: all names for a line']].filter(Boolean)},
   {n:20,step:'b3',who:'teacher',specs:()=>[SPEC_BY_ID['Notation: angle']].filter(Boolean)},
   {n:19,step:'b2',who:'teacher',specs:()=>[SPEC_BY_ID['Write the length'],SPEC_BY_ID['Name: line/ray/segment'],SPEC_BY_ID['Name: ray BA']].filter(Boolean)},
