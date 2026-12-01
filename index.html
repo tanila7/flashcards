@@ -1241,7 +1241,7 @@ function genLineNames(){
   const wrongs=shuffle([`line ${NO(la.toUpperCase())}`,`line ${V(lb)}`,LINE(L[0]+L[3]),LINE(L[3]+L[4]),SEG(L[0]+L[1]),RAY(L[1]+L[2])]).slice(0,4);
   const all=shuffle([...right,...wrongs]);const tf=TFs();
   return multi(`Click <b>all</b> the correct names for the <span style="color:${C.c}">${C.n.toLowerCase()}</span> line.`,fig(els,tf,{W:420,H:250,cls:'wide'}),all,right.map(x=>all.indexOf(x)),
-    fig(els,tf,{W:420,H:250,cls:'wide'})+EXP(`line ${V(la)}, or ${LINE('<span class="lbox"></span><span class="lbox"></span>')} using ANY 2 of its points (${NO(L[0])}, ${NO(L[1])}, ${NO(L[2])}) in ANY order. So, the more points there are on the line, the more possible names the line has!`,'A line\'s one-letter name is lowercase (points use capitals). Two-point names need the double-sided arrow on top, representing going infinitely in both directions.'),{lenient:true,cols:4,ansText:right.join(', ')});
+    fig(els,tf,{W:420,H:250,cls:'wide'})+EXP(`Lines can be named in two different ways:<ul style="text-align:left;margin:8px 0 0;padding-left:22px;line-height:1.5"><li><b>line ${V(la)}</b>: a line's one-letter name is lowercase (points use capitals).</li><li style="margin-top:6px"><b>${LINE((()=>{const P=[L[0],L[1],L[2]].sort();let best=[P[0],P[1]],d=-1;for(let x=0;x<P.length;x++)for(let y=x+1;y<P.length;y++){const dd=P[y].charCodeAt(0)-P[x].charCodeAt(0);if(dd>d){d=dd;best=[P[y],P[x]];}}return best.join('');})())}</b>: we can use ANY 2 of its points (${NO(L[0])}, ${NO(L[1])}, ${NO(L[2])}) in ANY order. So, the more points there are on the line, the more names it has. This line has 6! Two-point names need the double-sided arrow on top, representing going infinitely in both directions.</li></ul>`,''),{lenient:true,cols:4,ansText:right.join(', ')});
 }
 /* matching marks: all look the same, only the given one and one other are marked */
 function genTicks(kind){
@@ -3854,6 +3854,7 @@ const UPDATES=[
   {n:15,step:'tri1',who:'teacher',specs:()=>[T_EXN]},
   {n:16,step:'c0',who:'teacher',specs:()=>['A','B','C','D'].map((x,n)=>S_('Sequence '+x,()=>genSeqCard(n<3)))},
   {n:18,step:'b3',who:'teacher',specs:()=>[...notation,SPEC_BY_ID['Which line is perpendicular to a?'],SPEC_BY_ID['Don\'t trust your eyes'],SPEC_BY_ID['Is ray AB the same as ray BA?']].filter(Boolean)},
+  {n:21,step:'b2',who:'teacher',specs:()=>[SPEC_BY_ID['Name: all names for a line']].filter(Boolean)},
   {n:20,step:'b3',who:'teacher',specs:()=>[SPEC_BY_ID['Notation: angle']].filter(Boolean)},
   {n:19,step:'b2',who:'teacher',specs:()=>[SPEC_BY_ID['Write the length'],SPEC_BY_ID['Name: line/ray/segment'],SPEC_BY_ID['Name: ray BA']].filter(Boolean)},
   {n:17,step:'c0',who:'teacher',specs:()=>[S_('Walk around the triangles',walkCard,{self:true})]},
