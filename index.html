@@ -4504,7 +4504,7 @@ function openCardByCode(code){const f=findCardByCode(code);const msg=$('cfmsg');
   if(!f){if(msg)msg.textContent='No card with that code.';return;}
   lvRestore();RUNMODE='';step={...f.st,id:'pin',groups:()=>[orderedCtrl([f.spec])]};ctrls=step.groups();ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();}
 /* ---------- claude.ai version: students are sent to the app's own website (one tap) ---------- */
-const NEW_SITE='https://tanila7.github.io/flashcards/';
+const NEW_SITE='https://flashcards.tersaakov.com/';
 /* how many different cards a level has, and how many of them a student has learned (latest answer right) */
 function lvTotal(st){const oS=step,oT=TEACHER;TEACHER=true;step=st;const seen=new Set();
   try{for(const g of st.groups()){let s,k=0;while(k<500&&(s=g.next())){k++;seen.add(s.id);try{g.result&&g.result(s,true,{});}catch(_){}}}}catch(_){}finally{step=oS;TEACHER=oT;}return seen.size;}
