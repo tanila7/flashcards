@@ -4424,8 +4424,12 @@ const cloudOn=()=>!!SAVE_URL&&!TEACHER&&!!prof(PID);
 function cloudSnap(){const o={...ST};delete o.lvBak;let s=JSON.stringify(o);if(s.length>800000){delete o.cards;s=JSON.stringify(o);}return s;}
 function cloudSave(now){if(!cloudOn()||!CLOUD_READY)return;clearTimeout(CLOUD_T);
   const go=()=>{const s=cloudSnap();if(s===CLOUD_LAST)return;CLOUD_LAST=s;
-    cloudPost({type:'save',done:(ST.done||[]).length,data:s},()=>{CLOUD_LAST='';});};
+    cloudPost({type:'save',done:(ST.done||[]).length,data:s,mid:midSummary()},()=>{CLOUD_LAST='';});};
   if(now)go();else CLOUD_T=setTimeout(go,3000);}
+/* readable summary of unfinished levels for the Tracker: "Basics Level 3: 29/38, 50 cards in; ..." */
+const LVTOT={};
+function midSummary(){try{return Object.keys(ST.res||{}).filter(id=>ST.res[id]&&ST.res[id].log&&ST.res[id].log.length&&!(ST.done||[]).includes(id)).map(id=>{const st=STEPS.find(x=>x.id===id);if(!st)return '';
+  if(!(id in LVTOT))LVTOT[id]=lvTotal(st);const t=LVTOT[id];return `${lvName(st)}: ${Math.min(lvLearned(id),t)}/${t}, ${ST.res[id].log.length} cards in`;}).filter(Boolean).join('; ');}catch(_){return '';}}
 /* send one message to the spreadsheet script; on a network error call fail() (the next save retries) */
 function cloudPost(o,fail){if(!SAVE_URL)return;const body=JSON.stringify({code:PID,...o});
   try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<60000}).then(()=>{},()=>{fail&&fail();});}catch(_){fail&&fail();}}
@@ -4555,6 +4559,8 @@ let MOVED_STAY=false;
   setTimeout(()=>{const parts=MI.split('_'),last=parts.pop().split('.'),nDone=Number(last.pop()),first=last.join('.');if(first&&first!=='0')parts.push(first);
     const nm=id=>{const st=STEPS.find(x=>x.id===id);return st?lvName(st):id;};
     const before=parts.map(x=>{const [id,n]=x.split('.');const st=STEPS.find(x=>x.id===id);const tot=st?lvTotal(st):'?';const now=isDone(id)?'finished':lvLearned(id);return `${nm(id)}: had learned ${n} of ${tot} cards · arrived with ${now==='finished'?'the level finished':now+' of '+tot}`;});
+    /* every finished level that came along also gets a LEVEL DONE row, so the Tracker shows it (some were never reported on the old link) */
+    (ST.done||[]).forEach(id=>{const st=STEPS.find(x=>x.id===id);if(!st)return;const r=(ST.lv||{})[id];if(!(r&&r.total))return;/* no stats here = it was credited from the spreadsheet already */const line=`${lvName(st)}: ${r.right}/${r.total} right on first try (${Math.round(100*r.right/r.total)}%), ${Math.max(1,Math.round((r.secs||0)/60))} min (carried over from the old link)`;cloudReport(`LEVEL DONE: ${lvName(st)}`,line);});
     cloudReport('MOVED',(before.length?before.join('\n'):'No unfinished levels')+`\nFinished levels: ${nDone} before · ${(ST.done||[]).length} now`);},2500);},500);}}
 /* ---------- big "You finished!" celebration (the small box on the map was easy to miss) ---------- */
 let CELEB_SHOWN=null;
