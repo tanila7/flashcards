@@ -298,7 +298,7 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 .mstep.gold .mtag{background:#6b4a00;color:#ffe9a3}
 :root{--gold-soft:#e8c252}
 .mfill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#fff3b0 0%,#f7d354 22%,#d4a017 50%,#b8860b 51%,#e8c252 78%,#fff0a8 100%);box-shadow:inset -2px 0 0 #8a6100}.mtxt{position:relative}#next.animwait{opacity:.45}.srtbl{width:100%;table-layout:fixed}.srtbl th:first-child{width:46%}.srtbl .srdots td{text-align:center;color:#8a90a0;line-height:1;padding:4px}#rvyes,#rvno{min-width:160px;white-space:nowrap;padding-left:22px;padding-right:22px}.lbox{display:inline-block;width:.66em;height:.86em;border:1.7px solid currentColor;border-radius:2px;margin:0 .09em;vertical-align:-.04em;box-sizing:border-box}.mfill{overflow:hidden;z-index:1}.mfx{position:absolute;left:0;top:0;bottom:0;padding:6px 10px;box-sizing:border-box;color:#3d2a00;white-space:nowrap;text-align:left;pointer-events:none}.mfx .mpsub{color:#3d2a00}
-</style>
+.lefttag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:#fff3cd;color:#8a5a00;font-size:.78em;font-weight:700}.donebox.hardbox{background:#fff8e6;border-color:#f0c36d;color:#6b4a00}.leftpop .leftmsg{font-size:20px;line-height:1.5;margin:6px 4px 14px;color:#1f2937}</style>
 </head>
 <body>
 <div class="wrap">
@@ -2847,7 +2847,7 @@ function mixFam(arr){const pool=arr.slice(),out=[];while(pool.length){const f1=o
 function spread(arr){for(let i=1;i<arr.length;i++)if(arr[i].id===arr[i-1].id){const j=arr.findIndex((x,k)=>k>i&&x.id!==arr[i].id);if(j>0)[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;}
 /* every card once (notation 2-4), shuffled; a wrong answer earns 2 more appearances; remedial cards jump the line */
 function seqCtrl(specs){
-  const shown={},allow={},streak={};let q=[];let last=null;
+  const shown={},allow={},streak={},V={},F={},R={},NEED={};let q=[];let last=null;
   const mn=s=>TEACHER?1:typeof s.min==='function'?s.min():(s.min||1);
   specs.forEach(s=>{allow[s.id]=s.max?Math.max(mn(s),2):2;for(let k=0;k<mn(s);k++)q.push(s);});
   const first=q.filter(s=>s.self||s.def),rest=q.filter(s=>!(s.self||s.def));q=[...mixFam(shuffle(first)),...mixFam(shuffle(rest))];
@@ -2855,10 +2855,13 @@ function seqCtrl(specs){
   let lastF=null;
   return {next(){if(!q.length)return null;const pL=!!window.LINLAST;let k=q[0]&&q[0]._now?0:q.findIndex(s=>s.id!==last&&famOf(s)!==lastF&&!(pL&&famOf(s)==='linear'));if(k<0)k=q.findIndex(s=>s.id!==last&&!(pL&&famOf(s)==='linear'));if(k<0&&pL&&q.every(s=>famOf(s)==='linear')){const fill=shuffle(specs.filter(x=>famOf(x)!=='linear'&&x.id!==last&&!x.self&&!x.def))[0];if(fill){last=fill.id;lastF=famOf(fill);window.NOLIN={id:fill.id,v:true};window.LINLAST=false;return fill;}}if(k<0)k=q.findIndex(s=>s.id!==last&&famOf(s)!==lastF);if(k<0)k=q.findIndex(s=>s.id!==last);if(k<0)k=0;const s=q.splice(k,1)[0];last=s.id;lastF=famOf(s);window.NOLIN={id:s.id,v:pL};window.LINLAST=famOf(s)==='linear';shown[s.id]=(shown[s.id]||0)+1;return s;},
     result(s,ok,inst){if(s.streak){streak[s.id]=ok===true?(streak[s.id]||0)+1:0;if(streak[s.id]<(TEACHER?1:s.streak)&&!q.some(x=>x.id===s.id))q.splice(Math.min(q.length,ri(3,6)),0,s);return;}
-      if(ok===true)return;
-      if(ok===false&&s.remedial&&!(inst&&inst.aOk===true))q.unshift(...s.remedial().map(x=>({...x,_now:true})));
-      const cap=s.max?s.max:Infinity;if(ok===false)allow[s.id]=Math.min(cap,(allow[s.id]||2)+2);else allow[s.id]=Math.min(cap,(allow[s.id]||2)+1);
-      if((shown[s.id]||0)+q.filter(x=>x.id===s.id).length<allow[s.id])q.splice(Math.min(q.length,ri(3,6)),0,s);},
+      /* after a miss a card needs 2 right in a row; it stops coming back after 5 misses in a row or too many showings (then it is a leftover) */
+      const id=s.id,inQ=()=>q.some(x=>x.id===id);V[id]=(V[id]||0)+1;
+      if(ok===true){F[id]=0;R[id]=(R[id]||0)+1;if(R[id]>=(NEED[id]||(RUNMODE==='left'?2:1))){if(window.LEFTRUN)LEFTRUN.delete(id);return;}}
+      else{R[id]=0;if(ok===false){F[id]=(F[id]||0)+1;NEED[id]=2;if(s.remedial&&!(inst&&inst.aOk===true))q.unshift(...s.remedial().map(x=>({...x,_now:true})));}}
+      if(inQ())return;
+      if((F[id]||0)>=5||V[id]>=leftCap()){if(window.LEFTRUN)LEFTRUN.add(id);return;}
+      q.splice(Math.min(q.length,ri(3,6)),0,s);},
     status(){return ''}};
 }
 function orderedCtrl(list){const q=[...list];return {next(){return q.shift()||null;},result(){},status(){return ''}};}
@@ -4486,7 +4489,7 @@ function cloudLoad(){if(!cloudOn()){CLOUD_READY=true;return;}const ctl=typeof Ab
       (q&&q.kind==='multi'&&s.msel?('picked: '+([...s.msel].sort((x,y)=>x-y).map(k=>tx(q.opts[k],k)).join(', ')||'nothing')):
       q&&q.kind==='two'&&q.partA&&q.partB?[s.pa,s.pb].map((v,n)=>v==null?'':tx((n?q.partB:q.partA).opts[v],v)).filter(Boolean).join(' + '):
       q&&q.opts&&s.choice!=null&&s.choice>=0?tx(q.opts[s.choice],s.choice):'')).slice(0,160);
-    clogAdd({q:String(q&&q.q||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,200),t:Date.now(),level:lvName(STEPS.find(x=>x.id===(step.id==='pin'?'':step.id))||step),card:cardCode(s)+(s.stage===2?' (follow-up)':''),res:ok===true?'right':ok===false?'wrong':String(ok),typed});}catch(_){}};
+    clogAdd({q:String(q&&q.q||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,200),t:Date.now(),level:lvName(STEPS.find(x=>x.id===(step.id==='pin'?'':step.id))||step),card:(s.krev&&typeof krevCode==='function'&&krevCode(s.krev)?krevCode(s.krev)+' (review)':cardCode(s))+(s.stage===2?' (follow-up)':''),res:ok===true?'right':ok===false?'wrong':String(ok),typed});}catch(_){}};
   /* every card is saved automatically, so the 'Save my progress mid-level' button is not needed here */
   {const sh=document.getElementById('share');if(sh)sh.style.display='none';}
   window.addEventListener('online',()=>{cqFlush();cloudSave(true);clogFlush();});
@@ -4611,6 +4614,84 @@ function teacherPreview(kind){
   if(SAVE_URL||!TEACHER||PID!=='teacher'||document.getElementById('tmove'))return;const mh=document.querySelector('#map .pvlinks');if(!mh)return;
   mh.insertAdjacentHTML('afterend','<div id="tmove" class="tmove"><a class="btn primary" id="tmovego" target="_blank" rel="noopener" href="'+NEW_SITE+'#teacher">Move my teacher progress to flashcards.tersaakov.com</a></div>');
   packState().then(z=>{const a=document.getElementById('tmovego');if(a&&z)a.href=NEW_SITE+'#teacher~~z'+z;}).catch(()=>{});};}
+
+/* ---------- leftover cards: cards that stopped coming back before the student got them right ----------
+   ST.left[levelId] = [card ids], ST.leftT[levelId] = when the level ended.
+   The level still counts as finished (next levels open), the map shows "N cards left",
+   and after 2 hours the student has to start with those cards (same rules). */
+function leftCap(){const g=((typeof prof==='function'&&prof(PID))||{}).g;return g==='A'?6:10;}
+function leftOf(id){return ((ST.left||{})[id]||[]).filter(x=>SPEC_BY_ID[x]);}
+const LEFT_WAIT=2*60*60*1000;
+let LEFTMSG=null,LEFTASKED=false;
+/* cards already left over before this rule existed */
+{const LEFTMIG={};
+  window.leftMigrate=function(){try{const m=LEFTMIG[hc(PID)];if(!m||TEACHER)return;ST.mig=ST.mig||{};if(ST.mig.left1)return;ST.mig.left1=1;
+    ST.left=ST.left||{};ST.leftT=ST.leftT||{};Object.keys(m).forEach(id=>{if(!ST.left[id]){ST.left[id]=m[id];ST.leftT[id]=0;}});saveStore();}catch(e){}};}
+/* start a level: a finished level with leftovers runs only those cards */
+{const _ss=startStep;startStep=function(id){window.LEFTRUN=new Set();LEFTMSG=null;const L=leftOf(id);
+  if(L.length&&isDone(id)&&!(typeof pendUpd==='function'&&pendUpd(id).length)){
+    lvRestore();window.LVSTART=Date.now();window.ACTLAST=Date.now();window.LVSEEN=new Set();RUNMODE='left';UPDRUN=null;
+    ST.lvBak=ST.lvBak||{};ST.lvBak[id]=JSON.parse(JSON.stringify(lvRec(id)));if(ST.res)delete ST.res[id];saveStore();
+    JUSTDONE=null;step=STEPS.find(s=>s.id===id);ctrls=[seqCtrl(L.map(x=>SPEC_BY_ID[x]))];window.MOBS=[];ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();try{resCur();}catch(e){}return;}
+  return _ss.apply(this,arguments);};}
+/* end of a level */
+{const _sd=stepDone;stepDone=function(){const st=step,mode=RUNMODE,L=[...(window.LEFTRUN||[])];
+  const special=!st||st.id==='pin'||st.cc!==undefined||mode==='upd'||(typeof QUIZSTEP!=='undefined'&&st===QUIZSTEP);
+  if(mode==='left'){/* like a practice run: the original score stays */RUNMODE='practice';}
+  _sd.apply(this,arguments);if(special)return;
+  ST.left=ST.left||{};ST.leftT=ST.leftT||{};
+  if(L.length){ST.left[st.id]=L;ST.leftT[st.id]=Date.now();LEFTMSG={id:st.id,kind:'hard'};JUSTDONE=null;const c=document.getElementById('celebrate');if(c)c.remove();}
+  else if(mode==='left'||!mode){if(ST.left[st.id]){delete ST.left[st.id];delete ST.leftT[st.id];if(mode==='left')LEFTMSG={id:st.id,kind:'clean'};}}
+  saveStore();window.LEFTRUN=new Set();
+  if(!step&&$('map')){$('map').innerHTML=mapHTML();wireMap();}};}
+/* map: message box + "N cards left" on the level button */
+{const _mh=mapHTML;mapHTML=function(){let h=_mh.apply(this,arguments);
+  STEPS.forEach(s=>{const n=leftOf(s.id).length;if(!n||!isDone(s.id))return;
+    h=h.replace(new RegExp(`(data-id="${s.id}"[^>]*>(?:<span class="mfill"[\\s\\S]*?</span></span>)?<span class="mtxt">)([\\s\\S]*?)(</span></button>)`),(m,a,b,c)=>a+b+` <span class="lefttag">${n} card${n>1?'s':''} left</span>`+c);});
+  if(LEFTMSG){const st=STEPS.find(x=>x.id===LEFTMSG.id);const nm=st?`${st.topic} · ${st.name}`:'';
+    h=(LEFTMSG.kind==='hard'?`<div class="donebox hardbox">💪 You worked so hard on <b>${nm}</b>! A few cards are still waiting for a correct answer, but you can try them again later. For now, you can move on.</div>`
+      :`<div class="donebox">🎉 You learned all the cards that were left in <b>${nm}</b>!</div>`)+h;}
+  return h;};}
+/* big pop-up for the "worked so hard" message, like the celebration */
+function showLeftPop(html,btn,onGo,closable){const ov=document.createElement('div');ov.id='celebrate';ov.className='leftpop';
+  ov.innerHTML=`<div class="celebcard"><div class="celebbig">💪</div><div class="leftmsg">${html}</div></div>`;const card=ov.querySelector('.celebcard');
+  const b=document.createElement('button');b.className='btn primary celebgo';b.textContent=btn;b.onclick=()=>{ov.remove();if(onGo)onGo();};card.appendChild(b);
+  if(closable)ov.addEventListener('click',e=>{if(e.target===ov)ov.remove();});document.body.appendChild(ov);return ov;}
+let LEFTPOP_SHOWN=null;
+{const _wm=wireMap;wireMap=function(){_wm.apply(this,arguments);
+  if(LEFTMSG&&LEFTMSG.kind==='hard'&&LEFTPOP_SHOWN!==LEFTMSG){LEFTPOP_SHOWN=LEFTMSG;const st=STEPS.find(x=>x.id===LEFTMSG.id);
+    if(!document.getElementById('celebrate'))showLeftPop(`You worked so hard on <b>${st.topic} · ${st.name}</b>!<br>A few cards are still waiting for a correct answer, but you can try them again later. For now, you can move on.`,'Keep going ▶',null,true);}
+  leftCheck();};}
+/* after 2 hours: start with the leftover cards */
+function leftDue(){if(TEACHER||!ST.left)return null;const now=Date.now();return STEPS.find(s=>leftOf(s.id).length&&isDone(s.id)&&now-((ST.leftT||{})[s.id]||0)>=LEFT_WAIT)||null;}
+function leftCheck(){if(LEFTASKED||step||document.getElementById('celebrate'))return;if(typeof cloudOn==='function'&&cloudOn()&&typeof CLOUD_READY!=='undefined'&&!CLOUD_READY)return;
+  try{leftMigrate();}catch(e){}const st=leftDue();if(!st)return;LEFTASKED=true;const nm=(typeof hiName==='function'&&hiName())||'';
+  showLeftPop(`${nm?nm+', y':'Y'}ou worked hard on <b>${st.topic} · ${st.name}</b>, but there are still a few cards that you haven't learned. Let's start with those.`,"Let's go ▶",()=>startStep(st.id),false);}
+
+/* one student's review list (Ms. Alina, Dec 2026): cards she never learned, mixed into whatever level she is on.
+   Every 3rd card is one of these, at most 20 each time she opens the app, until all are learned (2 right in a row).
+   Groups in order: never right + Basics 2, then the rest of Basics 3, then Angles 1-2. */
+const KREV={
+  /* 4 cards */ '1x4o9pi.zzh27x':[[["Name: angle (3 letters)", "B2-5SJ"], ["Name: ray BA", "B2-KGZ"], ["Name: all names for a line", "B2-MYA"], ["Write the length", "B2-V3P"]]],
+  /* 13 cards */ 'eb15ed.1tgzvse':[[["What is an angle?", "B1-7G4"], ["What are perpendicular lines?", "B1-MA8"], ["Name: angle (3 letters)", "B2-5SJ"], ["Name: ray BA", "B2-KGZ"], ["Name: all names for a line", "B2-MYA"], ["Write the length", "B2-V3P"], ["Click all: adjacent", "A1-4EX"], ["Linear pair", "A1-BSK"], ["Names that fit an angle pair", "A1-DZ2"], ["Reflex: what is it called?", "A1-SNE"], ["Spot a linear pair", "A1-SZV"], ["Spot a vertical pair", "A1-YC3"], ["Type: vertical angles", "A1-ZF9"]]],
+  /* 12 cards */ '1dsq9z1.1e4d1as':[[["Which line is perpendicular to a?", "B3-AZT"], ["Points on a line", "B3-HWA"], ["Notation: length", "B3-PKH"], ["Is segment AB the same as segment BA?", "B3-T8E"], ["Linear pair", "A1-BSK"], ["Angle bisector", "A1-CG3"], ["Type: linear pair", "A1-N8X"], ["Spot a linear pair", "A1-SZV"], ["∠ vs m∠", "A2-BJN"], ["Is it a right angle?", "A2-S7D"], ["Which angle? one leg outside", "A2-VQK"], ["Is it a right angle? (letter order)", "A2-XY8"]]],
+  /* 1 cards */ '17p681k.10orcza':[[["Notation: measure", "B3-YQH"]]],
+  /* 4 cards */ 'uryril.11a8vxk':[[["What are parallel lines?", "B1-Q8U"], ["Name: ray BA", "B2-KGZ"], ["Write the length", "B2-V3P"], ["Name: line/ray/segment", "B2-XHB"]]],
+  '182ifyo.15nvq1x':[
+  [['Notation: intersection','B3-EG3'],['Notation: triangle','B3-X3M'],['Name: line/ray/segment','B2-XHB'],['Name: ray BA','B2-KGZ'],['Name: triangle','B2-XDD']],
+  [['Don\'t trust your eyes','B3-HRY'],['Another name for an angle','B3-CY3'],['PWP: what does it state?','B3-ESZ'],['Is segment AB the same as segment BA?','B3-T8E'],['Notation: line','B3-KEW'],['Notation: length','B3-PKH'],['PWP: what does it stand for?','B3-V37'],['Notation: segment','B3-T73'],['Points on a line','B3-HWA'],['Which line is perpendicular to a?','B3-AZT'],['Click all: parallel','B3-96S'],['Notation: perpendicular','B3-428'],['Does a line have a length?','B3-N9P'],['Notation: measure','B3-YQH']],
+  [['Type: linear pair','A1-N8X'],['Spot a vertical pair','A1-YC3'],['Click supplementary','A1-SEB'],['Spot a linear pair','A1-SZV'],['Names that fit an angle pair','A1-DZ2'],['Type: vertical angles','A1-ZF9'],['Click all: adjacent','A1-4EX'],['Angle bisector','A2-CG3'],['PWP: angles','A2-XRD'],["Don't trust your eyes: angles",'A2-Q7U'],['Is it a right angle?','A2-S7D']]]};
+const KREV_MAX=20;let KREVC=0,KREVLAST=null;
+function krevList(){return TEACHER?null:KREV[hc(PID)]||null;}
+function krevSt(){ST.krev=ST.krev||{n:0,r:{},done:[]};if(ST.krev.sess!==SESS){ST.krev.sess=SESS;ST.krev.n=0;}return ST.krev;}
+function krevCode(id){const L=krevList();if(!L)return null;for(const g of L)for(const [x,c] of g)if(x===id)return c;return null;}
+function krevNext(){const L=krevList();if(!L)return null;const k=krevSt();if(k.n>=KREV_MAX)return null;
+  for(const g of L){const c=g.map(x=>x[0]).filter(id=>SPEC_BY_ID[id]&&!k.done.includes(id));if(!c.length)continue;return c.find(id=>id!==KREVLAST)||c[0];}return null;}
+const KREVCTRL={next(){return null;},result(spec,ok){const k=krevSt(),id=spec.id;if(ok===true){k.r[id]=(k.r[id]||0)+1;if(k.r[id]>=2&&!k.done.includes(id))k.done.push(id);}else if(ok===false||ok===null)k.r[id]=0;saveStore();}};
+{const _pl=pull;pull=function(){
+  if(krevList()&&step&&step.id!=='pin'&&RUNMODE!=='upd'&&!(typeof CC!=='undefined'&&CC&&CC.on)){KREVC++;
+    if(KREVC%3===0){const id=krevNext();if(id){KREVLAST=id;krevSt().n++;saveStore();slots.push({spec:SPEC_BY_ID[id],ctrl:KREVCTRL,rev:true,krev:id});return true;}}}
+  return _pl.apply(this,arguments);};}
 
 /* =====================================================================
    The fuzzy buddy
