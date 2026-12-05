@@ -1040,7 +1040,7 @@ const EXO={W:420,H:280,pad:30,cls:'wide'};
 function genExtPractice(){
   const t=extTri(),L=letters(4),[a,b]=t.ang,tf=TFs();
   const base=[E.poly(t.pts),E.ray(t.C,t.D),...triEls(t.pts,L).slice(1),pt(t.D,L[3],sub(t.D,t.C))];
-  const front=[...base,E.arc(t.A,t.B,t.C,{r:20}),E.alab(t.A,t.B,t.C,a+'°',{r:38,size:13}),E.arc(t.B,t.A,t.C,{r:20,col:GOOD}),E.alab(t.B,t.A,t.C,b+'°',{r:38,size:13}),E.arc(t.C,t.A,t.D,{r:24,col:ACC,w:3.6}),E.alab(t.C,t.A,t.D,'?',{r:44,col:ACC,size:18})];
+  const front=[...base,E.arc(t.A,t.B,t.C,{r:20}),E.alab(t.A,t.B,t.C,a+'°',{r:38,size:14,col:WARN}),E.arc(t.B,t.A,t.C,{r:20,col:GOOD}),E.alab(t.B,t.A,t.C,b+'°',{r:38,size:14,col:GOOD}),E.arc(t.C,t.A,t.D,{r:24,col:ACC,w:3.6}),E.alab(t.C,t.A,t.D,'?',{r:44,col:ACC,size:18})];
   const back=[...front.slice(0,-1),E.alab(t.C,t.A,t.D,(a+b)+'°',{r:46,col:ACC,size:15})];
   return {kind:'num',q:`What is ${MANG(L[0]+L[2]+L[3])}?`,fig:fig(front,tf,EXO),ans:a+b,unit:'°',
     back:fig(back,tf,EXO)+EXP(`<span style="color:${ACC}">${a+b}°</span> = <span style="color:${WARN}">${a}°</span> + <span style="color:${GOOD}">${b}°</span>`,'An exterior angle = the sum of the 2 remote interior angles')};
@@ -1048,7 +1048,7 @@ function genExtPractice(){
 function genExtName(){
   const t=extTri(),L=letters(4),[a,b,c]=t.ang,tf=TFs();const ext=a+b;
   const els=[E.poly(t.pts),E.ray(t.C,t.D),...triEls(t.pts,L).slice(1),pt(t.D,L[3],sub(t.D,t.C)),
-    E.arc(t.A,t.B,t.C,{r:20}),E.alab(t.A,t.B,t.C,a+'°',{r:38,size:13}),E.arc(t.B,t.A,t.C,{r:20,col:GOOD}),E.alab(t.B,t.A,t.C,b+'°',{r:38,size:13}),
+    E.arc(t.A,t.B,t.C,{r:20}),E.alab(t.A,t.B,t.C,a+'°',{r:38,size:14,col:WARN}),E.arc(t.B,t.A,t.C,{r:20,col:GOOD}),E.alab(t.B,t.A,t.C,b+'°',{r:38,size:14,col:GOOD}),
     E.arc(t.C,t.A,t.B,{r:18,col:GRAY}),E.alab(t.C,t.A,t.B,c+'°',{r:36,col:GRAY,size:13}),E.arc(t.C,t.A,t.D,{r:24,col:ACC,w:3.6,fill:ACC,op:.2}),E.alab(t.C,t.A,t.D,ext+'°',{r:48,col:ACC,size:15})];
   const o=shuffle(['Exterior angle','Interior angle','Vertical angle','Straight angle']);
   return choice('What is the name of the blue angle?',fig(els,tf,EXO),o,o.indexOf('Exterior angle'),
@@ -3869,6 +3869,7 @@ const UPDATES=[
   {n:15,step:'tri1',who:'teacher',specs:()=>[T_EXN]},
   {n:16,step:'c0',who:'teacher',specs:()=>['A','B','C','D'].map((x,n)=>S_('Sequence '+x,()=>genSeqCard(n<3)))},
   {n:18,step:'b3',who:'teacher',specs:()=>[...notation,SPEC_BY_ID['Which line is perpendicular to a?'],SPEC_BY_ID['Don\'t trust your eyes'],SPEC_BY_ID['Is ray AB the same as ray BA?']].filter(Boolean)},
+  {n:30,step:'tri1',who:'teacher',specs:()=>[SPEC_BY_ID['Exterior angle practice']].filter(Boolean)},
   {n:29,step:'b1',who:'teacher',specs:()=>[SPEC_BY_ID['What is a triangle?']].filter(Boolean)},
   {n:28,step:'a1',who:'teacher',specs:()=>[SPEC_BY_ID['Which angle? whole'],SPEC_BY_ID['Angle bisector'],SPEC_BY_ID['Name: all correct names for an angle']].filter(Boolean)},
   {n:27,step:'a0',who:'teacher',specs:()=>[SPEC_BY_ID['Angle bisector'],SPEC_BY_ID['Reflex: what is it called?'],SPEC_BY_ID['Spot a vertical pair'],SPEC_BY_ID['Spot a linear pair']].filter(Boolean)},
@@ -4366,22 +4367,28 @@ REF_C5[0]=REFP('c5-1','Hard setups: what is hidden?',rGrid([
 function tmCtrl(sid,keys,G,M,specFor,o={}){const mrun=MASTRUN();const saved=((ST.gm||{})[sid])||{};const once=new Set(o.once||[]);
   const st={},best={},grad=new Set(),mast=new Set((saved.mast||[]).filter(k=>keys.includes(k))),seen=new Set(),seenAt={};let count=0;
   keys.forEach(k=>{st[k]=mrun?((saved.st||{})[k]||0):0;best[k]=st[k];});if(mrun)keys.forEach(k=>{grad.add(k);seen.add(k);});mast.forEach(k=>grad.add(k));
-  const used=new Set(),queue=[];let last=null;const unit=o.unit||'';
+  const used=new Set(),queue=[];let last=null;const unit=o.unit||'';const gave=new Set(),miss={},fails={},views={};
   const api={seen:k=>seen.has(k),grad:k=>grad.has(k),best:k=>best[k]||0,since:k=>seen.has(k)?count-seenAt[k]:-1};
   const ok=k=>mrun?!once.has(k):(!o.avail||o.avail(k,api));
   const gate=o.gate,gOpen=()=>mrun||!gate||used.has('gate');const live=k=>ok(k)&&(gOpen()||k!==gate.key);
   const ctl={next(){if(queue.length)return queue.shift();
-      const ung=keys.filter(k=>!grad.has(k)&&live(k)),unm=keys.filter(k=>!mast.has(k)&&!once.has(k));
-      const lockedLeft=keys.some(k=>!grad.has(k)&&!live(k));
+      const ung=keys.filter(k=>!grad.has(k)&&!gave.has(k)&&live(k)),unm=keys.filter(k=>!mast.has(k)&&!once.has(k)&&!gave.has(k));
+      const lockedLeft=keys.some(k=>!grad.has(k)&&!gave.has(k)&&!live(k));
       if(mrun?!unm.length:(!ung.length&&!lockedLeft))return null;
       const main=mrun?unm:ung;if(!main.length&&!mrun){/* everything open is done but something is still locked: show decoys until it opens */}
       const pref=main.filter(k=>(o.prefer||[]).includes(k));if(pref.length&&Math.random()<.6){const k=pick(pref);last=k;return {...specFor(k),key:k};}
-      const dec=keys.filter(k=>!main.includes(k)&&grad.has(k)&&!once.has(k)&&live(k));
+      const dec=o.noDecoys?[]:keys.filter(k=>!main.includes(k)&&grad.has(k)&&!once.has(k)&&live(k));
       let pool;if(dec.length&&(!main.length||Math.random()<1/(1+main.length)))pool=dec;else pool=main.length?main:dec;
       let p=pool.filter(k=>k!==last);if(!p.length)p=pool;if(!p.length)return null;const k=pick(p);last=k;return {...specFor(k),key:k};},
     result(s,ok_){if(s.extraId){used.add(s.extraId);return;}const k=s.key;if(!k||!keys.includes(k)||ok_===undefined)return;
       if(!seen.has(k)){seen.add(k);seenAt[k]=count;}count++;
       if(once.has(k)){grad.add(k);mast.add(k);}
+      else if(o.rule2){/* right on the first try, or 2 in a row after a miss; stop after 5 misses in a row or too many showings */
+        views[k]=(views[k]||0)+1;
+        if(ok_===true){fails[k]=0;st[k]++;best[k]=Math.max(best[k],st[k]);const g=miss[k]?Math.max(2,G(k)):G(k);if(st[k]>=g)grad.add(k);const mt=miss[k]&&o.mAfterMiss?o.mAfterMiss(k):M(k);if(st[k]>=Math.max(g,mt)){mast.add(k);grad.add(k);}
+          if(grad.has(k)&&window.LEFTRUN)LEFTRUN.delete((s.id||''));}
+        else{st[k]=0;if(ok_===false){miss[k]=1;fails[k]=(fails[k]||0)+1;}}
+        if(!grad.has(k)&&!mrun&&((fails[k]||0)>=5||views[k]>=(typeof leftCap==='function'?leftCap():10))){gave.add(k);if(window.LEFTRUN&&s.id)LEFTRUN.add(s.id);}}
       else if(ok_===true){st[k]++;best[k]=Math.max(best[k],st[k]);if(st[k]>=G(k))grad.add(k);if(st[k]>=M(k)){mast.add(k);grad.add(k);}}
       else if(ok_===false)st[k]=0;
       if(o.follow&&o.follow[k]&&!used.has('f'+k)&&!mrun){used.add('f'+k);queue.push({...o.follow[k],extraId:'f'+k});}
@@ -4397,7 +4404,7 @@ const TR1={iso:()=>T_ISO,eq:()=>T_EQ,sc:()=>T_SC,dAcute:()=>tAngDef('acute'),dRi
   sum:()=>tById('Triangle sum'),ext1:()=>T_EXN,ext2:()=>tById('How many exterior angles?'),ext3:()=>tById('Exterior angle practice')};
 const TR1_ONCE=['sc','dAcute','dRight','dObtuse'];
 TRI1_STEP.name='Level 1: Definitions, angle sum, exterior angles';
-TRI1_STEP.groups=()=>[tmCtrl('tri1',Object.keys(TR1),()=>2,()=>4,k=>TR1[k](),{unit:' cards',once:TR1_ONCE,avail:(k,a)=>k==='ext2'?a.seen('ext1'):k==='ext3'?a.seen('ext2'):true})];
+TRI1_STEP.groups=()=>[tmCtrl('tri1',Object.keys(TR1),k=>k==='ext3'?2:1,k=>k==='ext3'?3:2,k=>TR1[k](),{unit:' cards',once:TR1_ONCE,rule2:true,mAfterMiss:()=>3,noDecoys:true,avail:(k,a)=>k==='ext2'?a.seen('ext1'):k==='ext3'?a.seen('ext2'):true})];
 /* ---------- Level 2: classifying (identify + click randomized; typing joins when its kind graduates) ---------- */
 const TR2={idAcute:()=>tIdAngles('acute'),idRight:()=>tIdAngles('right'),idObtuse:()=>tIdAngles('obtuse'),
   clAng:()=>tById('Click: acute/right/obtuse triangles'),clEq:()=>tById('Click: equilateral triangles'),clIso:()=>tById('Click: isosceles triangles'),clSc:()=>tById('Click: scalene triangles'),
