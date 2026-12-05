@@ -2868,7 +2868,10 @@ function seqCtrl(specs){
       if(inQ())return;
       if((F[id]||0)>=5||V[id]>=leftCap()){if(window.LEFTRUN)LEFTRUN.add(id);return;}
       q.splice(Math.min(q.length,ri(3,6)),0,s);},
-    status(){return ''}};
+    status(plain){if(!step||typeof MLV==='undefined'||!MLV[step.id])return '';const L=MLV[step.id](),n=L.length;
+      const g=isDone(step.id)?n:L.filter(x=>(V[x.id]||0)>0&&(R[x.id]||0)>=(NEED[x.id]||1)).length;
+      const m=L.filter(x=>((ST.gm||{})[step.id]||{}).mast&&ST.gm[step.id].mast.includes(x.id)).length;
+      const t=`Graduated: ${g} of ${n} cards · Mastered: ${m} of ${n} cards`;return plain?t:`<span class="gk ok">${t}</span>`;}};
 }
 function orderedCtrl(list){const q=[...list];return {next(){return q.shift()||null;},result(){},status(){return ''}};}
 /* graduate each key with `need` in a row; random order, no same key twice in a row except right after a mistake */
@@ -2879,7 +2882,10 @@ function gradCtrl(keys,specFor,need,extras,noneSpec){
       if(noneSpec&&Math.random()<.12){last=null;return noneSpec();}
       let pool=keys.filter(k=>!done.has(k)&&k!==last);if(!pool.length)pool=keys.filter(k=>!done.has(k));const k=pick(pool);last=k;return specFor(k);},
     result(s,ok){const k=s.key;if(!k||ok===null)return;if(ok){streak[k]++;if(streak[k]>=need)done.add(k);}else{streak[k]=0;}},
-    status(){return ''}};
+    status(plain){if(!step||typeof MLV==='undefined'||!MLV[step.id])return '';const L=MLV[step.id](),n=L.length;
+      const g=isDone(step.id)?n:L.filter(x=>(V[x.id]||0)>0&&(R[x.id]||0)>=(NEED[x.id]||1)).length;
+      const m=L.filter(x=>((ST.gm||{})[step.id]||{}).mast&&ST.gm[step.id].mast.includes(x.id)).length;
+      const t=`Graduated: ${g} of ${n} cards · Mastered: ${m} of ${n} cards`;return plain?t:`<span class="gk ok">${t}</span>`;}};
 }
 /* Level 8: each pattern graduates after 2 right in a row; graduated patterns come back (1 per number of ungraduated ones)
    and one more right answer makes them mastered. The level ends when every pattern has graduated. */
