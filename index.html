@@ -723,6 +723,11 @@ const basicsFlips=[
  ['What is a line segment?',()=>[[E.seg(P(-75,0),P(75,0)),pt(P(-75,0),'A',P(0,-1)),pt(P(75,0),'B',P(0,-1))],'Part of a line between two points, called endpoints.',`We usually just call them segments. Notation: ${SEG('AB')} (segment AB), with a bar on top.`]],
  ['What is a ray?',()=>[[E.ray(P(-75,0),P(95,0)),pt(P(-75,0),'A',P(0,-1)),pt(P(10,0),'B',P(0,-1))],'A ray is a part of a line that starts at a specific point, called the endpoint, and extends infinitely in one direction.',`Notation: ${RAY('AB')}, with a one-sided arrow on top, representing going infinitely in exactly one direction. The first letter is the endpoint. We call it an endpoint, but it's actually where the ray starts!`]],
  ['What is an angle?',()=>{const m=ri(35,130),A=pol(100,0),B=pol(100,m);return [[E.ray(P(0,0),A),E.ray(P(0,0),B),E.arc(P(0,0),A,B,{r:26,col:WARN}),E.dot(P(0,0)),E.lab(P(0,0),'vertex',{dir:mul(add(unit(A),unit(B)),-1),size:14,fixed:true,dist:26})],'A shape formed by 2 rays with the same endpoint (the angle vertex)'];}],
+ ['What is a triangle?',()=>{const V3=[P(-85,45),P(85,45),P(-15,-60)],G=mul(add(add(V3[0],V3[1]),V3[2]),1/3);const out=q=>unit(add(q,mul(G,-1)));
+   const els=[E.seg(V3[0],V3[1],{col:ACC,w:3.4}),E.seg(V3[1],V3[2],{col:ACC,w:3.4}),E.seg(V3[2],V3[0],{col:ACC,w:3.4})];
+   V3.forEach(v=>{els.push(E.dot(v,{col:WARN,r:6}));els.push(E.lab(v,'vertex',{size:14,fixed:true,dist:30,col:WARN}));});
+   [[0,1],[1,2],[2,0]].forEach(([a,b])=>{const m=mul(add(V3[a],V3[b]),.5);els.push(E.lab(m,'side',{size:14,fixed:true,dist:20,col:ACC}));});
+   return [els,"It's a shape that consists of 3 points and segments connecting them. We call the points <b style=\"color:"+WARN+"\">vertices</b> of the triangle and we call the segments the <b style=\"color:"+ACC+"\">sides</b>."];}],
  ['What are collinear points?',()=>[[E.line(P(-100,0),P(100,0)),pt(P(-55,0),'A',P(0,-1)),pt(P(-5,0),'B',P(0,-1)),pt(P(60,0),'C',P(0,-1))],'Points on the same line','Any 2 points are always collinear: you can always draw a line through them.']],
  ['What is a midpoint of a line segment?',()=>{const n=ri(3,9);return [[E.seg(P(-80,0),P(80,0)),pt(P(-80,0),'A',P(0,-1)),pt(P(0,0),'M',P(0,-1)),pt(P(80,0),'B',P(0,-1)),E.lab(P(-40,0),n+' cm',{dir:P(0,1),col:ACC}),E.lab(P(40,0),n+' cm',{dir:P(0,1),col:ACC})],'The point that splits a segment in half','Point M is the same distance from points A and B.'];}],
  ['What are parallel lines?',()=>{const g=ri(34,50),t=rf(-.25,.25);return [[E.line(rot(P(-100,-g/2),t),rot(P(100,-g/2),t)),E.line(rot(P(-100,g/2),t),rot(P(100,g/2),t))],'Lines in the same plane that never meet (never intersect)','They go in the same direction and stay the same distance apart, forever.'];}],
@@ -3012,7 +3017,7 @@ function cardCode(s){if(!s||!s.spec)return '';const lv=step?((step.name.match(/L
   let h=5381;const id=String(s.spec.id);for(let k=0;k<id.length;k++)h=((h*33)^id.charCodeAt(k))>>>0;const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let t='';for(let k=0;k<3;k++){t+=A[h%A.length];h=Math.floor(h/A.length);}
   return tp+lv+'-'+t;}
 function cardHTML(s){
-  const inst=s.inst;const tag=`<span class="tag">${s.hi?'💙 From Ms. Alina':s.rev?'Review':step?step.topic+' · '+step.name:''}</span><span class="code">${cardCode(s)}</span>`;
+  const inst=s.inst;const tag=`<span class="tag">${s.hi?'💙 From Ms. Alina':s.rev&&!s.plain?'Review':step?step.topic+' · '+step.name:''}</span><span class="code">${cardCode(s)}</span>`;
   if(inst.kind==='flip')return tag+(face==='front'?inst.front+'<div class="hint">click the card to flip it</div>':inst.back);
   if(face==='front')return tag+frontHTML(s,cur(s));
   const q=cur(s).kind==='reveal'?s.inst:cur(s);let ansTxt='';
@@ -3864,6 +3869,7 @@ const UPDATES=[
   {n:15,step:'tri1',who:'teacher',specs:()=>[T_EXN]},
   {n:16,step:'c0',who:'teacher',specs:()=>['A','B','C','D'].map((x,n)=>S_('Sequence '+x,()=>genSeqCard(n<3)))},
   {n:18,step:'b3',who:'teacher',specs:()=>[...notation,SPEC_BY_ID['Which line is perpendicular to a?'],SPEC_BY_ID['Don\'t trust your eyes'],SPEC_BY_ID['Is ray AB the same as ray BA?']].filter(Boolean)},
+  {n:29,step:'b1',who:'teacher',specs:()=>[SPEC_BY_ID['What is a triangle?']].filter(Boolean)},
   {n:28,step:'a1',who:'teacher',specs:()=>[SPEC_BY_ID['Which angle? whole'],SPEC_BY_ID['Angle bisector'],SPEC_BY_ID['Name: all correct names for an angle']].filter(Boolean)},
   {n:27,step:'a0',who:'teacher',specs:()=>[SPEC_BY_ID['Angle bisector'],SPEC_BY_ID['Reflex: what is it called?'],SPEC_BY_ID['Spot a vertical pair'],SPEC_BY_ID['Spot a linear pair']].filter(Boolean)},
   {n:26,step:'b3',who:'teacher',specs:()=>[SPEC_BY_ID['PWP: what does it stand for?'],SPEC_BY_ID['PWP: what does it state?'],SPEC_BY_ID['Notation: intersection']].filter(Boolean)},
@@ -4690,6 +4696,8 @@ function krevNext(){const L=krevList();if(!L)return null;const k=krevSt();if(k.n
 const KREVCTRL={next(){return null;},result(spec,ok){const k=krevSt(),id=spec.id;if(ok===true){k.r[id]=(k.r[id]||0)+1;if(k.r[id]>=2&&!k.done.includes(id))k.done.push(id);}else if(ok===false||ok===null)k.r[id]=0;saveStore();}};
 {const _pl=pull;pull=function(){
   if(krevList()&&step&&step.id!=='pin'&&RUNMODE!=='upd'&&!(typeof CC!=='undefined'&&CC&&CC.on)){KREVC++;
+    /* one-time card shown like a regular card of her level (no "Review" tag) */
+    if(KREVC===2&&hc(PID)==='182ifyo.15nvq1x'&&!krevSt().tri&&SPEC_BY_ID['What is a triangle?']){krevSt().tri=1;saveStore();slots.push({spec:SPEC_BY_ID['What is a triangle?'],ctrl:null,rev:true,plain:true});return true;}
     if(KREVC%3===0){const id=krevNext();if(id){KREVLAST=id;krevSt().n++;saveStore();slots.push({spec:SPEC_BY_ID[id],ctrl:KREVCTRL,rev:true,krev:id});return true;}}}
   return _pl.apply(this,arguments);};}
 
