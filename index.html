@@ -2737,7 +2737,7 @@ const STEPS=[
     ['A','B','C','D'].map((x,n)=>S_('Sequence '+x,()=>genSeqCard(n<3))),
     S_('Flip one?',flipCard),
     S_('Two copies of the same triangle',copiesCard)];const pool=L.flat().filter(x=>!x.self),ids=new Set(pool.map(x=>x.id));const m=runMastCtrl('c0',5,pool,id=>ids.has(id),'Right in a row');return MASTRUN()?[m]:[blockCtrl(L),m];},req:['tri']},
-  {id:'l1',topic:'Angles',name:'Level 3: Transversals and alternate, same side, interior, exterior angles',groups:()=>[...LINES[0],...LINES[1]].map(seqCtrl),req:['c0']},
+  {id:'l1',topic:'Angles',name:'Level 3: Transversals and alternate, same side, interior, exterior angles',groups:()=>[...LINES[0],...LINES[1]].map(seqCtrl),req:['a1']},
   {id:'l2',topic:'Angles',name:'Level 4: Corresponding, same-side int./ext., alternate int./ext. angles',groups:()=>[orderedCtrl([DIFFX]),...LINES[2].map(seqCtrl)],req:['l1']},
   {id:'l3',topic:'Angles',name:'Level 5: Parallel lines properties/criteria',groups:()=>[blockCtrl([PX_WATCH,PX_TRY]),mixCtrl([seqCtrl(LINES[3][0]),parClickCtrl()])],req:['l2']},
   {id:'cm',topic:'Congruence',name:'Level 2: Find the missing measurements',mastery:true,groups:()=>{const ids=new Set(FM_SPECS.map(x=>x.id));const m=runMastCtrl('cm',5,FM_SPECS,id=>ids.has(id),'Missing-measurement cards right in a row');return MASTRUN()?[m]:[blockCtrl([S_('Can we figure it out?',fmIntroCard),
