@@ -839,7 +839,7 @@ function genClickNames(){
   const els=[E.ray(P(0,0),A),E.ray(P(0,0),Cc),E.arc(P(0,0),Cc,A,{r:26,col:ACC,w:3.4}),E.alab(P(0,0),Cc,A,gr,{r:48,col:ACC,size:20,it:true}),pt(P(0,0),b,mul(add(unit(A),unit(Cc)),-1)),pt(pol(78,m),a),pt(pol(78,0),c,P(0,1))];
   const right=[ANG(a+b+c),ANG(c+b+a),V(gr),ANG(b)];const wrongs=[ANG(a+b),ANG(b+a),ANG(b+c),ANG(c+b),ANG(a+c),ANG(c+a),ANG(b+a+c),ANG(a+c+b)];
   const all=shuffle([...right,...wrongs]);const correct=right.map(x=>all.indexOf(x));
-  return multi('Click <b>all</b> the correct names for this angle.',fig(els,tf),all,correct,fig(els,tf)+`<div style="text-align:left;line-height:1.55;margin-top:8px">There are different ways to refer to the same angle:<ol style="margin:6px 0 0;padding-left:22px"><li>By three points (the vertex always goes in the middle): ${ANG(a+b+c)} or ${ANG(c+b+a)}</li><li>By its vertex, only when there is only one angle at that vertex: ${ANG(b)}</li><li>By a Greek letter inside the angle: ${V(gr)}. Greek letters are special: they serve as variables and can mean both the angle itself and its measure. We don't use the angle symbol in front.</li></ol></div>`,{cols:4,ansText:`${ANG(a+b+c)}, ${ANG(c+b+a)}, ${V(gr)}, ${ANG(b)}`});
+  return multi('Click <b>all</b> the correct names for this angle.',fig(els,tf),all,correct,fig(els,tf)+`<div style="text-align:left;line-height:1.55;margin-top:8px">There are different ways to refer to the same angle:<ol style="margin:6px 0 0;padding-left:22px"><li>By three points (the vertex always goes in the middle): ${ANG(a+b+c)} or ${ANG(c+b+a)}</li><li>By its vertex, only when there is only one angle at that vertex: ${ANG(b)}</li><li>By a Greek letter inside the angle: ${V(gr)}. Greek letters are special: they serve as variables and can mean both the angle itself and its measure. We don't use the angle symbol in front of a Greek letter.</li></ol></div>`,{cols:4,ansText:`${ANG(a+b+c)}, ${ANG(c+b+a)}, ${V(gr)}, ${ANG(b)}`});
 }
 function genColorPoint(){
   const C=pickColor();const L=letters(6);const k0=ri(0,5);
@@ -1230,7 +1230,7 @@ function genClickNames(){
   const els=[E.ray(P(0,0),A),E.ray(P(0,0),Cc),E.arc(P(0,0),Cc,A,{r:26,col:ACC,w:3.4}),E.alab(P(0,0),Cc,A,gr,{r:48,col:ACC,size:20,it:true}),pt(P(0,0),b,mul(add(unit(A),unit(Cc)),-1)),pt(pol(78,m),a),pt(pol(78,0),c,P(0,1))];
   const right=[ANG(a+b+c),ANG(c+b+a),V(gr),ANG(b)];const wrongs=shuffle([ANG(a+b),ANG(b+a),ANG(b+c),ANG(c+b),ANG(a+c),ANG(b+a+c),ANG(a+c+b)]).slice(0,6-right.length);
   const all=shuffle([...right,...wrongs]);const correct=right.map(x=>all.indexOf(x));
-  return multi('Click <b>all</b> the correct names for this angle.',fig(els,tf),all,correct,fig(els,tf)+`<div style="text-align:left;line-height:1.55;margin-top:8px">There are different ways to refer to the same angle:<ol style="margin:6px 0 0;padding-left:22px"><li>By three points (the vertex always goes in the middle): ${ANG(a+b+c)} or ${ANG(c+b+a)}</li><li>By its vertex, only when there is only one angle at that vertex: ${ANG(b)}</li><li>By a Greek letter inside the angle: ${V(gr)}. Greek letters are special: they serve as variables and can mean both the angle itself and its measure. We don't use the angle symbol in front.</li></ol><div style="margin-top:6px">Two letters never name an angle.</div></div>`,{cols:3,ansText:right.join(', '),lenient:true});
+  return multi('Click <b>all</b> the correct names for this angle.',fig(els,tf),all,correct,fig(els,tf)+`<div style="text-align:left;line-height:1.55;margin-top:8px">There are different ways to refer to the same angle:<ol style="margin:6px 0 0;padding-left:22px"><li>By three points (the vertex always goes in the middle): ${ANG(a+b+c)} or ${ANG(c+b+a)}</li><li>By its vertex, only when there is only one angle at that vertex: ${ANG(b)}</li><li>By a Greek letter inside the angle: ${V(gr)}. Greek letters are special: they serve as variables and can mean both the angle itself and its measure. We don't use the angle symbol in front of a Greek letter.</li></ol><div style="margin-top:6px">Two letters never name an angle.</div></div>`,{cols:3,ansText:right.join(', '),lenient:true});
 }
 /* two crossing lines, 3 points each: click all names of the colored line */
 function genLineNames(){
@@ -1744,7 +1744,7 @@ function genNameKnow(name){name=name||pick(PAIRNAMES);const S=pairSetup(name);
 
 /* reflex angles */
 function genReflexName(){const m=ri(205,330);const opts=['Acute','Obtuse','Straight','Reflex','Full'];
-  return {kind:'choice',q:'What is this angle called?',fig:openingSVG(m,{loop:true}),opts,ans:3,cols:3,back:openingSVG(m)+EXP('<b>Reflex</b>: between 180° and 360°',`This one is ${m}°.`)};}
+  return {kind:'choice',q:'What is this angle called?',fig:openingSVG(m,{loop:true}),opts,ans:3,cols:3,back:openingSVG(m)+EXP('<b>Reflex angle</b>: between 180° and 360° (between a straight line and full circle)',`This one is ${m}°.`)};}
 function genReflexPick(){const r=ri(205,320);const others=shuffle([{n:'Acute',m:ri(25,75)},{n:'Obtuse',m:ri(105,165)},{n:'Straight',m:180},{n:'Right',m:90}]).slice(0,3);
   return pickPics('Click the <b>reflex</b> angle.',[{name:`Reflex (${r}°)`,els:angleEls(r,{len:95})},...others.map(o=>({name:`${o.n} (${o.m}°)`,els:angleEls(o.m,{len:95})}))],false,'<b>Reflex</b>: between 180° and 360°. The arc goes the long way around.');}
 /* is it a right angle? looks like 90° but no mark (sometimes marked) */
@@ -2016,12 +2016,12 @@ function genRayBA(){const C=pickColor();const [a,b]=letters(2);const A=P(-60,0),
 function bisNum(){const m=ri(30,60)*2,A=pol(100,0),B=pol(100,m),Mb=pol(105,m/2),V0=P(0,0);
   return [E.ray(V0,A),E.ray(V0,B),E.ray(V0,Mb,{col:ACC,w:3.4}),E.alab(V0,A,Mb,m/2+'°',{r:52,size:13}),E.alab(V0,Mb,B,m/2+'°',{r:52,size:13}),E.dot(V0)];}
 function genBisectorPick(){const nYes=ri(2,3),nTrap=ri(1,2);
-  const yes=[...Array(nYes)].map((_,k)=>k%2?{yes:true,name:'Equal measures: bisector ✓',mk:bisNum}:{yes:true,name:'Same arcs: bisector ✓',mk:()=>bisPic('yes')});
-  const traps=[...Array(nTrap)].map(()=>({name:'Looks like half, but no marks: we can\'t tell',mk:()=>bisPic('nomark')}));
-  const rest=shuffle([{name:'Different arcs: not congruent halves',mk:()=>bisPic('diff')},{name:'The ray is outside the angle',mk:()=>bisPic('out')}]);
-  const tri={name:'Angles 1 and 3 match, but the middle one is unmarked: we can\'t tell, so no bisector',mk:()=>{const m=ri(28,42),b0=ri(-15,15),V0=P(0,0),R=[0,1,2,3].map(k=>pol(k===0||k===3?100:105,b0+k*m));return [E.ray(V0,R[0]),E.ray(V0,R[1],{col:ACC,w:3.4}),E.ray(V0,R[2],{col:ACC,w:3.4}),E.ray(V0,R[3]),E.arc(V0,R[0],R[1],{r:30}),E.arc(V0,R[2],R[3],{r:30}),E.dot(V0)];}};
+  const yes=[...Array(nYes)].map((_,k)=>k%2?{yes:true,name:'Equal numbers: bisector ✓',mk:bisNum}:{yes:true,name:'Matching arcs: bisector ✓',mk:()=>bisPic('yes')});
+  const traps=[...Array(nTrap)].map(()=>({name:'The blue ray looks like it splits the angle in half, but there are no arcs or numbers: we can\'t tell',mk:()=>bisPic('nomark')}));
+  const rest=shuffle([{name:'Different arcs: the two parts are not congruent',mk:()=>bisPic('diff')},{name:'The blue ray is outside the angle, so it can\'t split it',mk:()=>bisPic('out')}]);
+  const tri={name:'Two blue rays split the angle into three parts, not two halves',mk:()=>{const m=ri(28,42),b0=ri(-15,15),V0=P(0,0),R=[0,1,2,3].map(k=>pol(k===0||k===3?100:105,b0+k*m));return [E.ray(V0,R[0]),E.ray(V0,R[1],{col:ACC,w:3.4}),E.ray(V0,R[2],{col:ACC,w:3.4}),E.ray(V0,R[3]),E.arc(V0,R[0],R[1],{r:30}),E.arc(V0,R[2],R[3],{r:30}),E.dot(V0)];}};
   const items=[...[...yes,...traps,...rest].slice(0,5),tri];
-  return multiPics('Which pictures show an <b>angle bisector</b>? Click <b>all</b> that do.',items,`Only matching marks (or equal numbers) show a bisector. The one that only <i>looks</i> like it cuts the angle in half doesn't count. ${NOSCALE}`,2);}
+  return multiPics('Which pictures show an <b>angle bisector</b>? Click <b>all</b> that do.',items,`We are looking for a sign that the angle is split in half (this is what a <b>bisector</b> does) - look at the captions under each drawing for explanation. If a ray only <i>looks</i> like it splits the angle in half, that doesn't count. ${NOSCALE}`,2);}
 /* which lines are parallel / perpendicular to line a? (click all) */
 function genWhichLine(rel){rel=rel||pick(['parallel','perpendicular']);const both=Math.random()<.35;
   const names=['a','b','c','d'];const order=shuffle([1,2,3]);const [kTrue,kSecond,kTrap]=order;const els=[E.line(P(-120,-50),P(120,-50)),E.lab(P(112,-50),'a',{it:true})];
@@ -2063,7 +2063,7 @@ function genAngleParts(kind){const n=kind==='inner'?pick([3,4]):pick([2,3]);let 
   const back=[...els,E.ray(P(0,0),P_(i),{col:ACC,w:4}),E.ray(P(0,0),P_(j),{col:ACC,w:4}),E.arc(P(0,0),P_(i),P_(j),{r:34,col:ACC,w:3.6})];
   const others={};for(let a=0;a<=n;a++)for(let b=a+1;b<=n+1;b++){const v=ms.slice(a,b).reduce((s,x)=>s+x,0);if(!(a===i&&b===j)&&others[v]===undefined)others[v]=`m∠${L[a]}${vO}${L[b]}`;}
   return {kind:'num',q:`What is ${MANG(nm)}?`,fig:fig(els,tf,o),ans:sum,unit:'°',wrongHint:v=>others[v]?`That's ${others[v]}. Check which rays ${ANG(nm)} uses.`:'',
-    back:fig(back,tf,o)+EXP(`${MANG(nm)} = ${j-i>1?ms.slice(i,j).map(x=>x+'°').join(' + ')+' = ':''}${sum}°${j-i>1?' <span style="font-size:.8em;font-weight:500">(by PWP: the whole equals the sum of its parts)</span>':''}`,`${ANG(nm)}: the vertex is the middle letter, ${NO(vO)}. The legs are the rays through ${NO(L[i])} and ${NO(L[j])}.`)};}
+    back:fig(back,tf,o)+EXP(`${MANG(nm)} = ${j-i>1?ms.slice(i,j).map(x=>x+'°').join(' + ')+' = ':''}${sum}°${j-i>1?' <span style="font-size:.8em;font-weight:500;margin-left:.45em">(by PWP: the whole equals the sum of its parts)</span>':''}`,`${ANG(nm)}: the vertex is the middle letter, ${NO(vO)}. The legs are the rays through ${NO(L[i])} and ${NO(L[j])}.`)};}
 /* letter order: first triangle shows all 3 sides (asking a side) or all 3 angles (asking an angle) */
 function genCongFind(){
   const [L1,L2]=twoNames();const pr=triPair(false);const tf={angle:rf(-.3,.3),fl:1};const o={W:420,H:240,cls:'wide'};
@@ -2126,7 +2126,7 @@ function genSpotPair(kind){const c=crossPic(kind==='vertical'?pick([2,3]):2);con
   const hots=c.sec.map(([a,b],k)=>E.hot(c.O,a,b,'s'+k,{r:72}));
   const isPair=sel=>{const [x,y]=[...sel].map(s=>+s.slice(1)).sort((a,b)=>a-b);if(kind==='vertical')return y-x===n/2;return y-x===1||(x===0&&y===n-1);};
   const ex=kind==='vertical'?[0,n/2]:[0,1];
-  return {kind:'click',q:`Click two angles that form ${kind==='vertical'?'a <b>pair of vertical angles</b>':'a <b>linear pair</b>'}.<div class="given">These are ${nl===3?'3':'2'} straight lines crossing at one point.</div>`,fig:fig([...c.els,...hots],tf,BIGO),need:2,correct:ex.map(k=>'s'+k),validate:isPair,
+  return {kind:'click',q:`Click any two angles that form ${kind==='vertical'?'a <b>pair of vertical angles</b>':'a <b>linear pair</b>'}.<div class="given">These are ${nl===3?'3':'2'} straight lines crossing at one point.</div>`,fig:fig([...c.els,...hots],tf,BIGO),need:2,correct:ex.map(k=>'s'+k),validate:isPair,
     backFn:sel=>{const ok=sel.size===2&&isPair(sel);const show=ok?[...sel].map(s=>+s.slice(1)):ex;const col=ok?GOOD:ACC;
       return fig([...c.els,...show.map(j=>E.arc(c.O,c.sec[j][0],c.sec[j][1],{r:28,col,fill:col,op:.3,w:3.4}))],tf,BIGO)+EXP(kind==='vertical'?'<b>Vertical angles</b>: across from each other where the lines cross. Always congruent.':'<b>Linear pair</b>: side by side on a straight line. They add up to 180°.',kind==='vertical'?'Side-by-side angles are not vertical.':'Angles across from each other are vertical, not a linear pair.');}};}
 
@@ -3861,6 +3861,8 @@ const UPDATES=[
   {n:15,step:'tri1',who:'teacher',specs:()=>[T_EXN]},
   {n:16,step:'c0',who:'teacher',specs:()=>['A','B','C','D'].map((x,n)=>S_('Sequence '+x,()=>genSeqCard(n<3)))},
   {n:18,step:'b3',who:'teacher',specs:()=>[...notation,SPEC_BY_ID['Which line is perpendicular to a?'],SPEC_BY_ID['Don\'t trust your eyes'],SPEC_BY_ID['Is ray AB the same as ray BA?']].filter(Boolean)},
+  {n:28,step:'a1',who:'teacher',specs:()=>[SPEC_BY_ID['Which angle? whole'],SPEC_BY_ID['Angle bisector'],SPEC_BY_ID['Name: all correct names for an angle']].filter(Boolean)},
+  {n:27,step:'a0',who:'teacher',specs:()=>[SPEC_BY_ID['Angle bisector'],SPEC_BY_ID['Reflex: what is it called?'],SPEC_BY_ID['Spot a vertical pair'],SPEC_BY_ID['Spot a linear pair']].filter(Boolean)},
   {n:26,step:'b3',who:'teacher',specs:()=>[SPEC_BY_ID['PWP: what does it stand for?'],SPEC_BY_ID['PWP: what does it state?'],SPEC_BY_ID['Notation: intersection']].filter(Boolean)},
   {n:25,step:'b2',who:'teacher',specs:()=>[SPEC_BY_ID['Name: line/ray/segment'],SPEC_BY_ID['Name: all names for a line']].filter(Boolean)},
   {n:23,step:'b2',who:'teacher',specs:()=>[SPEC_BY_ID['Write the length'],SPEC_BY_ID['Name: line/ray/segment']].filter(Boolean)},
@@ -4479,7 +4481,11 @@ function cloudLoad(){if(!cloudOn()){CLOUD_READY=true;return;}const ctl=typeof Ab
   const _sd2=stepDone;stepDone=function(){_sd2.apply(this,arguments);if(TEACHER)return;const pend=(ST.pend||[]).slice();if(!pend.length)return;
     pend.forEach(id=>{const st=STEPS.find(x=>x.id===id);if(st)cloudReport(`LEVEL DONE: ${lvName(st)}`,lvLine(id));});ST.pend=[];saveStore();if(!step&&$('map')){$('map').innerHTML=mapHTML();wireMap();}};
   const _an=answered;answered=function(ok,quiet){const s=slots[i];_an.apply(this,arguments);try{if(!s||!step)return;const q=cur(s);
-    const typed=s.given||(s.words||[]).filter(Boolean).join(' | ')||(q&&q.opts&&s.choice!=null?String(q.opts[s.choice]).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,120):'');
+    const tx=(o,k)=>{const t=String(o==null?'':o).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();return t||('picture '+(k+1));};
+    const typed=(s.idk?'(I don\'t know)':s.given!=null&&s.given!==''?String(s.given):(s.words||[]).filter(Boolean).join(' | ')||
+      (q&&q.kind==='multi'&&s.msel?('picked: '+([...s.msel].sort((x,y)=>x-y).map(k=>tx(q.opts[k],k)).join(', ')||'nothing')):
+      q&&q.kind==='two'&&q.partA&&q.partB?[s.pa,s.pb].map((v,n)=>v==null?'':tx((n?q.partB:q.partA).opts[v],v)).filter(Boolean).join(' + '):
+      q&&q.opts&&s.choice!=null&&s.choice>=0?tx(q.opts[s.choice],s.choice):'')).slice(0,160);
     clogAdd({q:String(q&&q.q||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,200),t:Date.now(),level:lvName(STEPS.find(x=>x.id===(step.id==='pin'?'':step.id))||step),card:cardCode(s)+(s.stage===2?' (follow-up)':''),res:ok===true?'right':ok===false?'wrong':String(ok),typed});}catch(_){}};
   /* every card is saved automatically, so the 'Save my progress mid-level' button is not needed here */
   {const sh=document.getElementById('share');if(sh)sh.style.display='none';}
