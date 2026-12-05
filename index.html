@@ -2858,7 +2858,8 @@ function seqCtrl(specs){
   const first=q.filter(s=>s.self||s.def),rest=q.filter(s=>!(s.self||s.def));q=[...mixFam(shuffle(first)),...mixFam(shuffle(rest))];
   q.slice().forEach(s=>{if(!s.after)return;const a=q.indexOf(s),b=q.findIndex(x=>x.id===s.after);if(b>a){q.splice(a,1);q.splice(q.findIndex(x=>x.id===s.after)+1,0,s);}});
   let lastF=null;
-  return {next(){if(!q.length)return null;const pL=!!window.LINLAST;let k=q[0]&&q[0]._now?0:q.findIndex(s=>s.id!==last&&famOf(s)!==lastF&&!(pL&&famOf(s)==='linear'));if(k<0)k=q.findIndex(s=>s.id!==last&&!(pL&&famOf(s)==='linear'));if(k<0&&pL&&q.every(s=>famOf(s)==='linear')){const fill=shuffle(specs.filter(x=>famOf(x)!=='linear'&&x.id!==last&&!x.self&&!x.def))[0];if(fill){last=fill.id;lastF=famOf(fill);window.NOLIN={id:fill.id,v:true};window.LINLAST=false;return fill;}}if(k<0)k=q.findIndex(s=>s.id!==last&&famOf(s)!==lastF);if(k<0)k=q.findIndex(s=>s.id!==last);if(k<0)k=0;const s=q.splice(k,1)[0];last=s.id;lastF=famOf(s);window.NOLIN={id:s.id,v:pL};window.LINLAST=famOf(s)==='linear';shown[s.id]=(shown[s.id]||0)+1;return s;},
+  return {next(){if(!q.length)return null;
+      if(last&&q.every(x=>x.id===last)){const sp=shuffle(specs.filter(x=>x.id!==last&&!x.self&&!x.def&&(V[x.id]||0)>0&&(R[x.id]||0)>=(NEED[x.id]||1)));if(sp.length){const f=sp.find(x=>x.id!==window.__lastSp)||sp[0];window.__lastSp=f.id;last=f.id;lastF=famOf(f);shown[f.id]=(shown[f.id]||0)+1;return f;}}const pL=!!window.LINLAST;let k=q[0]&&q[0]._now?0:q.findIndex(s=>s.id!==last&&famOf(s)!==lastF&&!(pL&&famOf(s)==='linear'));if(k<0)k=q.findIndex(s=>s.id!==last&&!(pL&&famOf(s)==='linear'));if(k<0&&pL&&q.every(s=>famOf(s)==='linear')){const fill=shuffle(specs.filter(x=>famOf(x)!=='linear'&&x.id!==last&&!x.self&&!x.def))[0];if(fill){last=fill.id;lastF=famOf(fill);window.NOLIN={id:fill.id,v:true};window.LINLAST=false;return fill;}}if(k<0)k=q.findIndex(s=>s.id!==last&&famOf(s)!==lastF);if(k<0)k=q.findIndex(s=>s.id!==last);if(k<0)k=0;const s=q.splice(k,1)[0];last=s.id;lastF=famOf(s);window.NOLIN={id:s.id,v:pL};window.LINLAST=famOf(s)==='linear';shown[s.id]=(shown[s.id]||0)+1;return s;},
     result(s,ok,inst){if(s.streak){streak[s.id]=ok===true?(streak[s.id]||0)+1:0;if(streak[s.id]<(TEACHER?1:s.streak)&&!q.some(x=>x.id===s.id))q.splice(Math.min(q.length,ri(3,6)),0,s);return;}
       /* after a miss a card needs 2 right in a row; it stops coming back after 5 misses in a row or too many showings (then it is a leftover) */
       const id=s.id,inQ=()=>q.some(x=>x.id===id);V[id]=(V[id]||0)+1;
@@ -2952,7 +2953,7 @@ function mapHTML(){
   const pid0=JUSTDONE&&pendSend(JUSTDONE)?JUSTDONE:(ST.pend||[]).find(x=>STEPS.some(y=>y.id===x)&&!TEACHER);const jd=pid0?STEPS.find(x=>x.id===pid0):(JUSTDONE?STEPS.find(x=>x.id===JUSTDONE):null);const jdP=jd&&pendSend(jd.id);
   let h=(jd?`<div class="donebox">🎉 You finished <b>${jd.topic} · ${jd.name}</b>!${jdP?`<a class="btn primary" id="donesend" data-id="${jd.id}" href="${levelDoneHref(jd.id)}" target="_blank" rel="noopener">💾 Click this button to save your progress<span class="btnsub">(a page might open - just close it)</span></a>`:''}</div>`:'')+`${TEACHER?'<div class="codefind"><input id="cfbox" class="codein" placeholder="Card code, e.g. B3-EG3" autocomplete="off"><button class="btn small" id="cfgo">Open card</button><span id="cfmsg"></span></div><div class="pvlinks">Preview: <a href="#" data-pv="fin-new">Level finished</a> · <a href="#" data-pv="fin-old">Level finished (old link)</a> · <a href="#" data-pv="move-none">Moving screen</a> · <a href="#" data-pv="move-go">Moving (a little done)</a> · <a href="#" data-pv="move-stay">Moving (¾ done)</a></div>':''}<div class="maphead"><b>${TEACHER?'Teacher view: everything is unlocked':'Your path'}</b>${nu?`<button class="btn primary small" id="gonext">▶ Next up: ${nu.topic} · ${nu.name}</button>`:jdP?'':'<span class="champ">🏆 You finished everything!</span>'}</div>`;
   TOPIC_ORDER.forEach(t=>{h+=`<div class="maprow"><div class="maptopic">${t}</div><div class="mapsteps">`+STEPS.filter(s=>s.topic===t).map(s=>{const nw=isDone(s.id)&&pendUpd(s.id).length>0,d=isDone(s.id)&&!nw,u=unlocked(s)||nw;
-      const mp=d&&s.mastery?mPct(s.id):null,gold=mp>=100;const tip=s.mastery?(()=>{const m=String(((ST.lv||{})[s.id]||{}).extra||'').match(/Graduated: (\d+) of (\d+).*Mastered: (\d+) of (\d+)/);if(m){const g=((ST.gm||{})[s.id])||{},N=g.n||+m[4],mm=Math.min(N,Math.max(+m[3],Math.round(mPct(s.id)*N/100)));return `${d?N:Math.min(+m[1],N)}/${N} graduated, ${mm}/${N} mastered`;}return mp!=null?`100% graduated, ${mp}% mastered`:'';})():'';
+      const mp=d&&s.mastery?mPct(s.id):null,gold=mp>=100;const tip=s.mastery?(()=>{const m=String(((ST.lv||{})[s.id]||{}).extra||'').match(/Graduated: (\d+) of (\d+).*Mastered: (\d+) of (\d+)/);if(m){const g=((ST.gm||{})[s.id])||{},N=g.n||+m[4],mm=Math.min(N,Math.max(+m[3],Math.round(mPct(s.id)*N/100)));return `${d?N:Math.min(+m[1],N)}/${N} graduated, ${mm}/${N} mastered`;}const g2=((ST.gm||{})[s.id])||{};if(g2.n&&d){const N=g2.n,mm=Math.min(N,Math.max((g2.mast||[]).length,Math.round((mp||0)*N/100)));return `${N}/${N} graduated, ${mm}/${N} mastered`;}return mp!=null?`100% graduated, ${mp}% mastered`:'';})():'';
       const sty='';const inner=`${gold?'★ ':d?'✓ ':u?'':'🔒 '}${s.name}${nw?' <span class="newtag">NEW</span>':''}${mp!=null&&!gold?`<span class="mpsub">${mp}% mastered</span>`:''}`;const fill=mp!=null&&mp>0&&!gold?`<span class="mfill" style="width:${mp}%"><span class="mfx" style="width:${(10000/mp).toFixed(3)}%">${inner}</span></span>`:'';
       const btn=`<button class="mstep ${gold?'gold':d?'done':u?'open':'locked'} ${nu&&nu.id===s.id?'next':''}" data-id="${s.id}" ${u?'':'disabled'} ${tip?`title="${tip}"`:''}${sty}>${fill}<span class="mtxt">${inner}</span></button>`;
       const th=thOK(s)?`<button class="thbtn" data-th="${s.id}" title="Review the theory cards from this level. Nothing is graded, and your progress won't change.">📖</button>`:'';
@@ -4653,14 +4654,14 @@ let LEFTMSG=null,LEFTASKED=false;
   if(mode==='left'){/* like a practice run: the original score stays */RUNMODE='practice';}
   _sd.apply(this,arguments);if(special)return;
   ST.left=ST.left||{};ST.leftT=ST.leftT||{};
-  if(L.length){ST.left[st.id]=L;ST.leftT[st.id]=Date.now();LEFTMSG={id:st.id,kind:'hard'};JUSTDONE=null;const c=document.getElementById('celebrate');if(c)c.remove();}
+  if(L.length&&(!mode||mode==='left')){ST.left[st.id]=L;ST.leftT[st.id]=Date.now();LEFTMSG={id:st.id,kind:'hard'};JUSTDONE=null;const c=document.getElementById('celebrate');if(c)c.remove();}
   else if(mode==='left'||!mode){if(ST.left[st.id]){delete ST.left[st.id];delete ST.leftT[st.id];if(mode==='left')LEFTMSG={id:st.id,kind:'clean'};}}
   saveStore();window.LEFTRUN=new Set();
   if(!step&&$('map')){$('map').innerHTML=mapHTML();wireMap();}};}
 /* map: message box + "N cards left" on the level button */
 {const _mh=mapHTML;mapHTML=function(){let h=_mh.apply(this,arguments);
   STEPS.forEach(s=>{const n=leftOf(s.id).length;if(!n||!isDone(s.id))return;
-    h=h.replace(new RegExp(`(data-id="${s.id}"[^>]*>(?:<span class="mfill"[\\s\\S]*?</span></span>)?<span class="mtxt">)([\\s\\S]*?)(</span></button>)`),(m,a,b,c)=>a+b+` <span class="lefttag">${n} card${n>1?'s':''} left</span>`+c);});
+    h=h.replace(new RegExp(`(data-id="${s.id}"[^>]*>(?:<span class="mfill"[\\s\\S]*?</span></span>)?<span class="mtxt">)([\\s\\S]*?)(</span></button>)`),(m,a,b,c)=>a+b.replace(/^✓ /,'')+` <span class="lefttag">${n} card${n>1?'s':''} left</span>`+c);});
   if(LEFTMSG){const st=STEPS.find(x=>x.id===LEFTMSG.id);const nm=st?`${st.topic} · ${st.name}`:'';
     h=(LEFTMSG.kind==='hard'?`<div class="donebox hardbox">💪 You worked so hard on <b>${nm}</b>! A few cards are still waiting for a correct answer, but you can try them again later. For now, you can move on.</div>`
       :`<div class="donebox">🎉 You learned all the cards that were left in <b>${nm}</b>!</div>`)+h;}
@@ -4718,6 +4719,17 @@ function teacherReset(id){ST.done=(ST.done||[]).filter(x=>x!==id);['lv','gm','mp
 {const _wm2=wireMap;wireMap=function(){_wm2.apply(this,arguments);if(!TEACHER)return;
   document.querySelectorAll('#map .rstbtn').forEach(b=>{b.onclick=e=>{e.stopPropagation();if(b.dataset.ask){teacherReset(b.dataset.rst);return;}
     b.dataset.ask='1';b.textContent='Reset?';b.classList.add('ask');setTimeout(()=>{if(b.isConnected){delete b.dataset.ask;b.textContent='↺';b.classList.remove('ask');}},4000);};});};}
+
+/* ---------- mastery for Basics 1-2 and Angles 1-2: every answer counts (first pass, practice, review cards);
+   a card is mastered after 2 right in a row, or 3 in a row once it has been missed. Not pushed: students click the level again if they want. */
+const MLV={b1:()=>B1,b2:()=>B2,a0:()=>A0,a1:()=>A1};
+['b1','b2','a0','a1'].forEach(id=>{const st=STEPS.find(x=>x.id===id);if(st)st.mastery=true;});
+function msRec(spec,ok){if(!spec||(ok!==true&&ok!==false))return;
+  for(const lv in MLV){const list=MLV[lv]();if(!list.some(x=>x.id===spec.id))continue;
+    ST.ms=ST.ms||{};const c=ST.ms[spec.id]=ST.ms[spec.id]||{r:0,f:0};if(ok===true)c.r++;else{c.r=0;c.f=1;}
+    ST.gm=ST.gm||{};const old=(ST.gm[lv]&&ST.gm[lv].mast)||[];const mast=[...new Set([...old,...list.filter(x=>{const m=ST.ms[x.id];return m&&m.r>=(m.f?3:2);}).map(x=>x.id)])];
+    ST.gm[lv]={st:{},mast,n:list.length};gmPct(lv,Math.round(100*mast.length/list.length));}}
+{const _rec=record;record=function(s,ok){const r=_rec.apply(this,arguments);try{if(s&&s.spec&&!s.hi&&!REPLAYING&&!s.msDone&&(ok===true||ok===false)){s.msDone=true;msRec(s.spec,ok);}}catch(e){}return r;};}
 
 /* =====================================================================
    The fuzzy buddy
