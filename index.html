@@ -252,7 +252,7 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 :root{--gold:#b8860b;--gold-soft:#ffe69a}
 .mwrap{display:inline-flex;align-items:center;gap:2px}
 .mstep{position:relative;overflow:hidden}
-.mstep.gold{background:linear-gradient(135deg,#ffe58a,#f6c945 55%,#ffe9a8);border-color:#d4a514;color:#6b4a00;font-weight:800;box-shadow:0 0 0 1px rgba(212,165,20,.35),0 2px 8px rgba(212,165,20,.35)}
+.mstep.gold{background:linear-gradient(135deg,#ffe58a,#f6c945 55%,#ffe9a8);border-color:#d4a514;color:#6b4a00;box-shadow:0 0 0 1px rgba(212,165,20,.35),0 2px 8px rgba(212,165,20,.35)}
 .mstep.gold::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:goldshine 5s ease-in-out infinite}
 @keyframes goldshine{0%,72%{left:-60%}88%,100%{left:130%}}
 .mtag{display:inline-block;background:#8a6100;color:#fff7d6;font-size:.72em;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:1px}
@@ -298,7 +298,7 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 .mstep.gold .mtag{background:#6b4a00;color:#ffe9a3}
 :root{--gold-soft:#e8c252}
 .mfill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#fff3b0 0%,#f7d354 22%,#d4a017 50%,#b8860b 51%,#e8c252 78%,#fff0a8 100%);box-shadow:inset -2px 0 0 #8a6100}.mtxt{position:relative}#next.animwait{opacity:.45}.srtbl{width:100%;table-layout:fixed}.srtbl th:first-child{width:46%}.srtbl .srdots td{text-align:center;color:#8a90a0;line-height:1;padding:4px}#rvyes,#rvno{min-width:160px;white-space:nowrap;padding-left:22px;padding-right:22px}.lbox{display:inline-block;width:.66em;height:.86em;border:1.7px solid currentColor;border-radius:2px;margin:0 .09em;vertical-align:-.04em;box-sizing:border-box}.mfill{overflow:hidden;z-index:1}.mfx{position:absolute;left:0;top:0;bottom:0;padding:6px 10px;box-sizing:border-box;color:#3d2a00;white-space:nowrap;text-align:left;pointer-events:none}.mfx .mpsub{color:#3d2a00}
-.lefttag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:#fff3cd;color:#8a5a00;font-size:.78em;font-weight:700}.donebox.hardbox{background:#fff8e6;border-color:#f0c36d;color:#6b4a00}.leftpop .leftmsg{font-size:20px;line-height:1.5;margin:6px 4px 14px;color:#1f2937}</style>
+.lefttag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:#fff3cd;color:#8a5a00;font-size:.78em;font-weight:700}.donebox.hardbox{background:#fff8e6;border-color:#f0c36d;color:#6b4a00}.leftpop .leftmsg{font-size:20px;line-height:1.5;margin:6px 4px 14px;color:#1f2937}.rstbtn{border:1px solid #d6dae3;background:#fff;color:#6b7280;border-radius:12px;font-size:13px;padding:1px 7px;margin-left:3px;cursor:pointer;line-height:1.4}.rstbtn:hover{color:#c2410c;border-color:#f0b48a}.rstbtn.ask{background:#fff1e6;color:#c2410c;border-color:#f0b48a;font-weight:700}</style>
 </head>
 <body>
 <div class="wrap">
@@ -2952,8 +2952,8 @@ function mapHTML(){
   const pid0=JUSTDONE&&pendSend(JUSTDONE)?JUSTDONE:(ST.pend||[]).find(x=>STEPS.some(y=>y.id===x)&&!TEACHER);const jd=pid0?STEPS.find(x=>x.id===pid0):(JUSTDONE?STEPS.find(x=>x.id===JUSTDONE):null);const jdP=jd&&pendSend(jd.id);
   let h=(jd?`<div class="donebox">🎉 You finished <b>${jd.topic} · ${jd.name}</b>!${jdP?`<a class="btn primary" id="donesend" data-id="${jd.id}" href="${levelDoneHref(jd.id)}" target="_blank" rel="noopener">💾 Click this button to save your progress<span class="btnsub">(a page might open - just close it)</span></a>`:''}</div>`:'')+`${TEACHER?'<div class="codefind"><input id="cfbox" class="codein" placeholder="Card code, e.g. B3-EG3" autocomplete="off"><button class="btn small" id="cfgo">Open card</button><span id="cfmsg"></span></div><div class="pvlinks">Preview: <a href="#" data-pv="fin-new">Level finished</a> · <a href="#" data-pv="fin-old">Level finished (old link)</a> · <a href="#" data-pv="move-none">Moving screen</a> · <a href="#" data-pv="move-go">Moving (a little done)</a> · <a href="#" data-pv="move-stay">Moving (¾ done)</a></div>':''}<div class="maphead"><b>${TEACHER?'Teacher view: everything is unlocked':'Your path'}</b>${nu?`<button class="btn primary small" id="gonext">▶ Next up: ${nu.topic} · ${nu.name}</button>`:jdP?'':'<span class="champ">🏆 You finished everything!</span>'}</div>`;
   TOPIC_ORDER.forEach(t=>{h+=`<div class="maprow"><div class="maptopic">${t}</div><div class="mapsteps">`+STEPS.filter(s=>s.topic===t).map(s=>{const nw=isDone(s.id)&&pendUpd(s.id).length>0,d=isDone(s.id)&&!nw,u=unlocked(s)||nw;
-      const mp=d&&s.mastery?mPct(s.id):null,gold=mp>=100;const tip=mp!=null?`100% graduated, ${mp}% mastered`:'';
-      const sty='';const inner=`${gold?'★ ':d?'✓ ':u?'':'🔒 '}${s.name}${gold?' <span class="mtag">Mastered</span>':''}${nw?' <span class="newtag">NEW</span>':''}${tip&&!gold?`<span class="mpsub">${mp}% mastered</span>`:''}`;const fill=mp!=null&&mp>0&&!gold?`<span class="mfill" style="width:${mp}%"><span class="mfx" style="width:${(10000/mp).toFixed(3)}%">${inner}</span></span>`:'';
+      const mp=d&&s.mastery?mPct(s.id):null,gold=mp>=100;const tip=mp!=null?(()=>{const m=String(((ST.lv||{})[s.id]||{}).extra||'').match(/Graduated: (\d+) of (\d+).*Mastered: (\d+) of (\d+)/);return m?`${m[2]}/${m[2]} graduated, ${m[3]}/${m[4]} mastered`:`100% graduated, ${mp}% mastered`;})():'';
+      const sty='';const inner=`${gold?'★ ':d?'✓ ':u?'':'🔒 '}${s.name}${nw?' <span class="newtag">NEW</span>':''}${tip&&!gold?`<span class="mpsub">${mp}% mastered</span>`:''}`;const fill=mp!=null&&mp>0&&!gold?`<span class="mfill" style="width:${mp}%"><span class="mfx" style="width:${(10000/mp).toFixed(3)}%">${inner}</span></span>`:'';
       const btn=`<button class="mstep ${gold?'gold':d?'done':u?'open':'locked'} ${nu&&nu.id===s.id?'next':''}" data-id="${s.id}" ${u?'':'disabled'} ${tip?`title="${tip}"`:''}${sty}>${fill}<span class="mtxt">${inner}</span></button>`;
       const th=thOK(s)?`<button class="thbtn" data-th="${s.id}" title="Review the theory cards from this level. Nothing is graded, and your progress won't change.">📖</button>`:'';
       return `<span class="mwrap">${btn}${th}</span>`;}).join('')+`</div></div>`;});
@@ -4707,6 +4707,17 @@ const KREVCTRL={next(){return null;},result(spec,ok){const k=krevSt(),id=spec.id
     if(KREVC===2&&hc(PID)==='182ifyo.15nvq1x'&&!krevSt().tri&&SPEC_BY_ID['What is a triangle?']){krevSt().tri=1;saveStore();slots.push({spec:SPEC_BY_ID['What is a triangle?'],ctrl:null,rev:true,plain:true});return true;}
     if(KREVC%3===0){const id=krevNext();if(id){KREVLAST=id;krevSt().n++;saveStore();slots.push({spec:SPEC_BY_ID[id],ctrl:KREVCTRL,rev:true,krev:id});return true;}}}
   return _pl.apply(this,arguments);};}
+/* ---------- teacher: reset one level (her own progress only) ---------- */
+function teacherReset(id){ST.done=(ST.done||[]).filter(x=>x!==id);['lv','gm','mp','res','left','leftT','lvBak'].forEach(f=>{if(ST[f])delete ST[f][id];});
+  if(ST.pend)ST.pend=ST.pend.filter(x=>x!==id);ST.wipe=ST.wipe||{};const now=Date.now();Object.keys(ST.wipe).forEach(k=>{if(now-ST.wipe[k]>86400000)delete ST.wipe[k];});ST.wipe[id]=now;
+  if(JUSTDONE===id)JUSTDONE=null;saveStore();if(!step&&$('map')){$('map').innerHTML=mapHTML();wireMap();}}
+{const _mh2=mapHTML;mapHTML=function(){let h=_mh2.apply(this,arguments);if(!TEACHER)return h;
+  STEPS.forEach(s=>{const has=isDone(s.id)||((ST.lv||{})[s.id]&&ST.lv[s.id].total)||((ST.res||{})[s.id]&&(ST.res[s.id].log||[]).length)||((ST.gm||{})[s.id]);if(!has)return;
+    h=h.replace(new RegExp(`(<span class="mwrap"><button class="mstep[^"]*"[^>]*data-id="${s.id}"[\\s\\S]*?)(</span>)(?=<span class="mwrap">|</div>)`),`$1<button class="rstbtn" data-rst="${s.id}" title="Reset this level (only your teacher progress)">↺</button>$2`);});
+  return h;};}
+{const _wm2=wireMap;wireMap=function(){_wm2.apply(this,arguments);if(!TEACHER)return;
+  document.querySelectorAll('#map .rstbtn').forEach(b=>{b.onclick=e=>{e.stopPropagation();if(b.dataset.ask){teacherReset(b.dataset.rst);return;}
+    b.dataset.ask='1';b.textContent='Reset?';b.classList.add('ask');setTimeout(()=>{if(b.isConnected){delete b.dataset.ask;b.textContent='↺';b.classList.remove('ask');}},4000);};});};}
 
 /* =====================================================================
    The fuzzy buddy
