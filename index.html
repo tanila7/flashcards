@@ -2704,7 +2704,13 @@ const B3=[S_('Segment vs. its length',segVsLenCard,{self:true}),S_('Size of a po
   S_('Vertex of an angle',genVertexOf),S_('Vertex of angle A',genVertexOne),S_('Is line AB the same as line BA?',()=>genSameName('line')),S_('Is segment AB the same as segment BA?',()=>genSameName('seg')),S_('Is ray AB the same as ray BA?',()=>genSameName('ray')),
   S_('PWP: what does it stand for?',pwpStand),S_('PWP: what does it state?',pwpStateTyped),S_('PWP: segments',()=>genPWP('seg'))];
 const angNotationCard=FLIP(()=>`<div class="sym">${ANG('ABC')}</div><div class="vs">vs</div><div class="sym">${MANG('ABC')}</div><div class="ask">What is the difference?</div>`,()=>{const m=ri(30,140),A=pol(100,m),C=pol(100,0);return [[E.ray(P(0,0),A),E.ray(P(0,0),C),E.arc(P(0,0),C,A,{r:26,col:ACC,w:4}),E.alab(P(0,0),C,A,m+'°',{r:50,col:ACC}),pt(P(0,0),'B',mul(add(unit(A),unit(C)),-1)),pt(pol(70,m),'A'),pt(pol(70,0),'C',P(0,1))],`${ANG('ABC')} is the angle.<br>${MANG('ABC')} is its size.`,`Here ${MANG('ABC')} = ${m}°`];});
-const A0=[S_('Degrees in a full circle',()=>genDegQ('full')),S_('Degrees in a straight angle',()=>genDegQ('straight')),S_('Angle type',genAngleType),S_('Which angle is it?',genAngleWhich),
+/* definition cards for acute / right / obtuse (added Dec 2026; not shown to students who already finished Angles 1, and not part of its mastery) */
+const ADEF_IDS=['What is an acute angle?','What is a right angle?','What is an obtuse angle?'];
+const angDefCard=(t,mk,txt,sm)=>S_(t,FLIP(TERMQ(t),()=>{const m=mk();return [angleEls(m,{len:100,label:m+'°'}),txt,sm];}),{self:true});
+const ADEF=[angDefCard(ADEF_IDS[0],()=>ri(25,75),'An angle that measures <b>less than 90°</b>.','A right angle is 90°, so an acute angle is smaller than a right angle.'),
+  {...angDefCard(ADEF_IDS[1],()=>90,'An angle that measures <b>exactly 90°</b>.','Instead of an arc, we mark a right angle with a little square.'),after:ADEF_IDS[0]},
+  {...angDefCard(ADEF_IDS[2],()=>ri(105,160),'An angle that measures <b>more than 90°</b> but <b>less than 180°</b>.','Bigger than a right angle, smaller than a straight angle.'),after:ADEF_IDS[1]}];
+const A0=[...ADEF,S_('Degrees in a full circle',()=>genDegQ('full')),S_('Degrees in a straight angle',()=>genDegQ('straight')),S_('Angle type',genAngleType),S_('Which angle is it?',genAngleWhich),
   S_('Angle pair type',genPairType),S_('Linear pair',()=>genPairPick('linear')),S_('Click all: adjacent',genClickAdjacent),S_('Click complementary',()=>genClickPair('comp')),S_('Click supplementary',()=>genClickPair('supp')),
   S_('What is an angle bisector?',genBisectorDef,{self:true}),S_('Angle bisector',genBisectorPick,{after:'What is an angle bisector?'}),S_('Angle notation',angNotationCard,{self:true}),S_('Type: vertical angles',genTypeVertical),S_('Type: linear pair',genTypeLinear),S_('Names that fit an angle pair',genNamesFit,{min:2}),S_('Spot a vertical pair',()=>genSpotPair('vertical')),S_('Spot a linear pair',()=>genSpotPair('linear')),S_('Reflex: what is it called?',genReflexName),S_('Click the reflex angle',genReflexPick)];
 const A1=[S_('Matching marks: angles',()=>genTicks('ang')),S_('Name: angle (3 letters)',()=>genName('ang3')),S_('Name: all correct names for an angle',genClickNames,{streak:3}),S_('∠ vs m∠',genAngNotationQ),
@@ -3568,7 +3574,7 @@ function tSegEls(pts,k,kind,o={}){const [i,j]=others(k),V=pts[k],A=pts[i],B=pts[
   return els;}
 const T_NAME={median:'Median',alt:'Altitude',bis:'Angle bisector'};
 const T_WHY={median:'A <b>median</b> goes from a vertex to the <b>midpoint</b> of the opposite side (see the tick marks: the two parts are congruent).',
-  alt:'An <b>altitude</b> (also called the <b>height</b>) goes from a vertex <b>perpendicular</b> to the opposite side (see the little square).',
+  alt:'An <b>altitude</b> (also called the <b>height</b>) goes from a vertex <b>perpendicular</b> to the opposite side or its extension (see the little square).',
   bis:'An <b>angle bisector</b> splits the angle at the vertex into <b>two congruent angles</b> (see the matching arcs) and ends on the opposite side.'};
 const tCap=s=>s[0].toUpperCase()+s.slice(1);
 const BIG={W:420,H:270,pad:20,cls:'wide'};
@@ -3652,7 +3658,7 @@ function tGoodTri(types){/* a triangle where the median, altitude and bisector f
   const T=tPts('acute');return {...T,k:0,type:'acute'};}
 function tSegFig(T,kind,tf,o){const L=letters(3);return fig([...triEls(T.pts,L),...tSegEls(T.pts,T.k,kind,o)],tf,BIG);}
 const tDefSeg=(kind,word)=>S_('Def: '+word,()=>{const T=tGoodTri(['acute']),tf=tTFtop(T.pts,T.k);const art=word==='altitude'||word==='angle bisector'?'an':'a';
-  const def={median:'A segment from a vertex to the <b>midpoint</b> of the opposite side.',altitude:'A segment from a vertex <b>perpendicular</b> to the opposite side.<br>Another word for altitude is <b>height</b>.',height:'A segment from a vertex <b>perpendicular</b> to the opposite side.<br>Another word for height is <b>altitude</b>.','angle bisector':'A segment from a vertex that splits the angle into <b>two congruent angles</b>. It ends on the opposite side.'}[word];
+  const def={median:'A segment from a vertex to the <b>midpoint</b> of the opposite side.',altitude:'A segment from a vertex <b>perpendicular</b> to the opposite side or its extension.<br>Another word for altitude is <b>height</b>.',height:'A segment from a vertex <b>perpendicular</b> to the opposite side or its extension.<br>Another word for height is <b>altitude</b>.','angle bisector':'A segment from a vertex that splits the angle into <b>two congruent angles</b>. It ends on the opposite side.'}[word];
   return {kind:'flip',front:TERMQ(`What is ${art} <b>${word}</b> of a triangle?`),back:tSegFig(T,kind,tf)+DEF(tCap(word),def)};},{self:true});
 const tHowMany=(kind,word)=>S_('How many '+word+'s?',()=>{const T=tGoodTri(['acute']),tf=tTFlong(T.pts),L=letters(3);
   const all=[0,1,2].map(k=>{const [i,j]=others(k),V=T.pts[k],A=T.pts[i],B=T.pts[j],F=tLand(T.pts,k,kind).p,col=[ACC,GOOD,PURP][k];const e=[E.seg(V,F,{col,w:3.4})];
@@ -3880,6 +3886,8 @@ const UPDATES=[
   {n:31,step:'a0',who:'teacher',specs:()=>[SPEC_BY_ID['What is an angle bisector?']].filter(Boolean)},
   {n:32,step:'b3',who:'teacher',specs:()=>[SPEC_BY_ID['Notation: measure']].filter(Boolean)},
   {n:33,step:'a0',who:'teacher',specs:()=>[SPEC_BY_ID['What is an angle bisector?']].filter(Boolean)},
+  {n:34,step:'a0',who:'teacher',specs:()=>ADEF_IDS.map(x=>SPEC_BY_ID[x]).filter(Boolean)},
+  {n:35,step:'tri3',who:'teacher',specs:()=>[tDefSeg('alt','height'),tDefSeg('alt','altitude')]},
   {n:30,step:'tri1',who:'teacher',specs:()=>[SPEC_BY_ID['Exterior angle practice']].filter(Boolean)},
   {n:29,step:'b1',who:'teacher',specs:()=>[SPEC_BY_ID['What is a triangle?']].filter(Boolean)},
   {n:28,step:'a1',who:'teacher',specs:()=>[SPEC_BY_ID['Which angle? whole'],SPEC_BY_ID['Angle bisector'],SPEC_BY_ID['Name: all correct names for an angle']].filter(Boolean)},
@@ -4734,9 +4742,9 @@ function teacherReset(id){ST.done=(ST.done||[]).filter(x=>x!==id);['lv','gm','mp
 
 /* ---------- mastery for Basics 1-2 and Angles 1-2: every answer counts (first pass, practice, review cards);
    a card is mastered after 2 right in a row, or 3 in a row once it has been missed. Not pushed: students click the level again if they want. */
-const MLV={b1:()=>B1,b2:()=>B2,b3:()=>B3,a0:()=>A0,a1:()=>A1};
+const MLV={b1:()=>B1,b2:()=>B2,b3:()=>B3,a0:()=>A0.filter(x=>!ADEF_IDS.includes(x.id)),a1:()=>A1};
 /* in a mastery run, cards already mastered are skipped, so the run picks up where the student is */
-function mLeft(id,list){if(typeof RUNMODE==='undefined'||RUNMODE!=='mast')return list;const m=((ST.gm||{})[id]||{}).mast||[];const L=list.filter(x=>!m.includes(x.id));return L.length?L:list;}
+function mLeft(id,list){if(typeof RUNMODE==='undefined'||RUNMODE!=='mast')return list;const m=((ST.gm||{})[id]||{}).mast||[];const ml=MLV[id]?MLV[id]().map(x=>x.id):null;const L=list.filter(x=>!m.includes(x.id)&&(!ml||ml.includes(x.id)));return L.length?L:list;}
 ['b1','b2','b3','a0','a1'].forEach(id=>{const st=STEPS.find(x=>x.id===id);if(st)st.mastery=true;});
 function msRec(spec,ok){if(!spec||(ok!==true&&ok!==false))return;
   for(const lv in MLV){const list=MLV[lv]();if(!list.some(x=>x.id===spec.id))continue;
