@@ -1165,7 +1165,7 @@ function notationSpecs(){
   mk('angle',()=>{const [a,b,c]=letters(3),m=ri(30,140),A=pol(100,m),C=pol(100,0);return {sym:ANG(a+b+c),els:[E.ray(P(0,0),A,{col:ACC,w:3.4}),E.ray(P(0,0),C,{col:ACC,w:3.4}),E.arc(P(0,0),C,A,{r:24}),pt(P(0,0),b,mul(add(unit(A),unit(C)),-1)),pt(pol(70,m),a),pt(pol(70,0),c,P(0,1))],model:`Angle ${NO(a+b+c)}`,sm:`(its vertex is the middle letter, ${NO(b)})`,check:s=>{const r=grade(s,{ideas:['angle','angel'],names:[[a+b+c,c+b+a]],forbid:['measure','degree','degrees','size'],objectWord:'angle'});
       if(r.v!=='yes'&&!hasAnyCase(s,[a+b+c,c+b+a])&&(/vert|middle/i.test(s)||hasCase(s,[b])))return RES('no',`Close! Many angles can have their vertex at ${NO(b)}. Say which one: <i>angle ${NO(a+b+c)}</i>.`);return r;},
     follow:s=>/vert/i.test(s)&&hasCase(s,[b])?null:{kind:'text',q:`<div class="sym">${ANG(a+b+c)}</div>Correct! You wrote: <i>“${esc(s)}”</i><br><b>Which point is the vertex of this angle?</b>`,ph:'Type the point',check:t=>{const L=(t.match(/\b[A-Z]\b/g)||[]);return L.length&&L.every(x=>x===b)?RES('yes'):RES('no');},ansText:`${NO(b)} (the middle letter)`}};}),
-  mk('measure',()=>{const [a,b,c]=letters(3),m=ri(25,150),A=pol(100,m),C=pol(100,0);return {sym:MANG(a+b+c),els:[E.ray(P(0,0),A),E.ray(P(0,0),C),E.arc(P(0,0),C,A,{r:26,col:ACC,w:4}),E.alab(P(0,0),C,A,m+'°',{r:50,col:ACC,size:17}),pt(P(0,0),b,mul(add(unit(A),unit(C)),-1)),pt(pol(78,m),a),pt(pol(78,0),c,P(0,1))],model:`The measure of angle ${NO(a+b+c)} (its size in degrees)`,sm:`Here ${MANG(a+b+c)} = ${m}°`,check:s=>grade(s,{ideas:['measure','messure','degree','degrees','size','how big'],objects:[['angle','angel']],names:[[a+b+c,c+b+a]],objectWord:'angle'})};}),
+  mk('measure',()=>{const [a,b,c]=letters(3),m=ri(25,150),A=pol(100,m),C=pol(100,0);return {sym:MANG(a+b+c),els:[E.ray(P(0,0),A),E.ray(P(0,0),C),E.arc(P(0,0),C,A,{r:26,col:ACC,w:4}),E.alab(P(0,0),C,A,m+'°',{r:50,col:ACC,size:17}),pt(P(0,0),b,mul(add(unit(A),unit(C)),-1)),pt(pol(78,m),a),pt(pol(78,0),c,P(0,1))],model:`The measure of angle ${NO(a+b+c)} (its size in degrees)`,sm:`Here ${MANG(a+b+c)} = ${m}°`,check:s=>grade(s,{ideas:['measure','messure','measurement','measurment','mesurement','measures','degree','degrees','size','how big'],objects:[['angle','angel']],names:[[a+b+c,c+b+a]],objectWord:'angle'})};}),
   ];
 }
 function notationGen(spec){return ()=>{const r=spec.fn();const tf=TF(!r.noRot);
@@ -3878,6 +3878,7 @@ const UPDATES=[
   {n:16,step:'c0',who:'teacher',specs:()=>['A','B','C','D'].map((x,n)=>S_('Sequence '+x,()=>genSeqCard(n<3)))},
   {n:18,step:'b3',who:'teacher',specs:()=>[...notation,SPEC_BY_ID['Which line is perpendicular to a?'],SPEC_BY_ID['Don\'t trust your eyes'],SPEC_BY_ID['Is ray AB the same as ray BA?']].filter(Boolean)},
   {n:31,step:'a0',who:'teacher',specs:()=>[SPEC_BY_ID['What is an angle bisector?']].filter(Boolean)},
+  {n:32,step:'b3',who:'teacher',specs:()=>[SPEC_BY_ID['Notation: measure']].filter(Boolean)},
   {n:30,step:'tri1',who:'teacher',specs:()=>[SPEC_BY_ID['Exterior angle practice']].filter(Boolean)},
   {n:29,step:'b1',who:'teacher',specs:()=>[SPEC_BY_ID['What is a triangle?']].filter(Boolean)},
   {n:28,step:'a1',who:'teacher',specs:()=>[SPEC_BY_ID['Which angle? whole'],SPEC_BY_ID['Angle bisector'],SPEC_BY_ID['Name: all correct names for an angle']].filter(Boolean)},
@@ -4505,13 +4506,15 @@ function cloudLoad(){if(!cloudOn()){CLOUD_READY=true;return;}const ctl=typeof Ab
   /* finished levels are reported automatically, so nothing waits for a button */
   const _sd2=stepDone;stepDone=function(){_sd2.apply(this,arguments);if(TEACHER)return;const pend=(ST.pend||[]).slice();if(!pend.length)return;
     pend.forEach(id=>{const st=STEPS.find(x=>x.id===id);if(st)cloudReport(`LEVEL DONE: ${lvName(st)}`,lvLine(id));});ST.pend=[];saveStore();if(!step&&$('map')){$('map').innerHTML=mapHTML();wireMap();}};
-  const _an=answered;answered=function(ok,quiet){const s=slots[i];_an.apply(this,arguments);try{if(!s||!step)return;const q=cur(s);
+  const _an=answered;answered=function(ok,quiet){const s=slots[i];const st0=s&&s.stage;let q0=null;try{q0=s&&cur(s);}catch(e){}_an.apply(this,arguments);try{if(!s||!step)return;const q=q0||cur(s);
     const tx=(o,k)=>{const t=String(o==null?'':o).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();return t||('picture '+(k+1));};
     const typed=(s.idk?'(I don\'t know)':s.given!=null&&s.given!==''?String(s.given):(s.words||[]).filter(Boolean).join(' | ')||
       (q&&q.kind==='multi'&&s.msel?('picked: '+([...s.msel].sort((x,y)=>x-y).map(k=>tx(q.opts[k],k)).join(', ')||'nothing')):
       q&&q.kind==='two'&&q.partA&&q.partB?[s.pa,s.pb].map((v,n)=>v==null?'':tx((n?q.partB:q.partA).opts[v],v)).filter(Boolean).join(' + '):
-      q&&q.opts&&s.choice!=null&&s.choice>=0?tx(q.opts[s.choice],s.choice):'')).slice(0,160);
-    clogAdd({q:String(q&&q.q||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,200),t:Date.now(),level:lvName(STEPS.find(x=>x.id===(step.id==='pin'?'':step.id))||step),card:(s.krev&&typeof krevCode==='function'&&krevCode(s.krev)?krevCode(s.krev)+' (review)':cardCode(s))+(s.stage===2?' (follow-up)':''),res:ok===true?'right':ok===false?'wrong':String(ok),typed});}catch(_){}};
+      q&&q.opts&&s.choice!=null&&s.choice>=0?tx(q.opts[s.choice],s.choice):
+      q&&q.kind==='click'&&s.sel&&s.sel.size&&q.correct?(()=>{const sel=[...s.sel],ok=sel.filter(x=>q.correct.includes(x)).length;return `clicked ${sel.length}: ${ok} right, ${sel.length-ok} wrong (needed ${q.correct.length})`;})():
+      q&&q.kind==='custom'&&!s.given?'(drawing task)':'')).slice(0,160);
+    clogAdd({q:(st0===2&&s.inst&&s.inst.q&&s.inst.q!==(q&&q.q)?String(s.inst.q).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,150)+' → ':'')+String(q&&q.q||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,200),t:Date.now(),level:lvName(STEPS.find(x=>x.id===(step.id==='pin'?'':step.id))||step),card:(s.krev&&typeof krevCode==='function'&&krevCode(s.krev)?krevCode(s.krev)+' (review)':cardCode(s))+(st0===2?' (follow-up)':''),res:ok===true?'right':ok===false?'wrong':String(ok),typed});}catch(_){}};
   /* every card is saved automatically, so the 'Save my progress mid-level' button is not needed here */
   {const sh=document.getElementById('share');if(sh)sh.style.display='none';}
   window.addEventListener('online',()=>{cqFlush();cloudSave(true);clogFlush();});
