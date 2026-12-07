@@ -4740,9 +4740,18 @@ function mLeft(id,list){if(typeof RUNMODE==='undefined'||RUNMODE!=='mast')return
 ['b1','b2','b3','a0','a1'].forEach(id=>{const st=STEPS.find(x=>x.id===id);if(st)st.mastery=true;});
 function msRec(spec,ok){if(!spec||(ok!==true&&ok!==false))return;
   for(const lv in MLV){const list=MLV[lv]();if(!list.some(x=>x.id===spec.id))continue;
-    ST.ms=ST.ms||{};const c=ST.ms[spec.id]=ST.ms[spec.id]||{r:0,f:0};if(ok===true)c.r++;else{c.r=0;c.f=1;}
-    ST.gm=ST.gm||{};const old=(ST.gm[lv]&&ST.gm[lv].mast)||[];const mast=[...new Set([...old,...list.filter(x=>{const m=ST.ms[x.id];return m&&m.r>=(m.f?3:2);}).map(x=>x.id)])];
-    ST.gm[lv]={st:{},mast,n:list.length};gmPct(lv,Math.round(100*mast.length/list.length));}}
+    msFix();ST.ms=ST.ms||{};/* a graduated level already had one right answer on every card: that counts as the first one */
+    const c=ST.ms[spec.id]=ST.ms[spec.id]||(isDone(lv)?{r:1,f:0,g:1}:{r:0,f:0});if(ok===true)c.r++;else{c.r=0;c.f=1;}
+    msMast(lv);}}
+function msMast(lv){const list=MLV[lv]();ST.ms=ST.ms||{};ST.gm=ST.gm||{};const old=(ST.gm[lv]&&ST.gm[lv].mast)||[];const mast=[...new Set([...old,...list.filter(x=>{const m=ST.ms[x.id];return m&&m.r>=(m.f?3:2);}).map(x=>x.id)])];
+  ST.gm[lv]={st:{},mast,n:list.length};gmPct(lv,Math.round(100*mast.length/list.length));}
+/* one time: B3 answers given in a mastery run before the graduation credit existed get it now */
+function msFix(){if(!ST||REPLAYING)return;ST.ms=ST.ms||{};
+  const cred=lv=>{if(!isDone(lv))return;let ch=false;MLV[lv]().forEach(x=>{const m=ST.ms[x.id];if(m&&!m.g&&!m.f&&m.r>=1){m.r++;m.g=1;ch=true;}});if(ch){msMast(lv);saveStore();}};
+  if(!ST.msFix1){ST.msFix1=1;cred('b3');}
+  /* two students did mastery runs / review cards on levels they had graduated before mastery tracking started */
+  if(!ST.msFix2){ST.msFix2=1;const L={'1x4o9pi.zzh27x':['b1','b2'],'bbgrlm.1x6kl3q':['b1','b2','a0','a1']}[TEACHER?'':hc(PID)];if(L)L.forEach(cred);saveStore();}}
+{const _ss3=startStep;startStep=function(){try{msFix();}catch(e){}return _ss3.apply(this,arguments);};}
 {const _rec=record;record=function(s,ok){const r=_rec.apply(this,arguments);try{if(s&&s.spec&&!s.hi&&!REPLAYING&&!s.msDone&&(ok===true||ok===false)){s.msDone=true;msRec(s.spec,ok);}}catch(e){}return r;};}
 /* ---------- animation for message cards: a ray sweeps inside an angle and stops at the bisector ---------- */
 function bisAnim(el){el.dataset.on='1';const TOT=80,V={x:70,y:200},R=230,rad=a=>a*Math.PI/180,P=(a,r)=>[V.x+r*Math.cos(rad(a)),V.y-r*Math.sin(rad(a))];
