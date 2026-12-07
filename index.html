@@ -2727,11 +2727,11 @@ const RULES=['SSS','SAS','ASA','AAS'];
 const ruleSpec=(r,hard)=>S_('Which rule? '+r,()=>genRuleTyped(r,hard),{key:r});
 const FM_SPECS=[S_('Find the missing measurements',()=>genFindMissing(false)),S_('Find the missing measurements (180°)',()=>genFindMissing(true))];
 const STEPS=[
-  {id:'b1',topic:'Basics',name:'Level 1: Definitions',groups:()=>[seqCtrl(B1)],req:[]},
-  {id:'b2',topic:'Basics',name:'Level 2: Names',groups:()=>[seqCtrl(B2)],req:['b1']},
-  {id:'b3',topic:'Basics',name:'Level 3: Notation & More',groups:()=>[seqCtrl(B3)],req:['b2']},
-  {id:'a0',topic:'Angles',name:'Level 1: Definitions',groups:()=>[seqCtrl(A0)],req:['b2']},
-  {id:'a1',topic:'Angles',name:'Level 2: Names and notation',groups:()=>[seqCtrl(A1)],req:['a0']},
+  {id:'b1',topic:'Basics',name:'Level 1: Definitions',groups:()=>[seqCtrl(mLeft('b1',B1))],req:[]},
+  {id:'b2',topic:'Basics',name:'Level 2: Names',groups:()=>[seqCtrl(mLeft('b2',B2))],req:['b1']},
+  {id:'b3',topic:'Basics',name:'Level 3: Notation & More',groups:()=>[seqCtrl(mLeft('b3',B3))],req:['b2']},
+  {id:'a0',topic:'Angles',name:'Level 1: Definitions',groups:()=>[seqCtrl(mLeft('a0',A0))],req:['b2']},
+  {id:'a1',topic:'Angles',name:'Level 2: Names and notation',groups:()=>[seqCtrl(mLeft('a1',A1))],req:['a0']},
   {id:'tri',topic:'Triangles',name:'Triangles',groups:()=>[seqCtrl(TRIS)],req:['a1']},
   {id:'c0',topic:'Congruence',name:'Level 1: Definitions and examples',mastery:true,groups:()=>{const L=[S_('Congruent triangles',congMeaningCard2,{self:true}),
     ['A','B','C','D'].map((x,n)=>S_('Congruent? (same way) '+x,()=>genIsCong(true,n<2))),
@@ -3879,6 +3879,7 @@ const UPDATES=[
   {n:18,step:'b3',who:'teacher',specs:()=>[...notation,SPEC_BY_ID['Which line is perpendicular to a?'],SPEC_BY_ID['Don\'t trust your eyes'],SPEC_BY_ID['Is ray AB the same as ray BA?']].filter(Boolean)},
   {n:31,step:'a0',who:'teacher',specs:()=>[SPEC_BY_ID['What is an angle bisector?']].filter(Boolean)},
   {n:32,step:'b3',who:'teacher',specs:()=>[SPEC_BY_ID['Notation: measure']].filter(Boolean)},
+  {n:33,step:'a0',who:'teacher',specs:()=>[SPEC_BY_ID['What is an angle bisector?']].filter(Boolean)},
   {n:30,step:'tri1',who:'teacher',specs:()=>[SPEC_BY_ID['Exterior angle practice']].filter(Boolean)},
   {n:29,step:'b1',who:'teacher',specs:()=>[SPEC_BY_ID['What is a triangle?']].filter(Boolean)},
   {n:28,step:'a1',who:'teacher',specs:()=>[SPEC_BY_ID['Which angle? whole'],SPEC_BY_ID['Angle bisector'],SPEC_BY_ID['Name: all correct names for an angle']].filter(Boolean)},
@@ -4733,8 +4734,10 @@ function teacherReset(id){ST.done=(ST.done||[]).filter(x=>x!==id);['lv','gm','mp
 
 /* ---------- mastery for Basics 1-2 and Angles 1-2: every answer counts (first pass, practice, review cards);
    a card is mastered after 2 right in a row, or 3 in a row once it has been missed. Not pushed: students click the level again if they want. */
-const MLV={b1:()=>B1,b2:()=>B2,a0:()=>A0,a1:()=>A1};
-['b1','b2','a0','a1'].forEach(id=>{const st=STEPS.find(x=>x.id===id);if(st)st.mastery=true;});
+const MLV={b1:()=>B1,b2:()=>B2,b3:()=>B3,a0:()=>A0,a1:()=>A1};
+/* in a mastery run, cards already mastered are skipped, so the run picks up where the student is */
+function mLeft(id,list){if(typeof RUNMODE==='undefined'||RUNMODE!=='mast')return list;const m=((ST.gm||{})[id]||{}).mast||[];const L=list.filter(x=>!m.includes(x.id));return L.length?L:list;}
+['b1','b2','b3','a0','a1'].forEach(id=>{const st=STEPS.find(x=>x.id===id);if(st)st.mastery=true;});
 function msRec(spec,ok){if(!spec||(ok!==true&&ok!==false))return;
   for(const lv in MLV){const list=MLV[lv]();if(!list.some(x=>x.id===spec.id))continue;
     ST.ms=ST.ms||{};const c=ST.ms[spec.id]=ST.ms[spec.id]||{r:0,f:0};if(ok===true)c.r++;else{c.r=0;c.f=1;}
@@ -4745,11 +4748,11 @@ function msRec(spec,ok){if(!spec||(ok!==true&&ok!==false))return;
 function bisAnim(el){el.dataset.on='1';const TOT=80,V={x:70,y:200},R=230,rad=a=>a*Math.PI/180,P=(a,r)=>[V.x+r*Math.cos(rad(a)),V.y-r*Math.sin(rad(a))];
   const arc=(a1,a2,r)=>{const[x1,y1]=P(a1,r),[x2,y2]=P(a2,r);return `M${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0 0 ${x2.toFixed(1)},${y2.toFixed(1)}`;};
   el.innerHTML=`<svg viewBox="0 0 330 230" style="width:100%;max-width:380px;display:block;margin:10px auto 4px">
-   <line x1="${V.x}" y1="${V.y}" x2="${P(0,R)[0]}" y2="${P(0,R)[1]}" stroke="#1f2937" stroke-width="3"/>
-   <line x1="${V.x}" y1="${V.y}" x2="${P(TOT,R)[0]}" y2="${P(TOT,R)[1]}" stroke="#1f2937" stroke-width="3"/>
+   <line x1="${V.x}" y1="${V.y}" x2="${P(0,R)[0]}" y2="${P(0,R)[1]}" stroke="currentColor" stroke-width="3"/>
+   <line x1="${V.x}" y1="${V.y}" x2="${P(TOT,R)[0]}" y2="${P(TOT,R)[1]}" stroke="currentColor" stroke-width="3"/>
    <path class="a1" fill="none" stroke="#ea580c" stroke-width="4"/><path class="a2" fill="none" stroke="#16a34a" stroke-width="4"/>
    <line class="ray" x1="${V.x}" y1="${V.y}" stroke="#2563eb" stroke-width="4"/>
-   <circle cx="${V.x}" cy="${V.y}" r="4" fill="#1f2937"/>
+   <circle cx="${V.x}" cy="${V.y}" r="4" fill="currentColor"/>
    <text class="t1" font-size="20" font-weight="700" fill="#ea580c" text-anchor="middle"></text><text class="t2" font-size="20" font-weight="700" fill="#16a34a" text-anchor="middle"></text>
    <text class="big" x="245" y="45" font-size="28" font-weight="800" fill="#2563eb" text-anchor="middle" opacity="0">BISECTOR!</text></svg>
    `;
@@ -4765,9 +4768,9 @@ function bisAnim(el){el.dataset.on='1';const TOT=80,V={x:70,y:200},R=230,rad=a=>
 function msgBisPic(el){el.dataset.on='1';const num=el.dataset.mode==='num';const TOT=80,V={x:70,y:200},rad=a=>a*Math.PI/180,P=(a,r)=>[V.x+r*Math.cos(rad(a)),V.y-r*Math.sin(rad(a))];
   const arc=(a1,a2,r)=>{const[x1,y1]=P(a1,r),[x2,y2]=P(a2,r);return `M${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 0 0 ${x2.toFixed(1)},${y2.toFixed(1)}`;};
   const L=(a,r,c,w)=>{const[x,y]=P(a,r);return `<line x1="${V.x}" y1="${V.y}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${c}" stroke-width="${w}"/>`;};
-  el.innerHTML=`<svg viewBox="0 0 330 230" style="width:100%;max-width:380px;display:block;margin:10px auto 4px">${L(0,230,'#1f2937',3)}${L(TOT,230,'#1f2937',3)}${L(TOT/2,195,'#2563eb',4)}
+  el.innerHTML=`<svg viewBox="0 0 330 230" style="width:100%;max-width:380px;display:block;margin:10px auto 4px">${L(0,230,'currentColor',3)}${L(TOT,230,'currentColor',3)}${L(TOT/2,195,'#2563eb',4)}
    ${num?(()=>{const[x1,y1]=P(TOT/4,128),[x2,y2]=P(TOT*3/4,128);return `<path d="${arc(0,TOT/2,46)}" fill="none" stroke="#ea580c" stroke-width="3.5"/><path d="${arc(TOT/2,TOT,58)}" fill="none" stroke="#16a34a" stroke-width="3.5"/><text x="${x1+16}" y="${y1+7}" font-size="22" font-weight="700" fill="#ea580c" text-anchor="middle">${TOT/2}°</text><text x="${x2-8}" y="${y2+7}" font-size="22" font-weight="700" fill="#16a34a" text-anchor="middle">${TOT/2}°</text>`;})():[48,57].map(r=>`<path d="${arc(3,TOT/2-3,r)}" fill="none" stroke="#9333ea" stroke-width="3.5"/><path d="${arc(TOT/2+3,TOT-3,r+16)}" fill="none" stroke="#9333ea" stroke-width="3.5"/>`).join('')}
-   <circle cx="${V.x}" cy="${V.y}" r="4" fill="#1f2937"/></svg>`;}
+   <circle cx="${V.x}" cy="${V.y}" r="4" fill="currentColor"/></svg>`;}
 setInterval(()=>{document.querySelectorAll('.bisanim:not([data-on])').forEach(el=>{if(el.offsetParent!==null)bisAnim(el);});document.querySelectorAll('.bispic:not([data-on])').forEach(el=>{if(el.offsetParent!==null)msgBisPic(el);});},400);
 
 /* ---------- help card: anyone who misses the angle bisector card twice in a row sees this right after ---------- */
