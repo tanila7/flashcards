@@ -123,6 +123,19 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .codecard input{margin:6px 0 12px;width:100%;text-align:center;font-size:20px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 .codecard .btn{width:100%}.codemsg{color:var(--warn);margin-top:10px;min-height:20px}
 .sm{font-size:13px;color:var(--muted)}
+/* Pre-Calc typing box */
+.xwrap{position:relative;display:inline-block}
+.xed{min-width:180px;min-height:70px;justify-content:center;font-style:normal}
+.xed.on{border-color:var(--accent)}
+.xed i{font-style:italic}
+.xin{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;margin:0;color:transparent;background:transparent;caret-color:transparent;cursor:text}
+.xpw{font-size:.6em;margin-left:1px;padding:0 2px;border-radius:4px;vertical-align:super;line-height:1}
+.xpw.empty{display:inline-block;min-width:14px;min-height:16px;border:1.5px dashed var(--muted)}
+.xpw.cur{outline:2px solid var(--accent);outline-offset:1px}
+.caret.xc{height:1em;vertical-align:middle}
+.xpw .caret.xc{height:.9em}
+.xslot{display:inline-block;min-width:18px;min-height:24px;border:1.5px dashed var(--muted);border-radius:4px}
+.maphd{font:800 13px Nunito,sans-serif;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin:6px 4px -2px}
 </style>
 </head>
 <body>
@@ -137,7 +150,9 @@ svg.tri{width:100%;max-width:340px;height:auto}
 <script>
 'use strict';
 /* ===== codes (stored only as hashes) ===== */
-const CODE_G={"km6i4b.lopg3l":"C","ffl8di.fruvxm":"A","1xdfzov.15weln0":"C","it81bg.1pssqxi":"C","b0dals.1fvtvmg":"A","17aedcd.18guujn":"A","1bk9hya.1kc0sbv":"A"}; /* code hash -> group (A, B or C) */
+const CODE_G={"km6i4b.lopg3l":"C","ffl8di.fruvxm":"A","1xdfzov.15weln0":"C","it81bg.1pssqxi":"C","b0dals.1fvtvmg":"A","17aedcd.18guujn":"A","1bk9hya.1kc0sbv":"A","jfguo4.1darpje":"A","sc903i.10dvk2s":"A","132clm4.yh0su1":"A","1c7d8zu.5tyy3":"A","of3s2g.1butozk":"A","m1r4em.n0l5jp":"A","1it8orb.1tjz504":"A"}; /* code hash -> group (A, B or C) */
+/* classes per code: T = trig, P = Pre-Calc (codes not listed: trig only) */
+const CODE_C={"1bk9hya.1kc0sbv":"TP","jfguo4.1darpje":"P","sc903i.10dvk2s":"P","132clm4.yh0su1":"P","1c7d8zu.5tyy3":"P","of3s2g.1butozk":"P","m1r4em.n0l5jp":"P","1it8orb.1tjz504":"P"};
 const TEACHER_H='mdnouv.1ygyd9e';
 const _HC={};function hc(s){if(_HC[s])return _HC[s];let a=0x811c9dc5,b=0x9747b28c;for(let r=0;r<3000;r++){for(let k=0;k<s.length;k++){const c=s.charCodeAt(k);a=Math.imul(a^c,16777619)>>>0;b=Math.imul(b^c,2246822519)>>>0;}a=Math.imul(a^(b>>>15),2654435761)>>>0;b=Math.imul(b^(a>>>13),1597334677)>>>0;}return _HC[s]=a.toString(36)+'.'+b.toString(36);}
 const isTeacher=c=>!!c&&hc(c)===TEACHER_H;
@@ -145,6 +160,7 @@ const TEST_H='1bk9hya.1kc0sbv'; /* the trig test code: gets reset buttons */
 const canReset=()=>TEACHER||hc(PID)===TEST_H;
 /* card versions: raise a card's number whenever it is changed; teacher and test code see "new" on its level until they answer it */
 const CARD_V={'ID-TC':1,'ID-TAN':1,'ID-COT':1};
+['PROD','QUOT','POW','ZERO','PRODP','QUOTP','NEG','INV','NEGQ'].forEach(k=>{CARD_V['X-'+k+'-F']=1;CARD_V['X-'+k+'-B']=1;});
 let CHG=[];
 const changed=c=>canReset()&&(CARD_V[c.id]||0)>((ST.seenv||{})[c.id]||0);
 /* returns the code to use, or '' if it isn't valid (teacher code exactly as typed; student codes in any case) */
@@ -152,10 +168,10 @@ function resolve(raw){let t='';try{t=decodeURIComponent(String(raw||''));}catch(
   if(isTeacher(t))return t;const l=t.toLowerCase();return CODE_G[hc(l)]?l:'';}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let PID='',TEACHER=false,GRP='A';
+let PID='',TEACHER=false,GRP='A',CLS='T';
 
 /* ===== cards ===== */
-const SETS={0:'Memorize',5:'Sides of a right triangle',1:'Ratios in a right triangle',2:'In terms of sin and cos',3:'Main identity',7:'tan and cot',6:'sin² and cos²',4:'tan² + 1 and 1 + cot²'};
+const SETS={20:'Exponent rules',0:'Memorize',5:'Sides of a right triangle',1:'Ratios in a right triangle',2:'In terms of sin and cos',3:'Main identity',7:'tan and cot',6:'sin² and cos²',4:'tan² + 1 and 1 + cot²'};
 const CARDS=[
   {id:'SOH',set:0,streak:5},
   {id:'T-OPP',set:5,side:'opp',streak:5,groups:'AB'},{id:'T-ADJ',set:5,side:'adj',streak:5,groups:'AB'},{id:'T-HYP',set:5,side:'hyp',streak:5,groups:'AB'},
@@ -168,8 +184,8 @@ const CARDS=[
   {id:'ID-TAN',set:4,f:'tan',req:'ID-MAIN'},{id:'ID-COT',set:4,f:'cot',req:'ID-MAIN'}];
 const byId=id=>CARDS.find(c=>c.id===id);
 /* cards this student gets (teacher: all) */
-const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||!c.groups||c.groups.includes(GRP)));
-const LEVELS=[{name:'Basics',sets:[0,5,1]},{name:'Identities 1',sets:[2,7]},{name:'Identities 2',sets:[3,6,4]}];
+const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||(CLS.includes(c.cls||'T')&&(!c.groups||c.groups.includes(GRP)))));
+const LEVELS=[{name:'Basics',sets:[0,5,1],map:'Trig'},{name:'Identities 1',sets:[2,7],map:'Trig'},{name:'Identities 2',sets:[3,6,4],map:'Trig'},{name:'Exponent rules',sets:[20],map:'Pre-Calc'}];
 const levelOf=card=>LEVELS.find(l=>l.sets.includes(card.set));
 const NEW_PER_DAY=10;
 
@@ -234,7 +250,9 @@ function summary(){const now=Date.now();const seen=MYC().filter(c=>ST.cards[c.id
   const over=seen.filter(c=>isDue(ST.cards[c.id],now-DAY)).length;
   const last=Math.max(0,...seen.map(c=>ST.cards[c.id].last||0));
   const miss=seen.filter(c=>ST.cards[c.id].w).sort((a,b)=>ST.cards[b.id].w-ST.cards[a.id].w).slice(0,3).map(c=>`${c.id} (${ST.cards[c.id].w})`);
-  return `TRIG: learned ${learnedCount()}/${MYC().length}, seen ${seen.length}, due ${dueCount(now)}, overdue ${over}`+
+  const part=k=>{const C=MYC().filter(c=>(c.cls||'T')===k);if(!C.length)return '';const l=C.filter(c=>{const s=ST.cards[c.id];return s&&(s.mode==='grow'||s.mode==='done');}).length;
+    return `${k==='T'?'TRIG':'PRE-CALC'}: learned ${l}/${C.length}`;};
+  return [part('T'),part('P')].filter(Boolean).join('; ')+`; seen ${seen.length}, due ${dueCount(now)}, overdue ${over}`+
     (last?`, last practice ${new Date(last).toLocaleDateString('en-US',{month:'short',day:'numeric'})}`:'')+(miss.length?`, most missed: ${miss.join(', ')}`:'');}
 
 /* ===== picking the next card ===== */
@@ -246,7 +264,10 @@ function nextCard(){const now=Date.now();
   {
     const fresh=MYC().filter(c=>cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));
     /* unanswered cards come in order: tap the side, SOH CAH TOA, ratio cards, Identities 1, Identities 2 (random within each step) */
-    if(fresh.length){const rank=c=>({5:0,0:1,1:2,2:3,7:3,3:4,6:4,4:4})[c.set];const top=Math.min(...fresh.map(rank));const pool=fresh.filter(c=>rank(c)===top);
+    /* Pre-Calc cards: random order; when both classes have new cards, pick one of the two at random */
+    const fT=fresh.filter(c=>(c.cls||'T')==='T'),fP=fresh.filter(c=>c.cls==='P');
+    if(fP.length&&(!fT.length||Math.random()<.5))return fP[Math.floor(Math.random()*fP.length)];
+    if(fT.length){const rank=c=>({5:0,0:1,1:2,2:3,7:3,3:4,6:4,4:4})[c.set];const top=Math.min(...fT.map(rank));const pool=fT.filter(c=>rank(c)===top);
       return pool[Math.floor(Math.random()*pool.length)];}}
   return null;}
 function nextDueTime(){const t=MYC().map(c=>ST.cards[c.id]).filter(s=>s&&s.mode!=='new'&&s.mode!=='done'&&s.due!=null).map(s=>s.due);return t.length?Math.min(...t):null;}
@@ -345,6 +366,7 @@ let CUR=null,PREVIEW=false;
 function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${card.id}</div>`;}
 function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR={card,T:null,typed:''};PREVIEW=!!preview;lastShown=card.id;
   const el=$('card');
+  if(card.set===20){xShow(card);return;}
   if(card.set===0){
     el.innerHTML=header(card)+`<div class="q">Write the mnemonic that helps you remember ${M(fnH('sin'))}, ${M(fnH('cos'))} and ${M(fnH('tan'))}.</div>
       <input id="soh" class="lbox" style="width:min(320px,100%);font:700 26px Nunito,sans-serif;font-style:normal" autocomplete="off" autocapitalize="characters" spellcheck="false">
@@ -430,7 +452,7 @@ function derivHTML(f){const t=f==='tan',a=t?'cos':'sin',b=t?'sin':'cos';
 const idLeft=f=>f==='tan'?fnH('tan','2')+' + 1':'1 + '+fnH('cot','2');
 function finish(ok,typed){const card=CUR.card,el=$('card');
   if(!PREVIEW){const now=Date.now();const s=cs(card.id);if(s.mode==='new'){const k=todayKey();ST.intro[k]=(ST.intro[k]||0)+1;}schedule(s,ok,now,card);if(CARD_V[card.id]){ST.seenv=ST.seenv||{};ST.seenv[card.id]=CARD_V[card.id];}saveStore();
-    clogAdd({q:card.set===1||card.set===5?`${card.f||card.side} (${CUR.T.side.CA},${CUR.T.side.CB},${CUR.T.side.AB})`:card.id,t:now,level:'Trig: '+SETS[card.set],card:card.id,res:ok?'right':'wrong',typed});}
+    clogAdd({q:card.set===1||card.set===5?`${card.f||card.side} (${CUR.T.side.CA},${CUR.T.side.CB},${CUR.T.side.AB})`:card.id,t:now,level:(card.cls==='P'?'Pre-Calc: ':'Trig: ')+SETS[card.set],card:card.id,res:ok?'right':'wrong',typed});}
   let body='';
   const WORD={opp:'opposite',adj:'adjacent',hyp:'hypotenuse'};
   if(card.set===0)body=`<b style="font:900 30px Nunito,sans-serif;color:var(--accent)">SOH CAH TOA</b>
@@ -441,13 +463,140 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
   else if(card.set===1){const T=CUR.T,[a,b]=RATIO[card.f];const hi={};hi[T[a]]='var(--accent)';hi[T[b]]='var(--warn)';
     body=triSVG(T,hi)+`<div class="eqrow">${M(fnH(card.f,'',T.g))} = <span class="frac" style="font-size:1.15em"><span class="fn v" style="color:var(--accent);font-weight:bold">${T.side[T[a]]}</span><span class="fd v" style="color:var(--warn);font-weight:bold">${T.side[T[b]]}</span></span></div>
       <div class="msg">${({sin:'SOH: ',cos:'CAH: ',tan:'TOA: '})[card.f]||''}${M(fnH(card.f,'',T.g))} = <span style="color:var(--accent)">${WORD[a]}</span> / <span style="color:var(--warn)">${WORD[b]}</span></div>`;}
+  else if(card.set===20)body=xAnswerHTML(card);
   else body=answerHTML(card);
-  const yours=ok||typed==="(I don't know)"||card.set===5?'':`<div class="yours">Your answer: ${card.set===1||card.set===0?esc(typed):M(edPretty(ED.root))||'(empty)'}</div>`;
+  const yours=ok||typed==="(I don't know)"||card.set===5?'':`<div class="yours">Your answer: ${card.set===1||card.set===0?esc(typed):card.set===20?M(xHTML(XE.root,false))||'(empty)':M(edPretty(ED.root))||'(empty)'}</div>`;
+  const dotNote=card.set===20&&ok&&CUR.dot?`<div class="msg">Correct — next time you don't need the multiplication sign.</div>`:'';
   const sc=!PREVIEW&&card.streak?ST.cards[card.id]:null;const streak=sc?(sc.mode==='done'?`<div class="yours">🏁 ${card.streak} in a row — you won't see this card again!</div>`:ok?`<div class="yours">${sc.st} of ${card.streak} in a row</div>`:''):'';
-  ED=null;
-  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${ok?'✓ Correct!':'✗ Not quite'}</div>${yours}${streak}${body}
+  ED=null;XE=null;
+  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${ok?'✓ Correct!':'✗ Not quite'}</div>${dotNote}${yours}${streak}${body}
     <div class="ftr"><button class="btn primary" id="nx">${PREVIEW?'Close preview':'Next'}</button></div>`;
   $('nx').onclick=()=>{const wasP=PREVIEW;PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
+
+/* ===== Pre-Calc: exponent rules =====
+   each rule has a forward card (-F) and a backward card (-B); the student types the whole right side */
+const XE_=e=>String(e).replace(/-/g,'−').replace(/([a-z])/g,'<i>$1</i>');
+const XP=(b,e)=>`<i>${b}</i>${e!==''&&e!=null?`<sup>${XE_(e)}</sup>`:''}`;
+const XBP=(inner,o)=>/class="frac"/.test(inner)?`<span style="font-size:1.7em;font-weight:300;vertical-align:middle">${o}</span>`:o;
+const XPAR=(inner,e)=>`${XBP(inner,'(')}${inner}${XBP(inner,')')}<sup>${XE_(e)}</sup>`;
+const XA=M('<i>a</i>'),XAB=M(fr('<i>a</i>','<i>b</i>'));
+const XRULES=[
+  {k:'PROD',name:'Product of powers',
+   f:{q:`Write as a power of ${XA}.`,L:XP('a','m')+XP('a','n'),R:XP('a','m+n'),A:['a^{m+n}']},
+   b:{q:`Write as a product of two powers of ${XA}.`,L:XP('a','m+n'),R:XP('a','m')+XP('a','n'),A:['a^{m}a^{n}','a^{n}a^{m}']}},
+  {k:'QUOT',name:'Quotient of powers',
+   f:{q:`Write as a power of ${XA}.`,L:fr(XP('a','m'),XP('a','n')),R:XP('a','m-n'),A:['a^{m-n}']},
+   b:{q:`Write as a quotient of two powers of ${XA}.`,L:XP('a','m-n'),R:fr(XP('a','m'),XP('a','n')),A:['(a^{m})/(a^{n})']}},
+  {k:'POW',name:'Power of a power',
+   f:{q:`Write as a power of ${XA}.`,L:XPAR(XP('a','m'),'n'),R:XP('a','mn'),A:['a^{mn}']},
+   b:{q:`Write as a power of a power.`,L:XP('a','mn'),R:XPAR(XP('a','m'),'n'),A:['[a^{m}]^{n}','[a^{n}]^{m}']}},
+  {k:'ZERO',name:'Zero power',
+   f:{q:`Write without an exponent.`,L:XP('a','0'),R:'1',A:['1']},
+   b:{q:`Write 1 as a power of ${XA}.`,L:'1',R:XP('a','0'),A:['a^{0}']}},
+  {k:'PRODP',name:'Power of a product',
+   f:{q:`Remove the parentheses.`,L:XPAR('<i>ab</i>','n'),R:XP('a','n')+XP('b','n'),A:['a^{n}b^{n}','b^{n}a^{n}']},
+   b:{q:`Write as one power.`,L:XP('a','n')+XP('b','n'),R:XPAR('<i>ab</i>','n'),A:['[ab]^{n}','[ba]^{n}']}},
+  {k:'QUOTP',name:'Power of a quotient',
+   f:{q:`Remove the parentheses.`,L:XPAR(fr('<i>a</i>','<i>b</i>'),'n'),R:fr(XP('a','n'),XP('b','n')),A:['(a^{n})/(b^{n})']},
+   b:{q:`Write as one power.`,L:fr(XP('a','n'),XP('b','n')),R:XPAR(fr('<i>a</i>','<i>b</i>'),'n'),A:['[(a)/(b)]^{n}']}},
+  {k:'NEG',name:'Negative power',
+   f:{q:`Write with a positive power.`,L:XP('a','-n'),R:fr('1',XP('a','n')),A:['(1)/(a^{n})']},
+   b:{q:`Write with a negative power.`,L:fr('1',XP('a','n')),R:XP('a','-n'),A:['a^{-n}']}},
+  {k:'INV',name:'Fraction to the power −1',
+   f:{q:`Write with a positive power.`,L:XPAR(fr('<i>a</i>','<i>b</i>'),'-1'),R:fr('<i>b</i>','<i>a</i>'),A:['(b)/(a)']},
+   b:{q:`Write as a power of ${XAB}.`,L:fr('<i>b</i>','<i>a</i>'),R:XPAR(fr('<i>a</i>','<i>b</i>'),'-1'),A:['[(a)/(b)]^{-1}']}},
+  {k:'NEGQ',name:'Fraction to a negative power',
+   f:{q:`Write with a positive power.`,L:XPAR(fr('<i>a</i>','<i>b</i>'),'-n'),R:XPAR(fr('<i>b</i>','<i>a</i>'),'n'),A:['[(b)/(a)]^{n}','(b^{n})/(a^{n})']},
+   b:{q:`Write as a power of ${XAB}.`,L:XPAR(fr('<i>b</i>','<i>a</i>'),'n'),R:XPAR(fr('<i>a</i>','<i>b</i>'),'-n'),A:['[(a)/(b)]^{-n}']}}];
+XRULES.forEach(r=>['f','b'].forEach(d=>CARDS.push({id:'X-'+r.k+'-'+d.toUpperCase(),set:20,cls:'P',rule:r,dir:d})));
+const xside=card=>card.rule[card.dir];
+
+/* ----- typing box: a letter sends the cursor up into its power; a, b, *, / or ↓ bring it back down ----- */
+let XE=null;
+function xList(up){const L=[];L.up=up||null;return L;}
+function xNew(){const root=xList(null);XE={root,cur:root,pw:null};}
+function xLeave(){XE.pw=null;}
+function xPush(it){it.up=XE.cur;XE.cur.push(it);return it;}
+function xBase(v){xLeave();XE.pw=xPush({t:'b',v,p:''});}
+function xType(ch){
+  if(!XE)return;
+  if(ch==='a'||ch==='b'){xBase(ch);return;}
+  if(/^[0-9]$/.test(ch)){if(XE.pw){XE.pw.p+=ch;return;}const L=XE.cur,l=L[L.length-1];if(l&&l.t==='num')l.v+=ch;else xPush({t:'num',v:ch});return;}
+  if(ch==='m'||ch==='n'){if(XE.pw)XE.pw.p+=ch;return;}
+  if(ch==='+'||ch==='-'||ch==='−'){const c=ch==='+'?'+':'-';if(XE.pw)XE.pw.p+=c;else xPush({t:'op',v:c});return;}
+  if(ch==='*'||ch==='·'||ch==='×'){xLeave();xPush({t:'op',v:'·'});return;}
+  if(ch==='/'||ch==='÷'){xLeave();const L=XE.cur;if(L.up&&L.up.t==='frac')return;
+    let i=L.length;while(i>0&&L[i-1].t!=='op')i--;const num=L.splice(i);const f={t:'frac',n:xList(),d:xList()};f.n.up=f;f.d.up=f;
+    num.forEach(it=>{it.up=f.n;f.n.push(it);});xPush(f);XE.cur=f.d;return;}
+  if(ch==='('){xLeave();const p=xPush({t:'par',in:xList(),p:''});p.in.up=p;XE.cur=p.in;return;}
+  if(ch===')'){xLeave();let L=XE.cur;while(L.up&&L.up.t!=='par')L=L.up.up;if(!L.up)return;const p=L.up;XE.cur=p.up;XE.pw=p;return;}
+}
+/* ↓ / → : out of the power, then out of the fraction or parentheses */
+function xDown(){if(!XE)return;if(XE.pw){xLeave();return;}const L=XE.cur,o=L.up;if(!o)return;
+  if(o.t==='frac'){if(L===o.n)XE.cur=o.d;else XE.cur=o.up;return;}
+  if(o.t==='par'){XE.cur=o.up;XE.pw=o;}}
+function xBack(){if(!XE)return;
+  if(XE.pw){const it=XE.pw;if(it.p){it.p=it.p.slice(0,-1);return;}
+    if(it.t==='b'){it.up.splice(it.up.indexOf(it),1);XE.pw=null;XE.cur=it.up;return;}
+    XE.pw=null;XE.cur=it.in;return;}
+  const L=XE.cur;
+  if(L.length){const it=L[L.length-1];
+    if(it.t==='b'){if(it.p){XE.pw=it;it.p=it.p.slice(0,-1);}else L.pop();return;}
+    if(it.t==='num'){if(it.v.length>1)it.v=it.v.slice(0,-1);else L.pop();return;}
+    if(it.t==='frac'){XE.cur=it.d;xBack();return;}
+    if(it.t==='par'){if(it.p){XE.pw=it;it.p=it.p.slice(0,-1);}else XE.cur=it.in;return;}
+    L.pop();return;}
+  const o=L.up;if(!o)return;
+  if(o.t==='frac'){if(L===o.d){XE.cur=o.n;if(!o.n.length){o.up.splice(o.up.indexOf(o),1);XE.cur=o.up;}return;}
+    /* empty numerator: drop the fraction and keep what was in the denominator */
+    const P=o.up,i=P.indexOf(o);o.d.forEach(x=>x.up=P);P.splice(i,1,...o.d);XE.cur=P;return;}
+  if(o.t==='par'){const P=o.up;P.splice(P.indexOf(o),1);XE.cur=P;}}
+function xHTML(L,caret){const isCur=caret&&XE.cur===L&&!XE.pw;
+  const item=it=>{
+    const pw=()=>{const cur=caret&&XE.pw===it;if(!it.p&&!cur)return '';
+      return `<sup class="xpw${it.p?'':' empty'}${cur?' cur':''}">${XE_(esc(it.p))}${cur?'<span class="caret xc"></span>':''}</sup>`;};
+    if(it.t==='b')return `<i>${it.v}</i>${pw()}`;
+    if(it.t==='num')return esc(it.v);
+    if(it.t==='op')return `<span class="op">${it.v==='-'?'−':it.v}</span>`;
+    if(it.t==='frac')return fr(xHTML(it.n,caret)||'&nbsp;',xHTML(it.d,caret)||'&nbsp;');
+    if(it.t==='par'){const h=xHTML(it.in,caret);return `${XBP(h,'(')}${h}${XBP(h,')')}${pw()}`;}return '';};
+  const inner=L.map(item).join('')+(isCur?'<span class="caret xc"></span>':'');
+  return L.up&&!L.length&&!isCur?`<span class="xslot"></span>`:inner;}
+const xNormExp=e=>{e=e.replace(/\s/g,'').replace(/−/g,'-');if(/^[mn]+$/.test(e))return e.split('').sort().join('');
+  const m=e.match(/^([mn])\+([mn])$/);if(m)return [m[1],m[2]].sort().join('+');return e;};
+function xStr(L){return L.map(it=>it.t==='b'?it.v+(it.p?'^{'+xNormExp(it.p)+'}':''):it.t==='num'?it.v:it.t==='op'?(it.v==='·'?'*':it.v):
+  it.t==='frac'?'('+xStr(it.n)+')/('+xStr(it.d)+')':'['+xStr(it.in)+']'+(it.p?'^{'+xNormExp(it.p)+'}':'')).join('');}
+/* right answer? and was a multiplication sign used? */
+function xCheck(card){const s=xStr(XE.root);const dot=s.includes('*');return {ok:xside(card).A.includes(s.replace(/\*/g,'')),dot};}
+function xPaint(){const b=$('xed');if(b)b.innerHTML=xHTML(XE.root,true)||'<span class="caret xc"></span>';}
+/* a hidden text box catches typing (and brings up the keyboard on phones) */
+const XSENT='  ';
+function xBind(){const inp=$('xin'),box=$('xed');
+  const reset=()=>{inp.value=XSENT;try{inp.setSelectionRange(XSENT.length,XSENT.length);}catch(e){}};reset();
+  inp.addEventListener('input',()=>{const v=inp.value;
+    if(v.length<XSENT.length){for(let i=v.length;i<XSENT.length;i++)xBack();}
+    else{const add=v.startsWith(XSENT)?v.slice(XSENT.length):v.replace(/^\s+/,'');[...add].forEach(ch=>{if(ch!==' ')xType(ch.toLowerCase()==='a'||ch.toLowerCase()==='b'||ch.toLowerCase()==='m'||ch.toLowerCase()==='n'?ch.toLowerCase():ch);});}
+    reset();xPaint();});
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();$('chk')&&$('chk').click();return;}
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='Tab'){e.preventDefault();xDown();xPaint();return;}
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='Home'||e.key==='End'){e.preventDefault();}});
+  const foc=()=>{inp.focus();reset();box.classList.add('on');};
+  box.onclick=foc;inp.onblur=()=>box.classList.remove('on');inp.onfocus=()=>box.classList.add('on');
+  $('xdown').onclick=e=>{e.preventDefault();xDown();xPaint();inp.focus();};
+  if(matchMedia('(hover:hover)').matches)setTimeout(foc,50);}
+function xCardHTML(card){const S=xside(card);
+  return header(card)+`<div class="q">${S.q}</div>
+    <div class="eqrow">${M(S.L)} <span class="m">=</span>
+      <div class="xwrap"><div class="ed xed" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
+    <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap"><button class="key word" id="xdown" title="Come down from the power">↓ down</button><span class="sm">After a letter you are typing its power. Type the next letter, * or /, or tap ↓, to come back down.</span></div>
+    <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;}
+function xShow(card){xNew();$('card').innerHTML=xCardHTML(card);xPaint();xBind();
+  $('chk').onclick=()=>{if(!XE.root.length){$('xin').focus();return;}const r=xCheck(card);CUR.dot=r.dot;finish(r.ok,xStr(XE.root));};
+  $('idk').onclick=()=>finish(false,"(I don't know)");}
+function xAnswerHTML(card){const S=xside(card),r=card.rule;
+  return `<div class="eqrow">${M(S.L+' = '+S.R)}</div>${card.dir==='b'?`<div class="msg">It is the rule ${M(r.f.L+' = '+r.f.R)} read backwards.</div>`:''}`;}
+function xRefHTML(){return `<div class="eqs">${XRULES.map(r=>M(r.f.L+' = '+r.f.R)).join('')}</div>`;}
 
 /* ===== main loop: map screen, Practice button, cards ===== */
 let WAIT_T=null,AUTO=false;
@@ -457,9 +606,9 @@ function lvlInfo(L,now){const cs_=MYC().filter(c=>L.sets.includes(c.set));let du
 function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');
   const avail=!!nextCard();
   el.innerHTML=`<div class="home">${msg?`<div style="text-align:center"><div class="big">🎉</div><div class="q" style="text-align:center;text-align-last:center;max-width:none">${msg}</div></div>`:''}
-    ${LEVELS.map((L,k)=>{const I=lvlInfo(L,now);if(!I.n)return '';const green=!I.due&&!I.nw;const open=true;
+    ${LEVELS.map((L,k)=>{const I=lvlInfo(L,now);if(!I.n)return '';const hd=LEVELS.findIndex(x=>x.map===L.map&&lvlInfo(x,now).n)===k?`<div class="maphd">${L.map}</div>`:'';const green=!I.due&&!I.nw;const open=true;
       const st=green?'✓ All caught up':[I.due?I.due+' due':'',I.nw?I.nw+' new':''].filter(Boolean).join(' · ');
-      return `<div class="lvl${green?' green':''}${open?' open':''}" data-lv="${k}" data-due="${I.due?1:0}" title="${I.due?'Practice':'Open the reference page'}"><span class="nm">${L.name}${MYC().some(c=>L.sets.includes(c.set)&&changed(c))?' <span class="newtag">new</span>':''}</span>
+      return hd+`<div class="lvl${green?' green':''}${open?' open':''}" data-lv="${k}" data-due="${I.due?1:0}" title="${I.due?'Practice':'Open the reference page'}"><span class="nm">${L.name}${MYC().some(c=>L.sets.includes(c.set)&&changed(c))?' <span class="newtag">new</span>':''}</span>
         <span class="dots">${I.dots.map(d=>`<i class="${d}"></i>`).join('')}</span><span class="st">${st}</span>${canReset()?`<button class="rnav" data-rs="${k}" title="Reset this level">↺</button>`:''}</div>`;}).join('')}
     <button class="btn primary" id="practice" ${avail?'':'disabled style="opacity:.45;cursor:default"'}>${avail?'Practice':'All done for now'}</button>
     ${avail?'':`<div class="msg" style="text-align:center">${nextMsg()}</div>`}
@@ -488,7 +637,7 @@ function refBasics(){const W=320,H=165;
     <text x="185" y="157" text-anchor="middle" font-size="15" font-weight="700" fill="var(--good)" font-family="Nunito,sans-serif">adjacent</text>
     <text x="82" y="75" text-anchor="end" font-size="15" font-weight="700" fill="var(--bad)" font-family="Nunito,sans-serif">opposite</text>
     <text x="198" y="61" font-size="15" font-weight="700" fill="var(--warn)" font-family="Nunito,sans-serif">hypotenuse</text></svg>`;}
-const REFN=['REF-B','REF-I1','REF-I2'];
+const REFN=['REF-B','REF-I1','REF-I2','REF-X'];
 const refOpen=k=>{const L=LEVELS[k];return L&&lvlInfo(L,Date.now()).n>0&&lvlInfo(L,Date.now()).due===0;};
 const refStep=(k,d)=>{for(let x=k+d;x>=0&&x<LEVELS.length;x+=d)if(refOpen(x))return x;return -1;};
 let REFK=-1;
@@ -501,6 +650,7 @@ function showRef(k){clearInterval(WAIT_T);ED=null;CUR=null;REFK=k;const el=$('ca
       return M(fnH(f)+' = '+`<span class="frac"><span class="fn c-${a}">${W[a]}</span><span class="fd" style="border-top-color:var(--accent)"><span class="c-${b}">${W[b]}</span></span></span>`);}).join('')}</div>`;
   else if(k===1)h=title('Identities 1')+`<div class="eqs">${M(fnH('tan')+' = '+fr(fnH('sin'),fnH('cos')))}${M(fnH('cot')+' = '+fr(fnH('cos'),fnH('sin')))}${M(fnH('sec')+' = '+fr('1',fnH('cos')))}${M(fnH('csc')+' = '+fr('1',fnH('sin')))}
     <div class="idrow">${M(fnH('tan')+' · '+fnH('cot')+' = 1')}<details><summary>How do we know? <span class="ar">▸</span></summary>${tcDeriv()}</details></div></div>`;
+  else if(k===3)h=title('Exponent rules')+xRefHTML();
   else h=title('Identities 2')+`<div class="eqs"><span class="bigid">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</span>
     ${M(fnH('sin','2')+' = 1 − '+fnH('cos','2'))}${M(fnH('cos','2')+' = 1 − '+fnH('sin','2'))}
     <div class="idrow">${M(idLeft('tan')+' = '+fr('1',fnH('cos','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('tan')}</details></div>
@@ -527,7 +677,8 @@ function askInline(btn,label,yes){const w=document.createElement('span');w.class
 
 /* ===== start ===== */
 const CODEKEY='trig_code';
-function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(code)]||'A');$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
+function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(code)]||'A');CLS=TEACHER?'TP':(CODE_C[hc(code)]||'T');
+  {const t=CLS==='P'?'Pre-Calc Flashcards':CLS==='TP'?'Trig & Pre-Calc Flashcards':'Trig Flashcards';document.querySelector('h1').textContent=t;document.title=t;}$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
   loadStore();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showHome();});
 }
 /* canCancel: opened by "Change code" — the current code stays until a new valid one is entered */
