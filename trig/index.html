@@ -96,6 +96,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .c-opp{color:var(--bad)}.c-adj{color:var(--good)}.c-hyp{color:var(--warn)}
 .ref{position:relative}
 .askin{display:inline-flex;align-items:center;gap:6px;justify-content:center;font-size:14px}
+.newtag{display:inline-block;background:var(--warn);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:middle}
 .rid{position:absolute;top:-6px;left:0;font-size:11px;color:var(--muted)}
 .rtitle{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 6px}.rtitle h2{margin:0!important;text-align:center!important}
 .rnav{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;width:34px;height:30px;font-size:20px;line-height:1;cursor:pointer}.rnav[disabled]{opacity:.3;cursor:default}
@@ -142,6 +143,10 @@ const _HC={};function hc(s){if(_HC[s])return _HC[s];let a=0x811c9dc5,b=0x9747b28
 const isTeacher=c=>!!c&&hc(c)===TEACHER_H;
 const TEST_H='1bk9hya.1kc0sbv'; /* the trig test code: gets reset buttons */
 const canReset=()=>TEACHER||hc(PID)===TEST_H;
+/* card versions: raise a card's number whenever it is changed; teacher and test code see "new" on its level until they answer it */
+const CARD_V={'ID-TC':1,'ID-TAN':1,'ID-COT':1};
+let CHG=[];
+const changed=c=>canReset()&&(CARD_V[c.id]||0)>((ST.seenv||{})[c.id]||0);
 /* returns the code to use, or '' if it isn't valid (teacher code exactly as typed; student codes in any case) */
 function resolve(raw){let t='';try{t=decodeURIComponent(String(raw||''));}catch(e){t=String(raw||'');}t=t.trim().replace(/^#/,'');if(!t)return '';
   if(isTeacher(t))return t;const l=t.toLowerCase();return CODE_G[hc(l)]?l:'';}
@@ -150,7 +155,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let PID='',TEACHER=false,GRP='A';
 
 /* ===== cards ===== */
-const SETS={0:'Memorize',5:'Sides of a right triangle',1:'Ratios in a right triangle',2:'In terms of sin and cos',3:'Main identity',7:'tan and cot',6:'sin² and cos²',4:'1 + tan² and 1 + cot²'};
+const SETS={0:'Memorize',5:'Sides of a right triangle',1:'Ratios in a right triangle',2:'In terms of sin and cos',3:'Main identity',7:'tan and cot',6:'sin² and cos²',4:'tan² + 1 and 1 + cot²'};
 const CARDS=[
   {id:'SOH',set:0,streak:5},
   {id:'T-OPP',set:5,side:'opp',streak:5,groups:'AB'},{id:'T-ADJ',set:5,side:'adj',streak:5,groups:'AB'},{id:'T-HYP',set:5,side:'hyp',streak:5,groups:'AB'},
@@ -213,7 +218,8 @@ function clogAdd(r){if(!SAVE_URL||TEACHER)return;CLOG.push(r);clearTimeout(CLOG_
 /* keep, for each card, the copy that was answered last */
 function cloudMerge(R){if(!R||!R.cards)return false;let ch=false;
   Object.entries(R.cards).forEach(([k,v])=>{const l=ST.cards[k];if(!l||(v.last||0)>(l.last||0)){ST.cards[k]=v;ch=true;}});
-  Object.entries(R.intro||{}).forEach(([k,v])=>{if((ST.intro[k]||0)<v){ST.intro[k]=v;ch=true;}});return ch;}
+  Object.entries(R.intro||{}).forEach(([k,v])=>{if((ST.intro[k]||0)<v){ST.intro[k]=v;ch=true;}});
+  ST.seenv=ST.seenv||{};Object.entries(R.seenv||{}).forEach(([k,v])=>{if((ST.seenv[k]||0)<v){ST.seenv[k]=v;ch=true;}});return ch;}
 function cloudLoad(done){if(!SAVE_URL){CLOUD_READY=true;done();return;}let fin=false;const end=()=>{if(fin)return;fin=true;CLOUD_READY=true;done();};
   const tm=setTimeout(end,10000);
   fetch(SAVE_URL+'?code='+encodeURIComponent(PID)).then(r=>r.json()).then(j=>{clearTimeout(tm);
@@ -234,6 +240,7 @@ function summary(){const now=Date.now();const seen=MYC().filter(c=>ST.cards[c.id
 /* ===== picking the next card ===== */
 let lastShown='';
 function nextCard(){const now=Date.now();
+  CHG=CHG.filter(id=>{const c=byId(id);return c&&changed(c)&&MYC().includes(c);});if(CHG.length)return byId(CHG[0]);
   const due=MYC().filter(c=>isDue(ST.cards[c.id],now)).sort((a,b)=>ST.cards[a.id].due-ST.cards[b.id].due);
   if(due.length){const d=due.find(c=>c.id!==lastShown)||due[0];return d;}
   {
@@ -373,7 +380,7 @@ function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR=
   edNew(keys);
   const q=card.set===2?(card.f==='sec'||card.f==='csc'?'':`Express ${M(fnH(card.f))} in terms of ${M(fnH('sin'))} and ${M(fnH('cos'))}.`):
     card.set===3?'Write the main trigonometric identity.':card.set===7?`Write an identity that connects ${M(fnH('tan'))} and ${M(fnH('cot'))}.`:`Finish the formula.`;
-  const lead=card.set===2?M(fnH(card.f))+' =':card.set===6?M(fnH(card.f,'2'))+' =':card.set===4?M('1 + '+fnH(card.f,'2'))+' =':'';
+  const lead=card.set===2?M(fnH(card.f))+' =':card.set===6?M(fnH(card.f,'2'))+' =':card.set===4?M(idLeft(card.f))+' =':'';
   el.innerHTML=header(card)+`${q?`<div class="q">${q}</div>`:""}<div class="eqrow">${lead}<div class="ed" id="ed"></div></div>
     <div class="keys" id="keys">${keys.map(k=>`<button class="key${k==='frac'?' word':''}" data-k="${k}">${k==='frac'?fr('▢','▢')+' fraction':k==='-'?'−':['sin','cos','tan','cot','sec','csc'].includes(k)?k+'&#8202;<i>α</i>':k}</button>`).join('')}<button class="key word" data-k="right" title="Move out of the fraction">→</button><button class="key word del" data-k="del">⌫</button></div>
     <p class="sm" style="margin:0">Tip: tap the small box above sin, cos… to add a power. You can also type.</p>
@@ -406,20 +413,23 @@ document.addEventListener('keydown',e=>{if(!ED||!$('ed')||e.ctrlKey||e.metaKey||
 
 const tcDeriv=()=>`<div class="deriv">${M(fnH('tan')+' · '+fnH('cot')+' = '+fr(fnH('sin'),fnH('cos'))+' · '+fr(fnH('cos'),fnH('sin'))+' = 1')}</div>`;
 function answerHTML(card){
-  if(card.set===7)return `<div class="eqrow" style="flex-direction:column;gap:8px">${M(fnH('tan')+' · '+fnH('cot')+' = 1')}${M(fnH('cot')+' = '+fr('1',fnH('tan')))}${M(fnH('tan')+' = '+fr('1',fnH('cot')))}</div>
-    <div class="how"><h3>How do we know?</h3>${tcDeriv()}</div>`;
+  if(card.set===7)return `<div class="eqrow">${M(fnH('tan')+' · '+fnH('cot')+' = 1')}</div>
+    <div class="how"><h3>How do we know?</h3>${tcDeriv()}</div>
+    <div class="eqrow" style="font-size:19px;gap:22px">${M(fnH('cot')+' = '+fr('1',fnH('tan')))}${M(fnH('tan')+' = '+fr('1',fnH('cot')))}</div>`;
   if(card.set===2){const n=card.f==='tan'?fnH('sin'):card.f==='cot'?fnH('cos'):'1',d=card.f==='tan'||card.f==='sec'?fnH('cos'):fnH('sin');return `<div class="eqrow">${M(fnH(card.f)+' = '+fr(n,d))}</div>`;}
   if(card.set===3)return `<div class="eqrow">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</div>`;
   if(card.set===6){const o=card.f==='sin'?'cos':'sin';return `<div class="eqrow">${M(fnH(card.f,'2')+' = 1 − '+fnH(o,'2'))}</div><div class="msg">From ${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}: move ${M(fnH(o,'2'))} to the other side.</div>`;}
   const t=card.f==='tan',a=t?'cos':'sin',b=t?'sin':'cos';
-  return `<div class="eqrow">${M('1 + '+fnH(card.f,'2')+' = '+fr('1',fnH(a,'2'))+(t?' = '+fnH('sec','2'):' = '+fnH('csc','2')))}</div>
+  return `<div class="eqrow">${M(idLeft(card.f)+' = '+fr('1',fnH(a,'2'))+(t?' = '+fnH('sec','2'):' = '+fnH('csc','2')))}</div>
    <div class="how"><h3>How do we know?</h3>${derivHTML(card.f)}</div>`;}
 function derivHTML(f){const t=f==='tan',a=t?'cos':'sin',b=t?'sin':'cos';
   return `<div class="deriv">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}<span class="note">divide both sides by ${a}²α</span>
-   ${M(fr(fnH(b,'2'),fnH(a,'2'))+' + '+fr(fnH(a,'2'),fnH(a,'2'))+' = '+fr('1',fnH(a,'2')))}<br>
-   ${M(fnH(f,'2')+' + 1 = '+fr('1',fnH(a,'2')))}</div>`;}
+   ${M(fr(fnH('sin','2'),fnH(a,'2'))+' + '+fr(fnH('cos','2'),fnH(a,'2'))+' = '+fr('1',fnH(a,'2')))}<br>
+   ${M(idLeft(f)+' = '+fr('1',fnH(a,'2')))}</div>`;}
+/* tan² + 1 and 1 + cot²: the order that comes out of sin² + cos² = 1 */
+const idLeft=f=>f==='tan'?fnH('tan','2')+' + 1':'1 + '+fnH('cot','2');
 function finish(ok,typed){const card=CUR.card,el=$('card');
-  if(!PREVIEW){const now=Date.now();const s=cs(card.id);if(s.mode==='new'){const k=todayKey();ST.intro[k]=(ST.intro[k]||0)+1;}schedule(s,ok,now,card);saveStore();
+  if(!PREVIEW){const now=Date.now();const s=cs(card.id);if(s.mode==='new'){const k=todayKey();ST.intro[k]=(ST.intro[k]||0)+1;}schedule(s,ok,now,card);if(CARD_V[card.id]){ST.seenv=ST.seenv||{};ST.seenv[card.id]=CARD_V[card.id];}saveStore();
     clogAdd({q:card.set===1||card.set===5?`${card.f||card.side} (${CUR.T.side.CA},${CUR.T.side.CB},${CUR.T.side.AB})`:card.id,t:now,level:'Trig: '+SETS[card.set],card:card.id,res:ok?'right':'wrong',typed});}
   let body='';
   const WORD={opp:'opposite',adj:'adjacent',hyp:'hypotenuse'};
@@ -449,14 +459,16 @@ function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats
   el.innerHTML=`<div class="home">${msg?`<div style="text-align:center"><div class="big">🎉</div><div class="q" style="text-align:center;text-align-last:center;max-width:none">${msg}</div></div>`:''}
     ${LEVELS.map((L,k)=>{const I=lvlInfo(L,now);if(!I.n)return '';const green=!I.due&&!I.nw;const open=true;
       const st=green?'✓ All caught up':[I.due?I.due+' due':'',I.nw?I.nw+' new':''].filter(Boolean).join(' · ');
-      return `<div class="lvl${green?' green':''}${open?' open':''}" data-lv="${k}" data-due="${I.due?1:0}" title="${I.due?'Practice':'Open the reference page'}"><span class="nm">${L.name}</span>
+      return `<div class="lvl${green?' green':''}${open?' open':''}" data-lv="${k}" data-due="${I.due?1:0}" title="${I.due?'Practice':'Open the reference page'}"><span class="nm">${L.name}${MYC().some(c=>L.sets.includes(c.set)&&changed(c))?' <span class="newtag">new</span>':''}</span>
         <span class="dots">${I.dots.map(d=>`<i class="${d}"></i>`).join('')}</span><span class="st">${st}</span>${canReset()?`<button class="rnav" data-rs="${k}" title="Reset this level">↺</button>`:''}</div>`;}).join('')}
     <button class="btn primary" id="practice" ${avail?'':'disabled style="opacity:.45;cursor:default"'}>${avail?'Practice':'All done for now'}</button>
     ${avail?'':`<div class="msg" style="text-align:center">${nextMsg()}</div>`}
     ${canReset()?'<button class="btn" id="rsall" style="color:var(--bad);flex:none">↺ Reset all</button>':''}</div>`;
   el.querySelectorAll('[data-rs]').forEach(b=>b.onclick=e=>{e.stopPropagation();const L=LEVELS[+b.dataset.rs];askInline(b,'Reset?',()=>resetCards(CARDS.filter(c=>L.sets.includes(c.set)).map(c=>c.id)));});
   if($('rsall'))$('rsall').onclick=()=>askInline($('rsall'),'Reset everything?',()=>resetCards(CARDS.map(c=>c.id)));
-  el.querySelectorAll('[data-lv]').forEach(d=>d.onclick=()=>{if(d.dataset.due==='1'){if(nextCard()){AUTO=true;go();}}else showRef(+d.dataset.lv);});
+  el.querySelectorAll('[data-lv]').forEach(d=>d.onclick=()=>{const L=LEVELS[+d.dataset.lv];const ch=MYC().filter(c=>L.sets.includes(c.set)&&changed(c));
+    if(ch.length){CHG=ch.map(c=>c.id);AUTO=true;go();return;}
+    if(d.dataset.due==='1'){if(nextCard()){AUTO=true;go();}}else showRef(+d.dataset.lv);});
   if(avail)$('practice').onclick=()=>{AUTO=true;go();};
   WAIT_T=setInterval(()=>{if(!$('practice'))return clearInterval(WAIT_T);if(nextCard()){clearInterval(WAIT_T);if(AUTO)go();else showHome();}},15000);}
 /* only day-level waits are mentioned; missed cards just come back by themselves */
@@ -491,7 +503,7 @@ function showRef(k){clearInterval(WAIT_T);ED=null;CUR=null;REFK=k;const el=$('ca
     <div class="idrow">${M(fnH('tan')+' · '+fnH('cot')+' = 1')}<details><summary>How do we know? <span class="ar">▸</span></summary>${tcDeriv()}</details></div></div>`;
   else h=title('Identities 2')+`<div class="eqs"><span class="bigid">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</span>
     ${M(fnH('sin','2')+' = 1 − '+fnH('cos','2'))}${M(fnH('cos','2')+' = 1 − '+fnH('sin','2'))}
-    <div class="idrow">${M('1 + '+fnH('tan','2')+' = '+fr('1',fnH('cos','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('tan')}</details></div>
+    <div class="idrow">${M(idLeft('tan')+' = '+fr('1',fnH('cos','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('tan')}</details></div>
     <div class="idrow">${M('1 + '+fnH('cot','2')+' = '+fr('1',fnH('sin','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('cot')}</details></div></div>`;
   el.innerHTML=`<div class="ref"><span class="rid">${REFN[k]}</span><button class="xclose" id="bk" title="Close">✕</button>${h}</div>`;
   $('bk').onclick=()=>showHome();if(pv>=0)$('rprev').onclick=()=>showRef(pv);if(nx>=0)$('rnext').onclick=()=>showRef(nx);}
