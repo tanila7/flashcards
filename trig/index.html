@@ -236,7 +236,9 @@ function nextCard(){const now=Date.now();
   if(due.length){const d=due.find(c=>c.id!==lastShown)||due[0];return d;}
   {
     const fresh=MYC().filter(c=>cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));
-    if(fresh.length)return fresh[Math.floor(Math.random()*fresh.length)];}
+    /* unanswered cards come in order: tap the side, SOH CAH TOA, ratio cards, Identities 1, Identities 2 (random within each step) */
+    if(fresh.length){const rank=c=>({5:0,0:1,1:2,2:3,7:3,3:4,6:4,4:4})[c.set];const top=Math.min(...fresh.map(rank));const pool=fresh.filter(c=>rank(c)===top);
+      return pool[Math.floor(Math.random()*pool.length)];}}
   return null;}
 function nextDueTime(){const t=MYC().map(c=>ST.cards[c.id]).filter(s=>s&&s.mode!=='new'&&s.mode!=='done'&&s.due!=null).map(s=>s.due);return t.length?Math.min(...t):null;}
 
