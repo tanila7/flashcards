@@ -139,6 +139,9 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .xed{min-width:180px;min-height:70px;justify-content:center;font-style:normal}
 .xed.on{border-color:var(--accent)}
 .eqrow .xed{font-size:1.15em}
+.xed.bare{border:0;background:none;min-width:0;min-height:0;padding:0 4px;box-shadow:none}
+.xed.bare .xpw{font-size:.75em;border:1.5px solid var(--line);background:var(--bg);min-width:34px;min-height:24px;display:inline-block;padding:1px 5px;border-radius:6px}
+.xed.bare.on .xpw{border-color:var(--accent)}
 .xed i{font-style:italic}
 .xin{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;margin:0;color:transparent;background:transparent;caret-color:transparent;cursor:text}
 .xpw{font-size:.6em;margin-left:1px;padding:0 2px;border-radius:4px;vertical-align:super;line-height:1}
@@ -710,7 +713,7 @@ function xCardHTML(card){const S=xside(card);
   const btns=`${card.set===21&&!S.tmpl?'<button class="key word" data-xk="rad" title="Root">√</button>':''}${card.set===22&&!S.tmpl?'<button class="key word" data-xk="log">log</button>':''}${S.tmpl===TPOW?'':'<button class="key word" data-xk="down" title="Move out">↓ down</button>'}`;
   return header(card)+`${S.q?`<div class="q">${S.q}</div>`:''}
     <div class="eqrow">${M(S.L)} <span class="m">=</span>
-      <div class="xwrap"><div class="ed xed" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
+      <div class="xwrap"><div class="ed xed${S.tmpl===TPOW?' bare':''}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
     ${S.cond?`<div class="xcond">${S.cond}</div>`:''}
     <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">${btns}${xTip(card)?`<span class="sm">${xTip(card)}</span>`:''}</div>
     <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;}
