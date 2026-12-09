@@ -367,12 +367,12 @@ function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR=
   // expression cards
   const keys=card.set===2?['sin','cos','1','frac']:card.set===7?['sin','cos','tan','cot','1','·','=','frac']:card.set===3?['sin','cos','tan','cot','1','2','+','-','=','frac']:['sin','cos','tan','cot','sec','csc','1','2','+','-','frac'];
   edNew(keys);
-  const q=card.set===2?`Express ${M(fnH(card.f))} in terms of ${M(fnH('sin'))} and ${M(fnH('cos'))}.`:
+  const q=card.set===2?(card.f==='sec'||card.f==='csc'?'':`Express ${M(fnH(card.f))} in terms of ${M(fnH('sin'))} and ${M(fnH('cos'))}.`):
     card.set===3?'Write the main trigonometric identity.':card.set===7?`Write an identity that connects ${M(fnH('tan'))} and ${M(fnH('cot'))}.`:`Finish the formula.`;
   const lead=card.set===2?M(fnH(card.f))+' =':card.set===6?M(fnH(card.f,'2'))+' =':card.set===4?M('1 + '+fnH(card.f,'2'))+' =':'';
-  el.innerHTML=header(card)+`<div class="q">${q}</div><div class="eqrow">${lead}<div class="ed" id="ed"></div></div>
+  el.innerHTML=header(card)+`${q?`<div class="q">${q}</div>`:""}<div class="eqrow">${lead}<div class="ed" id="ed"></div></div>
     <div class="keys" id="keys">${keys.map(k=>`<button class="key${k==='frac'?' word':''}" data-k="${k}">${k==='frac'?fr('▢','▢')+' fraction':k==='-'?'−':['sin','cos','tan','cot','sec','csc'].includes(k)?k+'&#8202;<i>α</i>':k}</button>`).join('')}<button class="key word" data-k="right" title="Move out of the fraction">→</button><button class="key word del" data-k="del">⌫</button></div>
-    <p class="sm" style="margin:0">Tip: tap the small box above sin, cos… to add a power. You can also type, for example <b>1/cos^2</b> (→ leaves the fraction).</p>
+    <p class="sm" style="margin:0">Tip: tap the small box above sin, cos… to add a power. You can also type.</p>
     <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
   el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{edKey(b.dataset.k);});
   $('chk').onclick=()=>finish(checkEd(card),edStr(ED.root));$('idk').onclick=()=>finish(false,"(I don't know)");
