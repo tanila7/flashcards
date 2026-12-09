@@ -97,41 +97,54 @@ svg.tri{width:100%;max-width:340px;height:auto}
 <script>
 'use strict';
 /* ===== codes (stored only as hashes) ===== */
-const CODE_H=["1514zip.wc2pzs","d1z2rg.smtgom","vgev7l.1vyj0bg","22cpxi.1ie1qdg","169svna.1qidsn3","1fdyvdl.4uuzhy","1x361n3.103bjc2","1kz1ci1.16lcnx4","rfaps0.fmcj0s","38c8ya.tshg5","1rp01qh.1bhf5br","8b8beg.eclz5i","crn0o3.1a0oljr","1e7h2jo.r43ccp","m2p9x2.1wuy3u8","11rdwcc.17ulxwx","j5z8ja.nsd03w","i1woxo.1k3pof0","r779cj.17josqh","18mi7u9.1e9ehf1"];
+const CODE_G={"km6i4b.lopg3l":"C","ffl8di.fruvxm":"A","1xdfzov.15weln0":"C","it81bg.1pssqxi":"C","b0dals.1fvtvmg":"A","17aedcd.18guujn":"A","1bk9hya.1kc0sbv":"A"}; /* code hash -> group (A, B or C) */
 const TEACHER_H='mdnouv.1ygyd9e';
 const _HC={};function hc(s){if(_HC[s])return _HC[s];let a=0x811c9dc5,b=0x9747b28c;for(let r=0;r<3000;r++){for(let k=0;k<s.length;k++){const c=s.charCodeAt(k);a=Math.imul(a^c,16777619)>>>0;b=Math.imul(b^c,2246822519)>>>0;}a=Math.imul(a^(b>>>15),2654435761)>>>0;b=Math.imul(b^(a>>>13),1597334677)>>>0;}return _HC[s]=a.toString(36)+'.'+b.toString(36);}
 const isTeacher=c=>!!c&&hc(c)===TEACHER_H;
 /* returns the code to use, or '' if it isn't valid (teacher code exactly as typed; student codes in any case) */
 function resolve(raw){let t='';try{t=decodeURIComponent(String(raw||''));}catch(e){t=String(raw||'');}t=t.trim().replace(/^#/,'');if(!t)return '';
-  if(isTeacher(t))return t;const l=t.toLowerCase();return CODE_H.includes(hc(l))?l:'';}
+  if(isTeacher(t))return t;const l=t.toLowerCase();return CODE_G[hc(l)]?l:'';}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let PID='',TEACHER=false;
+let PID='',TEACHER=false,GRP='A';
 
 /* ===== cards ===== */
-const SETS={1:'Ratios in a right triangle',2:'In terms of sin and cos',3:'Main identity',4:'1 + tan² and 1 + cot²'};
+const SETS={0:'Memorize',5:'Sides of a right triangle',1:'Ratios in a right triangle',2:'In terms of sin and cos',3:'Main identity',4:'1 + tan² and 1 + cot²'};
 const CARDS=[
+  {id:'SOH',set:0,streak:5},
+  {id:'T-OPP',set:5,side:'opp',streak:5,groups:'AB'},{id:'T-ADJ',set:5,side:'adj',streak:5,groups:'AB'},{id:'T-HYP',set:5,side:'hyp',streak:5,groups:'AB'},
   {id:'R-SIN',set:1,f:'sin'},{id:'R-COS',set:1,f:'cos'},{id:'R-TAN',set:1,f:'tan'},
   {id:'R-COT',set:1,f:'cot'},{id:'R-SEC',set:1,f:'sec'},{id:'R-CSC',set:1,f:'csc'},
   {id:'E-TAN',set:2,f:'tan'},{id:'E-COT',set:2,f:'cot'},{id:'E-SEC',set:2,f:'sec'},{id:'E-CSC',set:2,f:'csc'},
   {id:'ID-MAIN',set:3},
   {id:'ID-TAN',set:4,f:'tan',req:'ID-MAIN'},{id:'ID-COT',set:4,f:'cot',req:'ID-MAIN'}];
 const byId=id=>CARDS.find(c=>c.id===id);
+/* cards this student gets (teacher: all) */
+const MYC=()=>CARDS.filter(c=>TEACHER||!c.groups||c.groups.includes(GRP));
 const NEW_PER_DAY=10;
 
 /* ===== spacing rules =====
-   new card: right -> 2 days; wrong -> ladder
-   right in "grow": interval x 1.5 (days)
-   wrong anywhere -> 1 min, then 5 min, 10 min, 30 min, 3 h, 12 h, 24 h, 48 h (one step per right answer), then 3 days and x1.5 again */
+   right answers: 1 day, then 2 days, then x1.5 each time (3, 4.5, ...)
+   wrong when the gap is under 48 h (or a new card): 1 min, 5 min, 10 min, 30 min, 3 h, 12 h, 24 h, 48 h (one step per right answer), then 3 days and x1.5 again
+   wrong when the gap is 48 h or more: shown again at 1 min and 5 min; both right -> half of the old gap (at least 1 day);
+     another miss there starts these repeats over with one more step (1, 5, 10 min; then 1, 5, 10, 30 min; ...)
+   streak cards (SOH CAH TOA, tap the side): retired after 5 right answers in a row; a miss resets the count */
 const MIN=60e3,HR=3600e3,DAY=86400e3;
 const LADDER=[1*MIN,5*MIN,10*MIN,30*MIN,3*HR,12*HR,24*HR,48*HR];
 function dayDue(days,now){const d=new Date(now);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+Math.ceil(days-1e-9)).getTime();}
-function schedule(c,ok,now){
+function grow(c,iv,now){c.mode='grow';c.iv=iv;c.due=dayDue(iv,now);}
+function schedule(c,ok,now,card){
   c.n=(c.n||0)+1;c.last=now;
-  if(!ok){c.w=(c.w||0)+1;c.mode='lad';c.li=0;c.due=now+LADDER[0];return;}
-  if(c.mode==='lad'){if(c.li<LADDER.length-1){c.li++;c.due=now+LADDER[c.li];}else{c.mode='grow';c.iv=3;c.due=dayDue(3,now);}return;}
-  if(c.mode==='grow'){c.iv=Math.round(c.iv*1.5*100)/100;c.due=dayDue(c.iv,now);return;}
-  c.mode='grow';c.iv=2;c.due=dayDue(2,now);}
+  if(card&&card.streak){c.st=ok?(c.st||0)+1:0;if(ok&&c.st>=card.streak){c.mode='done';c.due=null;return;}}
+  if(!ok){c.w=(c.w||0)+1;
+    if(c.mode==='grow'&&c.iv>=2){c.mode='lapse';c.base=c.iv;c.k=2;c.li=0;c.due=now+LADDER[0];return;}
+    if(c.mode==='lapse'){c.k=Math.min((c.k||2)+1,LADDER.length);c.li=0;c.due=now+LADDER[0];return;}
+    c.mode='lad';c.li=0;c.due=now+LADDER[0];return;}
+  if(c.mode==='lapse'){if(c.li<c.k-1){c.li++;c.due=now+LADDER[c.li];}else grow(c,Math.max(1,Math.round(c.base/2*100)/100),now);return;}
+  if(c.mode==='lad'){if(c.li<LADDER.length-1){c.li++;c.due=now+LADDER[c.li];}else grow(c,3,now);return;}
+  if(c.mode==='grow'){grow(c,c.iv<1?1:c.iv<2?2:Math.round(c.iv*1.5*100)/100,now);return;}
+  grow(c,1,now);}
+const isDue=(s,now)=>s&&s.mode!=='new'&&s.mode!=='done'&&s.due!=null&&s.due<=now;
 
 /* ===== storage ===== */
 let ST=null;
@@ -163,25 +176,25 @@ function cloudLoad(done){if(!SAVE_URL){CLOUD_READY=true;done();return;}let fin=f
     end();cloudSave(true);}).catch(()=>{clearTimeout(tm);end();});}
 
 /* ===== stats ===== */
-const learnedCount=()=>CARDS.filter(c=>{const s=ST.cards[c.id];return s&&s.mode==='grow';}).length;
-function dueCount(now){return CARDS.filter(c=>{const s=ST.cards[c.id];return s&&s.mode!=='new'&&s.due<=now;}).length;}
-function summary(){const now=Date.now();const seen=CARDS.filter(c=>ST.cards[c.id]&&ST.cards[c.id].n);
-  const over=seen.filter(c=>ST.cards[c.id].due<now-DAY).length;
+const learnedCount=()=>MYC().filter(c=>{const s=ST.cards[c.id];return s&&(s.mode==='grow'||s.mode==='done');}).length;
+function dueCount(now){return MYC().filter(c=>isDue(ST.cards[c.id],now)).length;}
+function summary(){const now=Date.now();const seen=MYC().filter(c=>ST.cards[c.id]&&ST.cards[c.id].n);
+  const over=seen.filter(c=>isDue(ST.cards[c.id],now-DAY)).length;
   const last=Math.max(0,...seen.map(c=>ST.cards[c.id].last||0));
   const miss=seen.filter(c=>ST.cards[c.id].w).sort((a,b)=>ST.cards[b.id].w-ST.cards[a.id].w).slice(0,3).map(c=>`${c.id} (${ST.cards[c.id].w})`);
-  return `TRIG: learned ${learnedCount()}/${CARDS.length}, seen ${seen.length}, due ${dueCount(now)}, overdue ${over}`+
+  return `TRIG: learned ${learnedCount()}/${MYC().length}, seen ${seen.length}, due ${dueCount(now)}, overdue ${over}`+
     (last?`, last practice ${new Date(last).toLocaleDateString('en-US',{month:'short',day:'numeric'})}`:'')+(miss.length?`, most missed: ${miss.join(', ')}`:'');}
 
 /* ===== picking the next card ===== */
 let lastShown='';
 function nextCard(){const now=Date.now();
-  const due=CARDS.filter(c=>{const s=ST.cards[c.id];return s&&s.mode!=='new'&&s.due<=now;}).sort((a,b)=>ST.cards[a.id].due-ST.cards[b.id].due);
+  const due=MYC().filter(c=>isDue(ST.cards[c.id],now)).sort((a,b)=>ST.cards[a.id].due-ST.cards[b.id].due);
   if(due.length){const d=due.find(c=>c.id!==lastShown)||due[0];return d;}
   if((ST.intro[todayKey()]||0)<NEW_PER_DAY){
-    const fresh=CARDS.filter(c=>cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));
+    const fresh=MYC().filter(c=>cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));
     if(fresh.length)return fresh[Math.floor(Math.random()*fresh.length)];}
   return null;}
-function nextDueTime(){const t=CARDS.map(c=>ST.cards[c.id]).filter(s=>s&&s.mode!=='new').map(s=>s.due);return t.length?Math.min(...t):null;}
+function nextDueTime(){const t=MYC().map(c=>ST.cards[c.id]).filter(s=>s&&s.mode!=='new'&&s.mode!=='done'&&s.due!=null).map(s=>s.due);return t.length?Math.min(...t):null;}
 
 /* ===== math rendering ===== */
 const G={sin:'sin',cos:'cos',tan:'tan',cot:'cot',sec:'sec',csc:'csc'};
@@ -201,7 +214,7 @@ function makeTri(){
   return {P,mark,other,g:pick(GREEK),
     side:{CA:lt[0],CB:lt[1],AB:lt[2]},
     opp:mark==='A'?'CB':'CA',adj:mark==='A'?'CA':'CB',hyp:'AB'};}
-function triSVG(T,hi){hi=hi||{};
+function triSVG(T,hi,tap){hi=hi||{};
   const W=340,H=250,pad=38;const pts=Object.values(T.P);const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
   const mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys);
   const s=Math.min((W-2*pad)/(Mx-mx),(H-2*pad)/(My-my));const ox=(W-(Mx-mx)*s)/2,oy=(H-(My-my)*s)/2;
@@ -213,7 +226,8 @@ function triSVG(T,hi){hi=hi||{};
   sides.forEach(([nm,u,v])=>{const col=hi[nm]||'var(--ink)',w=hi[nm]?5:2.5;
     out+=`<line x1="${Q[u][0]}" y1="${Q[u][1]}" x2="${Q[v][0]}" y2="${Q[v][1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
     const mid=[(Q[u][0]+Q[v][0])/2,(Q[u][1]+Q[v][1])/2];let nx=mid[0]-cen[0],ny=mid[1]-cen[1];const l=Math.hypot(nx,ny);nx/=l;ny/=l;
-    out+=`<text x="${mid[0]+nx*20}" y="${mid[1]+ny*20}" font-family="Times New Roman,serif" font-style="italic" font-size="28" font-weight="${hi[nm]?'bold':'normal'}" fill="${hi[nm]||'var(--ink)'}" text-anchor="middle" dominant-baseline="central">${T.side[nm]}</text>`;});
+    if(tap)out+=`<line class="hit" data-side="${nm}" x1="${Q[u][0]}" y1="${Q[u][1]}" x2="${Q[v][0]}" y2="${Q[v][1]}" stroke="transparent" stroke-width="34" stroke-linecap="round" style="cursor:pointer"/><circle class="hit" data-side="${nm}" cx="${mid[0]+nx*20}" cy="${mid[1]+ny*20}" r="22" fill="transparent" style="cursor:pointer"/>`;
+    out+=`<text pointer-events="none" x="${mid[0]+nx*20}" y="${mid[1]+ny*20}" font-family="Times New Roman,serif" font-style="italic" font-size="28" font-weight="${hi[nm]?'bold':'normal'}" fill="${hi[nm]||'var(--ink)'}" text-anchor="middle" dominant-baseline="central">${T.side[nm]}</text>`;});
   // right angle box
   const a=unit(Q.C,Q.A),b=unit(Q.C,Q.B),r=14;
   out+=`<path d="M${Q.C[0]+a[0]*r} ${Q.C[1]+a[1]*r} L${Q.C[0]+(a[0]+b[0])*r} ${Q.C[1]+(a[1]+b[1])*r} L${Q.C[0]+b[0]*r} ${Q.C[1]+b[1]*r}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
@@ -223,6 +237,8 @@ function triSVG(T,hi){hi=hi||{};
   out+=`<path d="M${V[0]+u1[0]*R} ${V[1]+u1[1]*R} A${R} ${R} 0 0 ${cross>0?1:0} ${V[0]+u2[0]*R} ${V[1]+u2[1]*R}" fill="none" stroke="var(--accent)" stroke-width="2.2"/>`;
   let bx=u1[0]+u2[0],by=u1[1]+u2[1];const bl=Math.hypot(bx,by);bx/=bl;by/=bl;
   out+=`<text x="${V[0]+bx*50}" y="${V[1]+by*50}" font-family="Times New Roman,serif" font-style="italic" font-size="26" fill="var(--accent)" text-anchor="middle" dominant-baseline="central">${T.g}</text>`;
+  /* hit areas last so they are on top */
+  if(tap){const hits=out.match(/<(line|circle) class="hit"[^>]*\/>/g)||[];out=out.replace(/<(line|circle) class="hit"[^>]*\/>/g,'')+hits.join('');}
   return `<svg class="tri" viewBox="0 0 ${W} ${H}">${out}</svg>`;}
 const RATIO={sin:['opp','hyp'],cos:['adj','hyp'],tan:['opp','adj'],cot:['adj','opp'],sec:['hyp','adj'],csc:['hyp','opp']};
 
@@ -270,6 +286,18 @@ let CUR=null,PREVIEW=false;
 function header(card){return `<div class="tag">${esc(SETS[card.set])}</div><div class="cid">${card.id}</div>`;}
 function showCard(card,preview){CUR={card,T:null,typed:''};PREVIEW=!!preview;lastShown=card.id;
   const el=$('card');
+  if(card.set===0){
+    el.innerHTML=header(card)+`<div class="q">Write the mnemonic that helps you remember ${M(fnH('sin'))}, ${M(fnH('cos'))} and ${M(fnH('tan'))}.</div>
+      <input id="soh" class="lbox" style="width:min(320px,100%);font:700 26px Nunito,sans-serif;font-style:normal" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
+    const inp=$('soh');const check=()=>{const v=inp.value.trim();if(!v){inp.focus();return;}finish(v.toUpperCase().replace(/[^A-Z]/g,'')==='SOHCAHTOA',v);};
+    inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check();}};$('chk').onclick=check;$('idk').onclick=()=>finish(false,"(I don't know)");
+    setTimeout(()=>{if(matchMedia('(hover:hover)').matches)inp.focus();},50);return;}
+  if(card.set===5){const T=makeTri();CUR.T=T;
+    const what=card.side==='hyp'?'the <b>hypotenuse</b>':`the side <b>${card.side==='opp'?'opposite':'adjacent to'}</b> ${M('<i>'+T.g+'</i>')}`;
+    el.innerHTML=header(card)+`<div class="q">Tap ${what}.</div>${triSVG(T,{},true)}<div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
+    el.querySelectorAll('.hit').forEach(h=>h.onclick=()=>{const nm=h.dataset.side;CUR.tapped=nm;finish(nm===T[card.side],T.side[nm]);});
+    $('idk').onclick=()=>finish(false,"(I don't know)");return;}
   if(card.set===1){const T=makeTri();CUR.T=T;const ls=[T.side.CA,T.side.CB,T.side.AB].sort();
     el.innerHTML=header(card)+`<div class="q">What is ${M(fnH(card.f,'',T.g))} in this right triangle?</div>${triSVG(T)}
       <div class="eqrow">${M(fnH(card.f,'',T.g))} = ${fr('<input class="lbox" id="ln" maxlength="1" autocomplete="off" autocapitalize="off">','<input class="lbox" id="ld" maxlength="1" autocomplete="off" autocapitalize="off">')}</div>
@@ -330,15 +358,23 @@ function answerHTML(card){
    ${M(fr(fnH(b,'2'),fnH(a,'2'))+' + '+fr(fnH(a,'2'),fnH(a,'2'))+' = '+fr('1',fnH(a,'2')))}<br>
    ${M(fnH(card.f,'2')+' + 1 = '+fr('1',fnH(a,'2')))}</div>`;}
 function finish(ok,typed){const card=CUR.card,el=$('card');
-  if(!PREVIEW){const now=Date.now();const s=cs(card.id);if(s.mode==='new'){const k=todayKey();ST.intro[k]=(ST.intro[k]||0)+1;}schedule(s,ok,now);saveStore();
-    clogAdd({q:card.set===1?`${card.f} of the angle (${CUR.T.side.CA},${CUR.T.side.CB},${CUR.T.side.AB})`:card.id,t:now,level:'Trig: '+SETS[card.set],card:card.id,res:ok?'right':'wrong',typed});}
+  if(!PREVIEW){const now=Date.now();const s=cs(card.id);if(s.mode==='new'){const k=todayKey();ST.intro[k]=(ST.intro[k]||0)+1;}schedule(s,ok,now,card);saveStore();
+    clogAdd({q:card.set===1||card.set===5?`${card.f||card.side} (${CUR.T.side.CA},${CUR.T.side.CB},${CUR.T.side.AB})`:card.id,t:now,level:'Trig: '+SETS[card.set],card:card.id,res:ok?'right':'wrong',typed});}
   let body='';
-  if(card.set===1){const T=CUR.T,[a,b]=RATIO[card.f];const hi={};hi[T[a]]='var(--accent)';hi[T[b]]='var(--warn)';
-    body=triSVG(T,hi)+`<div class="eqrow">${M(fnH(card.f,'',T.g))} = <span class="frac" style="font-size:1.15em"><span class="fn v" style="color:var(--accent);font-weight:bold">${T.side[T[a]]}</span><span class="fd v" style="color:var(--warn);font-weight:bold">${T.side[T[b]]}</span></span></div>`;}
+  const WORD={opp:'opposite',adj:'adjacent',hyp:'hypotenuse'};
+  if(card.set===0)body=`<div class="deriv" style="text-align:center"><b style="font:900 30px Nunito,sans-serif;color:var(--accent)">SOH CAH TOA</b><br>
+    ${M(fnH('sin'))} = ${fr('opposite','hypotenuse')} &nbsp; ${M(fnH('cos'))} = ${fr('adjacent','hypotenuse')} &nbsp; ${M(fnH('tan'))} = ${fr('opposite','adjacent')}</div>`;
+  else if(card.set===5){const T=CUR.T;const hi={};if(CUR.tapped&&CUR.tapped!==T[card.side])hi[CUR.tapped]='var(--bad)';hi[T[card.side]]='var(--good)';
+    body=triSVG(T,hi)+`<div class="msg">${card.side==='hyp'?`The hypotenuse is <b class="v">${T.side.AB}</b>: the side across from the right angle.`:
+      `The side ${card.side==='opp'?'opposite':'adjacent to'} ${M('<i>'+T.g+'</i>')} is <b class="v">${T.side[T[card.side]]}</b>.`}</div>`;}
+  else if(card.set===1){const T=CUR.T,[a,b]=RATIO[card.f];const hi={};hi[T[a]]='var(--accent)';hi[T[b]]='var(--warn)';
+    body=triSVG(T,hi)+`<div class="eqrow">${M(fnH(card.f,'',T.g))} = <span class="frac" style="font-size:1.15em"><span class="fn v" style="color:var(--accent);font-weight:bold">${T.side[T[a]]}</span><span class="fd v" style="color:var(--warn);font-weight:bold">${T.side[T[b]]}</span></span></div>
+      <div class="msg">${({sin:'SOH: ',cos:'CAH: ',tan:'TOA: '})[card.f]||''}${M(fnH(card.f,'',T.g))} = <span style="color:var(--accent)">${WORD[a]}</span> / <span style="color:var(--warn)">${WORD[b]}</span></div>`;}
   else body=answerHTML(card);
-  const yours=ok||typed==="(I don't know)"?'':`<div class="yours">Your answer: ${card.set===1?esc(typed):M(edPretty(ED.root))||'(empty)'}</div>`;
+  const yours=ok||typed==="(I don't know)"||card.set===5?'':`<div class="yours">Your answer: ${card.set===1||card.set===0?esc(typed):M(edPretty(ED.root))||'(empty)'}</div>`;
+  const sc=!PREVIEW&&card.streak?ST.cards[card.id]:null;const streak=sc?(sc.mode==='done'?`<div class="yours">🏁 ${card.streak} in a row — you won't see this card again!</div>`:ok?`<div class="yours">${sc.st} of ${card.streak} in a row</div>`:''):'';
   ED=null;
-  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${ok?'✓ Correct!':'✗ Not quite'}</div>${yours}${body}
+  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${ok?'✓ Correct!':'✗ Not quite'}</div>${yours}${streak}${body}
     <div class="ftr"><button class="btn primary" id="nx">${PREVIEW?'Close preview':'Next'}</button></div>`;
   $('nx').onclick=()=>{PREVIEW=false;go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
 
@@ -354,7 +390,7 @@ function go(){clearInterval(WAIT_T);paintStats();const c=nextCard();if(c){showCa
         `<div class="msg">Next cards are due ${left<DAY?'in <b>'+fmtWait(left)+'</b>':'on <b>'+fmtWait(left)+'</b>'}. Come back then!</div>`):'');};
   draw();if(nd&&nd-Date.now()<HR)WAIT_T=setInterval(draw,1000);}
 function paintStats(){if(!ST)return;const now=Date.now();
-  $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${CARDS.length}</span><span class="stat">New today: <b>${ST.intro[todayKey()]||0}</b> / ${NEW_PER_DAY}</span>`;}
+  $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span><span class="stat">New today: <b>${ST.intro[todayKey()]||0}</b> / ${NEW_PER_DAY}</span>`;}
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<div class="sm">Teacher preview (doesn't change your schedule):</div><div class="tlist">${CARDS.map(c=>`<button class="chip" data-p="${c.id}">${c.id}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div>`;
@@ -363,7 +399,7 @@ function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
 
 /* ===== start ===== */
 const CODEKEY='trig_code';
-function start(code){PID=TEACHER?'teacher-trig':code;$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
+function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(code)]||'A');$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
   loadStore();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR||!$('card').querySelector('.ftr'))go();});
 }
 function askCode(msg){$('codebox').style.display='flex';$('codemsg').textContent=msg||'';const i=$('codein');i.value='';i.focus();
