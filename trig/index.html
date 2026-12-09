@@ -343,7 +343,7 @@ function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR=
     inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check();}};$('chk').onclick=check;$('idk').onclick=()=>finish(false,"(I don't know)");
     setTimeout(()=>{if(matchMedia('(hover:hover)').matches)inp.focus();},50);return;}
   if(card.set===5){const T=makeTri();CUR.T=T;
-    const what=card.side==='hyp'?'the <b>hypotenuse</b>':`the side <b>${card.side==='opp'?'opposite':'adjacent to'}</b> ${M('<i>'+T.g+'</i>')}`;
+    const what=card.side==='hyp'?'the <b>hypotenuse</b>':`the leg <b>${card.side==='opp'?'opposite':'adjacent to'}</b> ${M('<i>'+T.g+'</i>')}`;
     el.innerHTML=header(card)+`<div class="q">Tap ${what}.</div>${triSVG(T,{},true)}<div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
     el.querySelectorAll('.hit').forEach(h=>h.onclick=()=>{const nm=h.dataset.side;CUR.tapped=nm;finish(nm===T[card.side],T.side[nm]);});
     $('idk').onclick=()=>finish(false,"(I don't know)");return;}
@@ -426,7 +426,7 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
     ${M(fnH('sin'))} = ${fr('opposite','hypotenuse')} &nbsp; ${M(fnH('cos'))} = ${fr('adjacent','hypotenuse')} &nbsp; ${M(fnH('tan'))} = ${fr('opposite','adjacent')}</div>`;
   else if(card.set===5){const T=CUR.T;const hi={};if(CUR.tapped&&CUR.tapped!==T[card.side])hi[CUR.tapped]='var(--bad)';hi[T[card.side]]='var(--good)';
     body=triSVG(T,hi)+`<div class="msg">${card.side==='hyp'?`The hypotenuse is <b class="v">${T.side.AB}</b>: the side across from the right angle.`:
-      `The side ${card.side==='opp'?'opposite':'adjacent to'} ${M('<i>'+T.g+'</i>')} is <b class="v">${T.side[T[card.side]]}</b>.`}</div>`;}
+      `The leg ${card.side==='opp'?'opposite':'adjacent to'} ${M('<i>'+T.g+'</i>')} is <b class="v">${T.side[T[card.side]]}</b>.`}</div>`;}
   else if(card.set===1){const T=CUR.T,[a,b]=RATIO[card.f];const hi={};hi[T[a]]='var(--accent)';hi[T[b]]='var(--warn)';
     body=triSVG(T,hi)+`<div class="eqrow">${M(fnH(card.f,'',T.g))} = <span class="frac" style="font-size:1.15em"><span class="fn v" style="color:var(--accent);font-weight:bold">${T.side[T[a]]}</span><span class="fd v" style="color:var(--warn);font-weight:bold">${T.side[T[b]]}</span></span></div>
       <div class="msg">${({sin:'SOH: ',cos:'CAH: ',tan:'TOA: '})[card.f]||''}${M(fnH(card.f,'',T.g))} = <span style="color:var(--accent)">${WORD[a]}</span> / <span style="color:var(--warn)">${WORD[b]}</span></div>`;}
