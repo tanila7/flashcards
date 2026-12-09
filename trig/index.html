@@ -124,10 +124,12 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .codecard .btn{width:100%}.codemsg{color:var(--warn);margin-top:10px;min-height:20px}
 .sm{font-size:13px;color:var(--muted)}
 /* Pre-Calc typing box */
-.rad{display:inline-flex;align-items:flex-start;vertical-align:middle;margin:0 2px}
-.rs{font-size:1.15em;line-height:1.1;margin-right:-1px}
-.rb{border-top:2px solid currentColor;padding:1px 3px 0;margin-top:.17em;display:inline-flex;align-items:center;min-height:1.1em}
-.ridx{font-size:.55em;margin-right:-.5em;margin-top:-.1em;position:relative;z-index:1;min-width:.6em;text-align:right}
+.rad{display:inline-block;white-space:nowrap;vertical-align:baseline;margin:0 2px}
+.rs{display:inline-block;font-size:1.15em;line-height:1;margin-right:-1px;vertical-align:-.05em}
+.rb{border-top:2px solid currentColor;padding:.1em 3px 0;display:inline-block;min-height:1em;line-height:1.05;vertical-align:baseline}
+.rb sup{font-size:.65em}
+.rad.tall .rs{font-size:2.3em;vertical-align:-.3em;font-weight:300}
+.ridx{display:inline-block;font-size:.55em;margin-right:-.55em;vertical-align:1.3em;position:relative;z-index:1;min-width:.6em;text-align:right}
 .xidx{border:1.5px dashed var(--muted);border-radius:4px;min-width:14px;min-height:16px;padding:0 2px;margin-right:-.3em}
 .xidx.cur{outline:2px solid var(--accent);outline-offset:1px}
 .lg{font-style:normal;margin-right:2px}.lg sub{font-size:.6em}
@@ -139,7 +141,8 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .xed{min-width:180px;min-height:70px;justify-content:center;font-style:normal}
 .xed.on{border-color:var(--accent)}
 .eqrow .xed{font-size:1.15em}
-.xed.bare{border:0;background:none;min-width:0;min-height:0;padding:0 4px;box-shadow:none}
+.eqrow.bl{align-items:baseline}.eqrow.bl .xwrap{display:inline-block;vertical-align:baseline}
+.xed.bare{display:inline-block;border:0;background:none;min-width:0;min-height:0;padding:0 4px;box-shadow:none}
 .xed.bare .xpw{font-size:.75em;border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);background:none;min-width:22px;min-height:.95em;display:inline-block;padding:0 2px;border-radius:4px;vertical-align:baseline;position:relative;top:-.62em;margin-left:1px;line-height:1}
 .xed.bare .xpw.cur{outline:none}
 .xed.bare.on .xpw{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
@@ -506,7 +509,7 @@ const XE_=e=>{e=String(e);const i=e.indexOf('/');const f=s=>s.replace(/-/g,'−'
 const XP=(b,e)=>`<i>${b}</i>${e!==''&&e!=null?`<sup>${XE_(e)}</sup>`:''}`;
 const XBP=(inner,o)=>/class="frac"/.test(inner)?`<span style="font-size:1.7em;font-weight:300;vertical-align:middle">${o}</span>`:o;
 const XPAR=(inner,e)=>`${XBP(inner,'(')}${inner}${XBP(inner,')')}<sup>${XE_(e)}</sup>`;
-const RT=(idx,body)=>`<span class="rad">${idx?`<span class="ridx">${idx}</span>`:''}<span class="rs">√</span><span class="rb">${body}</span></span>`;
+const RT=(idx,body)=>`<span class="rad${/class="frac"/.test(body)?' tall':''}">${idx?`<span class="ridx">${idx}</span>`:''}<span class="rs">√</span><span class="rb">${body}</span></span>`;
 const LG=(base,arg)=>`<span class="lg">log<sub>${base}</sub></span>${arg}`;
 const XA=M('<i>a</i>'),XAB=M(fr('<i>a</i>','<i>b</i>')),XB=M('<i>b</i>');
 const I_=s=>s.replace(/([a-z])/g,'<i>$1</i>');
@@ -670,7 +673,7 @@ function xHTML(L,caret){const isCur=caret&&XE.cur===L&&!XE.pw&&!XE.ri;
     if(it.t==='frac')return fr(sub(it.n),sub(it.d));
     if(it.t==='par'){const h=xHTML(it.in,caret);return `${XBP(h,'(')}${h}${XBP(h,')')}${pw()}`;}
     if(it.t==='rad'){const ic=caret&&XE.ri===it;const idx=ic?`<span class="ridx xidx cur">${esc(it.idx)}<span class="caret xc"></span></span>`:it.idx?`<span class="ridx">${XE_(esc(it.idx))}</span>`:'';
-      return `<span class="rad">${idx}<span class="rs">√</span><span class="rb">${sub(it.in)}</span></span>`;}
+      const bd=sub(it.in);return `<span class="rad${/class="frac"/.test(bd)?' tall':''}">${idx}<span class="rs">√</span><span class="rb">${bd}</span></span>`;}
     if(it.t==='log'){const a=sub(it.arg);const many=it.arg.length>1||it.arg.some(x=>x.t==='frac');
       return `<span class="lg">log<sub>${sub(it.base,'sm')}</sub></span>${many?XBP(a,'(')+a+XBP(a,')'):a}`;}
     return '';};
@@ -713,7 +716,7 @@ function xTip(card){if(xside(card).tmpl===TPOW)return '';
 function xCardHTML(card){const S=xside(card);
   const btns=`${card.set===21&&!S.tmpl?'<button class="key word" data-xk="rad" title="Root">√</button>':''}${card.set===22&&!S.tmpl?'<button class="key word" data-xk="log">log</button>':''}${S.tmpl===TPOW?'':'<button class="key word" data-xk="down" title="Move out">↓ down</button>'}`;
   return header(card)+`${S.q?`<div class="q">${S.q}</div>`:''}
-    <div class="eqrow">${M(S.L)} <span class="m">=</span>
+    <div class="eqrow${S.tmpl===TPOW?' bl':''}">${M(S.L)} <span class="m">=</span>
       <div class="xwrap"><div class="ed xed${S.tmpl===TPOW?' bare':''}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
     ${S.cond?`<div class="xcond">${S.cond}</div>`:''}
     <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">${btns}${xTip(card)?`<span class="sm">${xTip(card)}</span>`:''}</div>
