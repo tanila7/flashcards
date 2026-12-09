@@ -91,11 +91,18 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .ref .eqs{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:19px}
 .ref .eqs .m{font-size:1em}
 .c-opp{color:var(--bad)}.c-adj{color:var(--good)}.c-hyp{color:var(--warn)}
-.ref details{display:flex;flex-direction:column;align-items:center;margin:-2px 0 4px}
+.ref{position:relative}
+.xclose{position:absolute;top:-18px;right:-8px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--muted);padding:6px}
+.xclose:hover{color:var(--ink)}
+.ref .soh{font:900 40px Nunito,sans-serif;color:var(--accent);text-align:center;letter-spacing:1px;margin:10px 0 6px}
+.ref .bigid{font-size:28px}
+.ref .idrow{display:flex;align-items:center;justify-content:center;gap:6px 16px;flex-wrap:wrap}
+.ref details{display:flex;align-items:center;gap:10px}
+.ref details[open]{flex-direction:row}
 .ref summary{cursor:pointer;font:700 12px Nunito,sans-serif;color:var(--warn);list-style:none;text-align:center}
 .ref summary::-webkit-details-marker{display:none}
 .ref details[open] summary .ar{display:inline-block;transform:rotate(90deg)}
-.ref details .deriv{font-size:14px;line-height:1.6;background:var(--bg);border-radius:10px;padding:6px 14px;margin-top:4px}
+.ref details .deriv{font-size:14px;line-height:1.6;background:var(--bg);border-radius:10px;padding:6px 14px}
 .ref details .deriv .note{font-size:11px}
 .deriv .note{display:block;font:600 14px Nunito,sans-serif;color:var(--muted);line-height:1.2;margin:-4px 0 6px}
 @media (max-width:520px){.eqrow{font-size:22px}.deriv{font-size:19px}.card{padding:34px 14px 22px}.key{min-width:44px;padding:9px 9px;font-size:18px}}
@@ -134,7 +141,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let PID='',TEACHER=false,GRP='A';
 
 /* ===== cards ===== */
-const SETS={0:'Memorize',5:'Sides of a right triangle',1:'Ratios in a right triangle',2:'In terms of sin and cos',3:'Main identity',4:'1 + tan² and 1 + cot²'};
+const SETS={0:'Memorize',5:'Sides of a right triangle',1:'Ratios in a right triangle',2:'In terms of sin and cos',3:'Main identity',6:'sin² and cos²',4:'1 + tan² and 1 + cot²'};
 const CARDS=[
   {id:'SOH',set:0,streak:5},
   {id:'T-OPP',set:5,side:'opp',streak:5,groups:'AB'},{id:'T-ADJ',set:5,side:'adj',streak:5,groups:'AB'},{id:'T-HYP',set:5,side:'hyp',streak:5,groups:'AB'},
@@ -142,22 +149,23 @@ const CARDS=[
   {id:'R-COT',set:1,f:'cot'},{id:'R-SEC',set:1,f:'sec',hidden:true},{id:'R-CSC',set:1,f:'csc',hidden:true},
   {id:'E-TAN',set:2,f:'tan'},{id:'E-COT',set:2,f:'cot'},{id:'E-SEC',set:2,f:'sec'},{id:'E-CSC',set:2,f:'csc'},
   {id:'ID-MAIN',set:3},
+  {id:'ID-SIN2',set:6,f:'sin',req:'ID-MAIN'},{id:'ID-COS2',set:6,f:'cos',req:'ID-MAIN'},
   {id:'ID-TAN',set:4,f:'tan',req:'ID-MAIN'},{id:'ID-COT',set:4,f:'cot',req:'ID-MAIN'}];
 const byId=id=>CARDS.find(c=>c.id===id);
 /* cards this student gets (teacher: all) */
 const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||!c.groups||c.groups.includes(GRP)));
-const LEVELS=[{name:'Basics',sets:[0,5,1]},{name:'Identities Level 1',sets:[2]},{name:'Identities Level 2',sets:[3,4]}];
+const LEVELS=[{name:'Basics',sets:[0,5,1]},{name:'Identities Level 1',sets:[2]},{name:'Identities Level 2',sets:[3,6,4]}];
 const levelOf=card=>LEVELS.find(l=>l.sets.includes(card.set));
 const NEW_PER_DAY=10;
 
 /* ===== spacing rules =====
    right answers: 1 day, then 2 days, then x1.5 each time (3, 4.5, ...)
-   wrong when the gap is under 48 h (or a new card): 1 min, 5 min, 10 min, 30 min, 3 h, 12 h, 24 h, 48 h (one step per right answer), then 3 days and x1.5 again
+   wrong when the gap is under 48 h (or a new card): 1 min, 5 min, 2 h, 12 h, 24 h (one step per right answer), then 2 days and x1.5 again
    wrong when the gap is 48 h or more: shown again at 1 min and 5 min; both right -> half of the old gap (at least 1 day);
-     another miss there starts these repeats over with one more step (1, 5, 10 min; then 1, 5, 10, 30 min; ...)
+     another miss there starts these repeats over with one more step (1 min, 5 min, 2 h; then also 12 h; ...)
    streak cards (SOH CAH TOA, tap the side): retired after 5 right answers in a row; a miss resets the count */
 const MIN=60e3,HR=3600e3,DAY=86400e3;
-const LADDER=[1*MIN,5*MIN,10*MIN,30*MIN,3*HR,12*HR,24*HR,48*HR];
+const LADDER=[1*MIN,5*MIN,2*HR,12*HR,24*HR];
 function dayDue(days,now){const d=new Date(now);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+Math.ceil(days-1e-9)).getTime();}
 function grow(c,iv,now){c.mode='grow';c.iv=iv;c.due=dayDue(iv,now);}
 function schedule(c,ok,now,card){
@@ -167,8 +175,8 @@ function schedule(c,ok,now,card){
     if(c.mode==='grow'&&c.iv>=2){c.mode='lapse';c.base=c.iv;c.k=2;c.li=0;c.due=now+LADDER[0];return;}
     if(c.mode==='lapse'){c.k=Math.min((c.k||2)+1,LADDER.length);c.li=0;c.due=now+LADDER[0];return;}
     c.mode='lad';c.li=0;c.due=now+LADDER[0];return;}
-  if(c.mode==='lapse'){if(c.li<c.k-1){c.li++;c.due=now+LADDER[c.li];}else grow(c,Math.max(1,Math.round(c.base/2*100)/100),now);return;}
-  if(c.mode==='lad'){if(c.li<LADDER.length-1){c.li++;c.due=now+LADDER[c.li];}else grow(c,3,now);return;}
+  if(c.mode==='lapse'){c.k=Math.min(c.k||2,LADDER.length);if(c.li<c.k-1){c.li++;c.due=now+LADDER[c.li];}else grow(c,Math.max(1,Math.round(c.base/2*100)/100),now);return;}
+  if(c.mode==='lad'){if(c.li<LADDER.length-1){c.li++;c.due=now+LADDER[c.li];}else grow(c,2,now);return;}
   if(c.mode==='grow'){grow(c,c.iv<1?1:c.iv<2?2:Math.round(c.iv*1.5*100)/100,now);return;}
   grow(c,1,now);}
 const isDue=(s,now)=>s&&s.mode!=='new'&&s.mode!=='done'&&s.due!=null&&s.due<=now;
@@ -302,7 +310,7 @@ function edPretty(L){return L.map(it=>it.t==='fn'?fnH(it.f,it.p&&it.p!=='1'?it.p
 /* ===== answer checks ===== */
 const ACCEPT={
   'E-TAN':['(sina)/(cosa)'],'E-COT':['(cosa)/(sina)'],'E-SEC':['(1)/(cosa)'],'E-CSC':['(1)/(sina)'],
-  'ID-TAN':['(1)/(cos^2a)','sec^2a'],'ID-COT':['(1)/(sin^2a)','csc^2a']};
+  'ID-TAN':['(1)/(cos^2a)','sec^2a'],'ID-SIN2':['1-cos^2a','-cos^2a+1'],'ID-COS2':['1-sin^2a','-sin^2a+1'],'ID-COT':['(1)/(sin^2a)','csc^2a']};
 function checkMain(s){const parts=s.split('=');if(parts.length!==2)return false;
   const terms=x=>x.split('+').sort().join('+');const A=terms(parts[0]),B=terms(parts[1]);
   const id='cos^2a+sin^2a';return (A===id&&B==='1')||(B===id&&A==='1');}
@@ -346,7 +354,7 @@ function showCard(card,preview){CUR={card,T:null,typed:''};PREVIEW=!!preview;las
   edNew(keys);
   const q=card.set===2?`Express ${M(fnH(card.f))} in terms of ${M(fnH('sin'))} and ${M(fnH('cos'))}.`:
     card.set===3?'Write the main trigonometric identity.':`Finish the formula.`;
-  const lead=card.set===2?M(fnH(card.f))+' =':card.set===4?M('1 + '+fnH(card.f,'2'))+' =':'';
+  const lead=card.set===2?M(fnH(card.f))+' =':card.set===6?M(fnH(card.f,'2'))+' =':card.set===4?M('1 + '+fnH(card.f,'2'))+' =':'';
   el.innerHTML=header(card)+`<div class="q">${q}</div><div class="eqrow">${lead}<div class="ed" id="ed"></div></div>
     <div class="keys" id="keys">${keys.map(k=>`<button class="key${k==='frac'?' word':''}" data-k="${k}">${k==='frac'?fr('▢','▢')+' fraction':k==='-'?'−':['sin','cos','tan','cot','sec','csc'].includes(k)?k+'&#8202;<i>α</i>':k}</button>`).join('')}<button class="key word" data-k="right" title="Move out of the fraction">→</button><button class="key word del" data-k="del">⌫</button></div>
     <p class="sm" style="margin:0">Tip: tap the small box above sin, cos… to add a power.</p>
@@ -379,6 +387,7 @@ document.addEventListener('keydown',e=>{if(!ED||!$('ed')||e.ctrlKey||e.metaKey||
 function answerHTML(card){
   if(card.set===2){const n=card.f==='tan'?fnH('sin'):card.f==='cot'?fnH('cos'):'1',d=card.f==='tan'||card.f==='sec'?fnH('cos'):fnH('sin');return `<div class="eqrow">${M(fnH(card.f)+' = '+fr(n,d))}</div>`;}
   if(card.set===3)return `<div class="eqrow">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</div>`;
+  if(card.set===6){const o=card.f==='sin'?'cos':'sin';return `<div class="eqrow">${M(fnH(card.f,'2')+' = 1 − '+fnH(o,'2'))}</div><div class="msg">From ${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}: move ${M(fnH(o,'2'))} to the other side.</div>`;}
   const t=card.f==='tan',a=t?'cos':'sin',b=t?'sin':'cos';
   return `<div class="eqrow">${M('1 + '+fnH(card.f,'2')+' = '+fr('1',fnH(a,'2'))+(t?' = '+fnH('sec','2'):' = '+fnH('csc','2')))}</div>
    <div class="how"><h3>How do we know?</h3>${derivHTML(card.f)}</div>`;}
@@ -439,17 +448,17 @@ function refBasics(){const W=320,H=190;const C=[90,160],A=[280,160],B=[90,30];
     <text x="185" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="var(--good)" font-family="Nunito,sans-serif">adjacent</text>
     <text x="82" y="100" text-anchor="end" font-size="15" font-weight="700" fill="var(--bad)" font-family="Nunito,sans-serif">opposite</text>
     <text x="198" y="86" font-size="15" font-weight="700" fill="var(--warn)" font-family="Nunito,sans-serif">hypotenuse</text></svg>`;}
-function showRef(k){clearInterval(WAIT_T);ED=null;const L=LEVELS[k],el=$('card');let h='';
-  if(k===0)h=`<h2>Basics</h2><p>In a right triangle, the <b class="c-hyp">hypotenuse</b> is the side across from the right angle. For an acute angle ${M('<i>α</i>')}, the <b class="c-opp">opposite</b> side is across from ${M('<i>α</i>')}, and the <b class="c-adj">adjacent</b> side is the leg that touches ${M('<i>α</i>')}.</p>
-    <div style="text-align:center">${refBasics()}</div>
-    <h3>SOH CAH TOA</h3><div class="eqs">${[['sin','opp','hyp'],['cos','adj','hyp'],['tan','opp','adj'],['cot','adj','opp']].map(([f,a,b])=>{const W={opp:'opposite',adj:'adjacent',hyp:'hypotenuse'};
+function showRef(k){clearInterval(WAIT_T);ED=null;const el=$('card');let h='';
+  if(k===0)h=`<h2>Basics</h2><div style="text-align:center">${refBasics()}</div>
+    <div class="soh">SOH CAH TOA</div><div class="eqs">${[['sin','opp','hyp'],['cos','adj','hyp'],['tan','opp','adj'],['cot','adj','opp']].map(([f,a,b])=>{const W={opp:'opposite',adj:'adjacent',hyp:'hypotenuse'};
       return M(fnH(f)+' = '+`<span class="frac"><span class="fn c-${a}">${W[a]}</span><span class="fd" style="border-top-color:var(--accent)"><span class="c-${b}">${W[b]}</span></span></span>`);}).join('')}</div>`;
   else if(k===1)h=`<h2>Identities Level 1</h2><p>Each trigonometric function can be written using ${M(fnH('sin'))} and ${M(fnH('cos'))}.</p>
     <div class="eqs">${M(fnH('tan')+' = '+fr(fnH('sin'),fnH('cos')))}${M(fnH('cot')+' = '+fr(fnH('cos'),fnH('sin')))}${M(fnH('sec')+' = '+fr('1',fnH('cos')))}${M(fnH('csc')+' = '+fr('1',fnH('sin')))}</div>`;
-  else h=`<h2>Identities Level 2</h2><h3>The main trigonometric identity</h3><div class="eqs">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</div>
-    <h3>It gives two more identities</h3><div class="eqs">${M('1 + '+fnH('tan','2')+' = '+fr('1',fnH('cos','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('tan')}</details>
-    ${M('1 + '+fnH('cot','2')+' = '+fr('1',fnH('sin','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('cot')}</details></div>`;
-  el.innerHTML=`<div class="ref">${h}</div><div class="ftr"><button class="btn" id="bk">← Back to the map</button></div>`;$('bk').onclick=()=>showHome();}
+  else h=`<h2>Identities Level 2</h2><h3>The main trigonometric identity</h3><div class="eqs"><span class="bigid">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</span>
+    ${M(fnH('sin','2')+' = 1 − '+fnH('cos','2'))}${M(fnH('cos','2')+' = 1 − '+fnH('sin','2'))}</div>
+    <h3>It gives two more identities</h3><div class="eqs"><div class="idrow">${M('1 + '+fnH('tan','2')+' = '+fr('1',fnH('cos','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('tan')}</details></div>
+    <div class="idrow">${M('1 + '+fnH('cot','2')+' = '+fr('1',fnH('sin','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('cot')}</details></div></div>`;
+  el.innerHTML=`<div class="ref"><button class="xclose" id="bk" title="Close">✕</button>${h}</div>`;$('bk').onclick=()=>showHome();}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span><span class="stat">New today: <b>${ST.intro[todayKey()]||0}</b> / ${NEW_PER_DAY}</span>`;}
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
