@@ -157,7 +157,7 @@ const CARDS=[
   {id:'E-TAN',set:2,f:'tan'},{id:'E-COT',set:2,f:'cot'},{id:'E-SEC',set:2,f:'sec'},{id:'E-CSC',set:2,f:'csc'},
   {id:'ID-TC',set:7},
   {id:'ID-MAIN',set:3},
-  {id:'ID-SIN2',set:6,f:'sin',req:'ID-MAIN'},{id:'ID-COS2',set:6,f:'cos',req:'ID-MAIN'},
+  {id:'ID-SIN2',set:6,f:'sin',req:'ID-MAIN',hidden:true},{id:'ID-COS2',set:6,f:'cos',req:'ID-MAIN',hidden:true},
   {id:'ID-TAN',set:4,f:'tan',req:'ID-MAIN'},{id:'ID-COT',set:4,f:'cot',req:'ID-MAIN'}];
 const byId=id=>CARDS.find(c=>c.id===id);
 /* cards this student gets (teacher: all) */
