@@ -402,7 +402,7 @@ document.addEventListener('keydown',e=>{if(!ED||!$('ed')||e.ctrlKey||e.metaKey||
 
 const tcDeriv=()=>`<div class="deriv">${M(fnH('tan')+' · '+fnH('cot')+' = '+fr(fnH('sin'),fnH('cos'))+' · '+fr(fnH('cos'),fnH('sin'))+' = 1')}</div>`;
 function answerHTML(card){
-  if(card.set===7)return `<div class="eqrow">${M(fnH('tan')+' · '+fnH('cot')+' = 1')}</div><div class="msg">Also: ${M(fnH('cot')+' = '+fr('1',fnH('tan')))} and ${M(fnH('tan')+' = '+fr('1',fnH('cot')))}</div>
+  if(card.set===7)return `<div class="eqrow" style="flex-direction:column;gap:8px">${M(fnH('tan')+' · '+fnH('cot')+' = 1')}${M(fnH('cot')+' = '+fr('1',fnH('tan')))}${M(fnH('tan')+' = '+fr('1',fnH('cot')))}</div>
     <div class="how"><h3>How do we know?</h3>${tcDeriv()}</div>`;
   if(card.set===2){const n=card.f==='tan'?fnH('sin'):card.f==='cot'?fnH('cos'):'1',d=card.f==='tan'||card.f==='sec'?fnH('cos'):fnH('sin');return `<div class="eqrow">${M(fnH(card.f)+' = '+fr(n,d))}</div>`;}
   if(card.set===3)return `<div class="eqrow">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</div>`;
