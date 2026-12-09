@@ -341,7 +341,7 @@ function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR=
     el.querySelectorAll('.hit').forEach(h=>h.onclick=()=>{const nm=h.dataset.side;CUR.tapped=nm;finish(nm===T[card.side],T.side[nm]);});
     $('idk').onclick=()=>finish(false,"(I don't know)");return;}
   if(card.set===1){const T=makeTri();CUR.T=T;const ls=[T.side.CA,T.side.CB,T.side.AB].sort();
-    el.innerHTML=header(card)+`<div class="q">What is ${M(fnH(card.f,'',T.g))} in this right triangle?</div>${triSVG(T)}
+    el.innerHTML=header(card)+`<div class="q">What is ${M(fnH(card.f,'',T.g))} in this right triangle?</div>${triSVG(T,{},true)}
       <div class="eqrow">${M(fnH(card.f,'',T.g))} = ${fr('<input class="lbox" id="ln" maxlength="1" autocomplete="off" autocapitalize="off">','<input class="lbox" id="ld" maxlength="1" autocomplete="off" autocapitalize="off">')}</div>
       <div class="keys">${ls.map(l=>`<button class="key" data-l="${l}"><i>${l}</i></button>`).join('')}<button class="key word del" data-l="del">⌫</button></div>
       <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
@@ -351,6 +351,10 @@ function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR=
     el.querySelectorAll('[data-l]').forEach(k=>k.onclick=()=>{const l=k.dataset.l;
       if(l==='del'){if(focus===ld&&!ld.value){ln.value='';ln.focus();}else{focus.value='';focus.focus();}return;}
       focus.value=l;if(focus===ln){ld.focus();}else ld.focus();});
+    /* tapping a side (or its letter) in the triangle works like its letter button */
+    el.querySelectorAll('svg.tri .hit').forEach(h=>h.onclick=()=>{const nm=h.dataset.side;
+      const ln_=el.querySelector(`svg.tri line.hit[data-side="${nm}"]`);if(ln_){ln_.setAttribute('stroke','rgba(47,111,222,.28)');setTimeout(()=>ln_.setAttribute('stroke','transparent'),350);}
+      focus.value=T.side[nm];ld.focus();});
     $('chk').onclick=check;$('idk').onclick=()=>finish(false,"(I don't know)");
     setTimeout(()=>{if(matchMedia('(hover:hover)').matches)ln.focus();},50);
     function check(){const n=ln.value,d=ld.value;if(!n||!d){(n?ld:ln).focus();return;}const [a,b]=RATIO[card.f];
