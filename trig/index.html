@@ -754,14 +754,14 @@ function lvlInfo(L,now){const cs_=MYC().filter(c=>L.sets.includes(c.set));let du
 function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');
   const avail=!!nextCard();
   el.innerHTML=`<div class="home">${msg?`<div style="text-align:center"><div class="big">🎉</div><div class="q" style="text-align:center;text-align-last:center;max-width:none">${msg}</div></div>`:''}
-    <button class="btn primary" id="practice" ${avail?'':'disabled style="opacity:.45;cursor:default"'}>${avail?'Practice all':'All done for now'}</button>
-    ${avail?'':`<div class="msg" style="text-align:center">${nextMsg()}</div>`}
     ${['Trig','Pre-Calc'].map(mp=>{const ks=LEVELS.map((L,k)=>k).filter(k=>LEVELS[k].map===mp&&lvlInfo(LEVELS[k],now).n);if(!ks.length)return '';
       const C=MYC().filter(c=>LEVELS.some(L=>L.map===mp&&L.sets.includes(c.set)));const lr=C.filter(c=>{const x=ST.cards[c.id];return x&&(x.mode==='grow'||x.mode==='done');}).length;
       return `<div class="mapbox ${mp==='Trig'?'mT':'mP'}"><div class="maphd"><span>${mp}</span><span class="mlrn">Learned ${lr} / ${C.length}</span></div>`+ks.map(k=>{const L=LEVELS[k];const I=lvlInfo(L,now);const hd='';const green=!I.due&&!I.nw;const open=true;
       const st=green?'✓ All caught up':[I.due?I.due+' due':'',I.nw?I.nw+' new':''].filter(Boolean).join(' · ');
       return hd+`<div class="lvl${green?' green':''}${open?' open':''}" data-lv="${k}" data-due="${I.due?1:0}" title="${I.due?'Practice':'Open the reference page'}"><span class="nm">${L.name}${MYC().some(c=>L.sets.includes(c.set)&&changed(c))?' <span class="newtag">new</span>':''}</span>
         <span class="dots">${I.dots.map(d=>`<i class="${d}"></i>`).join('')}</span><span class="st">${st}</span>${canReset()?`<button class="rnav" data-rs="${k}" title="Reset this level">↺</button>`:''}</div>`;}).join('')+'</div>';}).join('')}
+    <button class="btn primary" id="practice" ${avail?'':'disabled style="opacity:.45;cursor:default"'}>${avail?'Practice all':'All done for now'}</button>
+    ${avail?'':`<div class="msg" style="text-align:center">${nextMsg()}</div>`}
     ${canReset()?'<button class="btn" id="rsall" style="color:var(--bad);flex:none">↺ Reset all</button>':''}</div>`;
   el.querySelectorAll('[data-rs]').forEach(b=>b.onclick=e=>{e.stopPropagation();const L=LEVELS[+b.dataset.rs];askInline(b,'Reset?',()=>resetCards(CARDS.filter(c=>L.sets.includes(c.set)).map(c=>c.id)));});
   if($('rsall'))$('rsall').onclick=()=>askInline($('rsall'),'Reset everything?',()=>resetCards(CARDS.map(c=>c.id)));
