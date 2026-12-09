@@ -152,7 +152,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 /* ===== codes (stored only as hashes) ===== */
 const CODE_G={"km6i4b.lopg3l":"C","ffl8di.fruvxm":"A","1xdfzov.15weln0":"C","it81bg.1pssqxi":"C","b0dals.1fvtvmg":"A","17aedcd.18guujn":"A","1bk9hya.1kc0sbv":"A","jfguo4.1darpje":"A","sc903i.10dvk2s":"A","132clm4.yh0su1":"A","1c7d8zu.5tyy3":"A","of3s2g.1butozk":"A","m1r4em.n0l5jp":"A","1it8orb.1tjz504":"A"}; /* code hash -> group (A, B or C) */
 /* classes per code: T = trig, P = Pre-Calc (codes not listed: trig only) */
-const CODE_C={"1bk9hya.1kc0sbv":"TP","jfguo4.1darpje":"P","sc903i.10dvk2s":"P","132clm4.yh0su1":"P","1c7d8zu.5tyy3":"P","of3s2g.1butozk":"P","m1r4em.n0l5jp":"P","1it8orb.1tjz504":"P"};
+const CODE_C={"1bk9hya.1kc0sbv":"TP","km6i4b.lopg3l":"TP","ffl8di.fruvxm":"TP","1xdfzov.15weln0":"TP","17aedcd.18guujn":"TP","jfguo4.1darpje":"P","sc903i.10dvk2s":"P","132clm4.yh0su1":"P","1c7d8zu.5tyy3":"P","of3s2g.1butozk":"P","m1r4em.n0l5jp":"P","1it8orb.1tjz504":"P"};
 const TEACHER_H='mdnouv.1ygyd9e';
 const _HC={};function hc(s){if(_HC[s])return _HC[s];let a=0x811c9dc5,b=0x9747b28c;for(let r=0;r<3000;r++){for(let k=0;k<s.length;k++){const c=s.charCodeAt(k);a=Math.imul(a^c,16777619)>>>0;b=Math.imul(b^c,2246822519)>>>0;}a=Math.imul(a^(b>>>15),2654435761)>>>0;b=Math.imul(b^(a>>>13),1597334677)>>>0;}return _HC[s]=a.toString(36)+'.'+b.toString(36);}
 const isTeacher=c=>!!c&&hc(c)===TEACHER_H;
