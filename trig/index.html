@@ -158,7 +158,7 @@ const CARDS=[
 const byId=id=>CARDS.find(c=>c.id===id);
 /* cards this student gets (teacher: all) */
 const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||!c.groups||c.groups.includes(GRP)));
-const LEVELS=[{name:'Basics',sets:[0,5,1]},{name:'Identities Level 1',sets:[2]},{name:'Identities Level 2',sets:[3,6,4]}];
+const LEVELS=[{name:'Basics',sets:[0,5,1]},{name:'Identities 1',sets:[2]},{name:'Identities 2',sets:[3,6,4]}];
 const levelOf=card=>LEVELS.find(l=>l.sets.includes(card.set));
 const NEW_PER_DAY=10;
 
@@ -216,7 +216,8 @@ function cloudLoad(done){if(!SAVE_URL){CLOUD_READY=true;done();return;}let fin=f
 
 /* ===== stats ===== */
 const learnedCount=()=>MYC().filter(c=>{const s=ST.cards[c.id];return s&&(s.mode==='grow'||s.mode==='done');}).length;
-function dueCount(now){return MYC().filter(c=>isDue(ST.cards[c.id],now)).length;}
+const unseen=c=>{const s=ST.cards[c.id];return !s||s.mode==='new';};
+function dueCount(now){return MYC().filter(c=>isDue(ST.cards[c.id],now)||unseen(c)).length;}
 function summary(){const now=Date.now();const seen=MYC().filter(c=>ST.cards[c.id]&&ST.cards[c.id].n);
   const over=seen.filter(c=>isDue(ST.cards[c.id],now-DAY)).length;
   const last=Math.max(0,...seen.map(c=>ST.cards[c.id].last||0));
@@ -229,7 +230,7 @@ let lastShown='';
 function nextCard(){const now=Date.now();
   const due=MYC().filter(c=>isDue(ST.cards[c.id],now)).sort((a,b)=>ST.cards[a.id].due-ST.cards[b.id].due);
   if(due.length){const d=due.find(c=>c.id!==lastShown)||due[0];return d;}
-  if((ST.intro[todayKey()]||0)<NEW_PER_DAY){
+  {
     const fresh=MYC().filter(c=>cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));
     if(fresh.length)return fresh[Math.floor(Math.random()*fresh.length)];}
   return null;}
@@ -423,11 +424,11 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
 /* ===== main loop: map screen, Practice button, cards ===== */
 let WAIT_T=null,AUTO=false;
 function lvlInfo(L,now){const cs_=MYC().filter(c=>L.sets.includes(c.set));let due=0,nw=0;
-  const dots=cs_.map(c=>{const s=ST.cards[c.id];if(isDue(s,now)){due++;return 'd';}if(!s||s.mode==='new'){nw++;return '';}
+  const dots=cs_.map(c=>{const s=ST.cards[c.id];if(isDue(s,now)||!s||s.mode==='new'){due++;return 'd';}
     return s.mode==='grow'||s.mode==='done'?'l':'g';});return {due,nw,dots,n:cs_.length};}
 function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');
   const avail=!!nextCard();
-  el.innerHTML=`<div class="home">${msg?`<div style="text-align:center"><div class="big">🎉</div><div class="q" style="text-align:center">${msg}</div></div>`:''}
+  el.innerHTML=`<div class="home">${msg?`<div style="text-align:center"><div class="big">🎉</div><div class="q" style="text-align:center;text-align-last:center;max-width:none">${msg}</div></div>`:''}
     ${LEVELS.map((L,k)=>{const I=lvlInfo(L,now);if(!I.n)return '';const green=!I.due&&!I.nw;const open=!I.due;
       const st=green?'✓ All caught up':[I.due?I.due+' due':'',I.nw?I.nw+' new':''].filter(Boolean).join(' · ');
       return `<div class="lvl${green?' green':''}${open?' open':''}" ${open?`data-lv="${k}" title="Open the reference page"`:''}><span class="nm">${L.name}</span>
@@ -463,8 +464,8 @@ function showRef(k){clearInterval(WAIT_T);ED=null;CUR=null;REFK=k;const el=$('ca
   if(k===0)h=title('Basics')+`${refBasics()}
     <div class="soh">SOH CAH TOA</div><div class="eqs">${[['sin','opp','hyp'],['cos','adj','hyp'],['tan','opp','adj'],['cot','adj','opp']].map(([f,a,b])=>{const W={opp:'opposite',adj:'adjacent',hyp:'hypotenuse'};
       return M(fnH(f)+' = '+`<span class="frac"><span class="fn c-${a}">${W[a]}</span><span class="fd" style="border-top-color:var(--accent)"><span class="c-${b}">${W[b]}</span></span></span>`);}).join('')}</div>`;
-  else if(k===1)h=title('Identities Level 1')+`<div class="eqs">${M(fnH('tan')+' = '+fr(fnH('sin'),fnH('cos')))}${M(fnH('cot')+' = '+fr(fnH('cos'),fnH('sin')))}${M(fnH('sec')+' = '+fr('1',fnH('cos')))}${M(fnH('csc')+' = '+fr('1',fnH('sin')))}</div>`;
-  else h=title('Identities Level 2')+`<div class="eqs"><span class="bigid">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</span>
+  else if(k===1)h=title('Identities 1')+`<div class="eqs">${M(fnH('tan')+' = '+fr(fnH('sin'),fnH('cos')))}${M(fnH('cot')+' = '+fr(fnH('cos'),fnH('sin')))}${M(fnH('sec')+' = '+fr('1',fnH('cos')))}${M(fnH('csc')+' = '+fr('1',fnH('sin')))}</div>`;
+  else h=title('Identities 2')+`<div class="eqs"><span class="bigid">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</span>
     ${M(fnH('sin','2')+' = 1 − '+fnH('cos','2'))}${M(fnH('cos','2')+' = 1 − '+fnH('sin','2'))}
     <div class="idrow">${M('1 + '+fnH('tan','2')+' = '+fr('1',fnH('cos','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('tan')}</details></div>
     <div class="idrow">${M('1 + '+fnH('cot','2')+' = '+fr('1',fnH('sin','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('cot')}</details></div></div>`;
@@ -476,7 +477,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
  document.addEventListener('touchend',e=>{if(sx==null||!document.querySelector('.ref'))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
-  $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span><span class="stat">New today: <b>${ST.intro[todayKey()]||0}</b> / ${NEW_PER_DAY}</span>`;}
+  $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<div class="sm">Teacher preview (doesn't change your schedule):</div><div class="tlist">${CARDS.filter(c=>!c.hidden).map(c=>`<button class="chip" data-p="${c.id}">${c.id}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div>`;
