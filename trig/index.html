@@ -67,6 +67,8 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .op{padding:0 6px}
 .ftr{display:flex;gap:10px;width:100%;max-width:560px;margin-top:4px}
 .btn{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:13px;font:700 16px Nunito,sans-serif;cursor:pointer}
+.btn:focus{outline:none}
+.lbox.cur{border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .btn.small{flex:none;padding:7px 12px;font-size:14px}
 .verdict{font-size:22px;font-weight:900}
@@ -273,6 +275,7 @@ function triSVG(T,hi,tap){hi=hi||{};
     out+=`<line x1="${Q[u][0]}" y1="${Q[u][1]}" x2="${Q[v][0]}" y2="${Q[v][1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
     const mid=[(Q[u][0]+Q[v][0])/2,(Q[u][1]+Q[v][1])/2];let nx=mid[0]-cen[0],ny=mid[1]-cen[1];const l=Math.hypot(nx,ny);nx/=l;ny/=l;
     if(tap)out+=`<line class="hit" data-side="${nm}" x1="${Q[u][0]}" y1="${Q[u][1]}" x2="${Q[v][0]}" y2="${Q[v][1]}" stroke="transparent" stroke-width="34" stroke-linecap="round" style="cursor:pointer"/><circle class="hit" data-side="${nm}" cx="${mid[0]+nx*20}" cy="${mid[1]+ny*20}" r="22" fill="transparent" style="cursor:pointer"/>`;
+    if(tap)out+=`<rect pointer-events="none" x="${mid[0]+nx*20-17}" y="${mid[1]+ny*20-17}" width="34" height="34" rx="9" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"/>`;
     out+=`<text pointer-events="none" x="${mid[0]+nx*20}" y="${mid[1]+ny*20}" font-family="Times New Roman,serif" font-style="italic" font-size="28" font-weight="${hi[nm]?'bold':'normal'}" fill="${hi[nm]||'var(--ink)'}" text-anchor="middle" dominant-baseline="central">${T.side[nm]}</text>`;});
   // right angle box
   const a=unit(Q.C,Q.A),b=unit(Q.C,Q.B),r=14;
@@ -350,20 +353,18 @@ function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR=
   if(card.set===1){const T=makeTri();CUR.T=T;const ls=[T.side.CA,T.side.CB,T.side.AB].sort();
     el.innerHTML=header(card)+`<div class="q">What is ${M(fnH(card.f,'',T.g))} in this right triangle?</div>${triSVG(T,{},true)}
       <div class="eqrow">${M(fnH(card.f,'',T.g))} = ${fr('<input class="lbox" id="ln" maxlength="1" autocomplete="off" autocapitalize="off">','<input class="lbox" id="ld" maxlength="1" autocomplete="off" autocapitalize="off">')}</div>
-      <div class="keys">${ls.map(l=>`<button class="key" data-l="${l}"><i>${l}</i></button>`).join('')}<button class="key word del" data-l="del">⌫</button></div>
       <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
-    let focus=$('ln');const ln=$('ln'),ld=$('ld');
-    [ln,ld].forEach(b=>{b.onfocus=()=>focus=b;b.oninput=()=>{b.value=b.value.toLowerCase().replace(/[^a-z]/g,'');if(b.value&&b===ln)ld.focus();};
+    let focus=$('ln');const ln=$('ln'),ld=$('ld');const hover=matchMedia('(hover:hover)').matches;
+    /* the box being filled; on phones it is only highlighted (no keyboard pops up) until the student taps it */
+    const setCur=b=>{focus=b;[ln,ld].forEach(x=>x.classList.toggle('cur',x===b));if(hover)b.focus();};setCur(ln);
+    [ln,ld].forEach(b=>{b.onfocus=()=>{focus=b;[ln,ld].forEach(x=>x.classList.toggle('cur',x===b));b.select();};b.onclick=()=>b.select();b.oninput=()=>{b.value=b.value.toLowerCase().replace(/[^a-z]/g,'');if(b.value&&b===ln)ld.focus();};
       b.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check();}if(e.key==='Backspace'&&!b.value&&b===ld){ln.focus();}};});
-    el.querySelectorAll('[data-l]').forEach(k=>k.onclick=()=>{const l=k.dataset.l;
-      if(l==='del'){if(focus===ld&&!ld.value){ln.value='';ln.focus();}else{focus.value='';focus.focus();}return;}
-      focus.value=l;if(focus===ln){ld.focus();}else ld.focus();});
     /* tapping a side (or its letter) in the triangle works like its letter button */
     el.querySelectorAll('svg.tri .hit').forEach(h=>h.onclick=()=>{const nm=h.dataset.side;
       const ln_=el.querySelector(`svg.tri line.hit[data-side="${nm}"]`);if(ln_){ln_.setAttribute('stroke','rgba(47,111,222,.28)');setTimeout(()=>ln_.setAttribute('stroke','transparent'),350);}
-      focus.value=T.side[nm];ld.focus();});
+      focus.value=T.side[nm];setCur(focus===ln?ld:ld);});
     $('chk').onclick=check;$('idk').onclick=()=>finish(false,"(I don't know)");
-    setTimeout(()=>{if(matchMedia('(hover:hover)').matches)ln.focus();},50);
+
     function check(){const n=ln.value,d=ld.value;if(!n||!d){(n?ld:ln).focus();return;}const [a,b]=RATIO[card.f];
       finish(n===T.side[T[a]]&&d===T.side[T[b]],n+'/'+d);}
     return;}
@@ -422,8 +423,8 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
     clogAdd({q:card.set===1||card.set===5?`${card.f||card.side} (${CUR.T.side.CA},${CUR.T.side.CB},${CUR.T.side.AB})`:card.id,t:now,level:'Trig: '+SETS[card.set],card:card.id,res:ok?'right':'wrong',typed});}
   let body='';
   const WORD={opp:'opposite',adj:'adjacent',hyp:'hypotenuse'};
-  if(card.set===0)body=`<div class="deriv" style="text-align:center"><b style="font:900 30px Nunito,sans-serif;color:var(--accent)">SOH CAH TOA</b><br>
-    ${M(fnH('sin'))} = ${fr('opposite','hypotenuse')} &nbsp; ${M(fnH('cos'))} = ${fr('adjacent','hypotenuse')} &nbsp; ${M(fnH('tan'))} = ${fr('opposite','adjacent')}</div>`;
+  if(card.set===0)body=`<b style="font:900 30px Nunito,sans-serif;color:var(--accent)">SOH CAH TOA</b>
+    <div class="eqrow" style="font-size:22px">${M(fnH('sin'))} = ${fr('opposite','hypotenuse')}</div><div class="eqrow" style="font-size:22px;margin-top:-4px">${M(fnH('cos'))} = ${fr('adjacent','hypotenuse')}</div><div class="eqrow" style="font-size:22px;margin-top:-4px">${M(fnH('tan'))} = ${fr('opposite','adjacent')}</div>`;
   else if(card.set===5){const T=CUR.T;const hi={};if(CUR.tapped&&CUR.tapped!==T[card.side])hi[CUR.tapped]='var(--bad)';hi[T[card.side]]='var(--good)';
     body=triSVG(T,hi)+`<div class="msg">${card.side==='hyp'?`The hypotenuse is <b class="v">${T.side.AB}</b>: the side across from the right angle.`:
       `The leg ${card.side==='opp'?'opposite':'adjacent to'} ${M('<i>'+T.g+'</i>')} is <b class="v">${T.side[T[card.side]]}</b>.`}</div>`;}
