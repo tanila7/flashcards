@@ -383,7 +383,7 @@ function checkEd(card){const s=edStr(ED.root);if(card.id==='ID-MAIN')return chec
 /* ===== card screens ===== */
 let CUR=null,PREVIEW=false;
 function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${card.id}</div>`;}
-function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR={card,T:null,typed:''};PREVIEW=!!preview;lastShown=card.id;
+function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR={card,T:null,typed:'',t0:Date.now()};PREVIEW=!!preview;lastShown=card.id;
   const el=$('card');
   if(card.cls==='P'){xShow(card);return;}
   if(card.set===0){
@@ -470,8 +470,10 @@ function derivHTML(f){const t=f==='tan',a=t?'cos':'sin',b=t?'sin':'cos';
 /* tan² + 1 and 1 + cot²: the order that comes out of sin² + cos² = 1 */
 const idLeft=f=>f==='tan'?fnH('tan','2')+' + 1':'1 + '+fnH('cot','2');
 function finish(ok,typed){const card=CUR.card,el=$('card');
-  if(!PREVIEW){const now=Date.now();const s=cs(card.id);if(s.mode==='new'){const k=todayKey();ST.intro[k]=(ST.intro[k]||0)+1;}(card.cls==='P'?xSched:schedule)(s,ok,now,card);if(CARD_V[card.id]){ST.seenv=ST.seenv||{};ST.seenv[card.id]=CARD_V[card.id];}saveStore();
-    clogAdd({q:card.set===1||card.set===5?`${card.f||card.side} (${CUR.T.side.CA},${CUR.T.side.CB},${CUR.T.side.AB})`:card.id,t:now,level:(card.cls==='P'?'Pre-Calc: ':'Trig: ')+SETS[card.set],card:card.id,res:ok?'right':'wrong',typed});}
+  if(!PREVIEW){const now=Date.now();const s=cs(card.id);const dueB=dueCount(now);if(s.mode==='new'){const k=todayKey();ST.intro[k]=(ST.intro[k]||0)+1;}(card.cls==='P'?xSched:schedule)(s,ok,now,card);if(CARD_V[card.id]){ST.seenv=ST.seenv||{};ST.seenv[card.id]=CARD_V[card.id];}saveStore();
+    clogAdd({q:card.set===1||card.set===5?`${card.f||card.side} (${CUR.T.side.CA},${CUR.T.side.CB},${CUR.T.side.AB})`:card.id,t:now,level:(card.cls==='P'?'Pre-Calc: ':'Trig: ')+SETS[card.set],card:card.id,res:ok?'right':'wrong',typed,
+      /* for the parents' daily report: seconds on this card (at most 8), due cards before and after this answer */
+      sec:Math.round(Math.min(8000,Math.max(0,now-(CUR.t0||now)))/100)/10,dueB,dueA:dueCount(now)});}
   let body='';
   const WORD={opp:'opposite',adj:'adjacent',hyp:'hypotenuse'};
   if(card.set===0)body=`<b style="font:900 30px Nunito,sans-serif;color:var(--accent)">SOH CAH TOA</b>
