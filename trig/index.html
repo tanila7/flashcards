@@ -137,6 +137,8 @@ const CODE_G={"km6i4b.lopg3l":"C","ffl8di.fruvxm":"A","1xdfzov.15weln0":"C","it8
 const TEACHER_H='mdnouv.1ygyd9e';
 const _HC={};function hc(s){if(_HC[s])return _HC[s];let a=0x811c9dc5,b=0x9747b28c;for(let r=0;r<3000;r++){for(let k=0;k<s.length;k++){const c=s.charCodeAt(k);a=Math.imul(a^c,16777619)>>>0;b=Math.imul(b^c,2246822519)>>>0;}a=Math.imul(a^(b>>>15),2654435761)>>>0;b=Math.imul(b^(a>>>13),1597334677)>>>0;}return _HC[s]=a.toString(36)+'.'+b.toString(36);}
 const isTeacher=c=>!!c&&hc(c)===TEACHER_H;
+const TEST_H='1bk9hya.1kc0sbv'; /* the trig test code: gets reset buttons */
+const canReset=()=>TEACHER||hc(PID)===TEST_H;
 /* returns the code to use, or '' if it isn't valid (teacher code exactly as typed; student codes in any case) */
 function resolve(raw){let t='';try{t=decodeURIComponent(String(raw||''));}catch(e){t=String(raw||'');}t=t.trim().replace(/^#/,'');if(!t)return '';
   if(isTeacher(t))return t;const l=t.toLowerCase();return CODE_G[hc(l)]?l:'';}
@@ -432,9 +434,12 @@ function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats
     ${LEVELS.map((L,k)=>{const I=lvlInfo(L,now);if(!I.n)return '';const green=!I.due&&!I.nw;const open=true;
       const st=green?'✓ All caught up':[I.due?I.due+' due':'',I.nw?I.nw+' new':''].filter(Boolean).join(' · ');
       return `<div class="lvl${green?' green':''}${open?' open':''}" data-lv="${k}" data-due="${I.due?1:0}" title="${I.due?'Practice':'Open the reference page'}"><span class="nm">${L.name}</span>
-        <span class="dots">${I.dots.map(d=>`<i class="${d}"></i>`).join('')}</span><span class="st">${st}</span></div>`;}).join('')}
+        <span class="dots">${I.dots.map(d=>`<i class="${d}"></i>`).join('')}</span><span class="st">${st}</span>${canReset()?`<button class="rnav" data-rs="${k}" title="Reset this level">↺</button>`:''}</div>`;}).join('')}
     <button class="btn primary" id="practice" ${avail?'':'disabled style="opacity:.45;cursor:default"'}>${avail?'Practice':'All done for now'}</button>
-    ${avail?'':`<div class="msg" style="text-align:center">${nextMsg()}</div>`}</div>`;
+    ${avail?'':`<div class="msg" style="text-align:center">${nextMsg()}</div>`}
+    ${canReset()?'<button class="btn" id="rsall" style="color:var(--bad);flex:none">↺ Reset all</button>':''}</div>`;
+  el.querySelectorAll('[data-rs]').forEach(b=>b.onclick=e=>{e.stopPropagation();const L=LEVELS[+b.dataset.rs];if(confirm(`Reset ${L.name}? All its cards go back to unanswered.`))resetCards(CARDS.filter(c=>L.sets.includes(c.set)).map(c=>c.id));});
+  if($('rsall'))$('rsall').onclick=()=>{if(confirm('Reset everything? All cards go back to unanswered.'))resetCards(CARDS.map(c=>c.id));};
   el.querySelectorAll('[data-lv]').forEach(d=>d.onclick=()=>{if(d.dataset.due==='1'){if(nextCard()){AUTO=true;go();}}else showRef(+d.dataset.lv);});
   if(avail)$('practice').onclick=()=>{AUTO=true;go();};
   WAIT_T=setInterval(()=>{if(!$('practice'))return clearInterval(WAIT_T);if(nextCard()){clearInterval(WAIT_T);if(AUTO)go();else showHome();}},15000);}
@@ -442,6 +447,8 @@ function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats
 function nextMsg(){const nd=nextDueTime();if(!nd)return '';const left=nd-Date.now();if(left<DAY&&new Date(nd).getDate()===new Date().getDate())return '';
   return `Next cards are due on <b>${new Date(nd).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</b>.`;}
 function go(){clearInterval(WAIT_T);paintStats();const c=nextCard();if(c){showCard(c);return;}showHome('All done for now!');}
+/* reset (teacher and test code only): cards go back to unanswered; the newer time wins when the saved copies are merged */
+function resetCards(ids){const now=Date.now();ids.forEach(id=>{ST.cards[id]={mode:'new',last:now};});saveStore();cloudSave(true);showHome();}
 /* reference pages */
 function refBasics(){const W=320,H=165;
   return `<svg class="tri" viewBox="0 0 ${W} ${H}" style="max-width:320px;display:block;margin:0 auto"><line x1="90" y1="135" x2="280" y2="135" stroke="var(--good)" stroke-width="3.5" stroke-linecap="round"/>
@@ -482,7 +489,7 @@ function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<div class="sm">Teacher preview (doesn't change your schedule):</div><div class="tlist">${CARDS.filter(c=>!c.hidden).map(c=>`<button class="chip" data-p="${c.id}">${c.id}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div>`;
   $('tbar').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{clearInterval(WAIT_T);showCard(byId(b.dataset.p),true);});
-  $('treset').onclick=()=>{if(confirm('Reset your own trig progress?')){ST=blank();saveStore();showHome();}};}
+  $('treset').onclick=()=>{if(confirm('Reset your own trig progress?'))resetCards(CARDS.map(c=>c.id));};}
 
 /* ===== start ===== */
 const CODEKEY='trig_code';
