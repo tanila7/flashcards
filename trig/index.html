@@ -93,6 +93,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .ref .eqs .m{font-size:1em}
 .c-opp{color:var(--bad)}.c-adj{color:var(--good)}.c-hyp{color:var(--warn)}
 .ref{position:relative}
+.askin{display:inline-flex;align-items:center;gap:6px;justify-content:center;font-size:14px}
 .rid{position:absolute;top:-6px;left:0;font-size:11px;color:var(--muted)}
 .rtitle{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 6px}.rtitle h2{margin:0!important;text-align:center!important}
 .rnav{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;width:34px;height:30px;font-size:20px;line-height:1;cursor:pointer}.rnav[disabled]{opacity:.3;cursor:default}
@@ -450,8 +451,8 @@ function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats
     <button class="btn primary" id="practice" ${avail?'':'disabled style="opacity:.45;cursor:default"'}>${avail?'Practice':'All done for now'}</button>
     ${avail?'':`<div class="msg" style="text-align:center">${nextMsg()}</div>`}
     ${canReset()?'<button class="btn" id="rsall" style="color:var(--bad);flex:none">↺ Reset all</button>':''}</div>`;
-  el.querySelectorAll('[data-rs]').forEach(b=>b.onclick=e=>{e.stopPropagation();const L=LEVELS[+b.dataset.rs];if(confirm(`Reset ${L.name}? All its cards go back to unanswered.`))resetCards(CARDS.filter(c=>L.sets.includes(c.set)).map(c=>c.id));});
-  if($('rsall'))$('rsall').onclick=()=>{if(confirm('Reset everything? All cards go back to unanswered.'))resetCards(CARDS.map(c=>c.id));};
+  el.querySelectorAll('[data-rs]').forEach(b=>b.onclick=e=>{e.stopPropagation();const L=LEVELS[+b.dataset.rs];askInline(b,'Reset?',()=>resetCards(CARDS.filter(c=>L.sets.includes(c.set)).map(c=>c.id)));});
+  if($('rsall'))$('rsall').onclick=()=>askInline($('rsall'),'Reset everything?',()=>resetCards(CARDS.map(c=>c.id)));
   el.querySelectorAll('[data-lv]').forEach(d=>d.onclick=()=>{if(d.dataset.due==='1'){if(nextCard()){AUTO=true;go();}}else showRef(+d.dataset.lv);});
   if(avail)$('practice').onclick=()=>{AUTO=true;go();};
   WAIT_T=setInterval(()=>{if(!$('practice'))return clearInterval(WAIT_T);if(nextCard()){clearInterval(WAIT_T);if(AUTO)go();else showHome();}},15000);}
@@ -502,7 +503,12 @@ function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<div class="sm">Teacher preview (doesn't change your schedule):</div><div class="tlist">${CARDS.filter(c=>!c.hidden).map(c=>`<button class="chip" data-p="${c.id}">${c.id}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div>`;
   $('tbar').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{clearInterval(WAIT_T);showCard(byId(b.dataset.p),true);});
-  $('treset').onclick=()=>{if(confirm('Reset your own trig progress?'))resetCards(CARDS.map(c=>c.id));};}
+  $('treset').onclick=()=>askInline($('treset'),'Reset everything?',()=>resetCards(CARDS.map(c=>c.id)));}
+/* "Are you sure?" inside the page (the app's built-in browser cancels pop-up questions) */
+function askInline(btn,label,yes){const w=document.createElement('span');w.className='askin';
+  w.innerHTML=`<b>${label}</b> <button class="chip ay" style="color:var(--bad);font-weight:800">Yes</button> <button class="chip an">No</button>`;
+  w.onclick=e=>e.stopPropagation();btn.replaceWith(w);w.querySelector('.ay').onclick=e=>{e.stopPropagation();yes();};
+  w.querySelector('.an').onclick=e=>{e.stopPropagation();w.replaceWith(btn);};}
 
 /* ===== start ===== */
 const CODEKEY='trig_code';
