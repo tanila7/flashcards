@@ -18,17 +18,18 @@
     --bad:#ff7b7b; --bad-soft:#3d2224; }
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;min-height:100vh;
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;min-height:100vh;padding-top:12px!important;
   display:flex;justify-content:center;padding:22px 16px 60px}
 .wrap{width:100%;max-width:760px}
 .top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1{font-size:28px;font-weight:700;margin:0 0 12px}
+h1{font-size:26px;font-weight:700;margin:0 0 8px}
 .who{font-size:13px;font-weight:600;background:var(--accent-soft);color:var(--accent);padding:4px 12px;border-radius:999px}
-.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .stat{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;font-size:14px;color:var(--muted)}
 .stat b{color:var(--ink);font-weight:800}
 .card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 6px 24px rgba(0,0,0,.06);
-  min-height:440px;padding:34px 26px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  padding:32px 22px 20px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px}
+.card.plain{padding-top:16px}
 .tag{position:absolute;top:14px;left:18px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.3px}
 .cid{position:absolute;top:14px;right:18px;font-size:12px;color:var(--muted)}
 .q{font-size:21px;font-weight:700;text-align:justify;text-align-last:center;max-width:560px}
@@ -77,7 +78,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .how .deriv{font-size:16px;line-height:1.7;background:var(--bg);border-radius:12px;padding:8px 16px}
 .how .deriv .note{font-size:12px}
 /* map */
-.home{width:100%;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.home{width:100%;display:flex;flex-direction:column;gap:8px;align-items:stretch}
 .lvl{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--card);text-align:left;font:inherit;color:var(--ink)}
 .lvl.green{border-color:var(--good);background:var(--good-soft)}
 .lvl.open{cursor:pointer}.lvl.open:hover{border-color:var(--accent)}
@@ -92,10 +93,13 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .ref .eqs .m{font-size:1em}
 .c-opp{color:var(--bad)}.c-adj{color:var(--good)}.c-hyp{color:var(--warn)}
 .ref{position:relative}
-.xclose{position:absolute;top:-18px;right:-8px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--muted);padding:6px}
+.rid{position:absolute;top:-6px;left:0;font-size:11px;color:var(--muted)}
+.rtitle{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 6px}.rtitle h2{margin:0!important;text-align:center!important}
+.rnav{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;width:34px;height:30px;font-size:20px;line-height:1;cursor:pointer}.rnav[disabled]{opacity:.3;cursor:default}
+.xclose{position:absolute;top:-12px;right:-8px;border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--muted);padding:6px}
 .xclose:hover{color:var(--ink)}
-.ref .soh{font:900 40px Nunito,sans-serif;color:var(--accent);text-align:center;letter-spacing:1px;margin:10px 0 6px}
-.ref .bigid{font-size:28px}
+.ref .soh{font:900 40px Nunito,sans-serif;color:var(--accent);text-align:center;letter-spacing:1px;margin:4px 0 4px}
+.ref .bigid{font-size:38px;margin-bottom:4px}
 .ref .idrow{display:flex;align-items:center;justify-content:center;gap:6px 16px;flex-wrap:wrap}
 .ref details{display:flex;align-items:center;gap:10px}
 .ref details[open]{flex-direction:row}
@@ -105,7 +109,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .ref details .deriv{font-size:14px;line-height:1.6;background:var(--bg);border-radius:10px;padding:6px 14px}
 .ref details .deriv .note{font-size:11px}
 .deriv .note{display:block;font:600 14px Nunito,sans-serif;color:var(--muted);line-height:1.2;margin:-4px 0 6px}
-@media (max-width:520px){.eqrow{font-size:22px}.deriv{font-size:19px}.card{padding:34px 14px 22px}.key{min-width:44px;padding:9px 9px;font-size:18px}}
+@media (max-width:520px){.eqrow{font-size:22px}.deriv{font-size:19px}.card{padding:30px 12px 16px}.key{min-width:44px;padding:9px 9px;font-size:18px}}
 .msg{font-size:18px;text-align:justify;text-align-last:center;max-width:480px;color:var(--muted)}
 .big{font-size:44px}
 .tlist{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
@@ -319,7 +323,7 @@ function checkEd(card){const s=edStr(ED.root);if(card.id==='ID-MAIN')return chec
 /* ===== card screens ===== */
 let CUR=null,PREVIEW=false;
 function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${card.id}</div>`;}
-function showCard(card,preview){CUR={card,T:null,typed:''};PREVIEW=!!preview;lastShown=card.id;
+function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR={card,T:null,typed:''};PREVIEW=!!preview;lastShown=card.id;
   const el=$('card');
   if(card.set===0){
     el.innerHTML=header(card)+`<div class="q">Write the mnemonic that helps you remember ${M(fnH('sin'))}, ${M(fnH('cos'))} and ${M(fnH('tan'))}.</div>
@@ -357,7 +361,7 @@ function showCard(card,preview){CUR={card,T:null,typed:''};PREVIEW=!!preview;las
   const lead=card.set===2?M(fnH(card.f))+' =':card.set===6?M(fnH(card.f,'2'))+' =':card.set===4?M('1 + '+fnH(card.f,'2'))+' =':'';
   el.innerHTML=header(card)+`<div class="q">${q}</div><div class="eqrow">${lead}<div class="ed" id="ed"></div></div>
     <div class="keys" id="keys">${keys.map(k=>`<button class="key${k==='frac'?' word':''}" data-k="${k}">${k==='frac'?fr('▢','▢')+' fraction':k==='-'?'−':['sin','cos','tan','cot','sec','csc'].includes(k)?k+'&#8202;<i>α</i>':k}</button>`).join('')}<button class="key word" data-k="right" title="Move out of the fraction">→</button><button class="key word del" data-k="del">⌫</button></div>
-    <p class="sm" style="margin:0">Tip: tap the small box above sin, cos… to add a power.</p>
+    <p class="sm" style="margin:0">Tip: tap the small box above sin, cos… to add a power. You can also type, for example <b>1/cos^2</b> (→ leaves the fraction).</p>
     <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
   el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{edKey(b.dataset.k);});
   $('chk').onclick=()=>finish(checkEd(card),edStr(ED.root));$('idk').onclick=()=>finish(false,"(I don't know)");
@@ -379,7 +383,7 @@ document.addEventListener('keydown',e=>{if(!ED||!$('ed')||e.ctrlKey||e.metaKey||
   if(k==='Backspace'){e.preventDefault();edKey('del');return;}
   if(k==='ArrowRight'||k==='Tab'||k==='ArrowDown'){e.preventDefault();edKey('right');return;}
   if(k==='^'){edPowLast();edPaint();return;}
-  if(k==='/'){edKey('frac');return;}
+  if(k==='/'){const c=ED.cur;ED.pw=null;if(c===ED.root&&c.length&&(c[c.length-1].t==='fn'||c[c.length-1].t==='num')){const it=c.pop();const f={t:'frac',n:[it],d:[]};c.push(f);ED.cur=f.d;edPaint();}else edKey('frac');return;}
   if(/^[0-9]$/.test(k)){edKey(k);return;}
   if(k==='+'||k==='-'||k==='='){edKey(k);return;}
   if(/^[a-z]$/i.test(k)){ED.buf=(ED.buf+k.toLowerCase()).slice(-3);const f=['sin','cos','tan','cot','sec','csc'].find(x=>x===ED.buf);if(f){ED.buf='';edKey(f);}}});
@@ -421,7 +425,7 @@ let WAIT_T=null,AUTO=false;
 function lvlInfo(L,now){const cs_=MYC().filter(c=>L.sets.includes(c.set));let due=0,nw=0;
   const dots=cs_.map(c=>{const s=ST.cards[c.id];if(isDue(s,now)){due++;return 'd';}if(!s||s.mode==='new'){nw++;return '';}
     return s.mode==='grow'||s.mode==='done'?'l':'g';});return {due,nw,dots,n:cs_.length};}
-function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;paintStats();const now=Date.now(),el=$('card');
+function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');
   const avail=!!nextCard();
   el.innerHTML=`<div class="home">${msg?`<div style="text-align:center"><div class="big">🎉</div><div class="q" style="text-align:center">${msg}</div></div>`:''}
     ${LEVELS.map((L,k)=>{const I=lvlInfo(L,now);if(!I.n)return '';const green=!I.due&&!I.nw;const open=!I.due;
@@ -438,27 +442,39 @@ function nextMsg(){const nd=nextDueTime();if(!nd)return '';const left=nd-Date.no
   return `Next cards are due on <b>${new Date(nd).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</b>.`;}
 function go(){clearInterval(WAIT_T);paintStats();const c=nextCard();if(c){showCard(c);return;}showHome('All done for now!');}
 /* reference pages */
-function refBasics(){const W=320,H=190;const C=[90,160],A=[280,160],B=[90,30];
-  return `<svg class="tri" viewBox="0 0 ${W} ${H}" style="max-width:320px"><line x1="${C[0]}" y1="${C[1]}" x2="${A[0]}" y2="${A[1]}" stroke="var(--good)" stroke-width="3.5" stroke-linecap="round"/>
-    <line x1="${C[0]}" y1="${C[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--bad)" stroke-width="3.5" stroke-linecap="round"/>
-    <line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--warn)" stroke-width="3.5" stroke-linecap="round"/>
-    <path d="M90 146 L104 146 L104 160" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
-    <path d="M250 160 A30 30 0 0 1 255.3 143.0" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
-    <text x="230" y="150" font-family="Times New Roman,serif" font-style="italic" font-size="22" fill="var(--accent)">α</text>
-    <text x="185" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="var(--good)" font-family="Nunito,sans-serif">adjacent</text>
-    <text x="82" y="100" text-anchor="end" font-size="15" font-weight="700" fill="var(--bad)" font-family="Nunito,sans-serif">opposite</text>
-    <text x="198" y="86" font-size="15" font-weight="700" fill="var(--warn)" font-family="Nunito,sans-serif">hypotenuse</text></svg>`;}
-function showRef(k){clearInterval(WAIT_T);ED=null;const el=$('card');let h='';
-  if(k===0)h=`<h2>Basics</h2><div style="text-align:center">${refBasics()}</div>
+function refBasics(){const W=320,H=165;
+  return `<svg class="tri" viewBox="0 0 ${W} ${H}" style="max-width:320px;display:block;margin:0 auto"><line x1="90" y1="135" x2="280" y2="135" stroke="var(--good)" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="90" y1="135" x2="90" y2="5" stroke="var(--bad)" stroke-width="3.5" stroke-linecap="round"/>
+    <line x1="280" y1="135" x2="90" y2="5" stroke="var(--warn)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M90 121 L104 121 L104 135" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+    <path d="M250 135 A30 30 0 0 1 255.3 118.0" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+    <text x="230" y="125" font-family="Times New Roman,serif" font-style="italic" font-size="22" fill="var(--accent)">α</text>
+    <text x="185" y="157" text-anchor="middle" font-size="15" font-weight="700" fill="var(--good)" font-family="Nunito,sans-serif">adjacent</text>
+    <text x="82" y="75" text-anchor="end" font-size="15" font-weight="700" fill="var(--bad)" font-family="Nunito,sans-serif">opposite</text>
+    <text x="198" y="61" font-size="15" font-weight="700" fill="var(--warn)" font-family="Nunito,sans-serif">hypotenuse</text></svg>`;}
+const REFN=['REF-B','REF-I1','REF-I2'];
+const refOpen=k=>{const L=LEVELS[k];return L&&lvlInfo(L,Date.now()).n>0&&lvlInfo(L,Date.now()).due===0;};
+const refStep=(k,d)=>{for(let x=k+d;x>=0&&x<LEVELS.length;x+=d)if(refOpen(x))return x;return -1;};
+let REFK=-1;
+function showRef(k){clearInterval(WAIT_T);ED=null;CUR=null;REFK=k;const el=$('card');el.classList.add('plain');let h='';
+  const pv=refStep(k,-1),nx=refStep(k,1);
+  const nav=`<button class="rnav" id="rprev" ${pv<0?'disabled':''} title="Previous">‹</button><button class="rnav" id="rnext" ${nx<0?'disabled':''} title="Next">›</button>`;
+  const title=t=>`<div class="rtitle">${nav.split('</button>')[0]}</button><h2>${t}</h2>${nav.split('</button>')[1]}</button></div>`;
+  if(k===0)h=title('Basics')+`${refBasics()}
     <div class="soh">SOH CAH TOA</div><div class="eqs">${[['sin','opp','hyp'],['cos','adj','hyp'],['tan','opp','adj'],['cot','adj','opp']].map(([f,a,b])=>{const W={opp:'opposite',adj:'adjacent',hyp:'hypotenuse'};
       return M(fnH(f)+' = '+`<span class="frac"><span class="fn c-${a}">${W[a]}</span><span class="fd" style="border-top-color:var(--accent)"><span class="c-${b}">${W[b]}</span></span></span>`);}).join('')}</div>`;
-  else if(k===1)h=`<h2>Identities Level 1</h2><p>Each trigonometric function can be written using ${M(fnH('sin'))} and ${M(fnH('cos'))}.</p>
-    <div class="eqs">${M(fnH('tan')+' = '+fr(fnH('sin'),fnH('cos')))}${M(fnH('cot')+' = '+fr(fnH('cos'),fnH('sin')))}${M(fnH('sec')+' = '+fr('1',fnH('cos')))}${M(fnH('csc')+' = '+fr('1',fnH('sin')))}</div>`;
-  else h=`<h2>Identities Level 2</h2><h3>The main trigonometric identity</h3><div class="eqs"><span class="bigid">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</span>
-    ${M(fnH('sin','2')+' = 1 − '+fnH('cos','2'))}${M(fnH('cos','2')+' = 1 − '+fnH('sin','2'))}</div>
-    <h3>It gives two more identities</h3><div class="eqs"><div class="idrow">${M('1 + '+fnH('tan','2')+' = '+fr('1',fnH('cos','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('tan')}</details></div>
+  else if(k===1)h=title('Identities Level 1')+`<div class="eqs">${M(fnH('tan')+' = '+fr(fnH('sin'),fnH('cos')))}${M(fnH('cot')+' = '+fr(fnH('cos'),fnH('sin')))}${M(fnH('sec')+' = '+fr('1',fnH('cos')))}${M(fnH('csc')+' = '+fr('1',fnH('sin')))}</div>`;
+  else h=title('Identities Level 2')+`<div class="eqs"><span class="bigid">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</span>
+    ${M(fnH('sin','2')+' = 1 − '+fnH('cos','2'))}${M(fnH('cos','2')+' = 1 − '+fnH('sin','2'))}
+    <div class="idrow">${M('1 + '+fnH('tan','2')+' = '+fr('1',fnH('cos','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('tan')}</details></div>
     <div class="idrow">${M('1 + '+fnH('cot','2')+' = '+fr('1',fnH('sin','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('cot')}</details></div></div>`;
-  el.innerHTML=`<div class="ref"><button class="xclose" id="bk" title="Close">✕</button>${h}</div>`;$('bk').onclick=()=>showHome();}
+  el.innerHTML=`<div class="ref"><span class="rid">${REFN[k]}</span><button class="xclose" id="bk" title="Close">✕</button>${h}</div>`;
+  $('bk').onclick=()=>showHome();if(pv>=0)$('rprev').onclick=()=>showRef(pv);if(nx>=0)$('rnext').onclick=()=>showRef(nx);}
+document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref'))return;
+  if(e.key==='ArrowLeft'){const x=refStep(REFK,-1);if(x>=0)showRef(x);}else if(e.key==='ArrowRight'){const x=refStep(REFK,1);if(x>=0)showRef(x);}else if(e.key==='Escape')showHome();});
+{let sx=null,sy=null;document.addEventListener('touchstart',e=>{if(!document.querySelector('.ref'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+ document.addEventListener('touchend',e=>{if(sx==null||!document.querySelector('.ref'))return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;
+   if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span><span class="stat">New today: <b>${ST.intro[todayKey()]||0}</b> / ${NEW_PER_DAY}</span>`;}
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
