@@ -37,8 +37,8 @@ h1{font-size:28px;font-weight:700;margin:0 0 12px}
 .v{font-family:"Times New Roman",Times,serif;font-style:italic}
 svg.tri{width:100%;max-width:340px;height:auto}
 .eqrow{display:flex;align-items:center;justify-content:center;gap:10px;font-size:28px;flex-wrap:wrap}
-.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px}
-.frac>.fn{padding:0 4px 3px}.frac>.fd{padding:3px 4px 0;border-top:2px solid currentColor}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.05}
+.frac>.fn{padding:0 4px 1px}.frac>.fd{padding:1px 4px 0;border-top:2px solid currentColor}
 .lbox{width:54px;height:50px;font:italic 30px "Times New Roman",serif;text-align:center;border:2px solid var(--line);border-radius:10px;
   background:var(--bg);color:var(--ink);outline:none}
 .lbox:focus{border-color:var(--accent)}
@@ -72,6 +72,23 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .verdict.ok{color:var(--good)}.verdict.no{color:var(--bad)}
 .yours{color:var(--muted);font-size:16px}
 .deriv{font:24px "Times New Roman",serif;line-height:1.9;text-align:left}
+.how{width:100%;max-width:520px;border-top:1.5px solid var(--line);padding-top:10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.how h3{margin:0;font:800 15px Nunito,sans-serif;color:var(--warn)}
+.how .deriv{font-size:16px;line-height:1.7;background:var(--bg);border-radius:12px;padding:8px 16px}
+.how .deriv .note{font-size:12px}
+/* map */
+.home{width:100%;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.lvl{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--card);text-align:left;font:inherit;color:var(--ink)}
+.lvl.green{border-color:var(--good);background:var(--good-soft)}
+.lvl.open{cursor:pointer}.lvl.open:hover{border-color:var(--accent)}
+.lvl .nm{font-weight:800;font-size:17px;flex:1}
+.lvl .st{font-size:14px;font-weight:700;color:var(--muted)}.lvl.green .st{color:var(--good)}
+.lvl .dots{display:flex;gap:4px;flex-wrap:wrap;max-width:200px}
+.lvl .dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.lvl .dots i.l{background:var(--good)}.lvl .dots i.g{background:var(--accent)}.lvl .dots i.d{background:var(--warn)}
+.ref{width:100%;text-align:justify;font-size:17px;line-height:1.6}
+.ref h2{font-size:22px;margin:0 0 8px;text-align:left}.ref h3{font-size:16px;margin:16px 0 4px;color:var(--muted)}
+.ref .eqs{display:flex;flex-direction:column;align-items:center;gap:12px;font-size:24px}
 .deriv .note{display:block;font:600 14px Nunito,sans-serif;color:var(--muted);line-height:1.2;margin:-4px 0 6px}
 @media (max-width:520px){.eqrow{font-size:22px}.deriv{font-size:19px}.card{padding:34px 14px 22px}.key{min-width:44px;padding:9px 9px;font-size:18px}}
 .msg{font-size:18px;text-align:justify;text-align-last:center;max-width:480px;color:var(--muted)}
@@ -88,7 +105,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 <body>
 <div id="codebox"><div class="codecard"><h2>Welcome! 👋</h2><p>Type your code:</p><input id="codein" type="text" autocomplete="off" placeholder="like abcd-1234"><button class="btn primary" id="codego">Start</button><div id="codemsg" class="codemsg"></div><p class="sm">Use the code Ms. Alina gave you. Your progress is saved with your code, so you can continue on any device.</p></div></div>
 <div class="wrap">
-  <div class="top"><h1>Trig Flashcards</h1><span><span class="who" id="who"></span> <button class="btn small" id="chg">Change code</button></span></div>
+  <div class="top"><h1>Trig Flashcards</h1><span><span class="who" id="who"></span> <button class="btn small" id="mapb">Map</button> <button class="btn small" id="chg">Change code</button></span></div>
   <div class="stats" id="stats"></div>
   <div id="tbar"></div>
   <div class="card" id="card"></div>
@@ -114,13 +131,15 @@ const CARDS=[
   {id:'SOH',set:0,streak:5},
   {id:'T-OPP',set:5,side:'opp',streak:5,groups:'AB'},{id:'T-ADJ',set:5,side:'adj',streak:5,groups:'AB'},{id:'T-HYP',set:5,side:'hyp',streak:5,groups:'AB'},
   {id:'R-SIN',set:1,f:'sin'},{id:'R-COS',set:1,f:'cos'},{id:'R-TAN',set:1,f:'tan'},
-  {id:'R-COT',set:1,f:'cot'},{id:'R-SEC',set:1,f:'sec'},{id:'R-CSC',set:1,f:'csc'},
+  {id:'R-COT',set:1,f:'cot'},{id:'R-SEC',set:1,f:'sec',hidden:true},{id:'R-CSC',set:1,f:'csc',hidden:true},
   {id:'E-TAN',set:2,f:'tan'},{id:'E-COT',set:2,f:'cot'},{id:'E-SEC',set:2,f:'sec'},{id:'E-CSC',set:2,f:'csc'},
   {id:'ID-MAIN',set:3},
   {id:'ID-TAN',set:4,f:'tan',req:'ID-MAIN'},{id:'ID-COT',set:4,f:'cot',req:'ID-MAIN'}];
 const byId=id=>CARDS.find(c=>c.id===id);
 /* cards this student gets (teacher: all) */
-const MYC=()=>CARDS.filter(c=>TEACHER||!c.groups||c.groups.includes(GRP));
+const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||!c.groups||c.groups.includes(GRP)));
+const LEVELS=[{name:'Basics',sets:[0,5,1]},{name:'Identities Level 1',sets:[2]},{name:'Identities Level 2',sets:[3,4]}];
+const levelOf=card=>LEVELS.find(l=>l.sets.includes(card.set));
 const NEW_PER_DAY=10;
 
 /* ===== spacing rules =====
@@ -283,7 +302,7 @@ function checkEd(card){const s=edStr(ED.root);if(card.id==='ID-MAIN')return chec
 
 /* ===== card screens ===== */
 let CUR=null,PREVIEW=false;
-function header(card){return `<div class="tag">${esc(SETS[card.set])}</div><div class="cid">${card.id}</div>`;}
+function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${card.id}</div>`;}
 function showCard(card,preview){CUR={card,T:null,typed:''};PREVIEW=!!preview;lastShown=card.id;
   const el=$('card');
   if(card.set===0){
@@ -354,9 +373,11 @@ function answerHTML(card){
   if(card.set===3)return `<div class="eqrow">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</div>`;
   const t=card.f==='tan',a=t?'cos':'sin',b=t?'sin':'cos';
   return `<div class="eqrow">${M('1 + '+fnH(card.f,'2')+' = '+fr('1',fnH(a,'2'))+(t?' = '+fnH('sec','2'):' = '+fnH('csc','2')))}</div>
-   <div class="deriv">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}<span class="note">divide both sides by ${a}²α</span>
+   <div class="how"><h3>How do we know?</h3>${derivHTML(card.f)}</div>`;}
+function derivHTML(f){const t=f==='tan',a=t?'cos':'sin',b=t?'sin':'cos';
+  return `<div class="deriv">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}<span class="note">divide both sides by ${a}²α</span>
    ${M(fr(fnH(b,'2'),fnH(a,'2'))+' + '+fr(fnH(a,'2'),fnH(a,'2'))+' = '+fr('1',fnH(a,'2')))}<br>
-   ${M(fnH(card.f,'2')+' + 1 = '+fr('1',fnH(a,'2')))}</div>`;}
+   ${M(fnH(f,'2')+' + 1 = '+fr('1',fnH(a,'2')))}</div>`;}
 function finish(ok,typed){const card=CUR.card,el=$('card');
   if(!PREVIEW){const now=Date.now();const s=cs(card.id);if(s.mode==='new'){const k=todayKey();ST.intro[k]=(ST.intro[k]||0)+1;}schedule(s,ok,now,card);saveStore();
     clogAdd({q:card.set===1||card.set===5?`${card.f||card.side} (${CUR.T.side.CA},${CUR.T.side.CB},${CUR.T.side.AB})`:card.id,t:now,level:'Trig: '+SETS[card.set],card:card.id,res:ok?'right':'wrong',typed});}
@@ -376,36 +397,66 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
   ED=null;
   el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${ok?'✓ Correct!':'✗ Not quite'}</div>${yours}${streak}${body}
     <div class="ftr"><button class="btn primary" id="nx">${PREVIEW?'Close preview':'Next'}</button></div>`;
-  $('nx').onclick=()=>{PREVIEW=false;go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
+  $('nx').onclick=()=>{const wasP=PREVIEW;PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
 
-/* ===== main loop ===== */
-let WAIT_T=null;
-function fmtWait(ms){if(ms<HR){const m=Math.floor(ms/MIN),s=Math.floor(ms%MIN/1000);return `${m}:${String(s).padStart(2,'0')}`;}
-  if(ms<DAY)return Math.round(ms/HR)+' h';const d=new Date(Date.now()+ms);return d.toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});}
-function go(){clearInterval(WAIT_T);paintStats();const c=nextCard();if(c){showCard(c);return;}
-  const nd=nextDueTime(),el=$('card');ED=null;
-  const draw=()=>{const left=nd-Date.now();if(nd&&left<=0){clearInterval(WAIT_T);go();return;}
-    el.innerHTML=`<div class="big">🎉</div><div class="q">All done for now!</div>`+
-      (nd?(left<HR?`<div class="msg">A card you missed comes back in <b>${fmtWait(left)}</b>. Stay here and it will appear by itself.</div>`:
-        `<div class="msg">Next cards are due ${left<DAY?'in <b>'+fmtWait(left)+'</b>':'on <b>'+fmtWait(left)+'</b>'}. Come back then!</div>`):'');};
-  draw();if(nd&&nd-Date.now()<HR)WAIT_T=setInterval(draw,1000);}
+/* ===== main loop: map screen, Practice button, cards ===== */
+let WAIT_T=null,AUTO=false;
+function lvlInfo(L,now){const cs_=MYC().filter(c=>L.sets.includes(c.set));let due=0,nw=0;
+  const dots=cs_.map(c=>{const s=ST.cards[c.id];if(isDue(s,now)){due++;return 'd';}if(!s||s.mode==='new'){nw++;return '';}
+    return s.mode==='grow'||s.mode==='done'?'l':'g';});return {due,nw,dots,n:cs_.length};}
+function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;paintStats();const now=Date.now(),el=$('card');
+  const avail=!!nextCard();
+  el.innerHTML=`<div class="home">${msg?`<div style="text-align:center"><div class="big">🎉</div><div class="q" style="text-align:center">${msg}</div></div>`:''}
+    ${LEVELS.map((L,k)=>{const I=lvlInfo(L,now);if(!I.n)return '';const green=!I.due&&!I.nw;const open=!I.due;
+      const st=green?'✓ All caught up':[I.due?I.due+' due':'',I.nw?I.nw+' new':''].filter(Boolean).join(' · ');
+      return `<div class="lvl${green?' green':''}${open?' open':''}" ${open?`data-lv="${k}" title="Open the reference page"`:''}><span class="nm">${L.name}</span>
+        <span class="dots">${I.dots.map(d=>`<i class="${d}"></i>`).join('')}</span><span class="st">${st}</span></div>`;}).join('')}
+    <button class="btn primary" id="practice" ${avail?'':'disabled style="opacity:.45;cursor:default"'}>${avail?'Practice':'All done for now'}</button>
+    ${avail?'':`<div class="msg" style="text-align:center">${nextMsg()}</div>`}</div>`;
+  el.querySelectorAll('[data-lv]').forEach(d=>d.onclick=()=>showRef(+d.dataset.lv));
+  if(avail)$('practice').onclick=()=>{AUTO=true;go();};
+  WAIT_T=setInterval(()=>{if(!$('practice'))return clearInterval(WAIT_T);if(nextCard()){clearInterval(WAIT_T);if(AUTO)go();else showHome();}},15000);}
+/* only day-level waits are mentioned; missed cards just come back by themselves */
+function nextMsg(){const nd=nextDueTime();if(!nd)return '';const left=nd-Date.now();if(left<DAY&&new Date(nd).getDate()===new Date().getDate())return '';
+  return `Next cards are due on <b>${new Date(nd).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</b>.`;}
+function go(){clearInterval(WAIT_T);paintStats();const c=nextCard();if(c){showCard(c);return;}showHome('All done for now!');}
+/* reference pages */
+function refBasics(){const W=320,H=190;const C=[90,160],A=[280,160],B=[90,30];
+  return `<svg class="tri" viewBox="0 0 ${W} ${H}" style="max-width:320px"><polygon points="${C} ${A} ${B}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+    <path d="M90 146 L104 146 L104 160" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+    <path d="M250 160 A30 30 0 0 1 255.3 143.0" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+    <text x="230" y="150" font-family="Times New Roman,serif" font-style="italic" font-size="22" fill="var(--accent)">α</text>
+    <text x="185" y="182" text-anchor="middle" font-size="15" fill="var(--ink)" font-family="Nunito,sans-serif">adjacent</text>
+    <text x="82" y="100" text-anchor="end" font-size="15" fill="var(--ink)" font-family="Nunito,sans-serif">opposite</text>
+    <text x="198" y="86" font-size="15" fill="var(--ink)" font-family="Nunito,sans-serif">hypotenuse</text></svg>`;}
+function showRef(k){clearInterval(WAIT_T);ED=null;const L=LEVELS[k],el=$('card');let h='';
+  if(k===0)h=`<h2>Basics</h2><p>In a right triangle, the <b>hypotenuse</b> is the side across from the right angle. For an acute angle ${M('<i>α</i>')}, the <b>opposite</b> side is across from ${M('<i>α</i>')}, and the <b>adjacent</b> side is the leg that touches ${M('<i>α</i>')}.</p>
+    <div style="text-align:center">${refBasics()}</div>
+    <h3>SOH CAH TOA</h3><div class="eqs">${M(fnH('sin')+' = '+fr('opposite','hypotenuse'))}${M(fnH('cos')+' = '+fr('adjacent','hypotenuse'))}${M(fnH('tan')+' = '+fr('opposite','adjacent'))}${M(fnH('cot')+' = '+fr('adjacent','opposite'))}</div>`;
+  else if(k===1)h=`<h2>Identities Level 1</h2><p>Each trigonometric function can be written using ${M(fnH('sin'))} and ${M(fnH('cos'))}.</p>
+    <div class="eqs">${M(fnH('tan')+' = '+fr(fnH('sin'),fnH('cos')))}${M(fnH('cot')+' = '+fr(fnH('cos'),fnH('sin')))}${M(fnH('sec')+' = '+fr('1',fnH('cos')))}${M(fnH('csc')+' = '+fr('1',fnH('sin')))}</div>`;
+  else h=`<h2>Identities Level 2</h2><h3>The main trigonometric identity</h3><div class="eqs">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</div>
+    <h3>It gives two more identities</h3><div class="eqs">${M('1 + '+fnH('tan','2')+' = '+fr('1',fnH('cos','2')))}<div class="how"><h3>How do we know?</h3>${derivHTML('tan')}</div>
+    ${M('1 + '+fnH('cot','2')+' = '+fr('1',fnH('sin','2')))}<div class="how"><h3>How do we know?</h3>${derivHTML('cot')}</div></div>`;
+  el.innerHTML=`<div class="ref">${h}</div><div class="ftr"><button class="btn" id="bk">← Back to the map</button></div>`;$('bk').onclick=()=>showHome();}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span><span class="stat">New today: <b>${ST.intro[todayKey()]||0}</b> / ${NEW_PER_DAY}</span>`;}
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
-  $('tbar').innerHTML=`<div class="sm">Teacher preview (doesn't change your schedule):</div><div class="tlist">${CARDS.map(c=>`<button class="chip" data-p="${c.id}">${c.id}</button>`).join('')}
+  $('tbar').innerHTML=`<div class="sm">Teacher preview (doesn't change your schedule):</div><div class="tlist">${CARDS.filter(c=>!c.hidden).map(c=>`<button class="chip" data-p="${c.id}">${c.id}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div>`;
   $('tbar').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{clearInterval(WAIT_T);showCard(byId(b.dataset.p),true);});
-  $('treset').onclick=()=>{if(confirm('Reset your own trig progress?')){ST=blank();saveStore();go();}};}
+  $('treset').onclick=()=>{if(confirm('Reset your own trig progress?')){ST=blank();saveStore();showHome();}};}
 
 /* ===== start ===== */
 const CODEKEY='trig_code';
 function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(code)]||'A');$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
-  loadStore();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR||!$('card').querySelector('.ftr'))go();});
+  loadStore();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showHome();});
 }
 function askCode(msg){$('codebox').style.display='flex';$('codemsg').textContent=msg||'';const i=$('codein');i.value='';i.focus();
   const tryIt=()=>{const c=resolve(i.value);if(!c){$('codemsg').textContent="That code doesn't work. Check it and try again.";return;}
     try{localStorage.setItem(CODEKEY,c);}catch(e){}TEACHER=isTeacher(c);start(c);};
   $('codego').onclick=tryIt;i.onkeydown=e=>{if(e.key==='Enter')tryIt();};}
+$('mapb').onclick=()=>{AUTO=false;if(ST)showHome();};
 $('chg').onclick=()=>{try{localStorage.removeItem(CODEKEY);}catch(e){}if(location.hash)history.replaceState(null,'',location.pathname);location.reload();};
 (function(){let c=resolve(location.hash.slice(1));if(c){try{localStorage.setItem(CODEKEY,c);}catch(e){}}else{try{c=resolve(localStorage.getItem(CODEKEY));}catch(e){c='';}}
   if(c){TEACHER=isTeacher(c);start(c);}else askCode();})();
