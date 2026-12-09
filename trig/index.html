@@ -126,7 +126,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 </style>
 </head>
 <body>
-<div id="codebox"><div class="codecard"><h2>Welcome! 👋</h2><p>Type your code:</p><input id="codein" type="text" autocomplete="off" placeholder="like abcd-1234"><button class="btn primary" id="codego">Start</button><div id="codemsg" class="codemsg"></div><p class="sm">Use the code Ms. Alina gave you. Your progress is saved with your code, so you can continue on any device.</p></div></div>
+<div id="codebox"><div class="codecard"><h2>Welcome! 👋</h2><p>Type your code:</p><input id="codein" type="text" autocomplete="off" placeholder="like abcd-1234"><button class="btn primary" id="codego">Start</button><button class="btn" id="codecancel" style="display:none;margin-top:8px">Cancel</button><div id="codemsg" class="codemsg"></div><p class="sm">Use the code Ms. Alina gave you. Your progress is saved with your code, so you can continue on any device.</p></div></div>
 <div class="wrap">
   <div class="top"><h1>Trig Flashcards</h1><span><span class="who" id="who"></span> <button class="btn small" id="mapb">Map</button> <button class="btn small" id="chg">Change code</button></span></div>
   <div class="stats" id="stats"></div>
@@ -530,12 +530,16 @@ const CODEKEY='trig_code';
 function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(code)]||'A');$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
   loadStore();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showHome();});
 }
-function askCode(msg){$('codebox').style.display='flex';$('codemsg').textContent=msg||'';const i=$('codein');i.value='';i.focus();
+/* canCancel: opened by "Change code" — the current code stays until a new valid one is entered */
+function askCode(msg,canCancel){$('codebox').style.display='flex';$('codemsg').textContent=msg||'';const i=$('codein');i.value='';i.focus();
+  const cancel=()=>{$('codebox').style.display='none';};$('codecancel').style.display=canCancel?'':'none';$('codecancel').onclick=cancel;
   const tryIt=()=>{const c=resolve(i.value);if(!c){$('codemsg').textContent="That code doesn't work. Check it and try again.";return;}
-    try{localStorage.setItem(CODEKEY,c);}catch(e){}TEACHER=isTeacher(c);start(c);};
-  $('codego').onclick=tryIt;i.onkeydown=e=>{if(e.key==='Enter')tryIt();};}
+    try{localStorage.setItem(CODEKEY,c);}catch(e){}
+    if(canCancel){if(location.hash)history.replaceState(null,'',location.pathname);location.reload();return;}
+    TEACHER=isTeacher(c);start(c);};
+  $('codego').onclick=tryIt;i.onkeydown=e=>{if(e.key==='Enter')tryIt();if(e.key==='Escape'&&canCancel)cancel();};}
 $('mapb').onclick=()=>{AUTO=false;if(ST)showHome();};
-$('chg').onclick=()=>{try{localStorage.removeItem(CODEKEY);}catch(e){}if(location.hash)history.replaceState(null,'',location.pathname);location.reload();};
+$('chg').onclick=()=>askCode('',true);
 (function(){let c=resolve(location.hash.slice(1));if(c){try{localStorage.setItem(CODEKEY,c);}catch(e){}}else{try{c=resolve(localStorage.getItem(CODEKEY));}catch(e){c='';}}
   if(c){TEACHER=isTeacher(c);start(c);}else askCode();})();
 </script>
