@@ -142,15 +142,17 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .xed.on{border-color:var(--accent)}
 .eqrow .xed{font-size:1.15em}
 .eqrow.bl{align-items:baseline}.eqrow.bl .xwrap{display:inline-block;vertical-align:baseline}
+.xed.slim{display:inline-block;min-width:70px;min-height:0;padding:.4em 8px 3px;border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);border-radius:8px;background:none;line-height:1.2;white-space:nowrap}
+.xed.slim.on{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
 .xed.bare{display:inline-block;border:0;background:none;min-width:0;min-height:0;padding:0 4px;box-shadow:none}
 .xed.bare .xpw{font-size:.75em;border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);background:none;min-width:22px;min-height:.95em;display:inline-block;padding:0 2px;border-radius:4px;vertical-align:baseline;position:relative;top:-.62em;margin-left:1px;line-height:1}
 .xed.bare .xpw.cur{outline:none}
 .xed.bare.on .xpw{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
 .xed i{font-style:italic}
 .xin{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;margin:0;color:transparent;background:transparent;caret-color:transparent;cursor:text}
-.xpw{font-size:.6em;margin-left:1px;padding:0 2px;border-radius:4px;vertical-align:super;line-height:1}
-.xpw.empty{display:inline-block;min-width:14px;min-height:16px;border:1.5px dashed var(--muted)}
-.xpw.cur{outline:2px solid var(--accent);outline-offset:1px}
+.xpw{font-size:.75em;margin-left:1px;padding:0 2px;border-radius:4px;vertical-align:baseline;position:relative;top:-.62em;line-height:1}
+.xpw.empty{display:inline-block;min-width:16px;min-height:.95em;border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent)}
+.xpw.cur{outline:1px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:0}
 .caret.xc{height:1em;vertical-align:middle}
 .xpw .caret.xc{height:.9em}
 .xslot{display:inline-block;min-width:18px;min-height:24px;border:1.5px dashed var(--muted);border-radius:4px}
@@ -716,8 +718,8 @@ function xTip(card){if(xside(card).tmpl===TPOW)return '';
 function xCardHTML(card){const S=xside(card);
   const btns=`${card.set===21&&!S.tmpl?'<button class="key word" data-xk="rad" title="Root">√</button>':''}${card.set===22&&!S.tmpl?'<button class="key word" data-xk="log">log</button>':''}${S.tmpl===TPOW?'':'<button class="key word" data-xk="down" title="Move out">↓ down</button>'}`;
   return header(card)+`${S.q?`<div class="q">${S.q}</div>`:''}
-    <div class="eqrow${S.tmpl===TPOW?' bl':''}">${M(S.L)} <span class="m">=</span>
-      <div class="xwrap"><div class="ed xed${S.tmpl===TPOW?' bare':''}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
+    <div class="eqrow bl">${M(S.L)} <span class="m">=</span>
+      <div class="xwrap"><div class="ed xed ${S.tmpl===TPOW?'bare':'slim'}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
     ${S.cond?`<div class="xcond">${S.cond}</div>`:''}
     <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">${btns}${xTip(card)?`<span class="sm">${xTip(card)}</span>`:''}</div>
     <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;}
