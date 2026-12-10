@@ -123,13 +123,14 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .codecard input{margin:6px 0 12px;width:100%;text-align:center;font-size:20px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 .codecard .btn{width:100%}.codemsg{color:var(--warn);margin-top:10px;min-height:20px}
 .sm{font-size:13px;color:var(--muted)}
+.tprev>summary{list-style:none;display:inline-block;cursor:pointer}.tprev>summary::-webkit-details-marker{display:none}
 .tnav{display:flex;gap:10px;justify-content:space-between;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.tnav .btn{flex:none;font-size:14px;padding:6px 14px}
 .supportbox{display:flex;gap:10px;align-items:flex-end;margin-top:10px}.supportbox textarea{flex:1;font:400 15px Nunito,sans-serif;border-radius:12px;border:1.5px solid var(--line);padding:10px;background:var(--card);color:var(--ink)}
 /* Pre-Calc typing box */
 .rad{position:relative;display:inline-block;padding-left:.6em;margin:0 1px;vertical-align:baseline;white-space:nowrap}
 .rad.hasidx{margin-left:.32em}
-.rad>.rs{position:absolute;left:0;top:1px;width:.6em;height:calc(100% - 1px);overflow:visible;fill:none;stroke:currentColor;stroke-width:2px;stroke-linejoin:miter}
-.rb{display:inline-block;border-top:2px solid currentColor;padding:.06em 2px 0;line-height:1.05}
+.rad>.rs{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.8px;stroke-linecap:round}
+.rb{display:inline-block;padding:.1em 3px 0 2px;line-height:1.05}
 .ridx{position:absolute;left:-.3em;bottom:50%;font-size:.48em;line-height:1;min-width:.7em;text-align:right}
 .xidx{border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent);border-radius:3px;min-width:.8em;min-height:1em;padding:0 1px}
 .xidx.cur{outline:2px solid var(--accent);outline-offset:1px}
@@ -150,6 +151,8 @@ svg.tri{width:100%;max-width:340px;height:auto}
 /* Pre-Calc: exponents about half the size of the base; their bottom just below the top of a small letter */
 .pc sup:not(.xpw),.pc .xpw{font-size:.48em;vertical-align:.8em;line-height:1}
 .pc .eqs{font-size:30px;gap:14px}.pc .msg .m{font-size:1.35em}
+.bpar{display:inline-block;width:.32em;height:2.3em;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.6px;overflow:visible;margin:0 1px}
+.pc sup.hi:not(.xpw),.pc .xpw.hi{font-size:.6em;vertical-align:1.9em}
 .pc .xpw{display:inline-block;margin-left:1px;padding:0 1px;border-radius:3px;position:static}
 .xi{display:inline}
 .eqrow.bl .xwrap{display:inline-block;vertical-align:baseline}
@@ -536,12 +539,12 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
 const XE_=e=>{e=String(e);const i=e.indexOf('/');const f=s=>s.replace(/-/g,'−').replace(/([a-z])/g,'<i>$1</i>');
   return i>0?`<span class="frac sfr"><span class="fn">${f(e.slice(0,i))}</span><span class="fd">${f(e.slice(i+1))}</span></span>`:f(e);};
 const XP=(b,e)=>`<i>${b}</i>${e!==''&&e!=null?`<sup>${XE_(e)}</sup>`:''}`;
-const XBP=(inner,o)=>/class="frac"/.test(inner)?`<span style="font-size:1.7em;font-weight:300;vertical-align:middle">${o}</span>`:o;
-const XPAR=(inner,e)=>`${XBP(inner,'(')}${inner}${XBP(inner,')')}<sup>${XE_(e)}</sup>`;
+const XBP=(inner,o)=>/class="frac"/.test(inner)?`<svg class="bpar" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="${o==='('?'M8 2 Q-1 50 8 98':'M2 2 Q11 50 2 98'}" vector-effect="non-scaling-stroke"/></svg>`:o;
+const XPAR=(inner,e)=>`${XBP(inner,'(')}${inner}${XBP(inner,')')}<sup${/class="frac"/.test(inner)?' class="hi"':''}>${XE_(e)}</sup>`;
 const RT=(idx,body)=>`<span class="rad${idx?' hasidx':''}">${idx?`<span class="ridx">${idx}</span>`:''}${RSVG}<span class="rb">${body}</span></span>`;
 const LG=(base,arg)=>`<span class="lg">log<sub>${base}</sub></span>${arg}`;
 const XEQ=' <span class="eqd">=</span> ';
-const RSVG='<svg class="rs" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L3 53 L6.2 99 L10 0" vector-effect="non-scaling-stroke"/></svg>';
+const RSVG='<svg class="rs" aria-hidden="true"><polyline points="0,0 0,0" style="display:none"/><line x1="0" y1="62%" x2=".16em" y2="53%"/><line x1=".16em" y1="53%" x2=".36em" y2="97%"/><line x1=".36em" y1="97%" x2=".58em" y2="1"/><line x1=".58em" y1="1" x2="100%" y2="1"/></svg>';
 const XA=M('<i>a</i>'),XAB=M(fr('<i>a</i>','<i>b</i>')),XB=M('<i>b</i>');
 const I_=s=>s.replace(/([a-z])/g,'<i>$1</i>');
 /* templates: what is already written in the answer box */
@@ -712,24 +715,23 @@ function xBack(){if(!XE)return;if(XE.buf){XE.buf=XE.buf.slice(0,-1);return;}
   if(o.t==='log'){if(!o.arg.length&&!o.base.length)removeO();else{XE.cur=P;XE.pos=i;}return;}
   if(!L.length)removeO();else{XE.cur=P;XE.pos=i;}}
 /* drawing: every list, item and power character carries its place, so a click can put the cursor exactly there */
-const RSVG_UNUSED='<svg class="rs" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L3 53 L6.2 99 L10 0" vector-effect="non-scaling-stroke"/></svg>';
 let XREG=null;
 function xHTML(L,caret){const reg=XREG;const lid=reg?reg.L.push(L)-1:0;
   const isCur=caret&&XE.cur===L&&!XE.pw&&!XE.ri;
   const car=()=>`${XE.buf?`<span class="xbuf">${XE.buf}</span>`:''}<span class="caret xc"></span>`;
   const sub=(K,cls)=>{const h=xHTML(K,caret);if(h)return h;const cur=caret&&XE.cur===K&&!XE.pw&&!XE.ri;
     return cur?'':`<span class="xslot${cls?' '+cls:''}"${reg?` data-l="${reg.L.indexOf(K)}"`:''}></span>`;};
-  const pwHTML=it=>{const cur=caret&&XE.pw===it;if(!it.p&&!cur)return '';const iid=reg?reg.I.push(it)-1:0;
+  const pwHTML=(it,hi)=>{const cur=caret&&XE.pw===it;if(!it.p&&!cur)return '';const iid=reg?reg.I.push(it)-1:0;
     const cr='<span class="caret xc"></span>',p=it.p,k=p.indexOf('/');
     const chs=(a,b)=>{let h='';for(let j=a;j<b;j++){if(cur&&XE.pp===j)h+=cr;const c=p[j];h+=`<span data-pc="${j}">${c==='-'?'−':/[a-z]/.test(c)?`<i>${c}</i>`:esc(c)}</span>`;}if(cur&&XE.pp===b&&(b===p.length||k===b))h+=cr;return h;};
     const body=k>=0?`<span class="frac sfr"><span class="fn">${chs(0,k)||'&nbsp;'}</span><span class="fd">${chs(k+1,p.length)||(cur&&XE.pp>k?'':'&nbsp;')}</span></span>`:chs(0,p.length);
-    return `<sup class="xpw${p?'':' empty'}${cur?' cur':''}" data-pw="${iid}">${body}</sup>`;};
+    return `<sup class="xpw${p?'':' empty'}${cur?' cur':''}${hi?' hi':''}" data-pw="${iid}">${body}</sup>`;};
   const item=it=>{
     if(it.t==='b'||it.t==='v')return `<i>${it.v}</i>${it.t==='b'?pwHTML(it):''}`;
     if(it.t==='num')return esc(it.v);
     if(it.t==='op')return it.v==='|'?'|':`<span class="op">${it.v==='-'?'−':it.v}</span>`;
     if(it.t==='frac')return fr(sub(it.n),sub(it.d));
-    if(it.t==='par'){const h=xHTML(it.in,caret)||(caret&&XE.cur===it.in&&!XE.pw?'':'');return `${XBP(h,'(')}${h}${XBP(h,')')}${pwHTML(it)}`;}
+    if(it.t==='par'){const h=xHTML(it.in,caret);return `${XBP(h,'(')}${h}${XBP(h,')')}${pwHTML(it,/class="frac"/.test(h))}`;}
     if(it.t==='rad'){const ic=caret&&XE.ri===it;const rid=reg?reg.I.push(it)-1:0;
       const idx=ic?`<span class="ridx xidx cur" data-ri="${rid}"><span class="caret xc"></span></span>`:it.idx?`<span class="ridx" data-ri="${rid}">${XE_(esc(it.idx))}</span>`:'';
       return `<span class="rad${idx?' hasidx':''}">${idx}${RSVG}<span class="rb">${sub(it.in)}</span></span>`;}
@@ -917,9 +919,9 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
-  $('tbar').innerHTML=`<div class="sm">Teacher preview (doesn't change your schedule):</div><div class="tlist">${CARDS.filter(c=>!c.hidden).map(c=>`<button class="chip" data-p="${c.id}">${c.id}</button>`).join('')}
-    <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div>`;
-  $('tbar').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{clearInterval(WAIT_T);showCard(byId(b.dataset.p),true);});
+  $('tbar').innerHTML=`<details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).map(c=>`<button class="chip" data-p="${c.id}">${c.cls==='P'?shortId(c.id):c.id}</button>`).join('')}
+    <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
+  $('tbar').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{clearInterval(WAIT_T);b.closest('details').open=false;showCard(byId(b.dataset.p),true);});
   $('treset').onclick=()=>askInline($('treset'),'Reset everything?',()=>resetCards(CARDS.map(c=>c.id)));}
 /* "Are you sure?" inside the page (the app's built-in browser cancels pop-up questions) */
 function askInline(btn,label,yes){const w=document.createElement('span');w.className='askin';
