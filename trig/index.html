@@ -392,10 +392,11 @@ function checkEd(card){const s=edStr(ED.root);if(card.id==='ID-MAIN')return chec
 /* ===== card screens ===== */
 let CUR=null,PREVIEW=false;
 /* short codes for Pre-Calc cards: E = exponent rules, R = radicals, L = logarithms; number of the rule; F/B = forward/backward */
-let SHORT=null;function shortId(id){if(!SHORT){SHORT={};const P={20:'E',21:'R',22:'L'},seen={};CARDS.forEach(c=>{if(!P[c.set])return;
-  const m=/DOM/.test(c.id)?[0,c.id,'']:c.id.match(/^[A-Z]-(.+?)(?:-([FB]))?$/);const rk=m[1];
-  seen[c.set]=seen[c.set]||[];if(!seen[c.set].includes(rk))seen[c.set].push(rk);SHORT[c.id]=P[c.set]+(seen[c.set].indexOf(rk)+1)+(m[2]||'');});}
-  return SHORT[id]||id;}
+/* short codes for Pre-Calc cards; F/B = forward/backward */
+const SHORTK={'X-PROD':'P','X-QUOT':'Q','X-POW':'PW','X-ZERO':'Z','X-PRODP':'PP','X-QUOTP':'PQ','X-NEG':'N','X-INV':'I','X-NEGQ':'NQ',
+  'R-RAT':'RT','R-HALF':'SR','R-THIRD':'CR','R-SQP':'RP','R-SQQ':'RQ','R-SQA':'AB',
+  'L-BB':'LB','L-B1':'L1','L-BM':'LM','L-CB':'LC','L-PR':'LP','L-QU':'LQ','L-ONE':'LO','L-INV':'LI','L-EXP':'LE','L-DOM-X':'DX','L-DOM-B':'DB'};
+function shortId(id){if(SHORTK[id])return SHORTK[id];const m=id.match(/^(.+)-([FB])$/);return m&&SHORTK[m[1]]?SHORTK[m[1]]+m[2]:id;}
 function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${shortId(card.id)}</div>`;}
 function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR={card,T:null,typed:'',t0:Date.now()};PREVIEW=!!preview;lastShown=card.id;
   const el=$('card');
