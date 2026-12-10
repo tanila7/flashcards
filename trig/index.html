@@ -39,7 +39,7 @@ h1{font-size:26px;font-weight:700;margin:0 0 8px}
 svg.tri{width:100%;max-width:340px;height:auto}
 .eqrow{display:flex;align-items:center;justify-content:center;gap:10px;font-size:28px;flex-wrap:wrap}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.05}
-.frac>.fn{padding:0 4px 1px}.frac>.fd{padding:1px 4px 0;border-top:2px solid currentColor}
+.frac>.fn{padding:0 3px 0;line-height:1}.frac>.fd{padding:0 3px 0;line-height:1;border-top:2px solid currentColor}
 .lbox{width:54px;height:50px;font:italic 30px "Times New Roman",serif;text-align:center;border:2px solid var(--line);border-radius:10px;
   background:var(--bg);color:var(--ink);outline:none}
 .lbox:focus{border-color:var(--accent)}
@@ -123,15 +123,15 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .codecard input{margin:6px 0 12px;width:100%;text-align:center;font-size:20px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 .codecard .btn{width:100%}.codemsg{color:var(--warn);margin-top:10px;min-height:20px}
 .sm{font-size:13px;color:var(--muted)}
+.tnav{display:flex;gap:10px;justify-content:space-between;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.tnav .btn{flex:none;font-size:14px;padding:6px 14px}
 .supportbox{display:flex;gap:10px;align-items:flex-end;margin-top:10px}.supportbox textarea{flex:1;font:400 15px Nunito,sans-serif;border-radius:12px;border:1.5px solid var(--line);padding:10px;background:var(--card);color:var(--ink)}
 /* Pre-Calc typing box */
-.rad{display:inline-block;white-space:nowrap;vertical-align:baseline;margin:0 2px}
-.rs{display:inline-block;font-size:1.15em;line-height:1;margin-right:-1px;vertical-align:-.05em}
-.rb{border-top:2px solid currentColor;padding:.1em 3px 0;display:inline-block;min-height:1em;line-height:1.05;vertical-align:baseline}
-.rb sup{font-size:.65em}
-.rad.tall .rs{font-size:2.3em;vertical-align:-.3em;font-weight:300}
-.ridx{display:inline-block;font-size:.55em;margin-right:-.55em;vertical-align:1.3em;position:relative;z-index:1;min-width:.6em;text-align:right}
-.xidx{border:1.5px dashed var(--muted);border-radius:4px;min-width:14px;min-height:16px;padding:0 2px;margin-right:-.3em}
+.rad{position:relative;display:inline-block;padding-left:.6em;margin:0 1px;vertical-align:baseline;white-space:nowrap}
+.rad.hasidx{margin-left:.32em}
+.rad>.rs{position:absolute;left:0;top:1px;width:.6em;height:calc(100% - 1px);overflow:visible;fill:none;stroke:currentColor;stroke-width:2px;stroke-linejoin:miter}
+.rb{display:inline-block;border-top:2px solid currentColor;padding:.06em 2px 0;line-height:1.05}
+.ridx{position:absolute;left:-.3em;bottom:50%;font-size:.48em;line-height:1;min-width:.7em;text-align:right}
+.xidx{border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent);border-radius:3px;min-width:.8em;min-height:1em;padding:0 1px}
 .xidx.cur{outline:2px solid var(--accent);outline-offset:1px}
 .lg{font-style:normal;margin-right:2px}.lg sub{font-size:.6em}
 .xslot.sm{min-width:12px;min-height:14px}
@@ -145,11 +145,14 @@ svg.tri{width:100%;max-width:340px;height:auto}
 /* Pre-Calc cards: bigger letters, exponents kept at the old size */
 .eqrow.bl .m,.eqrow.ctr .m,.eqrow.bl .xed,.eqrow.ctr .xed{font-size:1.45em}
 .eqrow.bl{align-items:baseline}
-.eqrow.bl .xpw,.eqrow.ctr .xpw{font-size:.48em;vertical-align:1.1em}
-.eqrow.ctr .xwrap{display:inline-block}.eqrow.ctr sup:not(.xpw){font-size:.48em;vertical-align:1.1em;line-height:1}
+.eqrow.ctr .xwrap{display:inline-block}
 .eqd{position:relative;top:.12em}
-.bl sup:not(.xpw){font-size:.6em;vertical-align:.85em;line-height:1}
-.eqrow.bl sup:not(.xpw){font-size:.48em;vertical-align:1.1em;line-height:1}.eqrow.bl .xwrap{display:inline-block;vertical-align:baseline}
+/* Pre-Calc: exponents about half the size of the base; their bottom just below the top of a small letter */
+.pc sup:not(.xpw),.pc .xpw{font-size:.48em;vertical-align:.8em;line-height:1}
+.pc .eqs{font-size:30px;gap:14px}.pc .msg .m{font-size:1.35em}
+.pc .xpw{display:inline-block;margin-left:1px;padding:0 1px;border-radius:3px;position:static}
+.xi{display:inline}
+.eqrow.bl .xwrap{display:inline-block;vertical-align:baseline}
 .xed.slim{display:inline-block;min-width:.8em;min-height:0;padding:1px 3px;border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);border-radius:6px;background:none;line-height:1.15;white-space:nowrap}
 .xed.slim.on{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
 .xed.bare{display:inline-block;border:0;background:none;min-width:0;min-height:0;padding:0 1px;box-shadow:none;line-height:1.15}
@@ -157,7 +160,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .xed.bare .xpw.cur{outline:none}
 .xed.bare.on .xpw{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
 .xed i{font-style:italic}
-.xin{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;margin:0;color:transparent;background:transparent;caret-color:transparent;cursor:text}
+.xin{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;margin:0;pointer-events:none;caret-color:transparent}
 .xpw{display:inline-block;font-size:.6em;margin-left:1px;padding:0 1px;border-radius:3px;vertical-align:.85em;line-height:1;position:static}
 .xpw.empty{min-width:.7em;min-height:.8em;border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent)}
 .xpw.cur{outline:1px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:0}
@@ -294,18 +297,23 @@ function summary(){const now=Date.now();const seen=MYC().filter(c=>ST.cards[c.id
 
 /* ===== picking the next card ===== */
 let lastShown='';
+/* a rule's forward and backward cards count as the same rule */
+const ruleOf=id=>id.replace(/-[FB]$/,'');
+/* random card, not the one just shown and not from the same rule, unless nothing else is left */
+function pickApart(list){const lr=ruleOf(lastShown||'');const a=list.filter(c=>ruleOf(c.id)!==lr);const b=list.filter(c=>c.id!==lastShown);
+  const L=a.length?a:b.length?b:list;return L[Math.floor(Math.random()*L.length)];}
 let FOCUS=null; /* sets of the level the student tapped: its due cards come first */
 function nextCard(){const now=Date.now();
   CHG=CHG.filter(id=>{const c=byId(id);return c&&changed(c)&&MYC().includes(c);});if(CHG.length)return byId(CHG[0]);
   const due=MYC().filter(c=>isDue(ST.cards[c.id],now)).sort((a,b)=>effDue(ST.cards[a.id])-effDue(ST.cards[b.id]));
-  if(FOCUS){const f=due.filter(c=>FOCUS.includes(c.set));if(f.length)return f.find(c=>c.id!==lastShown)||f[0];FOCUS=null;}
-  if(due.length){const d=due.find(c=>c.id!==lastShown)||due[0];return d;}
+  if(FOCUS){const f=due.filter(c=>FOCUS.includes(c.set));if(f.length)return pickApart(f);FOCUS=null;}
+  if(due.length)return pickApart(due);
   {
     const fresh=MYC().filter(c=>cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));
     /* unanswered cards come in order: tap the side, SOH CAH TOA, ratio cards, Identities 1, Identities 2 (random within each step) */
     /* Pre-Calc cards: random order; when both classes have new cards, pick one of the two at random */
     const fT=fresh.filter(c=>(c.cls||'T')==='T'),fP=fresh.filter(c=>c.cls==='P');
-    if(fP.length&&(!fT.length||Math.random()<.5))return fP[Math.floor(Math.random()*fP.length)];
+    if(fP.length&&(!fT.length||Math.random()<.5))return pickApart(fP);
     if(fT.length){const rank=c=>({5:0,0:1,1:2,2:3,7:3,3:4,6:4,4:4})[c.set];const top=Math.min(...fT.map(rank));const pool=fT.filter(c=>rank(c)===top);
       return pool[Math.floor(Math.random()*pool.length)];}}
   return null;}
@@ -326,7 +334,7 @@ function makeTri(){
   const P={C:[0,0],A:[L1,0],B:[0,L2]};const th=Math.random()*Math.PI*2,mir=Math.random()<.5?-1:1;
   for(const k in P){let [x,y]=P[k];x*=mir;P[k]=[x*Math.cos(th)-y*Math.sin(th),x*Math.sin(th)+y*Math.cos(th)];}
   const lt=shuffle(LETTERS[ri(0,4)].split(''));const mark=Math.random()<.5?'A':'B',other=mark==='A'?'B':'A';
-  return {P,mark,other,g:pick(GREEK),
+  return {P,mark,other,g:pick(lt.includes('a')?GREEK.filter(x=>x!=='α'):GREEK),
     side:{CA:lt[0],CB:lt[1],AB:lt[2]},
     opp:mark==='A'?'CB':'CA',adj:mark==='A'?'CA':'CB',hyp:'AB'};}
 function triSVG(T,hi,tap){hi=hi||{};
@@ -411,7 +419,7 @@ const SHORTK={'X-PROD':'P','X-QUOT':'Q','X-POW':'PW','X-ZERO':'Z','X-PRODP':'PP'
   'L-BB':'LB','L-B1':'L1','L-BM':'LM','L-CB':'LC','L-PR':'LP','L-QU':'LQ','L-ONE':'LO','L-INV':'LI','L-EXP':'LE','L-DOM-X':'DX','L-DOM-B':'DB'};
 function shortId(id){if(SHORTK[id])return SHORTK[id];const m=id.match(/^(.+)-([FB])$/);return m&&SHORTK[m[1]]?SHORTK[m[1]]+m[2]:id;}
 function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${shortId(card.id)}</div>`;}
-function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR={card,T:null,typed:'',t0:Date.now()};PREVIEW=!!preview;lastShown=card.id;
+function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');$('card').classList.toggle('pc',card.cls==='P');CUR={card,T:null,typed:'',t0:Date.now()};PREVIEW=!!preview;lastShown=card.id;
   const el=$('card');
   if(card.cls==='P'){xShow(card);return;}
   if(card.set===0){
@@ -530,9 +538,10 @@ const XE_=e=>{e=String(e);const i=e.indexOf('/');const f=s=>s.replace(/-/g,'−'
 const XP=(b,e)=>`<i>${b}</i>${e!==''&&e!=null?`<sup>${XE_(e)}</sup>`:''}`;
 const XBP=(inner,o)=>/class="frac"/.test(inner)?`<span style="font-size:1.7em;font-weight:300;vertical-align:middle">${o}</span>`:o;
 const XPAR=(inner,e)=>`${XBP(inner,'(')}${inner}${XBP(inner,')')}<sup>${XE_(e)}</sup>`;
-const RT=(idx,body)=>`<span class="rad${/class="frac"/.test(body)?' tall':''}">${idx?`<span class="ridx">${idx}</span>`:''}<span class="rs">√</span><span class="rb">${body}</span></span>`;
+const RT=(idx,body)=>`<span class="rad${idx?' hasidx':''}">${idx?`<span class="ridx">${idx}</span>`:''}${RSVG}<span class="rb">${body}</span></span>`;
 const LG=(base,arg)=>`<span class="lg">log<sub>${base}</sub></span>${arg}`;
 const XEQ=' <span class="eqd">=</span> ';
+const RSVG='<svg class="rs" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L3 53 L6.2 99 L10 0" vector-effect="non-scaling-stroke"/></svg>';
 const XA=M('<i>a</i>'),XAB=M(fr('<i>a</i>','<i>b</i>')),XB=M('<i>b</i>');
 const I_=s=>s.replace(/([a-z])/g,'<i>$1</i>');
 /* templates: what is already written in the answer box */
@@ -543,16 +552,16 @@ const TLOGBASE=a=>()=>({root:[{t:'log',lock:true,base:[],arg:[{t:'v',v:a,lock:tr
 const XRULES=[
   {k:'PROD',
    f:{q:`Write as a power of ${XA}.`,L:XP('a','m')+XP('a','n'),R:XP('a','m+n'),A:['a^{m+n}'],tmpl:TPOW,v:2},
-   b:{q:`Write as a product of two powers of ${XA}.`,L:XP('a','m+n'),R:XP('a','m')+XP('a','n'),A:['a^{m}a^{n}','a^{n}a^{m}']}},
+   b:{q:'',v:2,L:XP('a','m+n'),R:XP('a','m')+XP('a','n'),A:['a^{m}a^{n}','a^{n}a^{m}']}},
   {k:'QUOT',
    f:{q:`Write as a power of ${XA}.`,L:fr(XP('a','m'),XP('a','n')),R:XP('a','m-n'),A:['a^{m-n}'],tmpl:TPOW,v:2},
-   b:{q:`Write as a quotient of two powers of ${XA}.`,L:XP('a','m-n'),R:fr(XP('a','m'),XP('a','n')),A:['(a^{m})/(a^{n})']}},
+   b:{q:'',v:2,L:XP('a','m-n'),R:fr(XP('a','m'),XP('a','n')),A:['(a^{m})/(a^{n})']}},
   {k:'POW',
    f:{q:`Write as a power of ${XA}.`,L:XPAR(XP('a','m'),'n'),R:XP('a','mn'),A:['a^{mn}'],tmpl:TPOW,v:2},
    b:{q:`Write as a power of a power.`,L:XP('a','mn'),R:XPAR(XP('a','m'),'n'),A:['[a^{m}]^{n}','[a^{n}]^{m}']}},
   {k:'ZERO',
    f:{q:'',v:2,L:XP('a','0'),R:'1',A:['1']},
-   b:{q:`Write 1 as a power of ${XA}.`,L:'1',R:XP('a','0'),A:['a^{0}']}},
+   b:{q:`Write 1 as a power of ${XA}.`,L:'1',R:XP('a','0'),A:['a^{0}'],tmpl:TPOW,v:2}},
   {k:'PRODP',
    f:{q:`Remove the parentheses.`,L:XPAR('<i>ab</i>','n'),R:XP('a','n')+XP('b','n'),A:['a^{n}b^{n}','b^{n}a^{n}']},
    b:{q:`Write as one power.`,L:XP('a','n')+XP('b','n'),R:XPAR('<i>ab</i>','n'),A:['[ab]^{n}','[ba]^{n}']}},
@@ -561,9 +570,9 @@ const XRULES=[
    b:{q:`Write as one power.`,L:fr(XP('a','n'),XP('b','n')),R:XPAR(fr('<i>a</i>','<i>b</i>'),'n'),A:['[(a)/(b)]^{n}']}},
   {k:'NEG',
    f:{q:`Write with a positive power.`,L:XP('a','-n'),R:fr('1',XP('a','n')),A:['(1)/(a^{n})']},
-   b:{q:`Write with a negative power.`,L:fr('1',XP('a','n')),R:XP('a','-n'),A:['a^{-n}']}},
+   b:{q:`Write with a negative power.`,L:fr('1',XP('a','n')),R:XP('a','-n'),A:['a^{-n}'],tmpl:TPOW,v:2}},
   {k:'INV',
-   f:{q:`Write with a positive power.`,L:XPAR(fr('<i>a</i>','<i>b</i>'),'-1'),R:fr('<i>b</i>','<i>a</i>'),A:['(b)/(a)']},
+   f:{q:`Write without an exponent.`,v:2,L:XPAR(fr('<i>a</i>','<i>b</i>'),'-1'),R:fr('<i>b</i>','<i>a</i>'),A:['(b)/(a)']},
    b:{q:`Write as a power of ${XAB}.`,L:fr('<i>b</i>','<i>a</i>'),R:XPAR(fr('<i>a</i>','<i>b</i>'),'-1'),A:['[(a)/(b)]^{-1}']}},
   {k:'NEGQ',
    f:{q:`Write with a positive power.`,L:XPAR(fr('<i>a</i>','<i>b</i>'),'-n'),R:XPAR(fr('<i>b</i>','<i>a</i>'),'n'),A:['[(b)/(a)]^{n}','(b^{n})/(a^{n})']},
@@ -578,10 +587,10 @@ const RAD=[
            b:{q:`Write as a power of ${XA}.`,L:RT('','<i>a</i>'),R:XP('a','1/2'),A:['a^{1/2}'],tmpl:TPOW}},
   {k:'THIRD',f:{q:'Write as a root.',L:XP('a','1/3'),R:RT('3','<i>a</i>'),A:['r{3}[a]']},
            b:{q:`Write as a power of ${XA}.`,L:RT('3','<i>a</i>'),R:XP('a','1/3'),A:['a^{1/3}'],tmpl:TPOW}},
-  {k:'SQP',f:{q:'Write as a product of square roots.',L:RT('','<i>ab</i>'),R:RT('','<i>a</i>')+RT('','<i>b</i>'),A:['r{}[a]r{}[b]','r{}[b]r{}[a]'],cond:C_SQ},
-           b:{q:'Write as one square root.',L:RT('','<i>a</i>')+RT('','<i>b</i>'),R:RT('','<i>ab</i>'),A:['r{}[ab]','r{}[ba]'],cond:C_SQ}},
-  {k:'SQQ',f:{q:'Write as a quotient of square roots.',L:RT('',fr('<i>a</i>','<i>b</i>')),R:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),A:['(r{}[a])/(r{}[b])'],cond:C_SQQ},
-           b:{q:'Write as one square root.',L:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),R:RT('',fr('<i>a</i>','<i>b</i>')),A:['r{}[(a)/(b)]'],cond:C_SQQ}},
+  {k:'SQP',f:{q:'',v:2,flat:true,L:RT('','<i>ab</i>'),R:RT('','<i>a</i>')+RT('','<i>b</i>'),A:['r{}[a]r{}[b]','r{}[b]r{}[a]'],cond:C_SQ},
+           b:{q:'Write as one square root.',v:2,flat:true,L:RT('','<i>a</i>')+RT('','<i>b</i>'),R:RT('','<i>ab</i>'),A:['r{}[ab]','r{}[ba]'],cond:C_SQ}},
+  {k:'SQQ',f:{q:'',v:2,flat:true,L:RT('',fr('<i>a</i>','<i>b</i>')),R:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),A:['(r{}[a])/(r{}[b])'],cond:C_SQQ},
+           b:{q:'Write as one square root.',v:2,flat:true,L:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),R:RT('',fr('<i>a</i>','<i>b</i>')),A:['r{}[(a)/(b)]'],cond:C_SQQ}},
   {k:'SQA',f:{q:'',v:2,L:RT('',XP('a','2')),R:'|<i>a</i>|',A:['|a|']},
            b:{q:'Write as a square root.',L:'<i>a</i>',R:RT('',XP('a','2')),A:['r{}[a^{2}]'],tmpl:TROOT,cond:C_A}}];
 RAD.forEach(r=>['f','b'].forEach(d=>CARDS.push({id:'R-'+r.k+'-'+d.toUpperCase(),set:21,cls:'P',spec:{...r[d],rule:d==='b'?r.f.L+' = '+r.f.R:''}})));
@@ -595,9 +604,9 @@ const LOGS=[
   {k:'CB',f:{q:`Write as a logarithm with base ${XB}.`,L:LG(XP('b','n'),'<i>a</i>'),R:fr('1','<i>n</i>')+' '+LG('<i>b</i>','<i>a</i>'),A:['(1)/(n)log_{b}(a)','(log_{b}(a))/(n)']},
           b:{q:'Fill in the base.',L:fr('1','<i>n</i>')+' '+LG('<i>b</i>','<i>a</i>'),R:LG(XP('b','n'),'<i>a</i>'),A:['log_{b^{n}}(a)'],tmpl:TLOGBASE('a')}},
   {k:'PR',f:{q:'Write as a sum of logarithms.',L:LG('<i>b</i>','(<i>mn</i>)'),R:LG('<i>b</i>','<i>m</i>')+' + '+LG('<i>b</i>','<i>n</i>'),A:['log_{b}(m)+log_{b}(n)','log_{b}(n)+log_{b}(m)']},
-          b:{q:'Write as one logarithm.',L:LG('<i>b</i>','<i>m</i>')+' + '+LG('<i>b</i>','<i>n</i>'),R:LG('<i>b</i>','(<i>mn</i>)'),A:['log_{b}(mn)','log_{b}(nm)']}},
+          b:{q:'Write as one logarithm.',L:LG('<i>b</i>','<i>m</i>')+' + '+LG('<i>b</i>','<i>n</i>'),R:LG('<i>b</i>','(<i>mn</i>)'),A:['log_{b}([mn])','log_{b}([nm])'],v:2}},
   {k:'QU',f:{q:'Write as a difference of logarithms.',L:LG('<i>b</i>',XBP('class="frac"','(')+fr('<i>m</i>','<i>n</i>')+XBP('class="frac"',')')),R:LG('<i>b</i>','<i>m</i>')+' − '+LG('<i>b</i>','<i>n</i>'),A:['log_{b}(m)-log_{b}(n)']},
-          b:{q:'Write as one logarithm.',L:LG('<i>b</i>','<i>m</i>')+' − '+LG('<i>b</i>','<i>n</i>'),R:LG('<i>b</i>',XBP('class="frac"','(')+fr('<i>m</i>','<i>n</i>')+XBP('class="frac"',')')),A:['log_{b}((m)/(n))']}}];
+          b:{q:'Write as one logarithm.',L:LG('<i>b</i>','<i>m</i>')+' − '+LG('<i>b</i>','<i>n</i>'),R:LG('<i>b</i>',XBP('class="frac"','(')+fr('<i>m</i>','<i>n</i>')+XBP('class="frac"',')')),A:['log_{b}([(m)/(n)])'],v:2}}];
 LOGS.forEach(r=>['f','b'].forEach(d=>(d==='b'&&r.k==='CB')||CARDS.push({id:'L-'+r.k+'-'+d.toUpperCase(),set:22,cls:'P',spec:{...r[d],rule:d==='b'?r.f.L+' = '+r.f.R:''}})));
 CARDS.push({id:'L-ONE',set:22,cls:'P',spec:{q:'Write as a logarithm.',L:'1',R:LG('<i>b</i>','<i>b</i>'),A:[],
   check:s=>{const m=s.match(/^log_\{(.+)\}\((.+)\)$/);if(!m||m[1]!==m[2])return false;const b=m[1];return !/^-/.test(b)&&!/^0*$/.test(b)&&b!=='1'&&!/^0\d/.test(b);},
@@ -615,95 +624,119 @@ const xside=card=>card.spec;
    √ button: a root with a small index square; "log" (typed or button): base square, then the argument. */
 let XE=null,XFL={};
 function xOwn(L,up){L.up=up||null;L.forEach(it=>{it.up=L;if(it.t==='frac'){xOwn(it.n,it);xOwn(it.d,it);}if(it.t==='par')xOwn(it.in,it);if(it.t==='rad')xOwn(it.in,it);if(it.t==='log'){xOwn(it.base,it);xOwn(it.arg,it);}});return L;}
-function xNew(tmpl){const T=tmpl?tmpl():{root:[]};const root=xOwn(T.root,null);XE={root,cur:root,pw:null,ri:null,buf:'',expOnly:!!T.expOnly};
-  if(T.pw===0)XE.pw=root[0];if(T.cur==='rad')XE.cur=root[0].in;if(T.cur==='arg')XE.cur=root[0].arg;if(T.cur==='base')XE.cur=root[0].base;}
+/* cursor: XE.cur = the list being typed in, XE.pos = the place in it; XE.pw = item whose power is being typed, XE.pp = place in the power;
+   XE.ri = root whose index is being typed */
+function xNew(tmpl,flat){const T=tmpl?tmpl():{root:[]};const root=xOwn(T.root,null);XE={root,cur:root,pos:root.length,pw:null,pp:0,ri:null,buf:'',expOnly:!!T.expOnly,flat:!!flat};
+  if(T.pw===0){XE.pw=root[0];XE.pos=1;XE.pp=0;}
+  const go=L=>{XE.cur=L;XE.pos=L.length;};
+  if(T.cur==='rad')go(root[0].in);if(T.cur==='arg')go(root[0].arg);if(T.cur==='base')go(root[0].base);XE.home=XE.cur;}
+/* is list L inside the part the student may type in? */
+function xInHome(L){for(let x=L;x;x=x.up&&x.up.up){if(x===XE.home)return true;}return false;}
 const xList=up=>{const L=[];L.up=up||null;return L;};
-function xLeave(){XE.pw=null;if(XE.ri){XE.cur=XE.ri.in;XE.ri=null;}}
-function xPush(it){it.up=XE.cur;XE.cur.push(it);return it;}
+function xIns(it){it.up=XE.cur;XE.cur.splice(XE.pos,0,it);XE.pos++;return it;}
+function xAfter(it){XE.cur=it.up;XE.pos=it.up.indexOf(it)+1;}
+function xPwIn(it,at){XE.pw=it;xAfter(it);XE.pp=at==null?it.p.length:at;}
+function xLeave(){if(XE.expOnly)return;XE.pw=null;if(XE.ri){XE.cur=XE.ri.in;XE.pos=0;XE.ri=null;}}
 const isBaseList=L=>L.up&&L.up.t==='log'&&L===L.up.base;
 const isArgList=L=>L.up&&L.up.t==='log'&&L===L.up.arg;
 /* climb out of a root or a log argument (and out of a fraction denominator) */
-function xOut(kinds){let L=XE.cur;while(L.up&&kinds.includes(L.up.t)&&!L.up.lock){if(L.up.t==='frac'&&L!==L.up.d)break;L=L.up.up;}XE.cur=L;}
+function xOut(kinds){let L=XE.cur,own=null;while(L.up&&kinds.includes(L.up.t)&&!L.up.lock){if(L.up.t==='frac'&&L!==L.up.d)break;own=L.up;L=L.up.up;}if(own)xAfter(own);}
+function xPwType(c){const it=XE.pw;it.p=it.p.slice(0,XE.pp)+c+it.p.slice(XE.pp);XE.pp+=c.length;}
 function xRad(){if(XE.expOnly)return;xLeave();XE.buf='';
   /* √a / √ … typed without leaving the first root: make it (√a)/(√ …), not a root inside a root */
   {const C=XE.cur,f=C.up;if(f&&f.t==='frac'&&C===f.d&&!C.length&&f.up.up&&f.up.up.t==='rad'&&f.up.length===1&&!f.up.up.lock){
     const R=f.up.up,P=R.up,i=P.indexOf(R);R.in=f.n;xOwn(R.in,R);const nf={t:'frac',n:xList(),d:xList()};nf.n.up=nf;nf.d.up=nf;nf.up=P;
-    R.up=nf.n;nf.n.push(R);P.splice(i,1,nf);XE.cur=nf.d;}}
-  xOut(['rad','log']);const r=xPush({t:'rad',idx:'',in:xList()});r.in.up=r;XE.ri=r;}
-function xLog(){if(XE.expOnly)return;xLeave();XE.buf='';xOut(['rad','log','frac']);const g=xPush({t:'log',base:xList(),arg:xList()});g.base.up=g;g.arg.up=g;XE.cur=g.base;}
+    R.up=nf.n;nf.n.push(R);P.splice(i,1,nf);XE.cur=nf.d;XE.pos=0;}}
+  xOut(['rad','log']);const r=xIns({t:'rad',idx:'',in:xList()});r.in.up=r;
+  if(XE.flat){XE.cur=r.in;XE.pos=0;}else XE.ri=r;}
+function xLog(){if(XE.expOnly)return;xLeave();XE.buf='';xOut(['rad','log','frac']);const g=xIns({t:'log',base:xList(),arg:xList()});g.base.up=g;g.arg.up=g;XE.cur=g.base;XE.pos=0;}
 function xType(ch){
   if(!XE)return;
   /* "log" typed letter by letter */
   if('log'.includes(ch)&&!XE.expOnly){const nb=XE.buf+ch;if('log'.startsWith(nb)){XE.buf=nb;if(nb==='log'){XE.buf='';xLog();}return;}}
   XE.buf='';
-  if(XE.expOnly){const it=XE.pw||XE.root[0];XE.pw=it;if(/^[0-9mn+\-\/]$/.test(ch)||ch==='−')it.p+=(ch==='−'?'-':ch);return;}
-  /* the index square of a root */
-  if(XE.ri){if(/^[0-9mn]$/.test(ch)){XE.ri.idx+=ch;return;}xLeave();if(ch===' ')return;}
+  if(XE.expOnly){if(/^[0-9mn+\-\/]$/.test(ch)||ch==='−')xPwType(ch==='−'?'-':ch);return;}
+  /* the index of a root: one character, then the cursor goes under the root */
+  if(XE.ri){if(/^[0-9mn]$/.test(ch)){XE.ri.idx=ch;xLeave();return;}xLeave();if(ch===' ')return;}
   const L=XE.cur;
   /* base square of a typed log: one letter or number, then the cursor goes to the argument */
-  if(isBaseList(L)&&!L.up.free){if(/^[a-z0-9]$/.test(ch)){xPush({t:'v',v:ch});XE.cur=L.up.arg;}return;}
-  if(ch==='a'||ch==='b'){xLeave();XE.pw=xPush({t:'b',v:ch,p:''});return;}
-  if(ch==='x'){xLeave();xPush({t:'v',v:ch});return;}
-  if(/^[0-9]$/.test(ch)){if(XE.pw){XE.pw.p+=ch;return;}const l=L[L.length-1];if(l&&l.t==='num')l.v+=ch;else xPush({t:'num',v:ch});return;}
-  if(ch==='m'||ch==='n'){if(XE.pw)XE.pw.p+=ch;else xPush({t:'v',v:ch});return;}
-  if(/^[a-z]$/.test(ch)){xLeave();xPush({t:'v',v:ch});return;}
-  if(ch==='+'||ch==='-'||ch==='−'){const c=ch==='+'?'+':'-';if(XE.pw){XE.pw.p+=c;return;}if(isArgList(XE.cur)&&XE.cur.length)xOut(['log','rad']);xPush({t:'op',v:c});return;}
-  if(ch==='*'||ch==='·'||ch==='×'){xLeave();if(isArgList(XE.cur)&&XE.cur.length)xOut(['log']);xPush({t:'op',v:'·'});return;}
-  if(ch==='|'){xLeave();xPush({t:'op',v:'|'});return;}
+  if(isBaseList(L)&&!L.up.free){if(/^[a-z0-9]$/.test(ch)){xIns({t:'v',v:ch});XE.cur=L.up.arg;XE.pos=XE.cur.length;}return;}
+  if(ch==='a'||ch==='b'){xLeave();if(XE.flat){xIns({t:'v',v:ch});return;}const it=xIns({t:'b',v:ch,p:''});xPwIn(it,0);return;}
+  if(/^[0-9]$/.test(ch)){if(XE.pw){xPwType(ch);return;}const l=L[XE.pos-1];if(l&&l.t==='num')l.v+=ch;else xIns({t:'num',v:ch});return;}
+  if(ch==='m'||ch==='n'){if(XE.pw)xPwType(ch);else xIns({t:'v',v:ch});return;}
+  if(/^[a-z]$/.test(ch)){xLeave();xIns({t:'v',v:ch});return;}
+  if(ch==='+'||ch==='-'||ch==='−'){const c=ch==='+'?'+':'-';if(XE.pw){xPwType(c);return;}if(isArgList(XE.cur)&&XE.cur.length)xOut(['log','rad']);xIns({t:'op',v:c});return;}
+  if(ch==='*'||ch==='·'||ch==='×'){xLeave();if(isArgList(XE.cur)&&XE.cur.length)xOut(['log']);xIns({t:'op',v:'·'});return;}
+  if(ch==='|'){xLeave();xIns({t:'op',v:'|'});return;}
   if(ch==='/'||ch==='÷'){xLeave();const C=XE.cur;if(C.up&&C.up.t==='frac')return;
-    let i=C.length;while(i>0&&C[i-1].t!=='op')i--;const num=C.splice(i);const f={t:'frac',n:xList(),d:xList()};f.n.up=f;f.d.up=f;
-    num.forEach(it=>{it.up=f.n;f.n.push(it);});xPush(f);XE.cur=f.d;return;}
-  if(ch==='('){xLeave();const p=xPush({t:'par',in:xList(),p:''});p.in.up=p;XE.cur=p.in;return;}
-  if(ch===')'){xLeave();let C=XE.cur;while(C.up&&C.up.t!=='par')C=C.up.up;if(!C.up)return;const p=C.up;XE.cur=p.up;XE.pw=p;return;}
+    let i=XE.pos;while(i>0&&C[i-1].t!=='op')i--;const num=C.splice(i,XE.pos-i);const f={t:'frac',n:xList(),d:xList()};f.n.up=f;f.d.up=f;f.up=C;
+    num.forEach(it=>{it.up=f.n;f.n.push(it);});C.splice(i,0,f);XE.cur=f.d;XE.pos=0;return;}
+  if(ch==='('){xLeave();const p=xIns({t:'par',in:xList(),p:''});p.in.up=p;XE.cur=p.in;XE.pos=0;return;}
+  if(ch===')'){xLeave();let C=XE.cur;while(C.up&&C.up.t!=='par')C=C.up.up;if(!C.up)return;
+    /* parentheses that hold a log's argument get no power box */
+    if(isArgList(C.up.up))xAfter(C.up);else xPwIn(C.up);return;}
 }
-/* space, ↓ or → : out of the power, then out of the fraction / root / log */
+/* space or → : out of the power, then out of the fraction / root / log */
 function xDown(){if(!XE||XE.expOnly)return;XE.buf='';if(XE.pw){const empty=!XE.pw.p;XE.pw=null;if(!empty)return;}if(XE.ri){xLeave();return;}const L=XE.cur,o=L.up;if(!o||o.lock&&o.t!=='log')return;
-  if(o.t==='frac'){XE.cur=L===o.n?o.d:o.up;return;}
-  if(o.t==='par'){XE.cur=o.up;XE.pw=o;return;}
-  if(o.t==='log'){if(L===o.base){XE.cur=o.arg;return;}if(!o.lock)XE.cur=o.up;return;}
-  if(o.t==='rad')XE.cur=o.up;}
+  if(o.t==='frac'){if(L===o.n){XE.cur=o.d;XE.pos=0;}else xAfter(o);return;}
+  if(o.t==='par'){xPwIn(o);return;}
+  if(o.t==='log'){if(L===o.base){XE.cur=o.arg;XE.pos=o.arg.length;return;}if(!o.lock)xAfter(o);return;}
+  if(o.t==='rad')xAfter(o);}
+function xLeft(){if(!XE)return;XE.buf='';
+  if(XE.pw){if(XE.pp>0){XE.pp--;return;}if(XE.expOnly)return;const it=XE.pw;XE.pw=null;XE.cur=it.up;XE.pos=it.up.indexOf(it);return;}
+  if(XE.ri)return;if(XE.pos>0)XE.pos--;}
+function xRight(){if(!XE)return;if(XE.pw&&XE.pp<XE.pw.p.length){XE.pp++;return;}if(XE.pos<XE.cur.length&&!XE.pw&&!XE.ri){XE.pos++;return;}xDown();}
 function xBack(){if(!XE)return;if(XE.buf){XE.buf=XE.buf.slice(0,-1);return;}
-  if(XE.expOnly){const it=XE.root[0];it.p=it.p.slice(0,-1);return;}
-  if(XE.ri){const r=XE.ri;if(r.idx){r.idx=r.idx.slice(0,-1);return;}XE.ri=null;r.up.splice(r.up.indexOf(r),1);XE.cur=r.up;return;}
-  if(XE.pw){const it=XE.pw;if(it.p){it.p=it.p.slice(0,-1);return;}
-    if(it.lock)return;
-    if(it.t==='b'){it.up.splice(it.up.indexOf(it),1);XE.pw=null;XE.cur=it.up;return;}
-    XE.pw=null;XE.cur=it.in;return;}
+  if(XE.ri){const r=XE.ri;if(r.idx){r.idx='';return;}XE.ri=null;const P=r.up,i=P.indexOf(r);P.splice(i,1);XE.cur=P;XE.pos=i;return;}
+  if(XE.pw){const it=XE.pw;
+    if(XE.pp>0){it.p=it.p.slice(0,XE.pp-1)+it.p.slice(XE.pp);XE.pp--;return;}
+    if(XE.expOnly||it.lock)return;
+    if(!it.p&&it.t==='b'){const P=it.up,i=P.indexOf(it);P.splice(i,1);XE.pw=null;XE.cur=P;XE.pos=i;return;}
+    if(!it.p&&it.t==='par'){XE.pw=null;XE.cur=it.in;XE.pos=it.in.length;return;}
+    XE.pw=null;XE.cur=it.up;XE.pos=it.up.indexOf(it);return;}
   const L=XE.cur;
-  if(L.length){const it=L[L.length-1];if(it.lock)return;
-    if(it.t==='b'){if(it.p){XE.pw=it;it.p=it.p.slice(0,-1);}else L.pop();return;}
-    if(it.t==='num'){if(it.v.length>1)it.v=it.v.slice(0,-1);else L.pop();return;}
-    if(it.t==='frac'){XE.cur=it.d;xBack();return;}
-    if(it.t==='par'){if(it.p){XE.pw=it;it.p=it.p.slice(0,-1);}else XE.cur=it.in;return;}
-    if(it.t==='rad'){XE.cur=it.in;if(!it.in.length){XE.cur=L;L.pop();}return;}
-    if(it.t==='log'){XE.cur=it.arg.length?it.arg:it.base;if(!it.arg.length&&!it.base.length){XE.cur=L;L.pop();}return;}
-    L.pop();return;}
-  const o=L.up;if(!o||o.lock)return;
-  if(o.t==='frac'){if(L===o.d){XE.cur=o.n;if(!o.n.length){o.up.splice(o.up.indexOf(o),1);XE.cur=o.up;}return;}
-    const P=o.up,i=P.indexOf(o);o.d.forEach(x=>x.up=P);P.splice(i,1,...o.d);XE.cur=P;return;}
-  if(o.t==='log'&&L===o.arg){XE.cur=o.base;return;}
-  const P=o.up;P.splice(P.indexOf(o),1);XE.cur=P;}
-function xHTML(L,caret){const isCur=caret&&XE.cur===L&&!XE.pw&&!XE.ri;
+  if(XE.pos>0){const it=L[XE.pos-1];if(it.lock)return;
+    const drop=()=>{L.splice(XE.pos-1,1);XE.pos--;};
+    if(it.t==='b'){if(it.p){xPwIn(it);xBack();}else drop();return;}
+    if(it.t==='num'){if(it.v.length>1)it.v=it.v.slice(0,-1);else drop();return;}
+    if(it.t==='frac'){XE.cur=it.d;XE.pos=it.d.length;xBack();return;}
+    if(it.t==='par'){if(it.p){xPwIn(it);xBack();}else{XE.cur=it.in;XE.pos=it.in.length;}return;}
+    if(it.t==='rad'){if(it.in.length){XE.cur=it.in;XE.pos=it.in.length;}else drop();return;}
+    if(it.t==='log'){if(it.arg.length){XE.cur=it.arg;XE.pos=it.arg.length;}else if(it.base.length){XE.cur=it.base;XE.pos=it.base.length;}else drop();return;}
+    drop();return;}
+  const o=L.up;if(!o||o.lock)return;const P=o.up,i=P.indexOf(o);
+  const removeO=()=>{P.splice(i,1);XE.cur=P;XE.pos=i;};
+  if(o.t==='frac'){if(L===o.d){if(!o.n.length&&!o.d.length)removeO();else{XE.cur=o.n;XE.pos=o.n.length;}return;}
+    if(!o.n.length){o.d.forEach(x=>x.up=P);P.splice(i,1,...o.d);XE.cur=P;XE.pos=i;}else{XE.cur=P;XE.pos=i;}return;}
+  if(o.t==='log'&&L===o.arg){XE.cur=o.base;XE.pos=o.base.length;return;}
+  if(o.t==='log'){if(!o.arg.length&&!o.base.length)removeO();else{XE.cur=P;XE.pos=i;}return;}
+  if(!L.length)removeO();else{XE.cur=P;XE.pos=i;}}
+/* drawing: every list, item and power character carries its place, so a click can put the cursor exactly there */
+const RSVG_UNUSED='<svg class="rs" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 L3 53 L6.2 99 L10 0" vector-effect="non-scaling-stroke"/></svg>';
+let XREG=null;
+function xHTML(L,caret){const reg=XREG;const lid=reg?reg.L.push(L)-1:0;
+  const isCur=caret&&XE.cur===L&&!XE.pw&&!XE.ri;
   const car=()=>`${XE.buf?`<span class="xbuf">${XE.buf}</span>`:''}<span class="caret xc"></span>`;
-  const sub=(K,cls)=>{const h=xHTML(K,caret);const cur=caret&&XE.cur===K&&!XE.pw&&!XE.ri;return h||(cur?'':`<span class="xslot${cls?' '+cls:''}"></span>`);};
+  const sub=(K,cls)=>{const h=xHTML(K,caret);if(h)return h;const cur=caret&&XE.cur===K&&!XE.pw&&!XE.ri;
+    return cur?'':`<span class="xslot${cls?' '+cls:''}"${reg?` data-l="${reg.L.indexOf(K)}"`:''}></span>`;};
+  const pwHTML=it=>{const cur=caret&&XE.pw===it;if(!it.p&&!cur)return '';const iid=reg?reg.I.push(it)-1:0;
+    const cr='<span class="caret xc"></span>',p=it.p,k=p.indexOf('/');
+    const chs=(a,b)=>{let h='';for(let j=a;j<b;j++){if(cur&&XE.pp===j)h+=cr;const c=p[j];h+=`<span data-pc="${j}">${c==='-'?'−':/[a-z]/.test(c)?`<i>${c}</i>`:esc(c)}</span>`;}if(cur&&XE.pp===b&&(b===p.length||k===b))h+=cr;return h;};
+    const body=k>=0?`<span class="frac sfr"><span class="fn">${chs(0,k)||'&nbsp;'}</span><span class="fd">${chs(k+1,p.length)||(cur&&XE.pp>k?'':'&nbsp;')}</span></span>`:chs(0,p.length);
+    return `<sup class="xpw${p?'':' empty'}${cur?' cur':''}" data-pw="${iid}">${body}</sup>`;};
   const item=it=>{
-    const pw=()=>{const cur=caret&&XE.pw===it;if(!it.p&&!cur)return '';
-      const cr=cur?'<span class="caret xc"></span>':'';const p=esc(it.p),k=p.indexOf('/');
-      /* a fraction in the power: the cursor goes into the denominator */
-      const body=k>=0?(()=>{const f=t=>t.replace(/-/g,'−').replace(/([a-z])/g,'<i>$1</i>');const dn=p.slice(k+1);
-        return `<span class="frac sfr"><span class="fn">${f(p.slice(0,k))||'&nbsp;'}</span><span class="fd" style="min-width:.8em">${f(dn)}${cr||(dn?'':'&nbsp;')}</span></span>`;})():XE_(p)+cr;
-      return `<sup class="xpw${it.p?'':' empty'}${cur?' cur':''}">${body}</sup>`;};
-    if(it.t==='b'||it.t==='v')return `<i>${it.v}</i>${it.t==='b'?pw():''}`;
+    if(it.t==='b'||it.t==='v')return `<i>${it.v}</i>${it.t==='b'?pwHTML(it):''}`;
     if(it.t==='num')return esc(it.v);
     if(it.t==='op')return it.v==='|'?'|':`<span class="op">${it.v==='-'?'−':it.v}</span>`;
     if(it.t==='frac')return fr(sub(it.n),sub(it.d));
-    if(it.t==='par'){const h=xHTML(it.in,caret);return `${XBP(h,'(')}${h}${XBP(h,')')}${pw()}`;}
-    if(it.t==='rad'){const ic=caret&&XE.ri===it;const idx=ic?`<span class="ridx xidx cur">${esc(it.idx)}<span class="caret xc"></span></span>`:it.idx?`<span class="ridx">${XE_(esc(it.idx))}</span>`:'';
-      const bd=sub(it.in);return `<span class="rad${/class="frac"/.test(bd)?' tall':''}">${idx}<span class="rs">√</span><span class="rb">${bd}</span></span>`;}
-    if(it.t==='log'){const a=sub(it.arg);const many=it.arg.length>1||it.arg.some(x=>x.t==='frac');
-      return `<span class="lg">log<sub>${sub(it.base,'sm')}</sub></span>${many?XBP(a,'(')+a+XBP(a,')'):a}`;}
+    if(it.t==='par'){const h=xHTML(it.in,caret)||(caret&&XE.cur===it.in&&!XE.pw?'':'');return `${XBP(h,'(')}${h}${XBP(h,')')}${pwHTML(it)}`;}
+    if(it.t==='rad'){const ic=caret&&XE.ri===it;const rid=reg?reg.I.push(it)-1:0;
+      const idx=ic?`<span class="ridx xidx cur" data-ri="${rid}"><span class="caret xc"></span></span>`:it.idx?`<span class="ridx" data-ri="${rid}">${XE_(esc(it.idx))}</span>`:'';
+      return `<span class="rad${idx?' hasidx':''}">${idx}${RSVG}<span class="rb">${sub(it.in)}</span></span>`;}
+    if(it.t==='log')return `<span class="lg">log<sub>${sub(it.base,'sm')}</sub></span>${sub(it.arg)}`;
     return '';};
-  return L.map(item).join('')+(isCur?car():'');}
+  let h='';L.forEach((it,i)=>{if(isCur&&XE.pos===i)h+=car();h+=`<span class="xi"${reg?` data-l="${lid}" data-i="${i}"`:''}>${item(it)}</span>`;});
+  if(isCur&&XE.pos===L.length)h+=car();return h;}
 const xNormExp=e=>{e=e.replace(/\s/g,'').replace(/−/g,'-');if(e==='1'){XFL.one=true;return '';}if(/^[mn]+$/.test(e))return e.split('').sort().join('');
   const m=e.match(/^([mn])\+([mn])$/);if(m)return [m[1],m[2]].sort().join('+');return e;};
 function xStr(L){return L.map(it=>{
@@ -716,10 +749,23 @@ function xStr(L){return L.map(it=>{
 /* right answer? multiplication sign used? a 2 on a square root or an exponent 1 written? */
 function xCheck(card){XFL={};const s=xStr(XE.root);const dot=s.includes('*');const S=xside(card),s2=s.replace(/\*/g,'');const ok=S.check?S.check(s2):S.A.includes(s2);
   return {ok,dot,idx2:!!XFL.idx2,one:!!XFL.one,s};}
-function xPaint(){const b=$('xed');if(b)b.innerHTML=xHTML(XE.root,true)||'<span class="caret xc"></span>';}
-/* a hidden text box catches typing (and brings up the keyboard on phones) */
+function xPaint(){const b=$('xed');if(!b)return;XREG={L:[],I:[]};b.innerHTML=xHTML(XE.root,true)||'<span class="caret xc"></span>';b._reg=XREG;XREG=null;}
+/* a click only moves the cursor, to exactly where it was clicked */
+function xClick(e){const b=$('xed'),reg=b&&b._reg;if(!XE||!reg)return;XE.buf='';const t=e.target;
+  const half=(el)=>{const r=el.getBoundingClientRect();return e.clientX<r.left+r.width/2;};
+  const pc=t.closest('[data-pc]'),pw=t.closest('[data-pw]');
+  if(pw){const it=reg.I[+pw.dataset.pw];if(!it)return;let at=it.p.length;if(pc)at=+pc.dataset.pc+(half(pc)?0:1);
+    if(XE.expOnly){XE.pp=at;return;}XE.ri=null;xPwIn(it,at);return;}
+  if(XE.expOnly){XE.pp=half(b)?0:XE.pw.p.length;return;}
+  const ri=t.closest('[data-ri]');if(ri&&!XE.flat){const it=reg.I[+ri.dataset.ri];if(it&&!it.lock){XE.pw=null;XE.ri=it;}return;}
+  XE.pw=null;XE.ri=null;
+  const sl=t.closest('.xslot[data-l]');if(sl){const L=reg.L[+sl.dataset.l];if(L&&xInHome(L)){XE.cur=L;XE.pos=0;return;}}
+  const xi=t.closest('.xi[data-l]');if(xi&&b.contains(xi)){const L=reg.L[+xi.dataset.l],i=+xi.dataset.i;if(L&&xInHome(L)&&!L[i].lock){XE.cur=L;XE.pos=half(xi)?i:i+1;return;}}
+  /* the empty part of the box: the end of the answer, or the start if clicked left of it */
+  XE.cur=XE.home;XE.pos=half(b)?0:XE.home.length;}
+/* a tiny hidden text box catches typing (and brings up the keyboard on phones) */
 const XSENT='  ';
-function xBind(){const inp=$('xin'),box=$('xed');
+function xBind(){const inp=$('xin'),box=$('xed'),wrap=box.parentNode;
   const reset=()=>{inp.value=XSENT;try{inp.setSelectionRange(XSENT.length,XSENT.length);}catch(e){}};reset();
   inp.addEventListener('input',()=>{const v=inp.value;
     if(v.length<XSENT.length){for(let i=v.length;i<XSENT.length;i++)xBack();}
@@ -727,13 +773,17 @@ function xBind(){const inp=$('xin'),box=$('xed');
     reset();xPaint();});
   inp.addEventListener('keydown',e=>{
     if(e.key==='Enter'){e.preventDefault();$('chk')&&$('chk').click();return;}
-    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='Tab'){e.preventDefault();xDown();xPaint();return;}
-    if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='Home'||e.key==='End'){e.preventDefault();}});
-  const foc=()=>{inp.focus();reset();box.classList.add('on');};
-  box.onclick=foc;inp.onblur=()=>box.classList.remove('on');inp.onfocus=()=>box.classList.add('on');
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='Tab'){e.preventDefault();xRight();xPaint();return;}
+    if(e.key==='ArrowLeft'){e.preventDefault();xLeft();xPaint();return;}
+    if(e.key==='ArrowUp'||e.key==='Home'||e.key==='End'){e.preventDefault();}});
+  inp.addEventListener('focus',reset);inp.addEventListener('select',reset);
+  const foc=()=>{inp.focus({preventScroll:true});reset();box.classList.add('on');};
+  wrap.addEventListener('pointerdown',e=>{e.preventDefault();xClick(e);xPaint();foc();});
+  wrap.addEventListener('click',()=>{if(document.activeElement!==inp)foc();}); /* phones: make sure the keyboard comes up */
+  inp.onblur=()=>box.classList.remove('on');inp.onfocus=()=>{box.classList.add('on');reset();};
   /* buttons keep the keyboard open */
   document.querySelectorAll('[data-xk]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=e=>{e.preventDefault();const k=b.dataset.xk;
-    if(k==='down')xDown();else if(k==='rad')xRad();else if(k==='log')xLog();xPaint();inp.focus();};});
+    if(k==='rad')xRad();else if(k==='log')xLog();xPaint();inp.focus({preventScroll:true});};});
   if(matchMedia('(hover:hover)').matches)setTimeout(foc,50);}
 function xTip(card){return '';}
 function xCardHTML(card){const S=xside(card);
@@ -744,7 +794,7 @@ function xCardHTML(card){const S=xside(card);
     ${S.cond?`<div class="xcond">${S.cond}</div>`:''}
     <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">${btns}${xTip(card)?`<span class="sm">${xTip(card)}</span>`:''}</div>
     <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;}
-function xShow(card){const S=xside(card);if(S.dom){xDomShow(card);return;}xNew(S.tmpl);$('card').innerHTML=xCardHTML(card);xPaint();xBind();
+function xShow(card){const S=xside(card);if(S.dom){xDomShow(card);return;}xNew(S.tmpl,S.flat);$('card').innerHTML=xCardHTML(card);xPaint();xBind();
   $('chk').onclick=()=>{const emptyAns=S.tmpl?(S.tmpl===TPOW?!XE.root[0].p:!(XE.cur.length)):!XE.root.length;if(emptyAns){$('xin').focus();return;}
     const r=xCheck(card);CUR.dot=r.dot;CUR.flag=r.ok&&(r.idx2||r.one)?(r.idx2?'idx2':'one'):'';finish(r.ok,r.s);};
   $('idk').onclick=()=>finish(false,"(I don't know)");}
@@ -786,12 +836,21 @@ function wireSupport(){$('support').onclick=()=>{const b=$('supportbox');b.style
   $('supportsend').onclick=e=>{const m=$('supportmsg').value.trim();if(!m){e.preventDefault();return;}$('supportsend').href=reportHref(m);
     setTimeout(()=>{$('supportmsg').value='';$('supportbox').style.display='none';$('supportthanks').style.display='';setTimeout(()=>$('supportthanks').style.display='none',5000);},50);};}
 wireSupport();
+/* ===== teacher view: Back and Skip (nothing is saved) ===== */
+const THIST=[];let TBACK=false;
+function addTNav(){if(!TEACHER||!CUR||!CUR.card||$('tnav'))return;const el=$('card');
+  const d=document.createElement('div');d.id='tnav';d.className='tnav';
+  d.innerHTML=`<button class="btn" id="tback" ${THIST.length>1?'':'disabled style="opacity:.4"'}>← Back</button><button class="btn" id="tskip">Skip →</button>`;el.appendChild(d);
+  $('tback').onclick=()=>{if(THIST.length<2)return;THIST.pop();const id=THIST[THIST.length-1];TBACK=true;showCard(byId(id),true);};
+  $('tskip').onclick=()=>{const c=nextCard();if(c)showCard(c,PREVIEW);};}
+{const _sc=showCard;showCard=function(card,preview){if(TEACHER){if(!TBACK&&THIST[THIST.length-1]!==card.id)THIST.push(card.id);TBACK=false;if(THIST.length>200)THIST.shift();}_sc(card,preview);addTNav();};
+ const _fi=finish;finish=function(ok,typed){_fi(ok,typed);addTNav();};}
 /* ===== main loop: map screen, Practice button, cards ===== */
 let WAIT_T=null,AUTO=false;
 function lvlInfo(L,now){const cs_=MYC().filter(c=>L.sets.includes(c.set));let due=0,nw=0;
   const dots=cs_.map(c=>{const s=ST.cards[c.id];if(isDue(s,now)||!s||s.mode==='new'){due++;return 'd';}
     return s.mode==='grow'||s.mode==='done'?'l':'g';});return {due,nw,dots,n:cs_.length};}
-function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');
+function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');el.classList.remove('pc');
   const avail=!!nextCard();
   el.innerHTML=`<div class="home">${msg?`<div style="text-align:center"><div class="big">🎉</div><div class="q" style="text-align:center;text-align-last:center;max-width:none">${msg}</div></div>`:''}
     ${['Trig','Pre-Calc'].map(mp=>{const ks=LEVELS.map((L,k)=>k).filter(k=>LEVELS[k].map===mp&&lvlInfo(LEVELS[k],now).n);if(!ks.length)return '';
@@ -832,7 +891,7 @@ const REFN=['REF-B','REF-I1','REF-I2','REF-X','REF-R','REF-L'];
 const refOpen=k=>{const L=LEVELS[k];return L&&lvlInfo(L,Date.now()).n>0&&lvlInfo(L,Date.now()).due===0;};
 const refStep=(k,d)=>{for(let x=k+d;x>=0&&x<LEVELS.length;x+=d)if(refOpen(x))return x;return -1;};
 let REFK=-1;
-function showRef(k){clearInterval(WAIT_T);ED=null;CUR=null;REFK=k;const el=$('card');el.classList.add('plain');let h='';
+function showRef(k){clearInterval(WAIT_T);ED=null;CUR=null;REFK=k;const el=$('card');el.classList.add('plain');el.classList.toggle('pc',k>=3);let h='';
   const pv=refStep(k,-1),nx=refStep(k,1);
   const nav=`<button class="rnav" id="rprev" ${pv<0?'disabled':''} title="Previous">‹</button><button class="rnav" id="rnext" ${nx<0?'disabled':''} title="Next">›</button>`;
   const title=t=>`<div class="rtitle">${nav.split('</button>')[0]}</button><h2>${t}</h2>${nav.split('</button>')[1]}</button></div>`;
