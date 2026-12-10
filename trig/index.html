@@ -142,17 +142,24 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .xed{min-width:180px;min-height:70px;justify-content:center;font-style:normal}
 .xed.on{border-color:var(--accent)}
 .eqrow .xed{font-size:1.15em}
-.eqrow.bl{align-items:baseline}.eqrow.bl .xwrap{display:inline-block;vertical-align:baseline}
-.xed.slim{display:inline-block;min-width:70px;min-height:0;padding:.4em 8px 3px;border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);border-radius:8px;background:none;line-height:1.2;white-space:nowrap}
+/* Pre-Calc cards: bigger letters, exponents kept at the old size */
+.eqrow.bl .m,.eqrow.ctr .m,.eqrow.bl .xed,.eqrow.ctr .xed{font-size:1.45em}
+.eqrow.bl{align-items:baseline}
+.eqrow.bl .xpw,.eqrow.ctr .xpw{font-size:.48em;vertical-align:1.1em}
+.eqrow.ctr .xwrap{display:inline-block}.eqrow.ctr sup:not(.xpw){font-size:.48em;vertical-align:1.1em;line-height:1}
+.eqd{position:relative;top:.12em}
+.bl sup:not(.xpw){font-size:.6em;vertical-align:.85em;line-height:1}
+.eqrow.bl sup:not(.xpw){font-size:.48em;vertical-align:1.1em;line-height:1}.eqrow.bl .xwrap{display:inline-block;vertical-align:baseline}
+.xed.slim{display:inline-block;min-width:.8em;min-height:0;padding:1px 3px;border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);border-radius:6px;background:none;line-height:1.15;white-space:nowrap}
 .xed.slim.on{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
-.xed.bare{display:inline-block;border:0;background:none;min-width:0;min-height:0;padding:0 4px;box-shadow:none}
-.xed.bare .xpw{font-size:.75em;border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);background:none;min-width:22px;min-height:.95em;display:inline-block;padding:0 2px;border-radius:4px;vertical-align:baseline;position:relative;top:-.62em;margin-left:1px;line-height:1}
+.xed.bare{display:inline-block;border:0;background:none;min-width:0;min-height:0;padding:0 1px;box-shadow:none;line-height:1.15}
+.xed.bare .xpw{border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);min-width:.9em;min-height:.8em;text-align:center}
 .xed.bare .xpw.cur{outline:none}
 .xed.bare.on .xpw{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
 .xed i{font-style:italic}
 .xin{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;padding:0;margin:0;color:transparent;background:transparent;caret-color:transparent;cursor:text}
-.xpw{font-size:.75em;margin-left:1px;padding:0 2px;border-radius:4px;vertical-align:baseline;position:relative;top:-.62em;line-height:1}
-.xpw.empty{display:inline-block;min-width:16px;min-height:.95em;border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent)}
+.xpw{display:inline-block;font-size:.6em;margin-left:1px;padding:0 1px;border-radius:3px;vertical-align:.85em;line-height:1;position:static}
+.xpw.empty{min-width:.7em;min-height:.8em;border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent)}
 .xpw.cur{outline:1px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:0}
 .caret.xc{height:1em;vertical-align:middle}
 .xpw .caret.xc{height:.9em}
@@ -525,6 +532,7 @@ const XBP=(inner,o)=>/class="frac"/.test(inner)?`<span style="font-size:1.7em;fo
 const XPAR=(inner,e)=>`${XBP(inner,'(')}${inner}${XBP(inner,')')}<sup>${XE_(e)}</sup>`;
 const RT=(idx,body)=>`<span class="rad${/class="frac"/.test(body)?' tall':''}">${idx?`<span class="ridx">${idx}</span>`:''}<span class="rs">√</span><span class="rb">${body}</span></span>`;
 const LG=(base,arg)=>`<span class="lg">log<sub>${base}</sub></span>${arg}`;
+const XEQ=' <span class="eqd">=</span> ';
 const XA=M('<i>a</i>'),XAB=M(fr('<i>a</i>','<i>b</i>')),XB=M('<i>b</i>');
 const I_=s=>s.replace(/([a-z])/g,'<i>$1</i>');
 /* templates: what is already written in the answer box */
@@ -727,14 +735,11 @@ function xBind(){const inp=$('xin'),box=$('xed');
   document.querySelectorAll('[data-xk]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=e=>{e.preventDefault();const k=b.dataset.xk;
     if(k==='down')xDown();else if(k==='rad')xRad();else if(k==='log')xLog();xPaint();inp.focus();};});
   if(matchMedia('(hover:hover)').matches)setTimeout(foc,50);}
-function xTip(card){if(xside(card).tmpl===TPOW)return '';
-  return card.set===21?'After a letter you are typing its power. √ makes a root: type the index (or nothing for a square root), then what goes under the root. Space, → or ↓ moves out.':
-    card.set===22?'Type log (or tap the button): the base comes first, then what is inside. Space, → or ↓ moves out.':
-    'After a letter you are typing its power. Type the next letter, * or /, or tap ↓, to come back down.';}
+function xTip(card){return '';}
 function xCardHTML(card){const S=xside(card);
-  const btns=`${card.set===21&&!S.tmpl?'<button class="key word" data-xk="rad" title="Root">√</button>':''}${card.set===22&&!S.tmpl?'<button class="key word" data-xk="log">log</button>':''}${S.tmpl===TPOW?'':'<button class="key word" data-xk="down" title="Move out">↓ down</button>'}`;
+  const btns=`${card.set===21&&!S.tmpl?'<button class="key word" data-xk="rad" title="Root">√</button>':''}${card.set===22&&!S.tmpl?'<button class="key word" data-xk="log">log</button>':''}`;
   return header(card)+`${S.q?`<div class="q">${S.q}</div>`:''}
-    <div class="eqrow bl">${M(S.L)} <span class="m">=</span>
+    <div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M(S.L)} <span class="m${/class="frac"/.test(S.L+S.R)?'':' eqd'}">=</span>
       <div class="xwrap"><div class="ed xed ${S.tmpl===TPOW?'bare':'slim'}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
     ${S.cond?`<div class="xcond">${S.cond}</div>`:''}
     <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">${btns}${xTip(card)?`<span class="sm">${xTip(card)}</span>`:''}</div>
@@ -757,14 +762,14 @@ function xDomShow(card){const S=xside(card);
   $('chk').onclick=check;$('dtxt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check();}};$('idk').onclick=()=>finish(false,"(I don't know)");}
 function xAnswerHTML(card){const S=xside(card);
   if(S.dom)return `<div class="eqrow" style="font-size:22px">Domain of ${M(S.L)}: ${M(S.A.map(x=>I_(x.replace(/([>≠])/,' $1 '))).join(', '))}</div>`;
-  return `<div class="eqrow">${M(S.L+' = '+S.R)}</div>${S.cond?`<div class="xcond">${S.cond}</div>`:''}${S.rule?`<div class="msg">It is the rule ${M(S.rule)} read backwards.</div>`:''}${S.note?`<div class="msg">${S.note}</div>`:''}`;}
+  return `<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M(S.L+(/class="frac"/.test(S.L+S.R)?' = ':XEQ)+S.R)}</div>${S.cond?`<div class="xcond">${S.cond}</div>`:''}${S.rule?`<div class="msg">It is the rule ${M(S.rule.replace(' = ',XEQ))} read backwards.</div>`:''}${S.note?`<div class="msg">${S.note}</div>`:''}`;}
 function xYours(card){const S=xside(card);if(S.dom)return esc(CUR.dom||'');return M(xHTML(XE.root,false))||'(empty)';}
 function xNote(){const n=[];if(CUR.dot)n.push("next time you don't need the multiplication sign");
   if(CUR.flag==='idx2')n.push("don't write 2 for a square root");if(CUR.flag==='one')n.push("don't write the exponent 1");
   return n.length?`<div class="msg">Correct — but ${n.join(', and ')}.</div>`:'';}
 /* reference pages */
 function xRefHTML(set){const C=CARDS.filter(c=>c.set===set&&!c.spec.dom&&!/-B$/.test(c.id));
-  return `<div class="eqs">${C.map(c=>`<div>${M(c.spec.L+' = '+c.spec.R)}${c.spec.cond?`<div class="xcond">${c.spec.cond}</div>`:''}</div>`).join('')}
+  return `<div class="eqs">${C.map(c=>`<div class="bl">${M(c.spec.L+XEQ+c.spec.R)}${c.spec.cond?`<div class="xcond">${c.spec.cond}</div>`:''}</div>`).join('')}
     ${set===22?CARDS.filter(c=>c.spec&&c.spec.dom).map(c=>`<div>Domain of ${M(c.spec.L)}: ${M(c.spec.A.map(x=>I_(x.replace(/([>≠])/,' $1 '))).join(', '))}</div>`).join(''):''}</div>`;}
 /* cards answered right with a 2 on a square root or an exponent 1 come back once more after 3 minutes (not counted as a miss) */
 function xSched(s,ok,now,card){const extra=s.rep&&s.rep<=now&&s.mode!=='new';delete s.rep;
