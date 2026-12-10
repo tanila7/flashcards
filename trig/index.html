@@ -139,6 +139,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .xbuf{color:var(--muted);font:italic .8em Nunito,sans-serif}
 .xcond{font:600 13px Nunito,sans-serif;color:var(--muted);text-align:center}
 .sfr{font-size:.85em;vertical-align:middle}.sfr .fd{border-top-width:1px}
+.frac.sfr{margin:0 0 0 1px}.frac.sfr>.fn,.frac.sfr>.fd{padding:0 1px;line-height:.82}
 .xwrap{position:relative;display:inline-block}
 .xed{min-width:180px;min-height:70px;justify-content:center;font-style:normal}
 .xed.on{border-color:var(--accent)}
@@ -151,14 +152,15 @@ svg.tri{width:100%;max-width:340px;height:auto}
 /* Pre-Calc: exponents about half the size of the base; their bottom just below the top of a small letter */
 .pc sup:not(.xpw),.pc .xpw{font-size:.48em;vertical-align:.8em;line-height:1}
 .pc .eqs{font-size:30px;gap:14px}.pc .msg .m{font-size:1.35em}
-.bpar{display:inline-block;width:.32em;height:2.3em;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.6px;overflow:visible;margin:0 1px}
-.pc sup.hi:not(.xpw),.pc .xpw.hi{font-size:.6em;vertical-align:1.9em}
+.pg{position:relative;display:inline-block;padding:0 .3em;vertical-align:baseline}.pg>.frac{margin:0 1px}
+.pg>.bpar{position:absolute;top:0;height:100%;width:.26em;fill:none;stroke:currentColor;stroke-width:1.6px;overflow:visible}.pg>.po{left:0}.pg>.pc2{right:0}
+.pc .pg+sup{font-size:.6em}
 .pc .xpw{display:inline-block;margin-left:1px;padding:0 1px;border-radius:3px;position:static}
 .xi{display:inline}
 .eqrow.bl .xwrap{display:inline-block;vertical-align:baseline}
-.xed.slim{display:inline-block;min-width:.8em;min-height:0;padding:1px 3px;border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);border-radius:6px;background:none;line-height:1.15;white-space:nowrap}
+.xed.slim{display:inline-block;min-width:.8em;min-height:0;padding:.3em 3px 1px;border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);border-radius:6px;background:none;line-height:1.15;white-space:nowrap}
 .xed.slim.on{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
-.xed.bare{display:inline-block;border:0;background:none;min-width:0;min-height:0;padding:0 1px;box-shadow:none;line-height:1.15}
+.xed.bare{display:inline-block;border:0;background:none;min-width:0;min-height:0;padding:.3em 1px 0;box-shadow:none;line-height:1.15}
 .xed.bare .xpw{border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);min-width:.9em;min-height:.8em;text-align:center}
 .xed.bare .xpw.cur{outline:none}
 .xed.bare.on .xpw{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
@@ -539,8 +541,10 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
 const XE_=e=>{e=String(e);const i=e.indexOf('/');const f=s=>s.replace(/-/g,'−').replace(/([a-z])/g,'<i>$1</i>');
   return i>0?`<span class="frac sfr"><span class="fn">${f(e.slice(0,i))}</span><span class="fd">${f(e.slice(i+1))}</span></span>`:f(e);};
 const XP=(b,e)=>`<i>${b}</i>${e!==''&&e!=null?`<sup>${XE_(e)}</sup>`:''}`;
-const XBP=(inner,o)=>/class="frac"/.test(inner)?`<svg class="bpar" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="${o==='('?'M8 2 Q-1 50 8 98':'M2 2 Q11 50 2 98'}" vector-effect="non-scaling-stroke"/></svg>`:o;
-const XPAR=(inner,e)=>`${XBP(inner,'(')}${inner}${XBP(inner,')')}<sup${/class="frac"/.test(inner)?' class="hi"':''}>${XE_(e)}</sup>`;
+const XBP=(inner,o)=>o; /* plain parentheses (tall ones around a fraction are drawn by XPG) */
+const PSVG=o=>`<svg class="bpar ${o==='('?'po':'pc2'}" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="${o==='('?'M8 1 Q-1 50 8 99':'M2 1 Q11 50 2 99'}" vector-effect="non-scaling-stroke"/></svg>`;
+const XPG=(inner,sup)=>/class="frac"/.test(inner)?`<span class="pg">${PSVG('(')}${inner}${PSVG(')')}</span>${sup.replace('<sup','<sup data-hi="1"')}`:`(${inner})${sup}`;
+const XPAR=(inner,e)=>XPG(inner,`<sup>${XE_(e)}</sup>`);
 const RT=(idx,body)=>`<span class="rad${idx?' hasidx':''}">${idx?`<span class="ridx">${idx}</span>`:''}${RSVG}<span class="rb">${body}</span></span>`;
 const LG=(base,arg)=>`<span class="lg">log<sub>${base}</sub></span>${arg}`;
 const XEQ=' <span class="eqd">=</span> ';
@@ -608,8 +612,8 @@ const LOGS=[
           b:{q:'Fill in the base.',L:fr('1','<i>n</i>')+' '+LG('<i>b</i>','<i>a</i>'),R:LG(XP('b','n'),'<i>a</i>'),A:['log_{b^{n}}(a)'],tmpl:TLOGBASE('a')}},
   {k:'PR',f:{q:'Write as a sum of logarithms.',L:LG('<i>b</i>','(<i>mn</i>)'),R:LG('<i>b</i>','<i>m</i>')+' + '+LG('<i>b</i>','<i>n</i>'),A:['log_{b}(m)+log_{b}(n)','log_{b}(n)+log_{b}(m)']},
           b:{q:'Write as one logarithm.',L:LG('<i>b</i>','<i>m</i>')+' + '+LG('<i>b</i>','<i>n</i>'),R:LG('<i>b</i>','(<i>mn</i>)'),A:['log_{b}([mn])','log_{b}([nm])'],v:2}},
-  {k:'QU',f:{q:'Write as a difference of logarithms.',L:LG('<i>b</i>',XBP('class="frac"','(')+fr('<i>m</i>','<i>n</i>')+XBP('class="frac"',')')),R:LG('<i>b</i>','<i>m</i>')+' − '+LG('<i>b</i>','<i>n</i>'),A:['log_{b}(m)-log_{b}(n)']},
-          b:{q:'Write as one logarithm.',L:LG('<i>b</i>','<i>m</i>')+' − '+LG('<i>b</i>','<i>n</i>'),R:LG('<i>b</i>',XBP('class="frac"','(')+fr('<i>m</i>','<i>n</i>')+XBP('class="frac"',')')),A:['log_{b}([(m)/(n)])'],v:2}}];
+  {k:'QU',f:{q:'Write as a difference of logarithms.',L:LG('<i>b</i>',XPG(fr('<i>m</i>','<i>n</i>'),'')),R:LG('<i>b</i>','<i>m</i>')+' − '+LG('<i>b</i>','<i>n</i>'),A:['log_{b}(m)-log_{b}(n)']},
+          b:{q:'Write as one logarithm.',L:LG('<i>b</i>','<i>m</i>')+' − '+LG('<i>b</i>','<i>n</i>'),R:LG('<i>b</i>',XPG(fr('<i>m</i>','<i>n</i>'),'')),A:['log_{b}([(m)/(n)])'],v:2}}];
 LOGS.forEach(r=>['f','b'].forEach(d=>(d==='b'&&r.k==='CB')||CARDS.push({id:'L-'+r.k+'-'+d.toUpperCase(),set:22,cls:'P',spec:{...r[d],rule:d==='b'?r.f.L+' = '+r.f.R:''}})));
 CARDS.push({id:'L-ONE',set:22,cls:'P',spec:{q:'Write as a logarithm.',L:'1',R:LG('<i>b</i>','<i>b</i>'),A:[],
   check:s=>{const m=s.match(/^log_\{(.+)\}\((.+)\)$/);if(!m||m[1]!==m[2])return false;const b=m[1];return !/^-/.test(b)&&!/^0*$/.test(b)&&b!=='1'&&!/^0\d/.test(b);},
@@ -731,7 +735,7 @@ function xHTML(L,caret){const reg=XREG;const lid=reg?reg.L.push(L)-1:0;
     if(it.t==='num')return esc(it.v);
     if(it.t==='op')return it.v==='|'?'|':`<span class="op">${it.v==='-'?'−':it.v}</span>`;
     if(it.t==='frac')return fr(sub(it.n),sub(it.d));
-    if(it.t==='par'){const h=xHTML(it.in,caret);return `${XBP(h,'(')}${h}${XBP(h,')')}${pwHTML(it,/class="frac"/.test(h))}`;}
+    if(it.t==='par'){const h=xHTML(it.in,caret);return XPG(h,pwHTML(it));}
     if(it.t==='rad'){const ic=caret&&XE.ri===it;const rid=reg?reg.I.push(it)-1:0;
       const idx=ic?`<span class="ridx xidx cur" data-ri="${rid}"><span class="caret xc"></span></span>`:it.idx?`<span class="ridx" data-ri="${rid}">${XE_(esc(it.idx))}</span>`:'';
       return `<span class="rad${idx?' hasidx':''}">${idx}${RSVG}<span class="rb">${sub(it.in)}</span></span>`;}
@@ -751,7 +755,7 @@ function xStr(L){return L.map(it=>{
 /* right answer? multiplication sign used? a 2 on a square root or an exponent 1 written? */
 function xCheck(card){XFL={};const s=xStr(XE.root);const dot=s.includes('*');const S=xside(card),s2=s.replace(/\*/g,'');const ok=S.check?S.check(s2):S.A.includes(s2);
   return {ok,dot,idx2:!!XFL.idx2,one:!!XFL.one,s};}
-function xPaint(){const b=$('xed');if(!b)return;XREG={L:[],I:[]};b.innerHTML=xHTML(XE.root,true)||'<span class="caret xc"></span>';b._reg=XREG;XREG=null;}
+function xPaint(){const b=$('xed');if(!b)return;XREG={L:[],I:[]};b.innerHTML=xHTML(XE.root,true)||'<span class="caret xc"></span>';b._reg=XREG;XREG=null;fitMath(b);}
 /* a click only moves the cursor, to exactly where it was clicked */
 function xClick(e){const b=$('xed'),reg=b&&b._reg;if(!XE||!reg)return;XE.buf='';const t=e.target;
   const half=(el)=>{const r=el.getBoundingClientRect();return e.clientX<r.left+r.width/2;};
@@ -838,6 +842,26 @@ function wireSupport(){$('support').onclick=()=>{const b=$('supportbox');b.style
   $('supportsend').onclick=e=>{const m=$('supportmsg').value.trim();if(!m){e.preventDefault();return;}$('supportsend').href=reportHref(m);
     setTimeout(()=>{$('supportmsg').value='';$('supportbox').style.display='none';$('supportthanks').style.display='';setTimeout(()=>$('supportthanks').style.display='none',5000);},50);};}
 wireSupport();
+/* ===== fit tall parentheses to the letters inside, and put the exponent after them just below their top ===== */
+const _cv=document.createElement('canvas').getContext('2d');
+function inkOf(el){/* top and bottom of the letters in el, in page pixels */
+  let top=Infinity,bot=-Infinity;const walk=n=>{if(n.nodeType===3){const t=n.textContent.replace(/\s/g,'');if(!t)return;const pe=n.parentElement,cs=getComputedStyle(pe);
+      _cv.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const m=_cv.measureText(t);
+      const pr=document.createElement('span');pr.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';n.after(pr);const base=pr.getBoundingClientRect().bottom;pr.remove();
+      top=Math.min(top,base-m.actualBoundingBoxAscent);bot=Math.max(bot,base+m.actualBoundingBoxDescent);return;}
+    if(n.nodeType===1){if(n.classList.contains('caret')||n.tagName==='svg')return;
+      if((n.classList.contains('xslot')||n.classList.contains('empty'))&&!n.textContent.trim()){const r=n.getBoundingClientRect();top=Math.min(top,r.top);bot=Math.max(bot,r.bottom);return;}
+      n.childNodes.forEach(walk);}};walk(el);return {top,bot};}
+function fitMath(root){if(!root)return;root.querySelectorAll('.pg').forEach(g=>{const fr=g.querySelector('.frac');if(!fr)return;const ink=inkOf(fr);if(!isFinite(ink.top))return;
+    const gr=g.getBoundingClientRect(),pad=1.5;const t=ink.top-gr.top-pad,h=ink.bot-ink.top+2*pad;
+    g.querySelectorAll(':scope>.bpar').forEach(sv=>{sv.style.top=t+'px';sv.style.height=h+'px';});
+    const sp=g.nextElementSibling;if(sp&&sp.tagName==='SUP'){sp.style.position='relative';sp.style.top='0px';const si=inkOf(sp),sr=sp.getBoundingClientRect();
+      const sb=isFinite(si.bot)?si.bot:sr.bottom;const want=ink.top+0.3*(sb-(isFinite(si.top)?si.top:sr.top));sp.style.top=(want-sb)+'px';}});
+  /* a fraction in an exponent: its bottom a bit below the top of the letter it belongs to */
+  root.querySelectorAll('sup').forEach(sp=>{const f=sp.querySelector(':scope>.sfr');if(!f)return;const prev=sp.previousElementSibling;if(!prev||sp.previousElementSibling.classList.contains('pg'))return;
+    sp.style.position='relative';sp.style.top='0px';const bi=inkOf(prev),si=inkOf(sp);if(!isFinite(bi.top)||!isFinite(si.bot))return;
+    const want=bi.top+0.1*(si.bot-si.top);sp.style.top=(want-si.bot)+'px';});}
+document.fonts&&document.fonts.ready.then(()=>fitMath($('card')));addEventListener('resize',()=>fitMath($('card')));
 /* ===== teacher view: Back and Skip (nothing is saved) ===== */
 const THIST=[];let TBACK=false;
 function addTNav(){if(!TEACHER||!CUR||!CUR.card||$('tnav'))return;const el=$('card');
@@ -845,8 +869,10 @@ function addTNav(){if(!TEACHER||!CUR||!CUR.card||$('tnav'))return;const el=$('ca
   d.innerHTML=`<button class="btn" id="tback" ${THIST.length>1?'':'disabled style="opacity:.4"'}>← Back</button><button class="btn" id="tskip">Skip →</button>`;el.appendChild(d);
   $('tback').onclick=()=>{if(THIST.length<2)return;THIST.pop();const id=THIST[THIST.length-1];TBACK=true;showCard(byId(id),true);};
   $('tskip').onclick=()=>{const c=nextCard();if(c)showCard(c,PREVIEW);};}
-{const _sc=showCard;showCard=function(card,preview){if(TEACHER){if(!TBACK&&THIST[THIST.length-1]!==card.id)THIST.push(card.id);TBACK=false;if(THIST.length>200)THIST.shift();}_sc(card,preview);addTNav();};
- const _fi=finish;finish=function(ok,typed){_fi(ok,typed);addTNav();};}
+{const _sr=showRef;showRef=function(k){_sr(k);fitMath($('card'));};
+ const _sh=showHome;showHome=function(m){_sh(m);};
+ const _sc=showCard;showCard=function(card,preview){if(TEACHER){if(!TBACK&&THIST[THIST.length-1]!==card.id)THIST.push(card.id);TBACK=false;if(THIST.length>200)THIST.shift();}_sc(card,preview);addTNav();fitMath($('card'));};
+ const _fi=finish;finish=function(ok,typed){_fi(ok,typed);addTNav();fitMath($('card'));};}
 /* ===== main loop: map screen, Practice button, cards ===== */
 let WAIT_T=null,AUTO=false;
 function lvlInfo(L,now){const cs_=MYC().filter(c=>L.sets.includes(c.set));let due=0,nw=0;
