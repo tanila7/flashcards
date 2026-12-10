@@ -188,7 +188,7 @@ const isTeacher=c=>!!c&&hc(c)===TEACHER_H;
 const TEST_H='1bk9hya.1kc0sbv'; /* the trig test code: gets reset buttons */
 const canReset=()=>TEACHER||hc(PID)===TEST_H;
 /* card versions: raise a card's number whenever it is changed; teacher and test code see "new" on its level until they answer it */
-const CARD_V={'ID-TC':1,'ID-TAN':1,'ID-COT':1};
+const CARD_V={'ID-TC':2,'ID-TAN':1,'ID-COT':1};
 /* (Pre-Calc cards get version 1 below, after they are made) */
 let CHG=[];
 const changed=c=>canReset()&&(CARD_V[c.id]||0)>((ST.seenv||{})[c.id]||0);
@@ -378,7 +378,7 @@ function edHTML(){let uid=0;const map={};
   const list=L=>{const id='l'+(uid++);map[id]=L;const isRoot=L===ED.root;const cur=ED.cur===L&&!ED.pw;
     return `<span class="sl${isRoot?' root':''}${!L.length&&!isRoot?' empty':''}${cur&&!isRoot?' cur':''}" data-sl="${id}">${L.map(item).join('')}${cur?'<span class="caret"></span>':''}</span>`;};
   const h=list(ED.root);return {h,map};}
-function edStr(L){return L.map(it=>it.t==='fn'?it.f+(it.p&&it.p!=='1'?'^'+it.p:'')+'a':it.t==='num'?it.v:it.t==='op'?(it.v==='·'?'*':it.v):'('+edStr(it.n)+')/('+edStr(it.d)+')').join('');}
+function edStr(L){return L.map(it=>it.t==='fn'?it.f+(it.p&&it.p!=='1'?'^'+it.p:'')+'a':it.t==='num'?it.v:it.t==='op'?(it.v==='·'?'*':it.v==='÷'?'/':it.v):'('+edStr(it.n)+')/('+edStr(it.d)+')').join('');}
 function edPretty(L){return L.map(it=>it.t==='fn'?fnH(it.f,it.p&&it.p!=='1'?it.p:''):it.t==='num'?esc(it.v):it.t==='op'?` ${it.v==='-'?'−':it.v} `:fr(edPretty(it.n)||'&nbsp;',edPretty(it.d)||'&nbsp;')).join('');}
 
 /* ===== answer checks ===== */
@@ -389,7 +389,9 @@ function checkMain(s){const parts=s.split('=');if(parts.length!==2)return false;
   const terms=x=>x.split('+').sort().join('+');const A=terms(parts[0]),B=terms(parts[1]);
   const id='cos^2a+sin^2a';return (A===id&&B==='1')||(B===id&&A==='1');}
 /* tan·cot = 1 in any correct form */
-function checkTC(s){const p=s.split('=');if(p.length!==2)return false;const n=x=>x.split('*').sort().join('*');const A=n(p[0]),B=n(p[1]);
+function checkTC(s){const p=s.split('=');if(p.length!==2)return false;
+  /* 1 ÷ tan α (typed with the ÷ key) counts the same as the fraction 1 over tan α */
+  const n=x=>{const m=x.match(/^1\/(tana|cota)$/);if(m)return '(1)/('+m[1]+')';return x.split('*').sort().join('*');};const A=n(p[0]),B=n(p[1]);
   const ok=[[n('tana*cota'),'1'],['cota','(1)/(tana)'],['tana','(1)/(cota)']];return ok.some(([x,y])=>(A===x&&B===y)||(A===y&&B===x));}
 function checkEd(card){const s=edStr(ED.root);if(card.id==='ID-MAIN')return checkMain(s);if(card.id==='ID-TC')return checkTC(s);return ACCEPT[card.id].includes(s);}
 
@@ -436,7 +438,7 @@ function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR=
       finish(n===T.side[T[a]]&&d===T.side[T[b]],n+'/'+d);}
     return;}
   // expression cards
-  const keys=card.set===2?['sin','cos','1','frac']:card.set===7?['sin','cos','tan','cot','1','·','=','frac']:card.set===3?['sin','cos','tan','cot','1','2','+','-','=','frac']:['sin','cos','tan','cot','sec','csc','1','2','+','-','frac'];
+  const keys=card.set===2?['sin','cos','1','frac']:card.set===7?['sin','cos','tan','cot','1','·','÷','=','frac']:card.set===3?['sin','cos','tan','cot','1','2','+','-','=','frac']:['sin','cos','tan','cot','sec','csc','1','2','+','-','frac'];
   edNew(keys);
   const q=card.set===2?(card.f==='sec'||card.f==='csc'?'':`Express ${M(fnH(card.f))} in terms of ${M(fnH('sin'))} and ${M(fnH('cos'))}.`):
     card.set===3?'Write the main trigonometric identity.':card.set===7?`Write an identity that connects ${M(fnH('tan'))} and ${M(fnH('cot'))}.`:`Finish the formula.`;
@@ -451,7 +453,7 @@ function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR=
 function edKey(k){if(!ED)return;
   if(['sin','cos','tan','cot','sec','csc'].includes(k)){if(!ED.keys.includes(k))return;edInsert({t:'fn',f:k,p:''});}
   else if(/^[0-9]$/.test(k))edDigit(k);
-  else if(['+','-','=','·'].includes(k)){if(!ED.keys.includes(k))return;edInsert({t:'op',v:k});}
+  else if(['+','-','=','·','÷'].includes(k)){if(!ED.keys.includes(k))return;edInsert({t:'op',v:k});}
   else if(k==='frac'){edInsert({t:'frac'});}
   else if(k==='del')edBack();else if(k==='right')edRight();
   edPaint();}
