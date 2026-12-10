@@ -123,6 +123,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .codecard input{margin:6px 0 12px;width:100%;text-align:center;font-size:20px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 .codecard .btn{width:100%}.codemsg{color:var(--warn);margin-top:10px;min-height:20px}
 .sm{font-size:13px;color:var(--muted)}
+.supportbox{display:flex;gap:10px;align-items:flex-end;margin-top:10px}.supportbox textarea{flex:1;font:400 15px Nunito,sans-serif;border-radius:12px;border:1.5px solid var(--line);padding:10px;background:var(--card);color:var(--ink)}
 /* Pre-Calc typing box */
 .rad{display:inline-block;white-space:nowrap;vertical-align:baseline;margin:0 2px}
 .rs{display:inline-block;font-size:1.15em;line-height:1;margin-right:-1px;vertical-align:-.05em}
@@ -170,6 +171,9 @@ svg.tri{width:100%;max-width:340px;height:auto}
   <div class="stats" id="stats"></div>
   <div id="tbar"></div>
   <div class="card" id="card"></div>
+  <div style="text-align:center;margin-top:14px"><button class="btn" id="support" style="flex:none;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)">💬 Send feedback or report a problem to Ms. Alina</button></div>
+  <div id="supportbox" class="supportbox" style="display:none"><textarea id="supportmsg" rows="3" placeholder="Write your message to Ms. Alina…"></textarea><a class="btn primary" id="supportsend" href="#" target="_blank" rel="noopener" style="flex:none;text-decoration:none">Send</a></div>
+  <div id="supportthanks" class="sm" style="display:none;text-align:center;margin-top:8px">Sent! Ms. Alina will see your message. 💙 (a page may open — just close it)</div>
   <p class="sm" style="text-align:center;margin-top:14px">Created by Alina Ter-Saakov</p>
 </div>
 <script>
@@ -765,6 +769,16 @@ function xSched(s,ok,now,card){const extra=s.rep&&s.rep<=now&&s.mode!=='new';del
   if(extra){if(!ok)schedule(s,false,now,card);else{s.n=(s.n||0)+1;s.last=now;}}else schedule(s,ok,now,card);
   if(ok&&CUR&&CUR.flag)s.rep=now+3*MIN;}
 
+/* ===== feedback to Ms. Alina: the same Google Form as the geometry app, with the card and the typed answer added ===== */
+const REPORT_FORM_URL=['https://docs.google.com/forms/d/e/1FAIpQLScpABIKmObj9ejE45SGzsiCWb-JplP88rTZFboj9Mxr_Q3Sog/','form','Response?usp=pp_url&entry.2093152059=STUDENT&entry.1027444107=QUESTION&entry.253927283=MESSAGE&','sub','mit=Submit'].join('');
+function reportHref(msg){const c=CUR&&CUR.card;let what=c?`${CLS==='P'?'Pre-Calc':CLS==='TP'?'Trig/Pre-Calc':'Trig'} ${shortId(c.id)} (${c.id})`:'(map)';
+  if(c&&XE&&c.cls==='P'){try{XFL={};msg+=`\n[Typed so far: ${xStr(XE.root)}]`;}catch(e){}}
+  return REPORT_FORM_URL.replace('STUDENT',encodeURIComponent(PID)).replace('QUESTION',encodeURIComponent(what)).replace('MESSAGE',encodeURIComponent(msg));}
+function wireSupport(){$('support').onclick=()=>{const b=$('supportbox');b.style.display=b.style.display==='none'?'':'none';if(b.style.display==='')$('supportmsg').focus();};
+  $('supportmsg').oninput=()=>{$('supportsend').href=reportHref($('supportmsg').value.trim()||'(empty message)');};
+  $('supportsend').onclick=e=>{const m=$('supportmsg').value.trim();if(!m){e.preventDefault();return;}$('supportsend').href=reportHref(m);
+    setTimeout(()=>{$('supportmsg').value='';$('supportbox').style.display='none';$('supportthanks').style.display='';setTimeout(()=>$('supportthanks').style.display='none',5000);},50);};}
+wireSupport();
 /* ===== main loop: map screen, Practice button, cards ===== */
 let WAIT_T=null,AUTO=false;
 function lvlInfo(L,now){const cs_=MYC().filter(c=>L.sets.includes(c.set));let due=0,nw=0;
