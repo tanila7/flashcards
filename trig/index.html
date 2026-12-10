@@ -391,7 +391,12 @@ function checkEd(card){const s=edStr(ED.root);if(card.id==='ID-MAIN')return chec
 
 /* ===== card screens ===== */
 let CUR=null,PREVIEW=false;
-function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${card.id}</div>`;}
+/* short codes for Pre-Calc cards: E = exponent rules, R = radicals, L = logarithms; number of the rule; F/B = forward/backward */
+let SHORT=null;function shortId(id){if(!SHORT){SHORT={};const P={20:'E',21:'R',22:'L'},seen={};CARDS.forEach(c=>{if(!P[c.set])return;
+  const m=/DOM/.test(c.id)?[0,c.id,'']:c.id.match(/^[A-Z]-(.+?)(?:-([FB]))?$/);const rk=m[1];
+  seen[c.set]=seen[c.set]||[];if(!seen[c.set].includes(rk))seen[c.set].push(rk);SHORT[c.id]=P[c.set]+(seen[c.set].indexOf(rk)+1)+(m[2]||'');});}
+  return SHORT[id]||id;}
+function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${shortId(card.id)}</div>`;}
 function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');CUR={card,T:null,typed:'',t0:Date.now()};PREVIEW=!!preview;lastShown=card.id;
   const el=$('card');
   if(card.cls==='P'){xShow(card);return;}
@@ -668,7 +673,11 @@ function xHTML(L,caret){const isCur=caret&&XE.cur===L&&!XE.pw&&!XE.ri;
   const sub=(K,cls)=>{const h=xHTML(K,caret);const cur=caret&&XE.cur===K&&!XE.pw&&!XE.ri;return h||(cur?'':`<span class="xslot${cls?' '+cls:''}"></span>`);};
   const item=it=>{
     const pw=()=>{const cur=caret&&XE.pw===it;if(!it.p&&!cur)return '';
-      return `<sup class="xpw${it.p?'':' empty'}${cur?' cur':''}">${XE_(esc(it.p))}${cur?'<span class="caret xc"></span>':''}</sup>`;};
+      const cr=cur?'<span class="caret xc"></span>':'';const p=esc(it.p),k=p.indexOf('/');
+      /* a fraction in the power: the cursor goes into the denominator */
+      const body=k>=0?(()=>{const f=t=>t.replace(/-/g,'−').replace(/([a-z])/g,'<i>$1</i>');const dn=p.slice(k+1);
+        return `<span class="frac sfr"><span class="fn">${f(p.slice(0,k))||'&nbsp;'}</span><span class="fd" style="min-width:.8em">${f(dn)}${cr||(dn?'':'&nbsp;')}</span></span>`;})():XE_(p)+cr;
+      return `<sup class="xpw${it.p?'':' empty'}${cur?' cur':''}">${body}</sup>`;};
     if(it.t==='b'||it.t==='v')return `<i>${it.v}</i>${it.t==='b'?pw():''}`;
     if(it.t==='num')return esc(it.v);
     if(it.t==='op')return it.v==='|'?'|':`<span class="op">${it.v==='-'?'−':it.v}</span>`;
