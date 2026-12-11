@@ -890,7 +890,8 @@ function addTNav(){if(!TEACHER||!CUR||!CUR.card||$('tnav'))return;const el=$('ca
   const d=document.createElement('div');d.id='tnav';d.className='tnav';
   d.innerHTML=`<button class="btn" id="tback" ${THIST.length>1?'':'disabled style="opacity:.4"'}>← Back</button><button class="btn" id="tskip">Skip →</button>`;el.appendChild(d);
   $('tback').onclick=()=>{if(THIST.length<2)return;THIST.pop();const id=THIST[THIST.length-1];TBACK=true;showCard(byId(id),true);};
-  $('tskip').onclick=()=>{const c=nextCard();if(c)showCard(c,PREVIEW);};}
+  /* Skip counts the card as reviewed (it leaves the "new" list) but changes no schedule */
+  $('tskip').onclick=()=>{const cur=CUR&&CUR.card;if(cur&&CARD_V[cur.id]){ST.seenv=ST.seenv||{};ST.seenv[cur.id]=CARD_V[cur.id];try{saveStore();}catch(e){}}const c=nextCard();if(c)showCard(c,PREVIEW);else showHome();};}
 {const _sr=showRef;showRef=function(k){_sr(k);fitMath($('card'));};
  const _sh=showHome;showHome=function(m){_sh(m);};
  const _sc=showCard;showCard=function(card,preview){if(TEACHER){if(!TBACK&&THIST[THIST.length-1]!==card.id)THIST.push(card.id);TBACK=false;if(THIST.length>200)THIST.shift();}_sc(card,preview);addTNav();fitMath($('card'));};
