@@ -123,6 +123,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .codecard input{margin:6px 0 12px;width:100%;text-align:center;font-size:20px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 .codecard .btn{width:100%}.codemsg{color:var(--warn);margin-top:10px;min-height:20px}
 .sm{font-size:13px;color:var(--muted)}
+.mapbox .sbtn{margin-top:2px}.mapbox.mP .sbtn{background:var(--mc);border-color:var(--mc)}
 .tprev>summary{list-style:none;display:inline-block;cursor:pointer}.tprev>summary::-webkit-details-marker{display:none}
 .tnav{display:flex;gap:10px;justify-content:space-between;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.tnav .btn{flex:none;font-size:14px;padding:6px 14px}
 .supportbox{display:flex;gap:10px;align-items:flex-end;margin-top:10px}.supportbox textarea{flex:1;font:400 15px Nunito,sans-serif;border-radius:12px;border:1.5px solid var(--line);padding:10px;background:var(--card);color:var(--ink)}
@@ -311,13 +312,20 @@ const ruleOf=id=>id.replace(/-[FB]$/,'');
 function pickApart(list){const lr=ruleOf(lastShown||'');const a=list.filter(c=>ruleOf(c.id)!==lr);const b=list.filter(c=>c.id!==lastShown);
   const L=a.length?a:b.length?b:list;return L[Math.floor(Math.random()*L.length)];}
 let FOCUS=null; /* sets of the level the student tapped: its due cards come first */
+let FCLS=null;  /* subject of that level (T or P): its other topics come next, then the other subject */
+let SUBJ=null;  /* practising one subject only (T or P), or everything (null) */
+const POOL=()=>MYC().filter(c=>!SUBJ||(c.cls||'T')===SUBJ);
+function availFor(sub){const sv=[SUBJ,FOCUS,FCLS,CHG];SUBJ=sub;FOCUS=null;FCLS=null;CHG=[];const r=!!nextCard();[SUBJ,FOCUS,FCLS,CHG]=sv;return r;}
 function nextCard(){const now=Date.now();
   CHG=CHG.filter(id=>{const c=byId(id);return c&&changed(c)&&MYC().includes(c);});if(CHG.length)return byId(CHG[0]);
-  const due=MYC().filter(c=>isDue(ST.cards[c.id],now)).sort((a,b)=>effDue(ST.cards[a.id])-effDue(ST.cards[b.id]));
-  if(FOCUS){const f=due.filter(c=>FOCUS.includes(c.set));if(f.length)return pickApart(f);FOCUS=null;}
+  const due=POOL().filter(c=>isDue(ST.cards[c.id],now)).sort((a,b)=>effDue(ST.cards[a.id])-effDue(ST.cards[b.id]));
+  /* a tapped topic: its due cards, then the same subject's other topics, then the other subject */
+  if(FOCUS){const f=due.filter(c=>FOCUS.includes(c.set));if(f.length)return pickApart(f);}
+  if(FCLS){const f=due.filter(c=>(c.cls||'T')===FCLS);if(f.length)return pickApart(f);}
   if(due.length)return pickApart(due);
   {
-    const fresh=MYC().filter(c=>cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));
+    let fresh=POOL().filter(c=>cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));
+    if(FCLS&&fresh.some(c=>(c.cls||'T')===FCLS))fresh=fresh.filter(c=>(c.cls||'T')===FCLS);
     /* unanswered cards come in order: tap the side, SOH CAH TOA, ratio cards, Identities 1, Identities 2 (random within each step) */
     /* Pre-Calc cards: random order; when both classes have new cards, pick one of the two at random */
     const fT=fresh.filter(c=>(c.cls||'T')==='T'),fP=fresh.filter(c=>c.cls==='P');
@@ -902,24 +910,27 @@ function lvlInfo(L,now){const cs_=MYC().filter(c=>L.sets.includes(c.set));let du
   const dots=cs_.map(c=>{const s=ST.cards[c.id];if(isDue(s,now)||!s||s.mode==='new'){due++;return 'd';}
     return s.mode==='grow'||s.mode==='done'?'l':'g';});return {due,nw,dots,n:cs_.length};}
 function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');el.classList.remove('pc');
-  const avail=!!nextCard();
+  const avail=availFor(null);
   el.innerHTML=`<div class="home">${msg?`<div style="text-align:center"><div class="big">🎉</div><div class="q" style="text-align:center;text-align-last:center;max-width:none">${msg}</div></div>`:''}
     ${['Trig','Pre-Calc'].map(mp=>{const ks=LEVELS.map((L,k)=>k).filter(k=>LEVELS[k].map===mp&&lvlInfo(LEVELS[k],now).n);if(!ks.length)return '';
       const C=MYC().filter(c=>LEVELS.some(L=>L.map===mp&&L.sets.includes(c.set)));const lr=C.filter(c=>{const x=ST.cards[c.id];return x&&(x.mode==='grow'||x.mode==='done');}).length;
       return `<div class="mapbox ${mp==='Trig'?'mT':'mP'}"><div class="maphd"><span>${mp}</span><span class="mlrn">Learned ${lr} / ${C.length}</span></div>`+ks.map(k=>{const L=LEVELS[k];const I=lvlInfo(L,now);const hd='';const green=!I.due&&!I.nw;const open=true;
       const st=green?'✓ All caught up':[I.due?I.due+' due':'',I.nw?I.nw+' new':''].filter(Boolean).join(' · ');
       return hd+`<div class="lvl${green?' green':''}${open?' open':''}" data-lv="${k}" data-due="${I.due?1:0}" title="${I.due?'Practice':'Open the reference page'}"><span class="nm">${L.name}${MYC().some(c=>L.sets.includes(c.set)&&changed(c))?' <span class="newtag">new</span>':''}</span>
-        <span class="dots">${I.dots.map(d=>`<i class="${d}"></i>`).join('')}</span><span class="st">${st}</span>${canReset()?`<button class="rnav" data-rs="${k}" title="Reset this level">↺</button>`:''}</div>`;}).join('')+'</div>';}).join('')}
-    <button class="btn primary" id="practice" ${avail?'':'disabled style="opacity:.45;cursor:default"'}>${avail?'Practice all':'All done for now'}</button>
+        <span class="dots">${I.dots.map(d=>`<i class="${d}"></i>`).join('')}</span><span class="st">${st}</span>${canReset()?`<button class="rnav" data-rs="${k}" title="Reset this level">↺</button>`:''}</div>`;}).join('')+
+        (()=>{const sub=mp==='Trig'?'T':'P',ok=availFor(sub);return `<button class="btn primary sbtn" data-subj="${sub}" ${ok?'':'disabled style="opacity:.45;cursor:default"'}>${ok?'Practice '+mp:mp+': all done for now'}</button>`;})()+'</div>';}).join('')}
+    ${CLS==='TP'?`<button class="btn primary" id="practice" ${avail?'':'disabled style="opacity:.45;cursor:default"'}>${avail?'Practice all':'All done for now'}</button>`:''}
     ${avail?'':`<div class="msg" style="text-align:center">${nextMsg()}</div>`}
     ${canReset()?'<button class="btn" id="rsall" style="color:var(--bad);flex:none">↺ Reset all</button>':''}</div>`;
   el.querySelectorAll('[data-rs]').forEach(b=>b.onclick=e=>{e.stopPropagation();const L=LEVELS[+b.dataset.rs];askInline(b,'Reset?',()=>resetCards(CARDS.filter(c=>L.sets.includes(c.set)).map(c=>c.id)));});
   if($('rsall'))$('rsall').onclick=()=>askInline($('rsall'),'Reset everything?',()=>resetCards(CARDS.map(c=>c.id)));
   el.querySelectorAll('[data-lv]').forEach(d=>d.onclick=()=>{const L=LEVELS[+d.dataset.lv];const ch=MYC().filter(c=>L.sets.includes(c.set)&&changed(c));
-    if(ch.length){CHG=ch.map(c=>c.id);AUTO=true;go();return;}
-    if(d.dataset.due==='1'){FOCUS=L.sets;if(nextCard()){AUTO=true;go();}}else showRef(+d.dataset.lv);});
-  if(avail)$('practice').onclick=()=>{FOCUS=null;AUTO=true;go();};
-  WAIT_T=setInterval(()=>{if(!$('practice'))return clearInterval(WAIT_T);if(nextCard()){clearInterval(WAIT_T);if(AUTO)go();else showHome();}},15000);}
+    const fc=L.map==='Trig'?'T':'P';
+    if(ch.length){CHG=ch.map(c=>c.id);SUBJ=null;FOCUS=L.sets;FCLS=fc;AUTO=true;go();return;}
+    if(d.dataset.due==='1'){SUBJ=null;FOCUS=L.sets;FCLS=fc;if(nextCard()){AUTO=true;go();}}else showRef(+d.dataset.lv);});
+  if(avail&&$('practice'))$('practice').onclick=()=>{SUBJ=null;FOCUS=null;FCLS=null;AUTO=true;go();};
+  el.querySelectorAll('[data-subj]').forEach(b=>b.onclick=()=>{if(b.disabled)return;SUBJ=b.dataset.subj;FOCUS=null;FCLS=null;AUTO=true;go();});
+  WAIT_T=setInterval(()=>{if(!el.querySelector('.home'))return clearInterval(WAIT_T);if(nextCard()){clearInterval(WAIT_T);if(AUTO)go();else showHome();}},15000);}
 /* only day-level waits are mentioned; missed cards just come back by themselves */
 function nextMsg(){const nd=nextDueTime();if(!nd)return '';const left=nd-Date.now();if(left<DAY&&new Date(nd).getDate()===new Date().getDate())return '';
   return `Next cards are due on <b>${new Date(nd).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</b>.`;}
