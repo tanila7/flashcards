@@ -265,7 +265,11 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 .thbox{width:min(760px,100%);background:var(--bg,#f6f7fb);border-radius:16px;padding:12px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
 .thhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--ink);margin-bottom:8px;flex-wrap:wrap}.thn{color:var(--muted);font-weight:700}
 .thcard{min-height:260px;cursor:pointer}.thhint{text-align:center;margin-top:10px;color:var(--muted)}.thnav{display:flex;justify-content:space-between;margin-top:10px}
-.thgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;margin:4px 0}.thang{text-align:center}.thangt{font-size:15px;margin-top:-6px}
+.thgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;margin:4px 0}.thang{text-align:center}
+.refchg{display:inline-block;font-size:13px;font-weight:600;color:#8a5a00;background:#fff3cd;border:1px solid #f0d78c;border-radius:8px;padding:3px 10px;margin:0 0 8px}
+.thbtn.thnew{position:relative}.thbtn.thnew::after{content:'';position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#e8590c}
+/* reference sheet: each angle in its own subtle frame, so a name can't be read as the caption of the picture above it */
+.ref .thgrid{gap:12px}.ref .thang{border:1px solid var(--line,#d9dde6);border-radius:12px;padding:8px 6px 10px;background:rgba(47,111,222,.025);overflow:hidden}.thangt{font-size:15px;margin-top:-6px}
 .mapbtn{font-size:16px;font-weight:800;padding:8px 18px;border-radius:12px;border:2px solid var(--accent);color:var(--accent);background:var(--card);white-space:nowrap}.mapbtn:hover{background:var(--accent);color:#fff}
 .ref{text-align:left}.rtitle{font-size:22px;font-weight:800;color:var(--ink);margin:2px 0 10px;text-align:center}
 .rgrid{display:grid;gap:10px 14px;align-items:start}.rcell{text-align:center}.rcell .fig{margin:0 auto}.rcap{font-size:14.5px;line-height:1.4;color:var(--ink);margin-top:2px}
@@ -292,6 +296,12 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 .ift.prop .ift-big.i{grid-column:1}.ift.prop .par{grid-column:2}.ift.prop .ift-big.t{grid-column:3}.ift.prop .g1{grid-column:4;grid-row:1}.ift.prop .r1{grid-column:5;grid-row:1}.ift.prop .g2{grid-column:4;grid-row:2}.ift.prop .r2{grid-column:5;grid-row:2}
 .iftn{cursor:pointer;border-bottom:1.5px dotted #e8590c;padding:0 2px;border-radius:4px}.iftn.on{background:rgba(232,89,12,.15);color:#c2410c}
 .iftfig{margin:0 auto}
+.ift .iftrow{white-space:nowrap;padding:3px 0;line-height:1.3}.ift .iftrow+.iftrow{border-top:1px solid var(--line,#d9dde6)}.ift .grp{padding:3px 11px}.ift.prop .ift-big.t{margin-left:30px}.ift.crit .ift-big.t{margin-left:20px}@media (max-width:860px){
+ .ift .iftrow{white-space:nowrap}.ift .grp{font-size:14.5px}.ift-big{font-size:30px}
+ .ift.prop{grid-template-columns:auto auto auto;gap:10px 22px}.ift.prop .ift-big,.ift.prop .par{grid-row:1}.ift.prop .ift-big.i{grid-column:1}.ift.prop .par{grid-column:2}.ift.prop .ift-big.t{grid-column:3;margin-left:30px}
+ .ift.prop .g1{grid-column:1 / span 2;grid-row:2}.ift.prop .r1{grid-column:3;grid-row:2}.ift.prop .g2{grid-column:1 / span 2;grid-row:3}.ift.prop .r2{grid-column:3;grid-row:3}
+ .ift.crit{grid-template-columns:auto auto;gap:10px 22px}.ift.crit .ift-big.i{grid-column:1 / span 2;grid-row:1}.ift.crit .g1{grid-column:1;grid-row:2}.ift.crit .r1{grid-column:2;grid-row:2}.ift.crit .g2{grid-column:1;grid-row:3}.ift.crit .r2{grid-column:2;grid-row:3}.ift.crit .ift-big.t{grid-column:1;grid-row:4;margin-left:0}.ift.crit .par{grid-column:1 / span 2;grid-row:4;margin-left:110px}
+ .ift .grp.lo,.ift .res.lo{margin-top:0}.ift .res{white-space:normal}}
 .ift{gap:0 26px}.ift .grp{white-space:nowrap;font-size:15.5px}@media (max-width:860px){.ift .grp{white-space:normal}}.ift-big{font-family:inherit}
 .mstep.gold{background:linear-gradient(180deg,#fff3b0 0%,#f7d354 22%,#d4a017 50%,#b8860b 51%,#e8c252 78%,#fff0a8 100%)!important;border-color:#8a6100!important;color:#4a3200!important;text-shadow:0 1px 0 rgba(255,255,255,.6);
  box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(120,80,0,.35),0 4px 0 #8a6100,0 6px 12px rgba(138,97,0,.35)!important;transform:translateY(-2px)}
@@ -316,8 +326,8 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
       <button class="btn primary" id="next">Next →</button>
     </div>
     <div class="controls" id="markrow">
-      <button class="btn miss" id="miss">Still learning</button>
-      <button class="btn got" id="got">Got it ✓</button>
+      <button class="btn miss" id="miss">Now I know</button>
+      <button class="btn got" id="got">I knew this before I saw the answer ✓</button>
     </div>
     <div class="controls askrow" id="askrow" style="display:none">
       <span>Are you sure you've got it?</span>
@@ -650,7 +660,7 @@ function genLineThick(){const o=shuffle(['It has no thickness','About 1 millimet
     draw([E.line(P(-100,-20),P(100,-20),{w:7}),E.line(P(-100,25),P(100,25),{w:1.5})],{W:300,H:120})+
     EXP('A line has no thickness.','We draw lines with some thickness only so we can see them! A thick line and a thin line are the same kind of line.'));}
 function genPointsOnLine(){const o=['2','100','As many as we draw','Infinitely many'];
-  return choice('How many points are there on a line?',draw([E.line(P(-100,0),P(100,0)),pt(P(-40,0),'A',P(0,-1)),pt(P(40,0),'B',P(0,-1))],{W:300,H:110}),o,3,
+  return choice('A line is made of points. How many points does it contain?',draw([E.line(P(-100,0),P(100,0)),pt(P(-40,0),'A',P(0,-1)),pt(P(40,0),'B',P(0,-1))],{W:300,H:110}),o,3,
     draw([E.line(P(-100,0),P(100,0)),...[...Array(15)].map((_,k)=>E.dot(P(-84+k*12,0),{r:2.6,col:ACC})),pt(P(-40,0),'A',P(0,-1)),pt(P(40,0),'B',P(0,-1))],{W:300,H:110})+
     EXP('Infinitely many!','Between any 2 points there is always another point. We just name a few of them.'),{cols:2});}
 /* What color is it? */
@@ -662,8 +672,9 @@ const ATYPES=[{n:'Acute',a:'an acute',why:'Less than 90°'},{n:'Right',a:'a righ
   {n:'Straight',a:'a straight',why:'Exactly 180°: a straight line'},{n:'Reflex',a:'a reflex',why:'Between 180° and 360°'},{n:'Full',a:'a full',why:'Exactly 360°: all the way around'}];
 function measureFor(n,tricky){if(n==='Acute')return tricky?ri(84,87):ri(20,80);if(n==='Right')return 90;if(n==='Obtuse')return ri(100,165);
   if(n==='Straight')return 180;if(n==='Reflex')return ri(200,330);return 360;}
-function genAngleType(){
-  const T=pick(ATYPES),tricky=T.n==='Acute'&&Math.random()<.2,m=measureFor(T.n,tricky);const tf=TF();
+/* one card per type (6 cards), so every student sees every type */
+function genAngleType(name){
+  const T=ATYPES.find(x=>x.n===name)||pick(ATYPES),tricky=T.n==='Acute'&&Math.random()<.2,m=measureFor(T.n,tricky);const tf=TF();
   const els=angleEls(m,{len:100});const {opts,ans}=mkOpts(T.n,ATYPES.map(x=>x.n));
   return choice('What type of angle is this?',openingSVG(m,{square:m===90&&!tricky,loop:true}),opts,ans,fig(els,tf)+EXP(`<b>${T.n}</b>: ${T.why}`,`This one is ${m}°.${tricky?' It looks almost like 90°, but there is no square mark!':''}`));
 }
@@ -673,7 +684,7 @@ function pickPics(question,types,small,why){
   const grid=`<div class="grid">${order.map(k=>`<div class="${k===0?'yes':''}">${d(k)}<span>${pics[k].t.name}</span></div>`).join('')}</div>`;
   return choice(question,'',order.map(d),order.indexOf(0),grid+EXP(why),{figOpts:true});
 }
-function genAngleWhich(){const types=shuffle(ATYPES).slice(0,4);
+function genAngleWhich(name){const T0=ATYPES.find(x=>x.n===name);const types=T0?[T0,...shuffle(ATYPES.filter(x=>x!==T0)).slice(0,3)]:shuffle(ATYPES).slice(0,4);
   return pickPics(`Which one is ${types[0].a} angle?`,types.map(t=>{const m=measureFor(t.n);return {name:`${t.n} (${m}°)`,els:angleEls(m,{len:95})};}),false,`<b>${types[0].n}</b>: ${types[0].why}`);}
 /* pairs of angles */
 function pairPic(type,o={}){
@@ -1137,11 +1148,14 @@ function grade(s,{ideas,objects=[],names=[],objectWord,forbid=[]}){
   const idea=hasIdea(s,ideas),obj=objects.every(o=>hasIdea(s,o)),bad=forbid.length&&hasIdea(s,forbid);
   const nameOK=names.every(alts=>hasCase(s,alts)),nameLoose=names.every(alts=>hasAnyCase(s,alts));
   if(idea&&obj&&nameOK&&!bad)return RES('yes');
+  /* name typed with the wrong capitals: say exactly what to fix */
+  const caseFix=()=>{for(const alts of names){if(hasCase(s,alts))continue;for(const n of alts){const m=s.match(new RegExp(`(^|[^A-Za-z])(${n})([^A-Za-z]|$)`,'i'));if(m)return {typed:m[2],want:n};}}return null;};
+  const caseMsg=f=>`You wrote <b>${f.typed}</b>, but it should be <b>${f.want}</b>. `+(/^[a-z]$/.test(f.want)?'A line named with one letter uses a <b>lowercase</b> letter.':'Points are always named with <b>CAPITAL</b> letters.');
   if(idea&&!obj){const one=objectWord==='line'&&names.length&&names.every(al=>al.length===1&&/^[a-z]$/.test(al[0]));
     if(one)return RES('no',`Close! A single lowercase letter names a <b>line</b>, so say ${names.map(al=>`<i>line ${al[0]}</i>`).join(' and ')}.`);
-    return RES('no',`Close! Say what it is: <b>${objectWord}</b>, not just the letters.`);}
-  if(idea&&obj&&!nameOK&&nameLoose)return RES('no','Careful: points use CAPITAL letters (A), lines named with one letter use lowercase (a).');
-  if(idea&&obj&&!nameLoose)return RES('no','Use the names from the card.');
+    const f=caseFix();return RES('no',`Close! Say what it is: <b>${objectWord}</b>, not just the letters.`+(f?' Also: '+caseMsg(f):''));}
+  if(idea&&obj&&!nameOK&&nameLoose){const f=caseFix();return RES('no','Almost! '+(f?caseMsg(f):'Points use CAPITAL letters (A), lines named with one letter use lowercase (a).'));}
+  if(idea&&obj&&!nameLoose)return RES('no',`Check the letters: the card shows <b>${names.map(al=>al[0]).join('</b> and <b>')}</b>.`);
   if(bad&&idea)return RES('no');
   if(!idea&&wc(s)>=3)return RES('unsure');
   return RES('no');
@@ -2705,12 +2719,15 @@ const B3=[S_('Segment vs. its length',segVsLenCard,{self:true}),S_('Size of a po
   S_('PWP: what does it stand for?',pwpStand),S_('PWP: what does it state?',pwpStateTyped),S_('PWP: segments',()=>genPWP('seg'))];
 const angNotationCard=FLIP(()=>`<div class="sym">${ANG('ABC')}</div><div class="vs">vs</div><div class="sym">${MANG('ABC')}</div><div class="ask">What is the difference?</div>`,()=>{const m=ri(30,140),A=pol(100,m),C=pol(100,0);return [[E.ray(P(0,0),A),E.ray(P(0,0),C),E.arc(P(0,0),C,A,{r:26,col:ACC,w:4}),E.alab(P(0,0),C,A,m+'°',{r:50,col:ACC}),pt(P(0,0),'B',mul(add(unit(A),unit(C)),-1)),pt(pol(70,m),'A'),pt(pol(70,0),'C',P(0,1))],`${ANG('ABC')} is the angle.<br>${MANG('ABC')} is its size.`,`Here ${MANG('ABC')} = ${m}°`];});
 /* definition cards for acute / right / obtuse (added Dec 2026; not shown to students who already finished Angles 1, and not part of its mastery) */
+/* groups A and B (and the teacher view) get angle-type questions as 6 cards each, one per type; other groups keep one random-type card */
+function a0Six(){if(TEACHER)return true;const g=((typeof prof==='function'&&prof(PID))||{}).g;return g==='A'||g==='B';}
+function a0L(){const six=a0Six();return A0.filter(x=>six?!x.one:!x.six);}
 const ADEF_IDS=['What is an acute angle?','What is a right angle?','What is an obtuse angle?'];
-const angDefCard=(t,mk,txt,sm)=>S_(t,FLIP(TERMQ(t),()=>{const m=mk();return [angleEls(m,{len:100,label:m+'°'}),txt,sm];}),{self:true});
+const angDefCard=(t,mk,txt,sm)=>S_(t,FLIP(TERMQ(t),()=>{const m=mk();return [angleEls(m,{len:100,label:m+'°'}),txt,sm];}),{self:true,six:true});
 const ADEF=[angDefCard(ADEF_IDS[0],()=>ri(25,75),'An angle that measures <b>less than 90°</b>.','A right angle is 90°, so an acute angle is smaller than a right angle.'),
   {...angDefCard(ADEF_IDS[1],()=>90,'An angle that measures <b>exactly 90°</b>.','Instead of an arc, we mark a right angle with a little square.'),after:ADEF_IDS[0]},
   {...angDefCard(ADEF_IDS[2],()=>ri(105,160),'An angle that measures <b>more than 90°</b> but <b>less than 180°</b>.','Bigger than a right angle, smaller than a straight angle.'),after:ADEF_IDS[1]}];
-const A0=[...ADEF,S_('Degrees in a full circle',()=>genDegQ('full')),S_('Degrees in a straight angle',()=>genDegQ('straight')),S_('Angle type',genAngleType),S_('Which angle is it?',genAngleWhich),
+const A0=[...ADEF,S_('Degrees in a full circle',()=>genDegQ('full')),S_('Degrees in a straight angle',()=>genDegQ('straight')),S_('Angle type',()=>genAngleType(),{one:true}),...ATYPES.map(T=>S_('Angle type: '+T.n,()=>genAngleType(T.n),{six:true})),S_('Which angle is it?',()=>genAngleWhich(),{one:true}),...ATYPES.map(T=>S_('Which angle is it?: '+T.n,()=>genAngleWhich(T.n),{six:true})),
   S_('Angle pair type',genPairType),S_('Linear pair',()=>genPairPick('linear')),S_('Click all: adjacent',genClickAdjacent),S_('Click complementary',()=>genClickPair('comp')),S_('Click supplementary',()=>genClickPair('supp')),
   S_('What is an angle bisector?',genBisectorDef,{self:true}),S_('Angle bisector',genBisectorPick,{after:'What is an angle bisector?'}),S_('Angle notation',angNotationCard,{self:true}),S_('Type: vertical angles',genTypeVertical),S_('Type: linear pair',genTypeLinear),S_('Names that fit an angle pair',genNamesFit,{min:2}),S_('Spot a vertical pair',()=>genSpotPair('vertical')),S_('Spot a linear pair',()=>genSpotPair('linear')),S_('Reflex: what is it called?',genReflexName),S_('Click the reflex angle',genReflexPick)];
 const A1=[S_('Matching marks: angles',()=>genTicks('ang')),S_('Name: angle (3 letters)',()=>genName('ang3')),S_('Name: all correct names for an angle',genClickNames,{streak:3}),S_('∠ vs m∠',genAngNotationQ),
@@ -2736,7 +2753,7 @@ const STEPS=[
   {id:'b1',topic:'Basics',name:'Level 1: Definitions',groups:()=>[seqCtrl(mLeft('b1',B1))],req:[]},
   {id:'b2',topic:'Basics',name:'Level 2: Names',groups:()=>[seqCtrl(mLeft('b2',B2))],req:['b1']},
   {id:'b3',topic:'Basics',name:'Level 3: Notation & More',groups:()=>[seqCtrl(mLeft('b3',B3))],req:['b2']},
-  {id:'a0',topic:'Angles',name:'Level 1: Definitions',groups:()=>[seqCtrl(mLeft('a0',A0))],req:['b2']},
+  {id:'a0',topic:'Angles',name:'Level 1: Definitions',groups:()=>[seqCtrl(mLeft('a0',a0L()))],req:['b2']},
   {id:'a1',topic:'Angles',name:'Level 2: Names and notation',groups:()=>[seqCtrl(mLeft('a1',A1))],req:['a0']},
   {id:'tri',topic:'Triangles',name:'Triangles',groups:()=>[seqCtrl(TRIS)],req:['a1']},
   {id:'c0',topic:'Congruence',name:'Level 1: Definitions and examples',mastery:true,groups:()=>{const L=[S_('Congruent triangles',congMeaningCard2,{self:true}),
@@ -2779,8 +2796,8 @@ const ZAGAIN_ON=false; /* bottom 'What are Z-angles again?' button: set true to 
 /* =====================================================================
    Students: only IDs and a review group letter live here (no names).
    ===================================================================== */
-const PROFH=window.PROFH||{'yfs5fr.q8iikv':{g:'C',done:['b1','b2']},'12631yf.1knwhlc':{g:'C'},'160b0ng.1kw9wrh':{g:'C'},'ptk1ge.1now9qv':{g:'C'},'djlamu.4pn9qo':{g:'C'},'3zauhp.147unhh':{g:'C'},'1ptfmff.1s0wjct':{g:'C'},'76wfxy.1o19y9o':{g:'C'},'62rmj2.1oabtnm':{g:'C'},'1qeevki.1nq530h':{g:'C'},'14qxmqv.pwuz2d':{g:'B'},'uryril.11a8vxk':{g:'D'},'eb15ed.1tgzvse':{g:'C',done:['b1','b2','a0','a1']},'5ah6m1.7vlc8k':{g:'B',done:['b1','b2']},'182ifyo.15nvq1x':{g:'A',done:['b1']},'1rpxor0.mfqmy8':{g:'C',done:['b1','b2','a0','a1']},'sy8tvv.uuuqxx':{g:'C',done:['b1','b2','b3','a0','a1','l1','tri','c0']},'17p681k.10orcza':{g:'C',done:['b1','b2']},'1ymys6m.4dfij8':{g:'C',done:['b1','b2','a0']},'mqmg7g.1oxus6w':{g:'B',done:['b1','b2','b3','a0','a1','l1','l2','l3','tri','tri3','c0','cm','c1','c2','c3','c4','cz','c5']},'bbgrlm.1x6kl3q':{g:'D',done:['b1','b2','b3','tri1','tri2'],mast:['tri1','tri2']},'zf22f1.7tphcw':{g:'A',done:['b1','b2']},'1vqyli2.vdj1nj':{g:'A'},'19h5kmv.vkoi6c':{g:'D'},'1dsq9z1.1e4d1as':{g:'C',done:['b1','b2','b3','a0','a1']},'13lphg7.17cplz3':{g:'D'},'egdfb8.1ombsg9':{g:'C'},'1v2i3sg.1fqtvff':{g:'D',done:['b1','b2','b3','a0','a1','l1','l2','l3','tri1','tri2','tri3','tri6','tri7','c0','cm','c1','c2','c3','c4','cz','c5']},'10sz59o.1s2h4tr':{g:'B',open:['b1','b2','b3','a0','a1','tri1','tri2','tri3','c0','cm'],done:['b1','b2']},'1x4o9pi.zzh27x':{g:'C',done:['b1','b2']}};
-const NAMEX={"14qxmqv.pwuz2d": "fc2c47d85f00d7b1", "uryril.11a8vxk": "4a3b228b96df", "eb15ed.1tgzvse": "3841f4b950", "5ah6m1.7vlc8k": "fcfd44912dcb", "182ifyo.15nvq1x": "6915e1f1c500", "1rpxor0.mfqmy8": "a9d8228964848ab8", "sy8tvv.uuuqxx": "77253894be3e", "17p681k.10orcza": "d75f2b0a26ef", "1ymys6m.4dfij8": "1ca2cd", "mqmg7g.1oxus6w": "68e009949c1b", "bbgrlm.1x6kl3q": "ac16c396a5ef6d", "zf22f1.7tphcw": "2d014671", "1vqyli2.vdj1nj": "913b9edcbd", "19h5kmv.vkoi6c": "b126780b6d58", "1dsq9z1.1e4d1as": "d86e0e", "13lphg7.17cplz3": "adf80e3e3c59", "egdfb8.1ombsg9": "c04b719dca", "1v2i3sg.1fqtvff": "31926386", "10sz59o.1s2h4tr": "dae67b88", "1x4o9pi.zzh27x": "2ac0e5"};
+const PROFH=window.PROFH||{'yfs5fr.q8iikv':{g:'C',done:['b1','b2']},'12631yf.1knwhlc':{g:'C'},'160b0ng.1kw9wrh':{g:'C'},'ptk1ge.1now9qv':{g:'C'},'djlamu.4pn9qo':{g:'C'},'3zauhp.147unhh':{g:'C'},'1ptfmff.1s0wjct':{g:'C'},'76wfxy.1o19y9o':{g:'C'},'62rmj2.1oabtnm':{g:'C'},'1qeevki.1nq530h':{g:'C'},'14qxmqv.pwuz2d':{g:'B'},'uryril.11a8vxk':{g:'D'},'5ah6m1.7vlc8k':{g:'B',done:['b1','b2']},'182ifyo.15nvq1x':{g:'A',done:['b1']},'1rpxor0.mfqmy8':{g:'C',done:['b1','b2','a0','a1']},'sy8tvv.uuuqxx':{g:'C',done:['b1','b2','b3','a0','a1','l1','tri','c0']},'17p681k.10orcza':{g:'C',done:['b1','b2']},'1ymys6m.4dfij8':{g:'C',done:['b1','b2','a0']},'mqmg7g.1oxus6w':{g:'B',done:['b1','b2','b3','a0','a1','l1','l2','l3','tri','tri3','c0','cm','c1','c2','c3','c4','cz','c5']},'bbgrlm.1x6kl3q':{g:'D',done:['b1','b2','b3','tri1','tri2'],mast:['tri1','tri2']},'zf22f1.7tphcw':{g:'A',done:['b1','b2']},'19h5kmv.vkoi6c':{g:'D'},'1dsq9z1.1e4d1as':{g:'C',done:['b1','b2','b3','a0','a1']},'13lphg7.17cplz3':{g:'D'},'egdfb8.1ombsg9':{g:'C'},'1v2i3sg.1fqtvff':{g:'D',done:['b1','b2','b3','a0','a1','l1','l2','l3','tri1','tri2','tri3','tri6','tri7','c0','cm','c1','c2','c3','c4','cz','c5']},'10sz59o.1s2h4tr':{g:'B',open:['b1','b2','b3','a0','a1','tri1','tri2','tri3','c0','cm'],done:['b1','b2']},'1x4o9pi.zzh27x':{g:'C',done:['b1','b2']}};
+const NAMEX={"14qxmqv.pwuz2d": "fc2c47d85f00d7b1", "uryril.11a8vxk": "4a3b228b96df", "5ah6m1.7vlc8k": "fcfd44912dcb", "182ifyo.15nvq1x": "6915e1f1c500", "1rpxor0.mfqmy8": "a9d8228964848ab8", "sy8tvv.uuuqxx": "77253894be3e", "17p681k.10orcza": "d75f2b0a26ef", "1ymys6m.4dfij8": "1ca2cd", "mqmg7g.1oxus6w": "68e009949c1b", "bbgrlm.1x6kl3q": "ac16c396a5ef6d", "zf22f1.7tphcw": "2d014671", "19h5kmv.vkoi6c": "b126780b6d58", "1dsq9z1.1e4d1as": "d86e0e", "13lphg7.17cplz3": "adf80e3e3c59", "egdfb8.1ombsg9": "c04b719dca", "1v2i3sg.1fqtvff": "31926386", "10sz59o.1s2h4tr": "dae67b88", "1x4o9pi.zzh27x": "2ac0e5"};
 const MSGX={"mqmg7g.1oxus6w": "1cb8a70070e647c8992003c45521d595da195cbffe44f2a31729848eedf72cf75ee040f000e90fc65279716ccf333da6572ba3e5fe267e119b560baf720cb72bc3992bac3cce4a03f2cc258062e3163216ec931db0c35acb7dd908106e2231773a3706e4cc9113be5cc1b25c09a893a111d8f44fa53ae75c2d87cd6641fc55214773ef323b6923b861c3c491a7e32da3928d68f342b0feb916902648d232da5ccdc77f389db9819dff8a713f9aa21b60bc010af0ace990ff8487804122ad8c244bd8eefd1c51516f3816629c59555ca6ff7ce64fe6ca1fe4289f01df27611ea86a5521bc671c3139c2347629495d5eaa60f6b46ad96b025c5bc7d37a5b38d09e64b2e5105ce03b681419d124fe473a617fc8956b4161c8a2109108e236d31f667f3a6687811f7899757416e6343fcec42a43baeba0584c8640190c43ed1ffb60ead2686729868c12ebf6ef9f00f27405b907c777e5fc4223991e80927c3a64166145e6c3c3cc1706c1990cbe6bfcc392948d0e578368b55672ef69b62742c592c504edf2465b2ea6023eecc0779915a6c6df12a93ad784dc89c4b2feacbebba5ebf2497c3898eb2861155693738657c5dea419120559c3080c2492cdfb0f9bdb087c26127e0f333884a6c6055b6f1d1e29a3c91fec8c3bbadafbd8a2de13d3bbbe43b68e45dca66c912fee3cef5496625dd5cb2eae88e7fcfce46766467c23cef39ad8b0dae3857300f71c8322f90fef0290267c1d94763e7cfc46d613df0c2b5394005359e9951c0616ab3251bf2923e09a0153cc054f7d2ea1cbdbd622c2d2ac0dc73bd6138f549b46d60480e3c0551efb1541c95ef8ceba7c6e5a6f11ed2dfdde227f6cfcc7b58faf9c5e149e8d337bf720b4651117f44994e29cb7ffcf0511342e8eb501826dd086b9124ff2ee06551d6333124be209b3c30e3b382eafd699392d90e5d473077fb9e45dae80a1e045c78d141f5f52e2f861612bb65a17b7b1ee3b1de7f3bec8651d2d05e7e660875b8e3724b3a8f4d5212942c6eb7a5fe40a03a140cc05a36b8746a22733378f1e2217fbf87a72713012b8102e32cba4f108a9ebf5a8ed07e443c73b498ddb193f6af210a702db8b7c0d7e5ef23d11d2de03d4c234baa2bae9e6f87fe31e21dbd2fd676d2140345d9567639ea55df49eb8430d995120e6bd130ad9e9e69d2a9821cd1df4877e8890171d43850c0ac1e67864243cf5f91245547993eb3373d596c9cbf085272c1f389743ca5ab867a181a4ea0c99d634ac1015719afd041731dc47b08ded9da1b0071da0fd0ddf040ea918655875b95b36f69e649d83623fbfe26e2ec27d0bb509d6e9b8df7cc15b713340be337de4214b5c635c476e581408a69be9245ba7290dfd44f71f530be12eebdf570f80c2d36c355f992055b57624b711a31c8ba09b0a5c3397f502daa1f39bd82e6e2652b77d6fb84d759fc2ab848c1fa46af1c4a8ea0246ac0720bb2b7e01bb95f8cb99c4f7d07d14c47d66bf85d3aeb8a8e474432474ce6a9da5b7c04987a9df40747efdeaf65eb11c6ce690459e72102310657d8106b910203b5a39238f744cb853d3801f0bd9d742e7390373359e0efd486b9bc46ef76bb3fa67b72a252d142c97e2986b0492c1660978e63ab9bb43878c04c150d67eeada3b52f8e78c0d99e5f7cec1a8d2b2c05592b9787735cc00ace5c908937accd43ad92bdfe789978ff5ab1ac72e33f26830a9750785fdf588ec541d58b09b130912c7b330e198eeba9d8dd0a39b7dde5efa622c50cd017f1300d9e8c7b32c02544054a1cb4dbbdf4525a6fb6e530eb78c6b5402bc7824ec9e872f9cfd0e724d92f84b0aefade26c1af00384d660979d83fd85754466e0b5623e017fe3677bae8f95dd2261b029fefedca1f1d858cc640e138d07df38ac2b3c4246bb1b49a3759609a1caf0caf6c15157cb36af85d9ad521c79933698d2cd2e5931f26aa3d5473a4cece3dedc50b1ab9ce315ec28efa562f1e5208288bbcd9a426ece7dbaae16ffc0b7189237cee2c235e7c83758ded49f1c3b0b2722159a900cdc44e28fe7a10794bb4f76af39c6c81d38288aeee28d08", "17p681k.10orcza": "7a85acb73d16f2d52f565c0fe3fc29c451be7f935fbbe516835a957b4715b9e0a51fda6e66e2bcc6ce734de1209c9094a502a33d8a4b8ec8317db2d716e926cbffa49364d458a4e7a8563a0eb4b0062a7d99fc21b4b2e534ff1086def0c07c51291b7dcd4124b239d62068e037074f052122dfe767fb5275fe3547eb6a8d6ec016a35f597ca15499be31eafc5e1cfb42ee477ce911b25bd3c01ff2d6a71b9e34bb6b1ddf8dd2ddec29268d80aec1d30c99c77259a66753a9326dc4991ba5dd26d916f29654357db7309ee5d449a2d7ed3f555c6cc00c6c06676d403c589a59add169e4fb64db2f714df19ae8f54ca3b079b3dd4033b1e3fd551a88eefa386e9cc9d23f3db54d0785c8c833481c0103b0684d29e411608344ddd7be88648577cc4597c2dea890f30b3e286b35b95cd9d852da85dc3e17282538fbc06bdf5f58725f04c13e22a28de5812bda20d4ddfc0be590223c500186a5e04fe19d6b9dc660f1766f8b8b1f4c95767346d74cf7f676be46205435f93d6aa47932c61e93fea9f89d868501f7cc0bd51009ebe1d9ba44ec52b2a65b27648afcc89f4e704c1374c3100bc6182f1690ca1256407ca65df0eb39c70f539475f6814411b9e63bc41b618528f5c250bb873ad5ee76b2ff218dae2374ee418d82f4c549d4fef0802381ef729b995af461e5724a4cd6f417849f68c24edc276d12027f2dd10eeadebbffe7fc7eefb9e9b3f0928d8e3fea7896a94c0da47371322d48ef112ed7a6a47ea90ab9edc70cd0d41cee977fd23cb9ab4d8e91991e98b4493a254f0c1e040d57e1a0a7b479c435aecfcf214fbe", "1ymys6m.4dfij8": "b3e927a3f1f124cbc9ce649ac53195b69e6a153d0f4bb17947f6b61b8e1d08f6a01e6209c52e1a3210de73a57e20984a072f702f4bf0e97544ca3933b5112088f1fda2c24d1922461328f3c5084191d1526490603280aaccd40ab70855dc3bff9020be691571ae74966110e51c640262911a5e989b8e17329d5125feab6c70a9ac51b298ed2d97cfd4f04bac152b4c0bd87286f7df27f1c2e4e1fb3a37d5d30069552ede9a0a487c32cb156c36c213b65f3e3daef136dab33037ea07128ca8825d3b7a99b5da68dc143e26b273edb5d25273596f413b34791abf3e5ab3ccfa223a1085a7dd2e1e4f7f460a9b6546e27ac8d0097bf8ffcc4b7977053dff1b4343296cad87edf939a29b5e1151ce846c125d7ac8d2e75dd5f7d482b64ad9e47d44d78021c72c162caad521b138483cc0ec5f39476a0170efd864f2720d427b0d10bff0c3942219afcac9140d5f5b4c4181b881975cd509a91add5f39d34a53a3d128947856acf1b08521b4e00bddf2faf891b13b88b7f695b5c559885fc353a33b50d5a215114d10550bb211c8e8cc1c38a665093d7ff17d78f41b80bf9185571b3eea6b74df8e9acf3003a2141869abc84a0997718a0d9836e1c7991998e86959ecbe4f770cc0114353881ee1f37c63fd4c83bb494d8c33c938af297585b90990fb8ed180fc86e2f3f8f5ce77f2b752569ce153852e2a28cbc23a1ae6dede6d4eb1bc7c64196ecb5ce21121e8517eba0641a2a9da41282a8df32871bf5c8c5b0f40caae3714ba524148e830e06b3d9439f863b63f7004a9ae66f68dd1dac74523bb5ea3552392384e3ddbb026eee45f87a6d57425fde6a7995cdd3bd540f9d3e3444fba846be3b26a29798d4e133d5b296ad529113f3717c0ba3fa920151b24867196955bb70e352effd9cadbb0b43e3b676fc70f0e47177ae9b1501958b3624a558aa77916a2ff8de40a44ee1e969b7632e678db68f644ac65882be26ae80a2db301f4cac11adadbfbb50e8306db1d313da67fe2a56fffc1fb69486c51d69fdf7d1d39c67c517129aa8d8e24bcc9cf6101043e7aa50f5ef3237a14b49874d6bc0f447f666dfc04bdd706bb2aa3287009774dc31a1006ba61618d5cc0dd6d5227c06b7ce240c8e5e7bcdd07ba5378ca4f250e9441353f98556ca06bcf2b8a5c06d2cfb22dfe88fc7a6b79fb4fb598b7de4fd1855710485f31df5b962ae3a558b13e760f42d53cfa5fb33ac6a4eedc594a47d75c451f702a2b5c21de39c6f6111d249ee77c873283e7909adcee523e2803d4be51e09539de2748f42ad0298ab889c4", "182ifyo.15nvq1x": "c7f7d67d0859feb318ae77ee32996bbba3d6534c366402dcbb164a4780748a8bfe18ad687f23f347f353fc3a8a5d967f00b2c12a3af1ee69c58b76472c2e7a56efc2cb05b1e457b4bd5f86c9bd116d3d1cc5d8be77f4922c07a2355fba7a77b2e595c5b1a7f9eebffd15d60f63d47e515d7868160dff5083b3fb324dae389d29c941516f961b9c3d4720ce71c82e9ab2ca7a3204d2a09f96cb1b38549cac97fe14739a574aa4dff88309e795f6ddc36652e23848e81d6b0b6ef49b23700c8b877289b49bb23acd0aff7e7c8db28f45cbc5f010573fde12322dccb87d72b2b2b67d32046052d83edbfa26ffe76efe6f2de10f244aa2aa0bf794ac4dfdd1cc6c6b7dc71c053e525e254980b3f8243c87168de7a7d9f33222bf9d66bc6516365c45494c335590ae6cfe6aa5256e0788e211b9e1b73581b446e44e8201a9d45518874eb9f14c4686b1a40db6f3e6ae25a39d4b310da66e6db2edb7469097978c2575fd7bd2a5b11ff873d90b1fc2e652e0cd46a12d3e4ca1b0963cff70ae68211db949eeaa47c2df9366e8edde3eabddfd87defd9e97ea8283907c7e21121fc91902f397cb026a62116459d3737d5d578d14171ac4a07e1d051879608eae4cd01d9799bc6e133d8b4b655a905743e0e3f2ffbb4196aa5809f2ff4c65ec2e863345a010615fc3fc2528c6d30b78ed75ec98b4c0e854fd3d75a0dba1368190fc31b1bf71d6ece92b82c22d44c8be0afbd5965f452d1873073a78666a1e2ce05f66d838e152e894751bfe0f7bdcff0f0fc21361ef2953055828533383e623cf1781e72c8c31389e4f5128eb83a7c1461879b49a7a68d2938a9512ddbfaa23c2cfb6cb832ecc8fd29a39ab3ddceae11f9f819790dd438531a8f930f03a24b105d678c0a8a1f852eb233c9bdfc887ff6d7b28564dc9466190997430062f3bfd4fb99e68f0c0444fb361a283473e0827697d161bca104c0a403062fb01c7f05e86ef55a56fa46e82d3c003a6f821d5ff73926541cc2384f771ac455396cfa68751a664f6a9948b0b327ff44ab2af687f03e2af14a4d3370511c2c4eee1241033e2a6df5d144baf6299245169cb57c92adae7fc27c92821429699a5edb5231a613d3ac984a5bec67ff0efdb915dafaf586fbaf1b158d3d928279b8e002b4bad9f88efc26d788a268d4829f5ddf06540100741d51d485033a437712037e75674d8264911e9", "1dsq9z1.1e4d1as": "14982fb0d868e1fe8094135c23b592fc11c6fbdc119e0fff58c82cd1774beec3b98fc80cdd124aea12bde108e724ba45dd6c7780e7723917652dc7f65595a53833a50dc49d23550f7ada460d041f9a9f91fd3b82d2846f4fcbf6c9d61c5928baa661aa1ec651bf6bbb95237abbbff766ec8cc94a140747e1faebd185bb3a79ee5b56a85f4490a2ed6ae3799bcbbdc027db9e6d2b2e2075488340116d472bef797b222f057910fa0f3aabeac46229e67b316347865811f22247a6f5dcb2ef6d494c8bac45520b538eda806ca1747484f25a6bb18a513b0f134b6d5eb3d2a0615ea8a9000738c556d6cc14537bc0dbf07061153e3c5cf418c972d4ae8d3bfcad38ec96b59254c97a08eb8659910d6da08c3113e6839a6e64bd6b810a9ecb3e633bdfd50db818d8f9b81e342cf82ecceb2a68ac4baefd0d5facb8f9ee667abc586c1b3be19a8ff84283226c4b2077a32685f8adab5594c2a695ce2f1d452312cd7babb2e1768dcd9b292c5c6b36ab58d951cae3d05b31a66544d6a19dd63962"};
 const TEACHER_H='mdnouv.1ygyd9e';
 /* built from pieces so link checkers that scan the page can't find (and submit) the empty form */
@@ -2969,7 +2986,7 @@ function mapHTML(){
       const mp=d&&s.mastery?mPct(s.id):null,gold=mp>=100;const tip=s.mastery?(()=>{const m=String(((ST.lv||{})[s.id]||{}).extra||'').match(/Graduated: (\d+) of (\d+).*Mastered: (\d+) of (\d+)/);if(m){const g=((ST.gm||{})[s.id])||{},N=g.n||+m[4],mm=Math.min(N,Math.max(+m[3],Math.round(mPct(s.id)*N/100)));return `${d?N:Math.min(+m[1],N)}/${N} graduated, ${mm}/${N} mastered`;}const g2=((ST.gm||{})[s.id])||{};if(g2.n&&d){const N=g2.n,mm=Math.min(N,Math.max((g2.mast||[]).length,Math.round((mp||0)*N/100)));return `${N}/${N} graduated, ${mm}/${N} mastered`;}return mp!=null?`100% graduated, ${mp}% mastered`:'';})():'';
       const sty='';const inner=`${gold?'★ ':d?'✓ ':u?'':'🔒 '}${s.name}${nw?' <span class="newtag">NEW</span>':''}${mp!=null&&!gold?`<span class="mpsub">${mp}% mastered</span>`:''}`;const fill=mp!=null&&mp>0&&!gold?`<span class="mfill" style="width:${mp}%"><span class="mfx" style="width:${(10000/mp).toFixed(3)}%">${inner}</span></span>`:'';
       const btn=`<button class="mstep ${gold?'gold':d?'done':u?'open':'locked'} ${nu&&nu.id===s.id?'next':''}" data-id="${s.id}" ${u?'':'disabled'} ${tip?`title="${tip}"`:''}${sty}>${fill}<span class="mtxt">${inner}</span></button>`;
-      const th=thOK(s)?`<button class="thbtn" data-th="${s.id}" title="Review the theory cards from this level. Nothing is graded, and your progress won't change.">📖</button>`:'';
+      const th=thOK(s)?`<button class="thbtn${refUnseen(s.id)?' thnew':''}" data-th="${s.id}" title="Review the theory cards from this level. Nothing is graded, and your progress won't change.">📖</button>`:'';
       return `<span class="mwrap">${btn}${th}</span>`;}).join('')+`</div></div>`;});
   if(TEACHER)h+=`<div class="maprow"><div class="maptopic">Teacher</div><div class="mapsteps"><button class="mstep open" id="pquiz">🧪 Parallel lines quiz</button><button class="mstep open" id="ccheck">🎓 Class check</button></div></div>`;
   h+=`<div class="mapfoot"><button class="link" id="reset">Start over</button><span id="resetask" style="display:none">Erase all progress on this computer? <button class="btn small" id="resetyes">Yes, start over</button> <button class="btn small" id="resetno">No</button></span></div><div class="ftcredit">Created by Alina Ter-Saakov</div>`;
@@ -3415,7 +3432,7 @@ const SR_DEFS=[
       def:'Definition of midpoint',sm:'A midpoint splits a segment into two congruent segments.'});}],
   ['SR: def angle bisector',()=>{const [a,b,c,d]=letters(4);const h=ri(25,40),A=pol(120,2*h),C=pol(120,0),D=pol(125,h);
     const base=[E.ray(P(0,0),A),E.ray(P(0,0),C),E.ray(P(0,0),D,{col:ACC,w:3.4}),...pt(P(0,0),b,P(-1,0)),...pt(pol(95,2*h),a),...pt(pol(95,0),c,P(0,1)),...pt(pol(100,h),d,pol(1,h+90))];
-    const tf=TFs();return srTyped({fig:fig(base,tf,{W:420,H:230})+`<div style="text-align:center;font-size:1.15em;margin:-4px 0 4px">${RAY(b+d)} bisects ${ANG(a+b+c)}</div>`,figBack:fig([...base,E.arc(P(0,0),C,D,{r:34}),E.arc(P(0,0),D,A,{r:34})],tf,{W:420,H:230})+`<div style="text-align:center;font-size:1.15em;margin:-4px 0 4px">${RAY(b+d)} bisects ${ANG(a+b+c)}</div>`,rows:[[`${RAY(b+d)} bisects ${ANG(a+b+c)}`,'Given']],last:`${ANG(a+b+d)} ≅ ${ANG(d+b+c)}`,defNote:true,ans:'Definition of angle bisector',ok:srDefOk([/bisect/i]),
+    const tf=TFs();return srTyped({fig:fig(base,tf,{W:420,H:230})+`<div style="text-align:center;font-size:1.15em;margin:-4px 0 4px">${RAY(b+d)} bisects ${ANG(a+b+c)}</div>`,figBack:fig([...base,E.arc(P(0,0),C,D,{r:32}),E.arc(P(0,0),D,A,{r:40})],tf,{W:420,H:230})+`<div style="text-align:center;font-size:1.15em;margin:-4px 0 4px">${RAY(b+d)} bisects ${ANG(a+b+c)}</div>`,rows:[[`${RAY(b+d)} bisects ${ANG(a+b+c)}`,'Given']],last:`${ANG(a+b+d)} ≅ ${ANG(d+b+c)}`,defNote:true,ans:'Definition of angle bisector',ok:srDefOk([/bisect/i]),
       def:'Definition of angle bisector',sm:'An angle bisector splits an angle into two congruent angles.'});}],
   ['SR: def right angle',()=>{const [a,b,c]=letters(3);const t=ri(0,40),A=pol(110,t+90),C=pol(110,t);const els=[E.ray(P(0,0),A),E.ray(P(0,0),C),E.right(P(0,0),C,A),...pt(P(0,0),b,pol(1,t+225)),...pt(pol(85,t+90),a),...pt(pol(85,t),c,pol(1,t-90))];
     const tf=TFs();return srTyped({fig:fig(els,tf,{W:420,H:230}),rows:[[`${ANG(a+b+c)} is a right angle`,'Given']],last:`${MANG(a+b+c)} = 90°`,defNote:true,ans:'Definition of right angle',ok:srDefOk([/right/i]),
@@ -3570,7 +3587,7 @@ function tSegEls(pts,k,kind,o={}){const [i,j]=others(k),V=pts[k],A=pts[i],B=pts[
   if(o.marks!==false){
     if(kind==='median')els.push(E.tick(A,F,1,{col:WARN}),E.tick(F,B,1,{col:WARN}));
     else if(kind==='alt'){if(len(sub(F,A))>2)els.push(E.right(F,V,A,{s:11}));else els.push(E.right(F,V,B,{s:11}));}
-    else els.push(E.arc(V,A,F,{r:36,col:WARN,w:3.4}),E.arc(V,F,B,{r:36,col:WARN,w:3.4}));}
+    else els.push(E.arc(V,A,F,{r:34,col:WARN,w:3.4}),E.arc(V,F,B,{r:42,col:WARN,w:3.4}));}/* staggered, so the two arcs don't read as one arc */
   return els;}
 const T_NAME={median:'Median',alt:'Altitude',bis:'Angle bisector'};
 const T_WHY={median:'A <b>median</b> goes from a vertex to the <b>midpoint</b> of the opposite side (see the tick marks: the two parts are congruent).',
@@ -3664,7 +3681,7 @@ const tHowMany=(kind,word)=>S_('How many '+word+'s?',()=>{const T=tGoodTri(['acu
   const all=[0,1,2].map(k=>{const [i,j]=others(k),V=T.pts[k],A=T.pts[i],B=T.pts[j],F=tLand(T.pts,k,kind).p,col=[ACC,GOOD,PURP][k];const e=[E.seg(V,F,{col,w:3.4})];
     if(kind==='median')e.push(E.tick(A,F,k+1,{col:WARN}),E.tick(F,B,k+1,{col:WARN}));
     else if(kind==='alt')e.push(E.right(F,V,A,{s:10}));
-    else e.push(E.arc(V,A,F,{r:24,n:k+1,col:WARN}),E.arc(V,F,B,{r:24,n:k+1,col:WARN}));return e;}).flat();
+    else e.push(E.arc(V,A,F,{r:24,n:k+1,col:WARN}),E.arc(V,F,B,{r:31,n:k+1,col:WARN}));return e;}).flat();
   const meet=kind==='median'?cen(T.pts):kind==='alt'?(()=>{const a=tFoot(T.pts[0],T.pts[1],T.pts[2]).p,b=tFoot(T.pts[1],T.pts[2],T.pts[0]).p;const p1=T.pts[0],d1=sub(a,p1),p2=T.pts[1],d2=sub(b,p2);const den=d1.x*d2.y-d1.y*d2.x;const u=((p2.x-p1.x)*d2.y-(p2.y-p1.y)*d2.x)/den;return add(p1,mul(d1,u));})()
     :(()=>{const [A,B,C]=T.pts,a=len(sub(B,C)),b=len(sub(A,C)),c=len(sub(A,B)),s=a+b+c;return P((a*A.x+b*B.x+c*C.x)/s,(a*A.y+b*B.y+c*C.y)/s);})();
   return {...choice(`How many <b>${word}s</b> does a triangle have?`,fig([...triEls(T.pts,L),...tSegEls(T.pts,T.k,kind)],tf,BIG),['1','2','3','6'],2,
@@ -3672,8 +3689,9 @@ const tHowMany=(kind,word)=>S_('How many '+word+'s?',()=>{const T=tGoodTri(['acu
 const T_SEGOPTS=['Median','Altitude','Height','Angle bisector','Perpendicular bisector','Midsegment'];
 function tIdSeg(kind,types,stepKey){return S_('Identify: '+kind+(stepKey||''),()=>{const T=tGoodTri(types),tf=tTFlong(T.pts);
   const ans=kind==='median'?0:kind==='alt'?1:3;
-  const q=choice(`What is the <b style="color:${ACC}">blue</b> segment?`,tSegFig(T,kind,tf),T_SEGOPTS,ans,
-    DEF(kind==='alt'?'Altitude (or height)':T_NAME[kind],T_WHY[kind]+(kind==='alt'?'<br>Altitude and height are the same thing, so both answers count.':'')),{cols:3});
+  const f0=tSegFig(T,kind,tf);/* the back shows the same triangle as the front */
+  const q=choice(`What is the <b style="color:${ACC}">blue</b> segment?`,f0,T_SEGOPTS,ans,
+    f0+DEF(kind==='alt'?'Altitude (or height)':T_NAME[kind],T_WHY[kind]+(kind==='alt'?'<br>Altitude and height are the same thing, so both answers count.':'')),{cols:3});
   if(kind==='alt')q.alt=[2];
   q.onPick=k=>{if(kind==='alt'&&(k===1||k===2)){ST.hwc=ST.hwc||{a:0,h:0};ST.hwc[k===1?'a':'h']++;saveStore();}};return q;},{key:kind});}
 const TRI3_STEP={id:'tri3',topic:'Triangles',name:'Level 3: Median, altitude, angle bisector',teacherOnly:true,req:['tri2'],
@@ -3875,7 +3893,7 @@ const UPDATES=[
   {n:5,step:'b1',who:'teacher',specs:()=>['What is a line?','What is a ray?','What are collinear points?'].map(k=>SPEC_BY_ID[k])},
   {n:6,step:'b2',who:'teacher',specs:()=>[SPEC_BY_ID['Name: all names for a line']]},
   {n:7,step:'b3',who:'teacher',specs:()=>['Is ray AB the same as ray BA?','Notation: perpendicular','Notation: parallel','Notation: point on line','Notation: intersection','Notation: congruent angles','Which line is parallel to a?','Which line is perpendicular to a?','Notation: triangle','Matching marks: angles','Matching marks: segments','Vertex of an angle'].map(k=>SPEC_BY_ID[k])},
-  {n:9,step:'a0',who:'teacher',specs:()=>[SPEC_BY_ID['Degrees in a full circle'],SPEC_BY_ID['Degrees in a straight angle'],SPEC_BY_ID['Reflex: what is it called?'],SPEC_BY_ID['Angle type'],SPEC_BY_ID['Angle bisector']]},
+  {n:9,step:'a0',who:'teacher',specs:()=>[SPEC_BY_ID['Degrees in a full circle'],SPEC_BY_ID['Degrees in a straight angle'],SPEC_BY_ID['Reflex: what is it called?'],SPEC_BY_ID['Angle type'],SPEC_BY_ID['Angle bisector']].filter(Boolean)},
   {n:10,step:'l1',who:'teacher',specs:()=>[SPEC_BY_ID['What is a transversal?'],SPEC_BY_ID['Click all transversals'],SPEC_BY_ID['What does "interior" mean?'],...['What does "exterior" mean?','Transversal color','Which picture has a transversal?','Click: interior','Click: exterior','Click: same side','Click: other side'].map(k=>SPEC_BY_ID[k])]},
   {n:11,step:'l2',who:'teacher',specs:()=>[...['Alternate interior','Alternate exterior','Same-side interior','Same-side exterior'].map(k=>SPEC_BY_ID['Click: '+k]),...['What does "corresponding" mean?','Click: corresponding','Click: corresponding (mixed)'].map(k=>SPEC_BY_ID[k])]},
   {n:12,step:'l3',who:'teacher',specs:()=>[PX_TRY]},
@@ -3887,6 +3905,9 @@ const UPDATES=[
   {n:32,step:'b3',who:'teacher',specs:()=>[SPEC_BY_ID['Notation: measure']].filter(Boolean)},
   {n:33,step:'a0',who:'teacher',specs:()=>[SPEC_BY_ID['What is an angle bisector?']].filter(Boolean)},
   {n:34,step:'a0',who:'teacher',specs:()=>ADEF_IDS.map(x=>SPEC_BY_ID[x]).filter(Boolean)},
+  {n:39,step:'tri3',who:'teacher',specs:()=>['median','alt','bis'].map(k=>tIdSeg(k,['acute','right']))},
+  {n:37,step:'b3',who:'teacher',specs:()=>[SPEC_BY_ID['Points on a line']].filter(Boolean)},
+  {n:36,step:'a0',who:'teacher',specs:()=>ATYPES.flatMap(T=>[SPEC_BY_ID['Angle type: '+T.n],SPEC_BY_ID['Which angle is it?: '+T.n]]).filter(Boolean)},
   {n:35,step:'tri3',who:'teacher',specs:()=>[tDefSeg('alt','height'),tDefSeg('alt','altitude')]},
   {n:30,step:'tri1',who:'teacher',specs:()=>[SPEC_BY_ID['Exterior angle practice']].filter(Boolean)},
   {n:29,step:'b1',who:'teacher',specs:()=>[SPEC_BY_ID['What is a triangle?']].filter(Boolean)},
@@ -3965,6 +3986,12 @@ let TH=null;
 /* levels whose deck the student can open, in map order */
 const thOK=s=>(TEACHER||isDone(s.id))&&thIds(s.id).length>0;
 const thLevels=()=>STEPS.filter(thOK);
+/* teacher only: which reference sheets changed, and when (a dot on the 📖 button until you open that sheet) */
+const REF_CHANGED={'Ref: a1-1':['Dec 9','notation in the title in the notation font'],'Ref: a0-1':['Dec 13','a subtle frame around each angle'],
+  'Ref: a0-2':['Dec 13','"They share a vertex…", "They add up to…"'],'Ref: a0-3':['Dec 13','staggered arcs'],
+  'Ref: l3-1':['Dec 13','⇒ before THEN, braces instead of arrows, each angle pair on its own line'],'Ref: l3-3':['Dec 13','braces instead of arrows, ⇒ before THEN, each angle pair on its own line']};
+const refChgKey=id=>id+'|'+(REF_CHANGED[id]||[''])[0];
+const refUnseen=sid=>TEACHER&&(thIds(sid)||[]).flat(3).some(sp=>sp&&REF_CHANGED[sp.id]&&!((ST.refSeen||{})[refChgKey(sp.id)]));
 function thOpen(sid,at){const L=thIds(sid);if(!L.length)return;const st=STEPS.find(x=>x.id===sid);TH={sid,L,k:at==='last'?L.length-1:0,face:'front',inst:null,end:false,name:`${st.topic} · ${st.name}`};
   let ov=$('thdeck');if(!ov){ov=document.createElement('div');ov.id='thdeck';document.body.appendChild(ov);}ov.style.display='';thPaint();}
 function thClose(){const ov=$('thdeck');if(ov){ov.style.display='none';ov.innerHTML='';}TH=null;}
@@ -3977,7 +4004,8 @@ function thPaint(){if(!TH)return;const ov=$('thdeck');
     $('thx').onclick=thClose;$('thmap').onclick=thClose;$('thpract').onclick=()=>{const id=TH.sid;thClose();poke();startStep(id);};if($('thnextlv'))$('thnextlv').onclick=()=>thOpen(nx.id);$('thprev').onclick=()=>{TH.end=false;thPaint();};ov.onclick=e=>{if(e.target===ov)thClose();};return;}
   const sp=TH.L[TH.k];if(!TH.inst)try{TH.inst=sp.gen();}catch(e){TH.inst={kind:'flip',front:'(this card could not be shown)',back:''};}
   const q=TH.inst;let body;const isRef=q.kind==='ref';
-  if(isRef){const tmp=document.createElement('div');tmp.innerHTML=q.html;try{refBlue(tmp);nbFix(tmp);}catch(_){}body=tmp.innerHTML;}else if(TH.face==='front')body=q.kind==='flip'?q.front:QF(q.q||'')+(q.fig||'');
+  if(isRef&&TEACHER&&REF_CHANGED[sp.id]){ST.refSeen=ST.refSeen||{};if(!ST.refSeen[refChgKey(sp.id)]){ST.refSeen[refChgKey(sp.id)]=1;saveStore();}}
+  if(isRef){const tmp=document.createElement('div');tmp.innerHTML=(TEACHER&&REF_CHANGED[sp.id]?`<div class="refchg">✎ Changed ${REF_CHANGED[sp.id][0]}: ${REF_CHANGED[sp.id][1]}</div>`:'')+q.html;try{refBlue(tmp);nbFix(tmp);}catch(_){}body=tmp.innerHTML;}else if(TH.face==='front')body=q.kind==='flip'?q.front:QF(q.q||'')+(q.fig||'');
   else body=q.kind==='flip'?q.back:(typeof q.backFn==='function'?(()=>{try{return q.backFn(null,null,null,{correct:true});}catch(_){return '';}})():'')||q.back||DEF(q.ansText||'');
   const keepStep=step;step=STEPS.find(x=>x.id===TH.sid);let code='';try{code=cardCode({spec:sp});}catch(_){}step=keepStep;
   const prevLv=TH.k===0?thNeighbor(-1):null;
@@ -4022,7 +4050,9 @@ const rCell=(figH,cap)=>{const c=String(cap);const n=c.replace(/<svg[\s\S]*?<\/s
 const rCellN=(name,figH,cap)=>`<div class="rcell m"><div class="rname">${name}</div>${figH}<div class="rcap">${cap}</div></div>`;
 const rGrid=(cells,cols)=>`<div class="rgrid${cols===1?' one':''}">${cells.join('')}</div>`;
 const rNote=t=>`<div class="rnote">${t}</div>`;
-const REFP=(id,title,body)=>S_('Ref: '+id,()=>({kind:'ref',html:`<div class="ref"><div class="rtitle">${title}</div>${body}</div>`}));
+/* notation in a title is set in the notation font (blue serif) so it stands apart from the words */
+const refTitle=t=>String(t).replace(/m?[∠△][A-Z]*|[≅∥⊥]/g,x=>NO(x));
+const REFP=(id,title,body)=>S_('Ref: '+id,()=>({kind:'ref',html:`<div class="ref"><div class="rtitle">${refTitle(title)}</div>${body}</div>`}));
 const A_=P(-80,0),B_=P(80,0);
 
 /* ---- angles at two crossings of a transversal (for Angles 3-5) ----
@@ -4090,7 +4120,7 @@ const REF_A0=[
     rCell(RF([E.line(P(-90,25),P(90,25)),E.seg(P(0,25),P(40,-50)),E.arc(P(0,25),P(90,25),P(40,-50),{r:20,col:ACC,fill:ACC,op:.3}),E.arc(P(0,25),P(40,-50),P(-90,25),{r:24,col:WARN,fill:WARN,op:.3})]),`<b>Linear pair:</b> adjacent angles whose outer sides form a line. They add up to <b>180°</b>.`),
     rCell(RF([E.seg(P(-50,30),P(60,30)),E.seg(P(-50,30),P(-50,-60)),E.seg(P(-50,30),P(10,-40)),E.arc(P(-50,30),P(60,30),P(10,-40),{r:32,col:ACC,fill:ACC,op:.3}),E.arc(P(-50,30),P(10,-40),P(-50,-60),{r:38,col:WARN,fill:WARN,op:.3})]),`<b>Complementary:</b> add up to <b>90°</b> (they don't have to be next to each other).`),
     rCell(RF([E.seg(P(-90,30),P(-20,30)),E.seg(P(-90,30),P(-65,-30)),E.arc(P(-90,30),P(-20,30),P(-65,-30),{r:18,col:ACC,fill:ACC,op:.3}),E.alab(P(-90,30),P(-20,30),P(-65,-30),'70°',{r:34,size:12,col:ACC}),E.seg(P(20,30),P(90,30)),E.seg(P(20,30),P(0,-30)),E.arc(P(20,30),P(90,30),P(0,-30),{r:18,col:WARN,fill:WARN,op:.3}),E.alab(P(20,30),P(90,30),P(0,-30),'110°',{r:34,size:12,col:WARN})]),`<b>Supplementary:</b> add up to <b>180°</b> (they don't have to be next to each other).`)],3)),
-  REFP('a0-3','Angle bisector',rGrid([rCell(RF([E.seg(P(-60,40),P(80,40)),E.seg(P(-60,40),P(20,-60)),E.ray(P(-60,40),P(60,-20),{col:ACC}),E.arc(P(-60,40),P(80,40),P(60,-20),{r:30,col:WARN}),E.arc(P(-60,40),P(60,-20),P(20,-60),{r:30,col:WARN})],300,150),
+  REFP('a0-3','Angle bisector',rGrid([rCell(RF([E.seg(P(-60,40),P(80,40)),E.seg(P(-60,40),P(20,-60)),E.ray(P(-60,40),P(60,-20),{col:ACC}),E.arc(P(-60,40),P(80,40),P(60,-20),{r:28,col:WARN}),E.arc(P(-60,40),P(60,-20),P(20,-60),{r:36,col:WARN})],300,150),
     `An <b>angle bisector</b> is a ray that splits an angle into <b>two congruent angles</b> (see the matching arcs).`)],1))];
 const REF_A1=[REFP('a1-1','∠ vs m∠, and letter order',rGrid([rCell(RF([E.seg(P(0,30),P(100,30)),E.seg(P(0,30),P(60,-50)),...pt(P(100,30),'A',P(0,1)),...pt(P(0,30),'B',P(-1,0)),...pt(P(60,-50),'C',P(1,0)),E.arc(P(0,30),P(100,30),P(60,-50),{r:22,col:WARN}),E.alab(P(0,30),P(100,30),P(60,-50),'53°',{r:44,size:14,col:WARN})],300,150),
   `<b>∠ABC</b> is the angle itself (a figure).<br><b>m∠ABC</b> is its measure, a number: m∠ABC = 53°.<br>The <b>vertex goes in the middle</b>: ∠ABC and ∠CBA are the same angle, but ∠BAC is a different angle.`)],1))];
@@ -4225,12 +4255,12 @@ REF_B3[1]=REFP('b3-2','Same or different?',rGrid([
 
 /* ---------- Angles L1: big names; complementary angles apart ---------- */
 REF_A0[1]=REFP('a0-2','Angle pairs',rGrid([
-  rCellB('Adjacent',RF([E.seg(P(-60,30),P(70,30)),E.seg(P(-60,30),P(30,-40)),E.seg(P(-60,30),P(-20,-55)),E.arc(P(-60,30),P(70,30),P(30,-40),{r:34,col:ACC,fill:ACC,op:.3}),E.arc(P(-60,30),P(30,-40),P(-20,-55),{r:40,col:WARN,fill:WARN,op:.3})]),'Share a vertex and a side, and don\'t overlap.'),
+  rCellB('Adjacent',RF([E.seg(P(-60,30),P(70,30)),E.seg(P(-60,30),P(30,-40)),E.seg(P(-60,30),P(-20,-55)),E.arc(P(-60,30),P(70,30),P(30,-40),{r:34,col:ACC,fill:ACC,op:.3}),E.arc(P(-60,30),P(30,-40),P(-20,-55),{r:40,col:WARN,fill:WARN,op:.3})]),'They share a vertex and a side, and don\'t overlap.'),
   rCellB('Vertical angles',RF([E.line(P(-80,-35),P(80,35)),E.line(P(-80,35),P(80,-35)),E.arc(P(0,0),P(80,35),P(80,-35),{r:20,col:ACC,fill:ACC,op:.3}),E.arc(P(0,0),P(-80,-35),P(-80,35),{r:20,col:ACC,fill:ACC,op:.3})]),'Across from each other where 2 lines cross. They are <b>congruent</b>.'),
   rCellB('Linear pair',RF([E.line(P(-90,25),P(90,25)),E.seg(P(0,25),P(40,-50)),E.arc(P(0,25),P(90,25),P(40,-50),{r:20,col:ACC,fill:ACC,op:.3}),E.arc(P(0,25),P(40,-50),P(-90,25),{r:24,col:WARN,fill:WARN,op:.3})]),'Adjacent angles whose outer sides form a line. They add up to <b>180°</b>.'),
   rCellB('Complementary',RF([E.seg(P(-90,30),P(-20,30)),E.seg(P(-90,30),P(-90+70*Math.cos(35*D2R),30-70*Math.sin(35*D2R))),E.arc(P(-90,30),P(-20,30),P(-90+70*Math.cos(35*D2R),30-70*Math.sin(35*D2R)),{r:22,col:ACC,fill:ACC,op:.3}),E.alab(P(-90,30),P(-20,30),P(-90+70*Math.cos(35*D2R),30-70*Math.sin(35*D2R)),'35°',{r:38,size:12,col:ACC}),
-    E.seg(P(20,30),P(90,30)),E.seg(P(20,30),P(20+70*Math.cos(55*D2R),30-70*Math.sin(55*D2R))),E.arc(P(20,30),P(90,30),P(20+70*Math.cos(55*D2R),30-70*Math.sin(55*D2R)),{r:22,col:WARN,fill:WARN,op:.3}),E.alab(P(20,30),P(90,30),P(20+70*Math.cos(55*D2R),30-70*Math.sin(55*D2R)),'55°',{r:38,size:12,col:WARN})]),'Add up to <b>90°</b>. They don\'t have to be next to each other.'),
-  rCellB('Supplementary',RF([E.seg(P(-90,30),P(-20,30)),E.seg(P(-90,30),P(-65,-30)),E.arc(P(-90,30),P(-20,30),P(-65,-30),{r:18,col:ACC,fill:ACC,op:.3}),E.alab(P(-90,30),P(-20,30),P(-65,-30),'70°',{r:34,size:12,col:ACC}),E.seg(P(20,30),P(90,30)),E.seg(P(20,30),P(0,-30)),E.arc(P(20,30),P(90,30),P(0,-30),{r:18,col:WARN,fill:WARN,op:.3}),E.alab(P(20,30),P(90,30),P(0,-30),'110°',{r:34,size:12,col:WARN})]),'Add up to <b>180°</b>. They don\'t have to be next to each other.')]));
+    E.seg(P(20,30),P(90,30)),E.seg(P(20,30),P(20+70*Math.cos(55*D2R),30-70*Math.sin(55*D2R))),E.arc(P(20,30),P(90,30),P(20+70*Math.cos(55*D2R),30-70*Math.sin(55*D2R)),{r:22,col:WARN,fill:WARN,op:.3}),E.alab(P(20,30),P(90,30),P(20+70*Math.cos(55*D2R),30-70*Math.sin(55*D2R)),'55°',{r:38,size:12,col:WARN})]),'They add up to <b>90°</b>. They don\'t have to be next to each other.'),
+  rCellB('Supplementary',RF([E.seg(P(-90,30),P(-20,30)),E.seg(P(-90,30),P(-65,-30)),E.arc(P(-90,30),P(-20,30),P(-65,-30),{r:18,col:ACC,fill:ACC,op:.3}),E.alab(P(-90,30),P(-20,30),P(-65,-30),'70°',{r:34,size:12,col:ACC}),E.seg(P(20,30),P(90,30)),E.seg(P(20,30),P(0,-30)),E.arc(P(20,30),P(90,30),P(0,-30),{r:18,col:WARN,fill:WARN,op:.3}),E.alab(P(20,30),P(90,30),P(0,-30),'110°',{r:34,size:12,col:WARN})]),'They add up to <b>180°</b>. They don\'t have to be next to each other.')]));
 /* types of angles: big names on top */
 {const old=thAngleTypes;thAngleTypes=function(){const s=old();const g=s.gen;s.gen=()=>{const r=g();const names=['Acute','Right','Obtuse','Straight','Reflex','Full'];let k=0;r.back=r.back.replace(/<div class="thang">/g,()=>`<div class="thang"><div class="rname">${names[k++]}</div>`);return r;};return s;};}
 REF_A0[0]=S_('Ref: a0-1',()=>({kind:'ref',html:`<div class="ref"><div class="rtitle">Types of angles</div>${thAngleTypes().gen().back}</div>`}));
@@ -4277,17 +4307,20 @@ function iftDraw(par){const W=460,H=230,y1=75,y2=165,r=64*D2R;const T1=[255,y1],
   [T1,T2].forEach((V,t)=>{for(let k=0;k<4;k++){const a=[V[0]+dirs[k][0]*40,V[1]+dirs[k][1]*40],b=[V[0]+dirs[(k+1)%4][0]*40,V[1]+dirs[(k+1)%4][1]*40];
     h+=`<g class="iftang" data-a="${t}${k}" opacity="0">${sArc(V,a,b,22,'#e8590c',{fill:true,w:3,fo:.45})}</g>`;}});
   return svgW(h,`0 0 ${W} ${H}`,420);}
-function iftHTML(mode){const box=(keys,cls)=>`<div class="grp ${cls||''}">${keys.map(k=>`<span class="iftn" data-p="${k}">${IFT_NAMES[k]}</span>`).join('<br>')}</div>`;
+function iftHTML(mode){const box=(keys,cls)=>`<div class="grp ${cls||''}">${keys.map(k=>`<div class="iftrow"><span class="iftn" data-p="${k}">${IFT_NAMES[k]}</span></div>`).join('')}</div>`;
   const big=(t,cls)=>`<div class="ift-big ${cls||''}">${t}</div>`;
   if(mode==='crit')return `<div class="ift crit" data-mount="iftMount">${big('IF','i')}${box(['corr','ai','ae'],'g1')}<div class="res c r1"><span>are congruent</span></div>${big('THEN','t')}<div class="par"><span>the lines are parallel</span></div>${box(['si','se'],'g2 lo')}<div class="res s r2 lo"><span>are supplementary</span></div><svg class="arw"></svg></div>`;
   return `<div class="ift prop" data-mount="iftMount">${big('IF','i')}<div class="par"><span>the lines are parallel</span></div>${big('THEN','t')}${box(['corr','ai','ae'],'g1')}<div class="res c r1"><span>are congruent</span></div>${box(['si','se'],'g2 lo')}<div class="res s r2 lo"><span>are supplementary</span></div><svg class="arw"></svg></div>`;}
 function iftMount(el){const card=el.closest('.ref')||document;const fig=card.querySelector('.iftfig');
   const arrows=()=>{const svg=el.querySelector('.arw');if(!svg)return;const R=el.getBoundingClientRect();if(!R.width)return;
-    const r=x=>{const q=x.getBoundingClientRect();return {l:q.left-R.left,r:q.right-R.left,cy:(q.top+q.bottom)/2-R.top};};
+    const r=x=>{const q=x.getBoundingClientRect();return {l:q.left-R.left,r:q.right-R.left,t:q.top-R.top,b:q.bottom-R.top,cy:(q.top+q.bottom)/2-R.top};};
+    /* double-line arrow (⇒) for the IF…THEN step; a brace } joining a group of angle pairs to what is true about them */
+    const da=(x1,y1,x2,y2)=>{const L=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/L,uy=(y2-y1)/L,px=-uy*3.2,py=ux*3.2,hx=x2-ux*12,hy=y2-uy*12;return `<line x1="${x1+px}" y1="${y1+py}" x2="${hx+px+ux*4}" y2="${hy+py+uy*4}" stroke="#6b7280" stroke-width="2"/><line x1="${x1-px}" y1="${y1-py}" x2="${hx-px+ux*4}" y2="${hy-py+uy*4}" stroke="#6b7280" stroke-width="2"/><path d="M${hx-uy*9},${hy+ux*9} L${x2},${y2} L${hx+uy*9},${hy-ux*9}" fill="none" stroke="#6b7280" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;};
+    const br=(x,t,b)=>{const m=(t+b)/2,w=9;return `<path d="M${x},${t} Q${x+w},${t} ${x+w},${t+8} L${x+w},${m-8} Q${x+w},${m} ${x+w*2},${m} Q${x+w},${m} ${x+w},${m+8} L${x+w},${b-8} Q${x+w},${b} ${x},${b}" fill="none" stroke="#9aa0b0" stroke-width="2"/>`;};
     const a=(x1,y1,x2,y2)=>{const L=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/L,uy=(y2-y1)/L,hx=x2-ux*9,hy=y2-uy*9;return `<line x1="${x1}" y1="${y1}" x2="${x2-ux*2}" y2="${y2-uy*2}" stroke="#9aa0b0" stroke-width="2"/><path d="M${hx-uy*5},${hy+ux*5} L${x2},${y2} L${hx+uy*5},${hy-ux*5}" fill="none" stroke="#9aa0b0" stroke-width="2" stroke-linejoin="round"/>`;};
     const IF=r(el.querySelector('.ift-big.i')),TH=r(el.querySelector('.ift-big.t')),G=[...el.querySelectorAll('.grp')].map(r),S=[...el.querySelectorAll('.res span')].map(r),PA=r(el.querySelector('.par span'));const off=[-14,14];let h='';
-    if(el.classList.contains('crit')){G.forEach((g,k)=>h+=a(IF.r+6,IF.cy+off[k],g.l-3,g.cy));G.forEach((g,k)=>h+=a(g.r+4,g.cy,S[k].l-3,S[k].cy));S.forEach((s,k)=>h+=a(s.r+5,s.cy,TH.l-4,TH.cy+off[k]));h+=a(TH.r+4,TH.cy,PA.l-3,PA.cy);}
-    else{h+=a(IF.r+4,IF.cy,PA.l-3,PA.cy)+a(PA.r+4,PA.cy,TH.l-3,TH.cy);G.forEach((g,k)=>h+=a(TH.r+6,TH.cy+off[k],g.l-3,g.cy));G.forEach((g,k)=>h+=a(g.r+4,g.cy,S[k].l-3,S[k].cy));}
+    if(el.classList.contains('crit')){G.forEach((g,k)=>h+=br(g.r+3,g.t+2,g.b-2));if(TH.l>S[0].r)S.forEach((s,k)=>h+=da(s.r+6,s.cy,TH.l-6,TH.cy+off[k]));}
+    else{h+=da(PA.r+6,PA.cy,TH.l-6,TH.cy);if(G[0]&&G[0].l>TH.r)G.forEach((g,k)=>h+=a(TH.r+6,TH.cy+off[k],g.l-3,g.cy));G.forEach((g,k)=>h+=br(g.r+3,g.t+2,g.b-2));}
     svg.innerHTML=h;};
   requestAnimationFrame(arrows);setTimeout(arrows,120);window.addEventListener('resize',arrows);
   let timer=null,cur=null;const clear=()=>{if(timer)clearInterval(timer);timer=null;cur=null;if(fig)fig.querySelectorAll('.iftang').forEach(g=>g.setAttribute('opacity','0'));el.querySelectorAll('.iftn').forEach(n=>n.classList.remove('on'));};
@@ -4521,6 +4554,7 @@ function cloudLoad(){if(!cloudOn()){CLOUD_READY=true;return;}const ctl=typeof Ab
       (q&&q.kind==='multi'&&s.msel?('picked: '+([...s.msel].sort((x,y)=>x-y).map(k=>tx(q.opts[k],k)).join(', ')||'nothing')):
       q&&q.kind==='two'&&q.partA&&q.partB?[s.pa,s.pb].map((v,n)=>v==null?'':tx((n?q.partB:q.partA).opts[v],v)).filter(Boolean).join(' + '):
       q&&q.opts&&s.choice!=null&&s.choice>=0?tx(q.opts[s.choice],s.choice):
+      q&&q.kind==='click'&&s.sel&&s.sel.size&&q.validate?`clicked ${s.sel.size}: ${q.validate(s.sel)?'a correct choice':'not a correct choice'}`:
       q&&q.kind==='click'&&s.sel&&s.sel.size&&q.correct?(()=>{const sel=[...s.sel],ok=sel.filter(x=>q.correct.includes(x)).length;return `clicked ${sel.length}: ${ok} right, ${sel.length-ok} wrong (needed ${q.correct.length})`;})():
       q&&q.kind==='custom'&&!s.given?'(drawing task)':'')).slice(0,160);
     clogAdd({q:(st0===2&&s.inst&&s.inst.q&&s.inst.q!==(q&&q.q)?String(s.inst.q).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,150)+' → ':'')+String(q&&q.q||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,200),t:Date.now(),level:lvName(STEPS.find(x=>x.id===(step.id==='pin'?'':step.id))||step),card:(s.krev&&typeof krevCode==='function'&&krevCode(s.krev)?krevCode(s.krev)+' (review)':cardCode(s))+(st0===2?' (follow-up)':''),res:ok===true?'right':ok===false?'wrong':String(ok),typed});}catch(_){}};
@@ -4742,7 +4776,7 @@ function teacherReset(id){ST.done=(ST.done||[]).filter(x=>x!==id);['lv','gm','mp
 
 /* ---------- mastery for Basics 1-2 and Angles 1-2: every answer counts (first pass, practice, review cards);
    a card is mastered after 2 right in a row, or 3 in a row once it has been missed. Not pushed: students click the level again if they want. */
-const MLV={b1:()=>B1,b2:()=>B2,b3:()=>B3,a0:()=>A0.filter(x=>!ADEF_IDS.includes(x.id)),a1:()=>A1};
+const MLV={b1:()=>B1,b2:()=>B2,b3:()=>B3,a0:()=>a0L().filter(x=>!ADEF_IDS.includes(x.id)),a1:()=>A1};
 /* in a mastery run, cards already mastered are skipped, so the run picks up where the student is */
 function mLeft(id,list){if(typeof RUNMODE==='undefined'||RUNMODE!=='mast')return list;const m=((ST.gm||{})[id]||{}).mast||[];const ml=MLV[id]?MLV[id]().map(x=>x.id):null;const L=list.filter(x=>!m.includes(x.id)&&(!ml||ml.includes(x.id)));return L.length?L:list;}
 ['b1','b2','b3','a0','a1'].forEach(id=>{const st=STEPS.find(x=>x.id===id);if(st)st.mastery=true;});
@@ -4751,7 +4785,7 @@ function msRec(spec,ok){if(!spec||(ok!==true&&ok!==false))return;
     msFix();ST.ms=ST.ms||{};/* a graduated level already had one right answer on every card: that counts as the first one */
     const c=ST.ms[spec.id]=ST.ms[spec.id]||(isDone(lv)?{r:1,f:0,g:1}:{r:0,f:0});if(ok===true)c.r++;else{c.r=0;c.f=1;}
     msMast(lv);}}
-function msMast(lv){const list=MLV[lv]();ST.ms=ST.ms||{};ST.gm=ST.gm||{};const old=(ST.gm[lv]&&ST.gm[lv].mast)||[];const mast=[...new Set([...old,...list.filter(x=>{const m=ST.ms[x.id];return m&&m.r>=(m.f?3:2);}).map(x=>x.id)])];
+function msMast(lv){const list=MLV[lv]();ST.ms=ST.ms||{};ST.gm=ST.gm||{};const old=(ST.gm[lv]&&ST.gm[lv].mast)||[];const ids=list.map(x=>x.id);const mast=[...new Set([...old.filter(x=>ids.includes(x)),...list.filter(x=>{const m=ST.ms[x.id];return m&&m.r>=(m.f?3:2);}).map(x=>x.id)])];
   ST.gm[lv]={st:{},mast,n:list.length};gmPct(lv,Math.round(100*mast.length/list.length));}
 /* one time: B3 answers given in a mastery run before the graduation credit existed get it now */
 function msFix(){if(!ST||REPLAYING)return;ST.ms=ST.ms||{};
