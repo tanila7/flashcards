@@ -330,7 +330,9 @@ function nextCard(){const now=Date.now();
   CHG=CHG.filter(id=>{const c=byId(id);return c&&changed(c)&&MYC().includes(c);});if(CHG.length)return byId(CHG[0]);
   const due=POOL().filter(c=>isDue(ST.cards[c.id],now)).sort((a,b)=>effDue(ST.cards[a.id])-effDue(ST.cards[b.id]));
   /* a tapped topic: its due cards, then the same subject's other topics, then the other subject */
-  if(FOCUS){const f=due.filter(c=>FOCUS.includes(c.set));if(f.length)return pickApart(f);}
+  if(FOCUS){const f=due.filter(c=>FOCUS.includes(c.set));if(f.length)return pickApart(f);
+    /* then the tapped section's new cards, before other sections */
+    const nf=POOL().filter(c=>FOCUS.includes(c.set)&&cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));if(nf.length)return pickApart(nf);}
   if(FCLS){const f=due.filter(c=>(c.cls||'T')===FCLS);if(f.length)return pickApart(f);}
   if(due.length)return pickApart(due);
   {
@@ -955,7 +957,8 @@ function t2Wire(onCheck){let last=null;const ins=[...document.querySelectorAll('
 const t2Ftr=`<div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
 
 /* ---- 1. measure and reference angle ---- */
-const REFR=[[1,3],[1,4],[1,5],[2,5],[1,6],[1,7],[2,7],[3,7],[1,8],[3,8],[1,9],[2,9],[4,9],[1,10],[3,10]];
+/* reference angles (as p/q of π) whose label in the picture also has a denominator of 10 at most */
+const REFR=[[1,3],[1,4],[1,5],[2,5],[1,6],[1,7],[1,8],[3,8],[1,9],[2,9],[1,10],[3,10]];
 function angGen(unit){ST.angN=(ST.angN||0)+1;const n=ST.angN;
   if(unit==='deg'){
     if(n%10===0){const k=rnd(-20,20);return {th:90*k,r:null,unit};}
@@ -1187,9 +1190,10 @@ function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats
   el.querySelectorAll('[data-lv]').forEach(d=>d.onclick=()=>{const L=LEVELS[+d.dataset.lv];const ch=MYC().filter(c=>L.sets.includes(c.set)&&changed(c));
     const fc=L.map==='Trig'?'T':'P';
     if(ch.length){CHG=ch.map(c=>c.id);SUBJ=null;FOCUS=L.sets;FCLS=fc;AUTO=true;go();return;}
+    CHG=[];
     if(d.dataset.due==='1'){SUBJ=null;FOCUS=L.sets;FCLS=fc;if(nextCard()){AUTO=true;go();}}else showRef(+d.dataset.lv);});
-  if(avail&&$('practice'))$('practice').onclick=()=>{SUBJ=null;FOCUS=null;FCLS=null;AUTO=true;go();};
-  el.querySelectorAll('[data-subj]').forEach(b=>b.onclick=()=>{if(b.disabled)return;SUBJ=b.dataset.subj;FOCUS=null;FCLS=null;AUTO=true;go();});
+  if(avail&&$('practice'))$('practice').onclick=()=>{CHG=[];SUBJ=null;FOCUS=null;FCLS=null;AUTO=true;go();};
+  el.querySelectorAll('[data-subj]').forEach(b=>b.onclick=()=>{if(b.disabled)return;CHG=[];SUBJ=b.dataset.subj;FOCUS=null;FCLS=null;AUTO=true;go();});
   WAIT_T=setInterval(()=>{if(!el.querySelector('.home'))return clearInterval(WAIT_T);if(nextCard()){clearInterval(WAIT_T);if(AUTO)go();else showHome();}},15000);}
 /* only day-level waits are mentioned; missed cards just come back by themselves */
 function nextMsg(){const nd=nextDueTime();if(!nd)return '';const left=nd-Date.now();if(left<DAY&&new Date(nd).getDate()===new Date().getDate())return '';
