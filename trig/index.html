@@ -456,7 +456,7 @@ function checkTC(s){const p=s.split('=');if(p.length!==2)return false;
   /* 1 ÷ tan α (typed with the ÷ key) counts the same as the fraction 1 over tan α */
   const n=x=>{const m=x.match(/^1\/(tana|cota)$/);if(m)return '(1)/('+m[1]+')';return x.split('*').sort().join('*');};const A=n(p[0]),B=n(p[1]);
   const ok=[[n('tana*cota'),'1'],['cota','(1)/(tana)'],['tana','(1)/(cota)']];return ok.some(([x,y])=>(A===x&&B===y)||(A===y&&B===x));}
-function checkEd(card){const s=edStr(ED.root);if(card.id==='ID-MAIN')return checkMain(s);if(card.id==='ID-TC')return checkTC(s);return ACCEPT[card.id].includes(s);}
+function checkEd(card,s){if(card.id==='ID-MAIN')return checkMain(s);if(card.id==='ID-TC')return checkTC(s);return ACCEPT[card.id].includes(s);}
 
 /* ===== card screens ===== */
 let CUR=null,PREVIEW=false;
@@ -501,19 +501,19 @@ function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');$('c
     function check(){const n=ln.value,d=ld.value;if(!n||!d){(n?ld:ln).focus();return;}const [a,b]=RATIO[card.f];
       finish(n===T.side[T[a]]&&d===T.side[T[b]],n+'/'+d);}
     return;}
-  // expression cards
-  const keys=card.set===2?['sin','cos','1','frac']:card.set===7?['sin','cos','tan','cot','1','·','÷','=','frac']:card.set===3?['sin','cos','tan','cot','1','2','+','-','=','frac']:['sin','cos','tan','cot','sec','csc','1','2','+','-','frac'];
-  edNew(keys);
+  // expression cards: typed in the same editor as the Pre-Calc cards (cursor anywhere, arrows, clicks)
+  const fns=card.set===2?['sin','cos']:(card.set===3||card.set===7)?['sin','cos','tan','cot']:['sin','cos','tan','cot','sec','csc'];
+  xNew(null);XE.trig=fns;el.classList.add('pc');
   const q=card.set===2?(card.f==='sec'||card.f==='csc'?'':`Express ${M(fnH(card.f))} in terms of ${M(fnH('sin'))} and ${M(fnH('cos'))}.`):
     card.set===3?'Write the main trigonometric identity.':card.set===7?`Write an identity that connects ${M(fnH('tan'))} and ${M(fnH('cot'))}.`:`Finish the formula.`;
-  const lead=card.set===2?M(fnH(card.f))+' =':card.set===6?M(fnH(card.f,'2'))+' =':card.set===4?M(idLeft(card.f))+' =':'';
-  el.innerHTML=header(card)+`${q?`<div class="q">${q}</div>`:""}<div class="eqrow">${lead}<div class="ed" id="ed"></div></div>
-    <div class="keys" id="keys">${keys.map(k=>`<button class="key${k==='frac'?' word':''}" data-k="${k}">${k==='frac'?fr('▢','▢')+' fraction':k==='-'?'−':['sin','cos','tan','cot','sec','csc'].includes(k)?k+'&#8202;<i>α</i>':k}</button>`).join('')}<button class="key word" data-k="right" title="Move out of the fraction">→</button><button class="key word del" data-k="del">⌫</button></div>
-    <p class="sm" style="margin:0">Tip: tap the small box above sin, cos… to add a power. You can also type.</p>
+  const lead=card.set===2?M(fnH(card.f))+' <span class="m eqd">=</span>':card.set===6?M(fnH(card.f,'2'))+' <span class="m eqd">=</span>':card.set===4?M(idLeft(card.f))+' <span class="m eqd">=</span>':'';
+  el.innerHTML=header(card)+`${q?`<div class="q">${q}</div>`:""}<div class="eqrow bl">${lead}
+      <div class="xwrap"><div class="ed xed slim" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
+    <div class="keys" id="keys">${fns.map(f=>`<button class="key" data-xk="fn:${f}:">${M(fnH(f))}</button>`).join('')}${fns.map(f=>`<button class="key" data-xk="fn:${f}:2">${M(fnH(f,'2'))}</button>`).join('')}</div>
     <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
-  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{edKey(b.dataset.k);});
-  $('chk').onclick=()=>finish(checkEd(card),edStr(ED.root));$('idk').onclick=()=>finish(false,"(I don't know)");
-  edPaint();}
+  xPaint();xBind();
+  $('chk').onclick=()=>{if(!XE.root.length){$('xin').focus();return;}const s=xTrigStr();finish(checkEd(card,s),s);};
+  $('idk').onclick=()=>finish(false,"(I don't know)");}
 function edKey(k){if(!ED)return;
   if(['sin','cos','tan','cot','sec','csc'].includes(k)){if(!ED.keys.includes(k))return;edInsert({t:'fn',f:k,p:''});}
   else if(/^[0-9]$/.test(k))edDigit(k);
@@ -572,7 +572,7 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
   else if(card.R)body=card.R.answer(card,ok);
   else if(card.cls==='P'||card.xe)body=xAnswerHTML(card);
   else body=answerHTML(card);
-  const yours=ok||typed==="(I don't know)"||card.set===5||(card.R&&!card.R.yours(card))?'':`<div class="yours">Your answer: ${card.set===1||card.set===0?esc(typed):card.R?card.R.yours(card):(card.cls==='P'||card.xe)?xYours(card):M(edPretty(ED.root))||'(empty)'}</div>`;
+  const yours=ok||typed==="(I don't know)"||card.set===5||(card.R&&!card.R.yours(card))?'':`<div class="yours">Your answer: ${card.set===1||card.set===0?esc(typed):card.R?card.R.yours(card):xYours(card)}</div>`;
   const dotNote=((card.cls==='P'||card.xe)&&ok?xNote():'')+(card.xe?spNote(card):'');
   const sc=!PREVIEW&&card.streak?ST.cards[card.id]:null;const streak=sc?(sc.mode==='done'?`<div class="yours">🏁 ${card.streak} in a row — you won't see this card again!</div>`:ok?`<div class="yours">${sc.st} of ${card.streak} in a row</div>`:''):'';
   ED=null;XE=null;
@@ -709,6 +709,8 @@ const isArgList=L=>L.up&&L.up.t==='log'&&L===L.up.arg;
 /* climb out of a root or a log argument (and out of a fraction denominator) */
 function xOut(kinds){let L=XE.cur,own=null;while(L.up&&kinds.includes(L.up.t)&&!L.up.lock){if(L.up.t==='frac'&&L!==L.up.d)break;own=L.up;L=L.up.up;}if(own)xAfter(own);}
 function xPwType(c){const it=XE.pw;it.p=it.p.slice(0,XE.pp)+c+it.p.slice(XE.pp);XE.pp+=c.length;}
+/* a function button: sin, sin² … ; the cursor stays right after it */
+function xFn(f,p){if(!XE)return;XE.buf='';XE.pw=null;xIns({t:'fn',f,p:p||''});}
 function xRad(){if(XE.expOnly)return;xLeave();XE.buf='';
   /* √a / √ … typed without leaving the first root: make it (√a)/(√ …), not a root inside a root */
   {const C=XE.cur,f=C.up;if(f&&f.t==='frac'&&C===f.d&&!C.length&&f.up.up&&f.up.up.t==='rad'&&f.up.length===1&&!f.up.up.lock){
@@ -719,6 +721,14 @@ function xRad(){if(XE.expOnly)return;xLeave();XE.buf='';
 function xLog(){if(XE.expOnly)return;xLeave();XE.buf='';xOut(['rad','log','frac']);const g=xIns({t:'log',base:xList(),arg:xList()});g.base.up=g;g.arg.up=g;XE.cur=g.base;XE.pos=0;}
 function xType(ch){
   if(!XE)return;
+  /* trig cards: sin, cos… typed letter by letter; ^ opens the power of the function before the cursor; the power takes digits only */
+  if(XE.trig){
+    if(XE.pw){if(/^[0-9]$/.test(ch)){xPwType(ch);return;}XE.pw=null;}
+    if(/^[a-z]$/.test(ch)){const nb=XE.buf+ch,F=XE.trig;
+      if(F.some(f=>f.startsWith(nb))){if(F.includes(nb)){XE.buf='';xFn(nb,'');}else XE.buf=nb;}else XE.buf=F.some(f=>f.startsWith(ch))?ch:'';return;}
+    XE.buf='';
+    if(ch==='^'){const it=XE.cur[XE.pos-1];if(it&&it.t==='fn')xPwIn(it);return;}
+    if(ch==='²'){const it=XE.cur[XE.pos-1];if(it&&it.t==='fn')it.p='2';return;}}
   /* "log" typed letter by letter */
   if('log'.includes(ch)&&!XE.expOnly){const nb=XE.buf+ch;if('log'.startsWith(nb)){XE.buf=nb;if(nb==='log'){XE.buf='';xLog();}return;}}
   XE.buf='';
@@ -774,12 +784,13 @@ function xBack(){if(!XE)return;if(XE.buf){XE.buf=XE.buf.slice(0,-1);return;}
     if(XE.pp>0){it.p=it.p.slice(0,XE.pp-1)+it.p.slice(XE.pp);XE.pp--;return;}
     if(XE.expOnly||it.lock)return;
     if(!it.p&&it.t==='b'){const P=it.up,i=P.indexOf(it);P.splice(i,1);XE.pw=null;XE.cur=P;XE.pos=i;return;}
+    if(it.t==='fn'&&!it.p){XE.pw=null;xAfter(it);return;}
     if(!it.p&&it.t==='par'){XE.pw=null;XE.cur=it.in;XE.pos=it.in.length;return;}
     XE.pw=null;XE.cur=it.up;XE.pos=it.up.indexOf(it);return;}
   const L=XE.cur;
   if(XE.pos>0){const it=L[XE.pos-1];if(it.lock)return;
     const drop=()=>{L.splice(XE.pos-1,1);XE.pos--;};
-    if(it.t==='b'){if(it.p){xPwIn(it);xBack();}else drop();return;}
+    if(it.t==='b'||it.t==='fn'){if(it.p){xPwIn(it);xBack();}else drop();return;}
     if(it.t==='num'){if(it.v.length>1)it.v=it.v.slice(0,-1);else drop();return;}
     if(it.t==='frac'){XE.cur=it.d;XE.pos=it.d.length;xBack();return;}
     if(it.t==='par'){if(it.p){xPwIn(it);xBack();}else{XE.cur=it.in;XE.pos=it.in.length;}return;}
@@ -807,6 +818,7 @@ function xHTML(L,caret){const reg=XREG;const lid=reg?reg.L.push(L)-1:0;
     return `<sup class="xpw${p?'':' empty'}${cur?' cur':''}${hi?' hi':''}" data-pw="${iid}">${body}</sup>`;};
   const item=it=>{
     if(it.t==='b'||it.t==='v')return `<i>${it.v}</i>${it.t==='b'?pwHTML(it):''}`;
+    if(it.t==='fn')return `${it.f}${pwHTML(it)}&#8202;<i>α</i>`;
     if(it.t==='num')return esc(it.v);
     if(it.t==='op')return it.v==='|'?'|':`<span class="op">${it.v==='-'?'−':it.v}</span>`;
     if(it.t==='frac')return fr(sub(it.n),sub(it.d));
@@ -822,6 +834,7 @@ const xNormExp=e=>{e=e.replace(/\s/g,'').replace(/−/g,'-');if(e==='1'){XFL.one
   const m=e.match(/^([mn])\+([mn])$/);if(m)return [m[1],m[2]].sort().join('+');return e;};
 function xStr(L){return L.map(it=>{
   const ex=p=>{const e=p?xNormExp(p):'';return e?'^{'+e+'}':'';};
+  if(it.t==='fn')return it.f+(it.p&&it.p!=='1'?'^'+it.p:'')+'a';
   if(it.t==='b')return it.v+ex(it.p);if(it.t==='v'||it.t==='num')return it.v;if(it.t==='op')return it.v==='·'?'*':it.v;
   if(it.t==='frac')return '('+xStr(it.n)+')/('+xStr(it.d)+')';
   if(it.t==='par')return '['+xStr(it.in)+']'+ex(it.p);
@@ -830,6 +843,8 @@ function xStr(L){return L.map(it=>{
 /* right answer? multiplication sign used? a 2 on a square root or an exponent 1 written? */
 function xCheck(card){XFL={};const s=xStr(XE.root);const dot=s.includes('*');const S=xside(card),s2=s.replace(/\*/g,'');const ok=S.check?S.check(s2):S.A.includes(s2);
   return {ok,dot,idx2:!!XFL.idx2,one:!!XFL.one,s};}
+/* the typed trig answer, with a · between two functions written next to each other (tan α cot α = tan α · cot α) */
+const xTrigStr=()=>xStr(XE.root).replace(/a(?=(sin|cos|tan|cot|sec|csc))/g,'a*');
 function xPaint(){const b=$('xed');if(!b)return;XREG={L:[],I:[]};b.innerHTML=xHTML(XE.root,true)||'<span class="caret xc"></span>';b._reg=XREG;XREG=null;fitMath(b);}
 /* a click only moves the cursor, to exactly where it was clicked */
 function xClick(e){const b=$('xed'),reg=b&&b._reg;if(!XE||!reg)return;XE.buf='';const t=e.target;
@@ -845,6 +860,8 @@ function xClick(e){const b=$('xed'),reg=b&&b._reg;if(!XE||!reg)return;XE.buf='';
   const xi=t.closest('.xi[data-l]');if(xi&&b.contains(xi)){const L=reg.L[+xi.dataset.l],i=+xi.dataset.i;if(L&&xInHome(L)&&!L[i].lock){XE.cur=L;XE.pos=half(xi)?i:i+1;return;}}
   /* the empty part of the box: the end of the answer, or the start if clicked left of it */
   const H=XE.start&&XE.start!==XE.home?XE.start:XE.home;XE.cur=H;XE.pos=half(b)?0:H.length;}
+document.addEventListener('keydown',e=>{const inp=$('xin');if(!inp||!XE||document.activeElement===inp||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')xLeft();else if(e.key!=='ArrowUp')xRight();xPaint();inp.focus({preventScroll:true});}},true);
 /* a tiny hidden text box catches typing (and brings up the keyboard on phones) */
 const XSENT='  ';
 function xBind(){const inp=$('xin'),box=$('xed'),wrap=box.parentNode;
@@ -865,7 +882,7 @@ function xBind(){const inp=$('xin'),box=$('xed'),wrap=box.parentNode;
   inp.onblur=()=>box.classList.remove('on');inp.onfocus=()=>{box.classList.add('on');reset();};
   /* buttons keep the keyboard open */
   document.querySelectorAll('[data-xk]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=e=>{e.preventDefault();const k=b.dataset.xk;
-    if(k==='rad')xRad();else if(k==='log')xLog();xPaint();inp.focus({preventScroll:true});};});
+    if(k==='rad')xRad();else if(k==='log')xLog();else if(k.startsWith('fn:')){const [,f,p]=k.split(':');xFn(f,p);}xPaint();inp.focus({preventScroll:true});};});
   if(matchMedia('(hover:hover)').matches)setTimeout(foc,50);}
 function xTip(card){return '';}
 function xCardHTML(card){const S=xside(card);
@@ -895,7 +912,7 @@ function xAnswerHTML(card){const S=xside(card);if(S.back)return S.back(card);
   if(S.dom)return `<div class="eqrow" style="font-size:22px">Domain of ${M(S.L)}: ${M(S.A.map(x=>I_(x.replace(/([>≠])/,' $1 '))).join(', '))}</div>`;
   if(S.eq)return `<div class="eqrow bl">${M(S.L.replace(' = ',XEQ))} <span class="m" style="margin:0 10px">⇔</span> ${M(S.R.replace(' = ',XEQ))}</div>`;
   return `<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M(S.L+(/class="frac"/.test(S.L+S.R)?' = ':XEQ)+S.R)}</div>${S.cond?`<div class="xcond">${S.cond}</div>`:''}${S.rule?`<div class="msg">It is the rule ${M(S.rule.replace(' = ',XEQ))} read backwards.</div>`:''}${S.note?`<div class="msg">${S.note}</div>`:''}`;}
-function xYours(card){const S=xside(card);if(S.dom)return esc(CUR.dom||'');return M(xHTML(XE.root,false))||'(empty)';}
+function xYours(card){if(XE&&XE.trig)return M(xHTML(XE.root,false))||'(empty)';const S=xside(card);if(S.dom)return esc(CUR.dom||'');return M(xHTML(XE.root,false))||'(empty)';}
 function xNote(){const n=[];if(CUR.dot)n.push("next time you don't need the multiplication sign");
   if(CUR.flag==='idx2')n.push("don't write 2 for a square root");if(CUR.flag==='one')n.push("don't write the exponent 1");
   return n.length?`<div class="msg">Correct — but ${n.join(', and ')}.</div>`:'';}
