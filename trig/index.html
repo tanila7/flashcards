@@ -128,6 +128,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .xpar{cursor:text}
 .t2row{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0}.t2row label{font:700 16px Nunito,sans-serif;min-width:130px;text-align:right}
 .t2in{width:170px;font:22px 'Times New Roman',serif}
+.spwrap{position:relative;display:inline-block;padding-bottom:22px}.spx{position:absolute;transform:translate(-50%,-50%);width:58px;height:32px;font:18px 'Times New Roman',serif;padding:0 2px;border-radius:7px}
 .t2u.deg{min-width:0;font:22px 'Times New Roman',serif;color:var(--ink);margin-left:-6px}
 .t2u{font:600 15px Nunito,sans-serif;color:var(--muted);min-width:62px}
 .t2keys{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
@@ -885,6 +886,7 @@ function xBind(){const inp=$('xin'),box=$('xed'),wrap=box.parentNode;
   inp.onblur=()=>box.classList.remove('on');inp.onfocus=()=>{box.classList.add('on');reset();};
   /* buttons keep the keyboard open */
   document.querySelectorAll('[data-xk]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=e=>{e.preventDefault();const k=b.dataset.xk;
+    if(k==='rad'&&LASTSPX){const i=LASTSPX,p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+'√'+i.value.slice(p);i.focus();i.setSelectionRange(p+1,p+1);return;}
     if(k==='rad')xRad();else if(k==='log')xLog();else if(k.startsWith('fn:')){const [,f,p]=k.split(':');xFn(f,p);}xPaint();inp.focus({preventScroll:true});};});
   if(matchMedia('(hover:hover)').matches)setTimeout(foc,50);}
 function xTip(card){return '';}
@@ -896,7 +898,12 @@ function xCardHTML(card){const S=xside(card);
     ${S.cond?`<div class="xcond">${S.cond}</div>`:''}
     <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">${btns}${xTip(card)?`<span class="sm">${xTip(card)}</span>`:''}</div>
     <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;}
-function xShow(card){if(card.spec.gen)CUR.inst=card.spec.gen();const S=xside(card);if(S.dom){xDomShow(card);return;}xNew(S.tmpl,S.flat,S.expL,S.rad1);$('card').innerHTML=xCardHTML(card);xPaint();xBind();
+let LASTSPX=null;
+function spxWire(){LASTSPX=null;document.querySelectorAll('.spx').forEach(i=>{i.addEventListener('focus',()=>LASTSPX=i);
+  i.addEventListener('input',()=>{const p=i.selectionStart,v=i.value.replace(/sqrt|r/gi,'√');if(v!==i.value){const d=i.value.length-v.length;i.value=v;i.setSelectionRange(p-d,p-d);}});
+  i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('xin')&&$('xin').focus();}});});
+  $('xed')&&$('xed').parentNode.addEventListener('pointerdown',()=>LASTSPX=null);}
+function xShow(card){if(card.spec.gen)CUR.inst=card.spec.gen();const S=xside(card);if(S.dom){xDomShow(card);return;}xNew(S.tmpl,S.flat,S.expL,S.rad1);$('card').innerHTML=xCardHTML(card);xPaint();xBind();spxWire();
   $('chk').onclick=()=>{const emptyAns=S.tmpl?xStr(XE.root)===XE.init:!XE.root.length;if(emptyAns){$('xin').focus();return;}
     const r=xCheck(card);CUR.dot=r.dot;CUR.lastS=r.s;CUR.flag=r.ok&&(r.idx2||r.one)?(r.idx2?'idx2':'one'):'';finish(r.ok,r.s);};
   $('idk').onclick=()=>finish(false,"(I don't know)");}
@@ -1099,9 +1106,14 @@ function spTri(d,unit,sides){const W=260,H=200;const leg={30:[1,Math.sqrt(3)],45
   if(sides){const t=(x,y,v)=>`<text x="${x}" y="${y}" font-size="17" fill="var(--warn)" font-weight="bold" font-family="Times New Roman,serif" text-anchor="middle">${v}</text>`;
     s+=t(C[0]-14,(C[1]+A[1])/2+5,sides.o)+t((C[0]+B[0])/2,C[1]+20,sides.a)+t((A[0]+B[0])/2+12,(A[1]+B[1])/2-6,sides.h);}
   return s+'</svg>';}
+/* front picture with small scratch boxes on the legs (not graded); the hypotenuse starts as 1 */
+function spScratch(d,unit){const leg={30:[1,Math.sqrt(3)],45:[1,1],60:[Math.sqrt(3),1]}[d];const sc=Math.min(150/leg[0],210/leg[1]);
+  const C=[30,175],B=[30+leg[1]*sc,175],A=[30,175-leg[0]*sc],P=44;
+  const box=(x,y,id,v)=>`<input id="${id}" class="lbox spx" value="${v||''}" style="left:${x+P}px;top:${y}px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="side length (scratch)">`;
+  return `<div class="spwrap" style="padding-left:${P}px">${spTri(d,unit,null)}${box(C[0]-26,(C[1]+A[1])/2,'spo')}${box((C[0]+B[0])/2,C[1]+20,'spa')}${box((A[0]+B[0])/2+30,(A[1]+B[1])/2-14,'sph','1')}</div>`;}
 function spGen(f,d){return ()=>{const unit=Math.random()<.5?'deg':'rad';const v=SPV[f][d];
   return {q:'',unit,f,d,L:`${f} ${angH(d,unit)}`,R:SPH[v],A:[v,...(SPALT[v]||[])],alt:SPALT[v]||[],rad1:true,flat:true,back:spBack,
-    pic:spTri(d,unit,null)};};}
+    pic:spScratch(d,unit)};};}
 
 /* ---- 4. unit circle segments ---- */
 const SEGC=['#e5484d','#30a46c','#3e63dd','#f5a524'];
