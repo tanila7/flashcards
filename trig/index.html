@@ -255,7 +255,10 @@ const NEW_PER_DAY=10;
    streak cards (SOH CAH TOA, tap the side): retired after 5 right answers in a row; a miss resets the count */
 const MIN=60e3,HR=3600e3,DAY=86400e3;
 const LADDER=[1*MIN,5*MIN,2*HR,12*HR,24*HR];
-function dayDue(days,now){const d=new Date(now);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+Math.ceil(days-1e-9)).getTime();}
+/* a day is exactly 24 hours: 1.5 days = 36 hours after the answer */
+function dayDue(days,now){return now+Math.round(days*DAY);}
+/* cards saved under the old rule came back at midnight: move them to last answer + exact days */
+function fix24(){let ch=false;Object.values(ST.cards).forEach(c=>{if(c&&c.mode==='grow'&&c.iv&&c.last&&c.due){const d=new Date(c.due);if(!d.getHours()&&!d.getMinutes()&&!d.getSeconds()&&!d.getMilliseconds()){c.due=dayDue(c.iv,c.last);ch=true;}}});return ch;}
 function grow(c,iv,now){c.mode='grow';c.iv=iv;c.due=dayDue(iv,now);}
 function schedule(c,ok,now,card){
   c.n=(c.n||0)+1;c.last=now;
@@ -275,9 +278,24 @@ const effDue=s=>Math.min(s.due==null||s.mode==='done'?Infinity:s.due,s.rep||Infi
 let ST=null;
 const SKEY=()=>'trig1_'+PID;
 function blank(){return {cards:{},intro:{}};}
-function loadStore(){try{ST=JSON.parse(localStorage.getItem(SKEY()))||blank();}catch(e){ST=blank();}ST.cards=ST.cards||{};ST.intro=ST.intro||{};}
-function saveStore(){try{localStorage.setItem(SKEY(),JSON.stringify(ST));}catch(e){}cloudSave();}
+function loadStore(){try{ST=JSON.parse(localStorage.getItem(SKEY()))||blank();}catch(e){ST=blank();}ST.cards=ST.cards||{};ST.intro=ST.intro||{};fix24();}
+function saveStore(){if(!TEACHER)rptSnap();try{localStorage.setItem(SKEY(),JSON.stringify(ST));}catch(e){}cloudSave();}
 const cs=id=>ST.cards[id]||(ST.cards[id]={mode:'new'});
+/* ===== for the parents' daily report (read by the spreadsheet script) =====
+   ST.sess: practice sessions (a gap of more than 30 minutes starts a new one); per subject P / T:
+   answers, right answers, time spent (gaps between answers, at most 5 minutes each), the cards answered;
+   todo = due + not started in each subject after the last answer.
+   ST.rpt: per subject, the due time of every started card and the not-started counts per section,
+   so the script can count what is due at 8 pm without the app open. */
+const subjOf=c=>(c.cls||'T')==='P'?'P':'T';
+function todoNow(now){const o={P:0,T:0};MYC().forEach(c=>{if(isDue(ST.cards[c.id],now)||unseen(c))o[subjOf(c)]++;});return o;}
+function sessRec(card,ok,now,t0){const k=subjOf(card);ST.sess=ST.sess||[];let s=ST.sess[ST.sess.length-1];t0=Math.min(t0||now,now);
+  if(!s||now-s.end>30*MIN){s={id:t0,start:t0,end:t0};ST.sess.push(s);if(ST.sess.length>60)ST.sess.splice(0,ST.sess.length-60);}
+  const x=s[k]||(s[k]={n:0,ok:0,ms:0,u:[]});x.n++;if(ok)x.ok++;x.ms+=Math.min(5*MIN,Math.max(0,now-s.end));if(!x.u.includes(card.id))x.u.push(card.id);
+  s.end=now;s.todo=todoNow(now);}
+function rptSnap(){const r={};MYC().forEach(c=>{const k=subjOf(c),o=r[k]||(r[k]={d:[],nw:0,sec:{}}),x=ST.cards[c.id];
+    if(unseen(c)){o.nw++;const n=SETS[c.set]||'';o.sec[n]=(o.sec[n]||0)+1;}else{const t=effDue(x);if(t<Infinity)o.d.push(t);}});
+  ST.rpt=r;}
 const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 
 /* ===== saving to the spreadsheet (same script as the geometry app) ===== */
@@ -294,7 +312,9 @@ function clogAdd(r){if(!SAVE_URL||TEACHER)return;CLOG.push(r);clearTimeout(CLOG_
 function cloudMerge(R){if(!R||!R.cards)return false;let ch=false;
   Object.entries(R.cards).forEach(([k,v])=>{const l=ST.cards[k];if(!l||(v.last||0)>(l.last||0)){ST.cards[k]=v;ch=true;}});
   Object.entries(R.intro||{}).forEach(([k,v])=>{if((ST.intro[k]||0)<v){ST.intro[k]=v;ch=true;}});
-  ST.seenv=ST.seenv||{};Object.entries(R.seenv||{}).forEach(([k,v])=>{if((ST.seenv[k]||0)<v){ST.seenv[k]=v;ch=true;}});return ch;}
+  ST.seenv=ST.seenv||{};Object.entries(R.seenv||{}).forEach(([k,v])=>{if((ST.seenv[k]||0)<v){ST.seenv[k]=v;ch=true;}});
+  if(R.sess){const m={};(ST.sess||[]).forEach(x=>m[x.id]=x);R.sess.forEach(x=>{const l=m[x.id];if(!l||x.end>l.end){m[x.id]=x;ch=true;}});ST.sess=Object.values(m).sort((a,b)=>a.id-b.id).slice(-60);}
+  if(fix24())ch=true;return ch;}
 function cloudLoad(done){if(!SAVE_URL){CLOUD_READY=true;done();return;}let fin=false;const end=()=>{if(fin)return;fin=true;CLOUD_READY=true;done();};
   const tm=setTimeout(end,10000);
   fetch(SAVE_URL+'?code='+encodeURIComponent(PID)).then(r=>r.json()).then(j=>{clearTimeout(tm);
@@ -535,7 +555,7 @@ function derivHTML(f){const t=f==='tan',a=t?'cos':'sin',b=t?'sin':'cos';
 /* tan² + 1 and 1 + cot²: the order that comes out of sin² + cos² = 1 */
 const idLeft=f=>f==='tan'?fnH('tan','2')+' + 1':'1 + '+fnH('cot','2');
 function finish(ok,typed){const card=CUR.card,el=$('card');
-  if(!PREVIEW&&!CUR.noSched){const now=Date.now();const s=cs(card.id);const dueB=dueCount(now);if(s.mode==='new'){const k=todayKey();ST.intro[k]=(ST.intro[k]||0)+1;}(card.sched==='ladder'?ladSched:(card.cls==='P'||card.xe)?xSched:schedule)(s,ok,now,card);if(CARD_V[card.id]){ST.seenv=ST.seenv||{};ST.seenv[card.id]=CARD_V[card.id];}saveStore();
+  if(!PREVIEW&&!CUR.noSched){const now=Date.now();const s=cs(card.id);const dueB=dueCount(now);if(s.mode==='new'){const k=todayKey();ST.intro[k]=(ST.intro[k]||0)+1;}(card.sched==='ladder'?ladSched:(card.cls==='P'||card.xe)?xSched:schedule)(s,ok,now,card);if(!TEACHER)sessRec(card,ok,now,CUR.t0);if(CARD_V[card.id]){ST.seenv=ST.seenv||{};ST.seenv[card.id]=CARD_V[card.id];}saveStore();
     clogAdd({q:card.set===1||card.set===5?`${card.f||card.side} (${CUR.T.side.CA},${CUR.T.side.CB},${CUR.T.side.AB})`:card.id,t:now,level:(card.cls==='P'?'Pre-Calc: ':'Trig: ')+SETS[card.set],card:card.id,res:ok?'right':'wrong',typed,
       /* for the parents' daily report: seconds on this card (at most 8), due cards before and after this answer */
       sec:Math.round(Math.min(8000,Math.max(0,now-(CUR.t0||now)))/100)/10,dueB,dueA:dueCount(now)});}
