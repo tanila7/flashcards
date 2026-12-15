@@ -40,6 +40,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .eqrow{display:flex;align-items:center;justify-content:center;gap:10px;font-size:28px;flex-wrap:wrap}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.05}
 .frac>.fn{padding:0 3px 0;line-height:0}.frac .fi{display:inline-block;vertical-align:baseline;line-height:1}.frac>.fd{padding:0 3px 0;line-height:0;border-top:2px solid currentColor}
+.frac>.fn,.frac>.fd{align-self:stretch;text-align:center}
 .lbox{width:54px;height:50px;font:italic 30px "Times New Roman",serif;text-align:center;border:2px solid var(--line);border-radius:10px;
   background:var(--bg);color:var(--ink);outline:none}
 .lbox:focus{border-color:var(--accent)}
@@ -127,10 +128,11 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .xpar{cursor:text}
 .t2row{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0}.t2row label{font:700 16px Nunito,sans-serif;min-width:130px;text-align:right}
 .t2in{width:170px;font:22px 'Times New Roman',serif}
+.t2u.deg{min-width:0;font:22px 'Times New Roman',serif;color:var(--ink);margin-left:-6px}
 .t2u{font:600 15px Nunito,sans-serif;color:var(--muted);min-width:62px}
 .t2keys{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
 .t2wrap{display:flex;gap:16px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
-.t2calc{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:14px Nunito,sans-serif;max-width:220px}.t2calc .t2c1{font-weight:800;margin-bottom:6px;font-family:'Times New Roman',serif;font-size:18px}.t2calc input{width:100%;font:16px Nunito,sans-serif}.t2cr{margin-top:4px;font-weight:700}
+.t2calc{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:14px Nunito,sans-serif;max-width:300px}.t2calc .t2c1{font-weight:700;margin-bottom:6px;color:var(--muted);font-size:13px}.t2cline{display:flex;align-items:center;gap:8px}.t2calc input{width:130px;font:16px Nunito,sans-serif}.t2cr{font-weight:800;font-size:17px;white-space:nowrap}
 .t2warn{background:color-mix(in srgb,var(--warn) 18%,transparent);border-radius:10px;padding:8px 12px;font-weight:700}
 .t2remind{background:#ffe9a8;color:#5a3d00;border:2px solid #e0a800;border-radius:12px;padding:10px 14px;font:800 17px Nunito,sans-serif;text-align:center;margin:6px 0}
 .tprev>summary{list-style:none;display:inline-block;cursor:pointer}.tprev>summary::-webkit-details-marker{display:none}
@@ -468,7 +470,7 @@ const SHORTK={'X-PROD':'P','X-QUOT':'Q','X-POW':'PW','X-ZERO':'Z','X-PRODP':'PP'
   'L-BB':'LB','L-B1':'L1','L-BM':'LM','L-CB':'LC','L-PR':'LP','L-QU':'LQ','L-ONE':'LO','L-INV':'LI','L-EXP':'LE','L-DOM-X':'DX','L-DOM-B':'DB','L-EQ-F':'EQF','L-EQ-B':'EQB','N-S2':'N2','N-P2':'NP2','N-S3':'N3','N-P3':'NP3','N-S0':'N0','N-P0':'NP0'};
 function shortId(id){if(SHORTK[id])return SHORTK[id];const m=id.match(/^(.+)-([FB])$/);return m&&SHORTK[m[1]]?SHORTK[m[1]]+m[2]:id;}
 function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${shortId(card.id)}</div>`;}
-function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);CUR={card,T:null,typed:'',t0:Date.now()};PREVIEW=!!preview;lastShown=card.id;
+function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);CUR={card,T:null,typed:'',t0:Date.now()};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;
   const el=$('card');
   if(card.R){CUR.noSched=false;card.R.show(card);return;}
   if(card.cls==='P'||card.xe){xShow(card);return;}
@@ -578,8 +580,8 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
   const sc=!PREVIEW&&card.streak?ST.cards[card.id]:null;const streak=sc?(sc.mode==='done'?`<div class="yours">🏁 ${card.streak} in a row — you won't see this card again!</div>`:ok?`<div class="yours">${sc.st} of ${card.streak} in a row</div>`:''):'';
   ED=null;XE=null;
   el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${dotNote}${yours}${streak}${body}
-    <div class="ftr"><button class="btn primary" id="nx">${PREVIEW?'Close preview':'Next'}</button></div>`;
-  $('nx').onclick=()=>{const wasP=PREVIEW;PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
+    <div class="ftr"><button class="btn primary" id="nx">${PREVIEW==='list'?'Close preview':'Next'}</button></div>`;
+  $('nx').onclick=()=>{const wasP=PREVIEW==='list';PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
 
 /* ===== Pre-Calc: exponent rules, radicals, logarithms =====
    exponent rules: each rule has a forward card (-F) and a backward card (-B); the student types the whole right side.
@@ -948,16 +950,18 @@ function radTxt(p,q){[p,q]=radRed(p,q);if(p===0)return '0';const s=p<0?'−':'',
 function radHTML(p,q){[p,q]=radRed(p,q);if(p===0)return '0';const s=p<0?'<span class="op">−</span>':'',a=Math.abs(p);const top=(a===1?'':a)+'π';return s+(q===1?top:fr(top,String(q)));}
 const degTxt=d=>(d<0?'−':'')+Math.abs(d)+'°';
 /* reading a typed angle: degrees (a number, ° optional) or a multiple of π (p types π) */
-function parseA(s){s=String(s||'').replace(/\s/g,'').replace(/[pP]/g,'π').replace(/[−–]/g,'-').replace(/°/g,'').replace(/^\((.*)\)$/,'$1');
+function parseA(s){s=String(s||'').replace(/\s/g,'').replace(/[pP]/g,'π').replace(/πi/gi,'π').replace(/[−–]/g,'-').replace(/°/g,'').replace(/^\((.*)\)$/,'$1');
   if(!s)return null;if(/^none$/i.test(s))return {none:true};
-  let m=s.match(/^([+-]?)(\d*)π(?:\/(\d+))?$/);if(m){const p=(m[2]===''?1:+m[2])*(m[1]==='-'?-1:1),q=m[3]?+m[3]:1;return q?{rad:radRed(p,q)}:{bad:true};}
+  /* exact decimals times π: 6.25π = 25π/4 */
+  let m=s.match(/^([+-]?)(\d*)\.(\d+)π$/);if(m){const d=10**m[3].length,p=(+(m[2]||0))*d+(+m[3]);return {rad:radRed(m[1]==='-'?-p:p,d)};}
+  m=s.match(/^([+-]?)(\d*)π(?:\/(\d+))?$/);if(m){const p=(m[2]===''?1:+m[2])*(m[1]==='-'?-1:1),q=m[3]?+m[3]:1;return q?{rad:radRed(p,q)}:{bad:true};}
   m=s.match(/^([+-]?)(\d+)\/(\d+)π$/);if(m&&+m[3])return {rad:radRed((+m[2])*(m[1]==='-'?-1:1),+m[3])};
   m=s.match(/^([+-]?)\(?(\d*)π\)?\/(\d+)$/);if(m&&+m[3])return {rad:radRed((m[2]===''?1:+m[2])*(m[1]==='-'?-1:1),+m[3])};
   if(/^[+-]?\d+(\.\d+)?$/.test(s))return {deg:+s};return {bad:true};}
 /* angle cards also take an expression: 6π − 3π/10, 720 − 30, (2/3)π … ; the value must be a plain number (degrees) or a multiple of π */
 function parseAx(s0){const a=parseA(s0);if(a&&!a.bad)return a;
-  const s=String(s0||'').replace(/\s/g,'').replace(/[pP]/g,'π').replace(/[−–]/g,'-').replace(/°/g,'').replace(/[×·]/g,'*').replace(/÷/g,'/');
-  if(!/^[0-9π+\-*/()]+$/.test(s))return {bad:true};
+  const s=String(s0||'').replace(/\s/g,'').replace(/[pP]/g,'π').replace(/πi/gi,'π').replace(/[−–]/g,'-').replace(/°/g,'').replace(/[×·]/g,'*').replace(/÷/g,'/');
+  if(!/^[0-9.π+\-*/()]+$/.test(s))return {bad:true};
   const g=(x,y)=>y?g(y,x%y):Math.abs(x)||1,F=(n,d)=>{if(d<0){n=-n;d=-d;}const k=g(n,d);return [n/k,d/k];};
   const add=(x,y)=>F(x[0]*y[1]+y[0]*x[1],x[1]*y[1]),mul=(x,y)=>F(x[0]*y[0],x[1]*y[1]);
   /* a value is {a: number part, b: coefficient of π}, both fractions */
@@ -967,7 +971,7 @@ function parseAx(s0){const a=parseA(s0);if(a&&!a.bad)return a;
   const div=(u,v)=>{if(v.b[0]||!v.a[0])throw 0;const r=[v.a[1],v.a[0]];return {a:mul(u.a,r),b:mul(u.b,r)};};
   const prim=()=>{const c=s[i];if(c==='('){i++;const v=expr();if(s[i]!==')')throw 0;i++;return v;}
     if(c==='π'){i++;return {a:Z,b:[1,1]};}
-    const m=s.slice(i).match(/^\d+/);if(!m)throw 0;i+=m[0].length;return {a:[+m[0],1],b:Z};};
+    const m=s.slice(i).match(/^\d+(\.\d+)?/);if(!m)throw 0;i+=m[0].length;const d=m[1]?10**(m[1].length-1):1;return {a:F(Math.round(+m[0]*d),d),b:Z};};
   const un=()=>{if(s[i]==='-'){i++;return times({a:[-1,1],b:Z},un());}if(s[i]==='+'){i++;return un();}return prim();};
   const term=()=>{let v=un();for(;;){const c=s[i];if(c==='*'){i++;v=times(v,un());}else if(c==='/'){i++;v=div(v,un());}else if(c==='π'||c==='('||/\d/.test(c||'')){v=times(v,prim());}else return v;}};
   const expr=()=>{let v=term();while(s[i]==='+'||s[i]==='-'){const sg=s[i]==='+'?1:-1;i++;v=plus(v,term(),sg);}return v;};
@@ -1000,10 +1004,10 @@ function angSVG(th,lab,back){const W=280,c=140,R=118;let s=`<svg viewBox="0 0 ${
 
 /* ---- shared plain answer boxes (angles, conversions, periods) ---- */
 function t2Inputs(rows,opts){/* rows: [{id,label}] */
-  return `${rows.map(r=>`<div class="t2row"><label for="${r.id}">${r.label}</label><input id="${r.id}" class="lbox t2in" autocomplete="off" autocapitalize="off" spellcheck="false">${r.unit?`<span class="t2u">${r.unit}</span>`:''}</div>`).join('')}
-    <div class="t2keys"><button class="key word" data-t2k="π">π</button>${opts&&opts.none?'<button class="key word" data-t2k="none">none</button>':''}<span class="sm">You can type p for π.</span></div>`;}
+  return `${rows.map(r=>`<div class="t2row"><label for="${r.id}">${r.label}</label><input id="${r.id}" class="lbox t2in" autocomplete="off" autocapitalize="off" spellcheck="false">${r.unit?`<span class="t2u${r.unit==='°'?' deg':''}">${r.unit}</span>`:''}</div>`).join('')}
+    <div class="t2keys"><button class="key word" data-t2k="π">π</button>${opts&&opts.none?'<button class="key word" data-t2k="none">none</button>':''}<span class="sm">You can type p for π.${opts&&opts.expr?' Expressions like 3p − p/7 are accepted.':''}</span></div>`;}
 function t2Wire(onCheck){let last=null;const ins=[...document.querySelectorAll('.t2in')];
-  ins.forEach(i=>{i.addEventListener('focus',()=>last=i);i.addEventListener('input',()=>{const p=i.selectionStart;const v=i.value.replace(/p/gi,'π');if(v!==i.value){i.value=v;i.setSelectionRange(p,p);}});
+  ins.forEach(i=>{i.addEventListener('focus',()=>last=i);i.addEventListener('input',()=>{let p=i.selectionStart;const v0=i.value.replace(/p/gi,'π');const v=v0.replace(/πi/gi,(m,o)=>{if(o<p)p--;return 'π';});if(v!==i.value){i.value=v;i.setSelectionRange(p,p);}});
     i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();onCheck();}});});
   document.querySelectorAll('[data-t2k]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{const i=last||ins[0];if(!i)return;
     if(b.dataset.t2k==='none'){const r=ins[ins.length-1];r.value='none';r.focus();return;}
@@ -1036,7 +1040,7 @@ function angLab(I){const phi=((I.th%360)+360)%360,ax=Math.round(phi/90)*90,dd=Ma
 const R_ANG={
   show(card){const I=CUR.inst=angGen(card.unit);saveStore();const U=card.unit==='deg'?'degrees':'radians';
     $('card').innerHTML=header(card)+`<div class="q">Find the measure of the angle and its reference angle.</div>
-      <div style="text-align:center">${angSVG(I.th,angLab(I))}</div>${t2Inputs([{id:'a1',label:'Angle =',unit:U},{id:'a2',label:'Reference angle =',unit:U}],{none:true})}${t2Ftr}`;
+      <div style="text-align:center">${angSVG(I.th,angLab(I))}</div>${t2Inputs([{id:'a1',label:'Angle =',unit:U},{id:'a2',label:'Reference angle =',unit:U}],{none:true,expr:true})}${t2Ftr}`;
     t2Wire(()=>{const v1=$('a1').value.trim(),v2=$('a2').value.trim();if(!v1||!v2){(!v1?$('a1'):$('a2')).focus();return;}
       const t1=I.unit==='deg'?{deg:I.th}:{rad:I.c},t2=I.r==null?{none:true}:I.unit==='deg'?{deg:I.r}:{rad:I.r};
       const c1=cmpA(parseAx(v1),t1),c2=cmpA(parseAx(v2),t2);CUR.typed=v1+' ; '+v2;
@@ -1052,21 +1056,28 @@ const R_ANG={
 
 /* ---- 2. radians ↔ degrees ---- */
 function convGen(){for(;;){const step=pick1([30,45]),k=rnd(-60,60),d=step*k;if(Math.abs(d)<=1800&&d!==0)return {d,c:radRed(d,180)};}}
-function calcHTML(){return `<div class="t2calc"><div class="t2c1">π rad = 180°</div><input id="cx" class="lbox" placeholder="calculator: 150*2/3" autocomplete="off" spellcheck="false"><div id="cxr" class="t2cr">&nbsp;</div></div>`;}
+function calcHTML(){return `<div class="t2calc"><div class="t2c1">Calculator (+ − * / and parentheses)</div><div class="t2cline"><input id="cx" class="lbox" autocomplete="off" spellcheck="false"><span id="cxr" class="t2cr"></span></div></div>`;}
+/* a division that doesn't come out even: 150/45 = 3 R 15 */
+function calcVal(s){const ev=x=>Function('"use strict";return ('+x+')')();const v=ev(s);if(!Number.isFinite(v))return '';if(Number.isInteger(v))return String(v);
+  let dep=0,k=-1;for(let i=0;i<s.length;i++){const c=s[i];if(c==='(')dep++;else if(c===')')dep--;else if(!dep&&(c==='+'||c==='-')&&i>0)k=-2;else if(!dep&&c==='/'&&k!==-2)k=i;}
+  if(k>=0){const a=ev(s.slice(0,k)),b=ev(s.slice(k+1));if(Number.isInteger(a)&&Number.isInteger(b)&&b>0){const q=Math.floor(Math.abs(a)/b),r=Math.abs(a)%b;return (a<0?'−':'')+q+' R '+r;}}
+  return String(Math.round(v*1e6)/1e6);}
 function calcWire(){const i=$('cx');if(!i)return;i.oninput=()=>{const s=i.value.replace(/×/g,'*').replace(/÷/g,'/').replace(/\s/g,'');
-  if(!s){$('cxr').innerHTML='&nbsp;';return;}if(!/^[0-9.+\-*/()]+$/.test(s)){$('cxr').textContent='numbers and + − × ÷ ( ) only';return;}
-  try{const v=Function('"use strict";return ('+s+')')();$('cxr').textContent=Number.isFinite(v)?'= '+(Math.round(v*1e6)/1e6):'';}catch(e){$('cxr').innerHTML='&nbsp;';}};}
+  if(!s){$('cxr').textContent='';return;}if(!/^[0-9.+\-*/()]+$/.test(s)){$('cxr').textContent='numbers and + − * / only';return;}
+  try{const v=calcVal(s);$('cxr').textContent=v?'= '+v:'';}catch(e){$('cxr').textContent='';}};}
 const R_CONV={
   show(card){const I=CUR.inst=convGen();const toRad=card.dir==='r';
     $('card').innerHTML=header(card)+`<div class="q">Convert to ${toRad?'radians':'degrees'}.</div>
       <div class="eqrow bl" style="font-size:30px">${M(toRad?degTxt(I.d):radHTML(...I.c))}</div>
-      <div class="t2wrap"><div>${t2Inputs([{id:'a1',label:'='}])}</div>${calcHTML()}</div>${t2Ftr}`;calcWire();
+      <div class="t2wrap"><div>${t2Inputs([{id:'a1',label:'=',unit:toRad?'':'°'}])}</div>${calcHTML()}</div>${t2Ftr}`;calcWire();
     t2Wire(()=>{const v=$('a1').value.trim();if(!v){$('a1').focus();return;}CUR.typed=v;const c=cmpA(parseA(v),toRad?{rad:I.c}:{deg:I.d});
       if(c.same)finish(true,v);else if(c.val){CUR.noSched=true;finish(false,v);}else finish(false,v);});},
   answer(card){const I=CUR.inst,toRad=card.dir==='r';
     return `${CUR.noSched?`<div class="msg t2warn">Right value, but answer in ${toRad?'radians':'degrees'}. This card will come back.</div>`:''}
       <div class="eqrow bl" style="font-size:26px">${M(degTxt(I.d)+' = '+radHTML(...I.c))}</div>
-      <div class="msg">π rad = 180°, so ${toRad?`multiply by ${M(fr('π','180°'))}`:`multiply by ${M(fr('180°','π'))}`}.</div>`;},
+      <div class="msg">π rad = 180°, so ${toRad?`multiply by ${M(fr('π','180°'))}`:`multiply by ${M(fr('180°','π'))}`}:</div>
+      <div class="eqrow bl" style="font-size:24px">${M(toRad?degTxt(I.d)+' · '+fr('π','180°')+' = '+(I.d<0?'<span class="op">−</span>':'')+fr(Math.abs(I.d)+'π','180')+' = '+radHTML(...I.c)
+        :radHTML(...I.c)+' · '+fr('180°','π')+' = '+(I.c[0]<0?'<span class="op">−</span>':'')+(I.c[1]===1?Math.abs(I.c[0])+' · 180°':fr((Math.abs(I.c[0])===1?'':Math.abs(I.c[0])+' · ')+'180°',String(I.c[1])))+' = '+degTxt(I.d))}</div>`;},
   yours(){return esc(CUR.typed||'');}};
 
 /* ---- 3. special angles (typed with the √ button, in the usual answer box) ---- */
@@ -1250,7 +1261,7 @@ function addTNav(){if(!TEACHER||!CUR||!CUR.card||$('tnav'))return;const el=$('ca
   d.innerHTML=`<button class="btn" id="tback" ${THIST.length>1?'':'disabled style="opacity:.4"'}>← Back</button><button class="btn" id="tskip">Skip →</button>`;el.appendChild(d);
   $('tback').onclick=()=>{if(THIST.length<2)return;THIST.pop();const id=THIST[THIST.length-1];TBACK=true;showCard(byId(id),true);};
   /* Skip counts the card as reviewed (it leaves the "new" list) but changes no schedule */
-  $('tskip').onclick=()=>{const cur=CUR&&CUR.card;if(cur&&CARD_V[cur.id]){ST.seenv=ST.seenv||{};ST.seenv[cur.id]=CARD_V[cur.id];try{saveStore();}catch(e){}}const c=nextCard();if(c)showCard(c,PREVIEW);else showHome();};}
+  $('tskip').onclick=()=>{const cur=CUR&&CUR.card;if(cur&&CARD_V[cur.id]){ST.seenv=ST.seenv||{};ST.seenv[cur.id]=CARD_V[cur.id];try{saveStore();}catch(e){}}const c=nextCard();if(c)showCard(c);else showHome();};}
 {const _sr=showRef;showRef=function(k){_sr(k);fitMath($('card'));};
  const _sh=showHome;showHome=function(m){_sh(m);};
  const _sc=showCard;showCard=function(card,preview){if(TEACHER){if(!TBACK&&THIST[THIST.length-1]!==card.id)THIST.push(card.id);TBACK=false;if(THIST.length>200)THIST.shift();}_sc(card,preview);addTNav();fitMath($('card'));};
@@ -1334,7 +1345,7 @@ function paintStats(){if(!ST)return;const now=Date.now();
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).map(c=>`<button class="chip" data-p="${c.id}">${c.cls==='P'?shortId(c.id):c.id}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
-  $('tbar').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{clearInterval(WAIT_T);b.closest('details').open=false;showCard(byId(b.dataset.p),true);});
+  $('tbar').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{clearInterval(WAIT_T);b.closest('details').open=false;showCard(byId(b.dataset.p),'list');});
   $('treset').onclick=()=>askInline($('treset'),'Reset everything?',()=>resetCards(CARDS.map(c=>c.id)));}
 /* "Are you sure?" inside the page (the app's built-in browser cancels pop-up questions) */
 function askInline(btn,label,yes){const w=document.createElement('span');w.className='askin';
