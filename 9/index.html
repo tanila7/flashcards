@@ -131,6 +131,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .t2row{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0}.t2row label{font:700 16px Nunito,sans-serif;min-width:130px;text-align:right}
 .t2in{width:170px;font:22px 'Times New Roman',serif}
 .spl{position:absolute;transform:translate(-50%,-50%);font-size:22px;color:var(--warn);font-weight:bold;white-space:nowrap}
+.spl .rad>.rs{stroke-width:2.6px}.spl .rb{padding:.2em 2px 0 3px}
 .spwrap{position:relative;display:inline-block;padding-bottom:22px}.spnote{font-size:13px;color:var(--muted);text-align:center;margin:0 0 2px}.spx{position:absolute;width:34px;height:30px;font:18px 'Times New Roman',serif;padding:0 2px;border-radius:7px}
 .sohl{display:flex;align-items:baseline;justify-content:center;gap:10px;font:900 30px Nunito,sans-serif}.sohk{font:700 14px Nunito,sans-serif;color:var(--muted);width:62px;text-align:right}
 .xpw.xsel{background:#bcd3fb;border-radius:3px}/* the answer box shows its cursor only while it is the active box */
@@ -1200,10 +1201,12 @@ const SPR={sin:['o','h'],cos:['a','h'],tan:['o','a'],cot:['a','o']};
 const SPW={o:'opposite',a:'adjacent',h:'hypotenuse'};
 const angH=(d,unit)=>unit==='deg'?d+'°':({30:fr('π','6'),45:fr('π','4'),60:fr('π','3')})[d];
 /* right triangle: right angle at C (bottom left), the marked angle at B (bottom right) */
+/* top of the picture: the triangle's top vertex minus a small margin (no empty band above short triangles) */
+function spY0(d){const leg={30:[1,Math.sqrt(3)],45:[1,1],60:[Math.sqrt(3),1]}[d];const sc=Math.min(150/leg[0],210/leg[1]);return Math.max(0,Math.floor(175-leg[0]*sc-14));}
 function spTri(d,unit,sides){const W=260,H=200;const leg={30:[1,Math.sqrt(3)],45:[1,1],60:[Math.sqrt(3),1]}[d];/* [CA (up), CB (across)] */
   const sc=Math.min(150/leg[0],210/leg[1]);const C=[30,175],B=[30+leg[1]*sc,175],A=[30,175-leg[0]*sc];
   const a0=180,a1=180-Math.atan2(C[1]-A[1],B[0]-A[0])*180/Math.PI;
-  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="max-width:100%"><path d="M${C} L${B} L${A}z" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+  const y0=spY0(d);let s=`<svg viewBox="0 ${y0} ${W} ${H-y0}" width="${W}" height="${H-y0}" style="max-width:100%"><path d="M${C} L${B} L${A}z" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
     <path d="M${C[0]+12} ${C[1]} v-12 h-12" fill="none" stroke="var(--ink)" stroke-width="1.4"/><path d="${(()=>{let p='';for(let i=0;i<=20;i++){const a=(a0+(a1-a0)*i/20)*Math.PI/180;p+=(i?'L':'M')+(B[0]+30*Math.cos(a)).toFixed(1)+' '+(B[1]-30*Math.sin(a)).toFixed(1);}return p;})()}" fill="none" stroke="var(--accent)" stroke-width="2.2"/>`;
   const lab=unit==='deg'?d+'°':({30:'π/6',45:'π/4',60:'π/3'})[d];s+=`<text x="${B[0]-48}" y="${B[1]-8}" font-size="16" fill="var(--accent)" font-weight="bold" font-family="Times New Roman,serif" text-anchor="middle">${lab}</text>`;
   if(sides){const t=(x,y,v)=>`<text x="${x}" y="${y}" font-size="17" fill="var(--warn)" font-weight="bold" font-family="Times New Roman,serif" text-anchor="middle">${v}</text>`;
@@ -1213,11 +1216,11 @@ function spTri(d,unit,sides){const W=260,H=200;const leg={30:[1,Math.sqrt(3)],45
 /* the triangle with its side lengths written as math next to the sides */
 function spTriH(d,unit,S){const leg={30:[1,Math.sqrt(3)],45:[1,1],60:[Math.sqrt(3),1]}[d];const sc=Math.min(150/leg[0],210/leg[1]);
   const C=[30,175],B=[30+leg[1]*sc,175],A=[30,175-leg[0]*sc],P=50;
-  const lb=(x,y,v)=>`<span class="spl m" style="left:${x+P}px;top:${y}px">${v}</span>`;
-  return `<div class="spwrap" style="padding-left:${P}px;padding-right:20px">${spTri(d,unit,null)}${lb(C[0]-24,(C[1]+A[1])/2,S.o)}${lb((C[0]+B[0])/2,C[1]+24,S.a)}${lb((A[0]+B[0])/2+24,(A[1]+B[1])/2-14,S.h)}</div>`;}
+  const lb=(x,y,v)=>`<span class="spl m" style="left:${x+P}px;top:${y-spY0(d)}px">${v}</span>`;
+  return `<div class="spwrap" style="padding-left:${P}px;padding-right:20px">${spTri(d,unit,null)}${lb(C[0]-24,(C[1]+A[1])/2,S.o)}${lb((C[0]+B[0])/2,C[1]+31,S.a)}${lb((A[0]+B[0])/2+24,(A[1]+B[1])/2-14,S.h)}</div>`;}
 function spScratch(d,unit){const leg={30:[1,Math.sqrt(3)],45:[1,1],60:[Math.sqrt(3),1]}[d];const sc=Math.min(150/leg[0],210/leg[1]);
   const C=[30,175],B=[30+leg[1]*sc,175],A=[30,175-leg[0]*sc],P=44;
-  const box=(x,y,tr,id,v)=>`<input id="${id}" class="lbox spx" value="${v||''}" style="left:${x+P}px;top:${y}px;transform:${tr}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="side length (scratch)">`;
+  const box=(x,y,tr,id,v)=>`<input id="${id}" class="lbox spx" value="${v||''}" style="left:${x+P}px;top:${y-spY0(d)}px;transform:${tr}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="side length (scratch)">`;
   const L=Math.hypot(B[0]-A[0],B[1]-A[1]),nx=(A[1]-B[1])/L*-1,ny=(B[0]-A[0])/L*-1,mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;/* outward normal (up-right) */
   return `<div class="spwrap" style="padding-left:${P}px;padding-right:24px">${spTri(d,unit,null)}${box(C[0]-7,(C[1]+A[1])/2,'translate(-100%,-50%)','spo')}${box((C[0]+B[0])/2,C[1]+5,'translate(-50%,0)','spa')}${box(mx+nx*7,my+ny*7,'translate(0,-100%)','sph','1')}</div><div class="spnote">Feel free to write the side lengths here to help you. They aren't graded.</div>`;}
 function spGen(f,d){return ()=>{const unit=Math.random()<.5?'deg':'rad';const v=SPV[f][d];
