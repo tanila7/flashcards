@@ -138,6 +138,8 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .xi.xsel{background:#bcd3fb;border-radius:3px}
 .keys.fgrid{display:grid;gap:8px;max-width:560px;margin-left:auto;margin-right:auto}.keys.fgrid .key{min-width:0;width:100%}
 .cylab{font:700 14px Nunito,sans-serif;color:var(--muted);text-align:left;margin:10px 0 -4px}.eqrow.cyours{color:var(--ink)}
+.angrp{display:block;margin:2px auto 6px;font-size:13px;padding:4px 12px;min-width:0}
+.t2in{width:5ch;min-width:5ch;max-width:100%;box-sizing:content-box;padding-left:8px;padding-right:8px;text-align:center}
 .t2u.deg{min-width:0;font:22px 'Times New Roman',serif;color:var(--ink);margin-left:-6px}
 .t2u{font:600 15px Nunito,sans-serif;color:var(--muted);min-width:62px}
 .t2keys{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
@@ -673,7 +675,7 @@ const RAD=[
            b:{q:`Write as a power of ${XA}.`,L:RT('3','<i>a</i>'),R:XP('a','1/3'),A:['a^{1/3}'],tmpl:TPOW}},
   {k:'SQP',f:{q:'',v:2,flat:true,L:RT('','<i>ab</i>'),R:RT('','<i>a</i>')+RT('','<i>b</i>'),A:['r{}[a]r{}[b]','r{}[b]r{}[a]'],cond:C_SQ},
            b:{q:'Write as one square root.',v:2,flat:true,L:RT('','<i>a</i>')+RT('','<i>b</i>'),R:RT('','<i>ab</i>'),A:['r{}[ab]','r{}[ba]'],cond:C_SQ}},
-  {k:'SQQ',f:{q:'',v:3,flat:true,tmpl:TFRAC,L:RT('',fr('<i>a</i>','<i>b</i>')),R:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),A:['(r{}[a])/(r{}[b])'],cond:C_SQQ},
+  {k:'SQQ',f:{q:'',v:3,flat:true,slashOut:true,L:RT('',fr('<i>a</i>','<i>b</i>')),R:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),A:['(r{}[a])/(r{}[b])'],cond:C_SQQ},
            b:{q:'Write as one square root.',v:2,flat:true,L:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),R:RT('',fr('<i>a</i>','<i>b</i>')),A:['r{}[(a)/(b)]'],cond:C_SQQ}},
   {k:'SQA',f:{q:'',v:2,L:RT('',XP('a','2')),R:'|<i>a</i>|',A:['|a|']},
            b:{q:'Write as a square root.',L:'<i>a</i>',R:RT('',XP('a','2')),A:['r{}[a^{2}]'],tmpl:TROOT,cond:C_A}}];
@@ -795,7 +797,10 @@ function xType(ch){
   if(ch==='+'||ch==='-'||ch==='−'){const c=ch==='+'?'+':'-';if(XE.pw){xPwType(c);return;}if(isArgList(XE.cur)&&XE.cur.length)xOut(['log','rad']);xIns({t:'op',v:c});return;}
   if(ch==='*'||ch==='·'||ch==='×'){xLeave();if(isArgList(XE.cur)&&XE.cur.length)xOut(['log']);xIns({t:'op',v:'·'});return;}
   if(ch==='|'){xLeave();xIns({t:'op',v:'|'});return;}
-  if(ch==='/'||ch==='÷'){xLeave();const C=XE.cur;if(C.up&&C.up.t==='frac')return;
+  if(ch==='/'||ch==='÷'){xLeave();
+    /* RQF: a slash right after a root closes the root, so r a / r b gives √a/√b */
+    if(XE.slashOut&&XE.cur.up&&XE.cur.up.t==='rad'&&XE.pos===XE.cur.length){const rd=XE.cur.up;XE.cur=rd.up;XE.pos=rd.up.indexOf(rd)+1;}
+    const C=XE.cur;if(C.up&&C.up.t==='frac')return;
     let i=XE.pos;while(i>0&&C[i-1].t!=='op')i--;const num=C.splice(i,XE.pos-i);const f={t:'frac',n:xList(),d:xList()};f.n.up=f;f.d.up=f;f.up=C;
     num.forEach(it=>{it.up=f.n;f.n.push(it);});C.splice(i,0,f);XE.cur=f.d;XE.pos=0;return;}
   /* ( in front of something already typed takes it in (up to the next + − · =) */
@@ -957,7 +962,7 @@ function spxWire(){LASTSPX=null;document.querySelectorAll('.spx').forEach(i=>{i.
   i.addEventListener('input',()=>{const p=i.selectionStart,v=i.value.replace(/sqrt|r/gi,'√');if(v!==i.value){const d=i.value.length-v.length;i.value=v;i.setSelectionRange(p-d,p-d);}});
   i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('xin')&&$('xin').focus();}});});
   $('xed')&&$('xed').parentNode.addEventListener('pointerdown',()=>LASTSPX=null);}
-function xShow(card){if(card.spec.gen)CUR.inst=card.spec.gen();const S=xside(card);if(S.dom){xDomShow(card);return;}xNew(S.tmpl,S.flat,S.expL,S.rad1);$('card').innerHTML=xCardHTML(card);xPaint();xBind();spxWire();
+function xShow(card){if(card.spec.gen)CUR.inst=card.spec.gen();const S=xside(card);if(S.dom){xDomShow(card);return;}xNew(S.tmpl,S.flat,S.expL,S.rad1);XE.slashOut=!!S.slashOut;$('card').innerHTML=xCardHTML(card);xPaint();xBind();spxWire();
   $('chk').onclick=()=>{const emptyAns=S.tmpl?xStr(XE.root)===XE.init:!XE.root.length;if(emptyAns){$('xin').focus();return;}
     const r=xCheck(card);CUR.dot=r.dot;CUR.lastS=r.s;CUR.flag=r.ok&&(r.idx2||r.one)?(r.idx2?'idx2':'one'):'';finish(r.ok,r.s);};
   $('idk').onclick=()=>finish(false,"(I don't know)");}
@@ -1050,25 +1055,47 @@ function axesSVG(W,c,r){return `<line x1="${c-r}" y1="${c}" x2="${c+r}" y2="${c}
 const pt=(c,r,deg)=>[c+r*Math.cos(deg*Math.PI/180),c-r*Math.sin(deg*Math.PI/180)];
 function arcPath(c,r,a0,a1){const n=Math.max(2,Math.ceil(Math.abs(a1-a0)/4));let d='';for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n,[x,y]=pt(c,r,a);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}return d;}
 /* angle picture: spiral arrow from the positive x-axis, terminal side, and the angle to the closest semi-axis (or the reference angle on the back) */
-function angSVG(th,lab,back){const W=280,c=140,R=118;let s=`<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" class="angsvg" style="max-width:100%">`+axesSVG(W,c,R+8);
-  const r0=Math.abs(th)<90?40:Math.abs(th)<180?32:26;const n=Math.max(2,Math.ceil(Math.abs(th)/3));let d='';for(let i=0;i<=n;i++){const t=th*i/n,rr=r0+8*Math.abs(t)/360,[x,y]=pt(c,rr,t);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
-  const te=th,rr=r0+8*Math.abs(te)/360,[ex,ey]=pt(c,rr,te),dir=(th>=0?1:-1),[tx,ty]=[-Math.sin(te*Math.PI/180)*dir,-Math.cos(te*Math.PI/180)*dir];
-  s+=`<path d="${d}" fill="none" stroke="${C2.acc}" stroke-width="2"/>`;
-  if(th!==0)s+=`<path d="M${(ex+tx*2).toFixed(1)} ${(ey+ty*2).toFixed(1)} L${(ex-tx*8-ty*4).toFixed(1)} ${(ey-ty*8+tx*4).toFixed(1)} L${(ex-tx*8+ty*4).toFixed(1)} ${(ey-ty*8-tx*4).toFixed(1)}z" fill="${C2.acc}"/>`;
-  const [px,py]=pt(c,R,th);s+=`<line x1="${c}" y1="${c}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${C2.ink}" stroke-width="2.5"/>`;
-  const phi=((th%360)+360)%360;
-  if(lab){const ax=Math.round(phi/90)*90;if(phi%90!==0){s+=`<path d="${arcPath(c,82,ax,phi)}" fill="none" stroke="${C2.warn}" stroke-width="2"/>`;
-    const [lx,ly]=pt(c,98,(ax+phi)/2);s+=`<text x="${lx.toFixed(1)}" y="${(ly+5).toFixed(1)}" text-anchor="middle" font-size="16" fill="${C2.warn}" font-weight="bold" font-family="Times New Roman,serif">${lab}</text>`;}}
-  if(back&&phi%90!==0){const ax=phi<90?0:phi<270?180:360;s+=`<path d="${arcPath(c,58,ax,phi)}" fill="none" stroke="${C2.good}" stroke-width="3"/>`;
-    const [lx,ly]=pt(c,44,(ax+phi)/2);s+=`<text x="${lx.toFixed(1)}" y="${(ly+5).toFixed(1)}" text-anchor="middle" font-size="15" fill="${C2.good}" font-weight="bold" font-family="Times New Roman,serif">${back}</text>`;}
+/* an angle in standard position. Both sides red and thick; the turning arrow blue; green arcs (the measures).
+   lab: front label (angle to the nearest axis). back: the reference angle's measure — then the reference angle is drawn
+   in standard position in quadrant I and shaded. upto: how far the angle has opened (for the opening animation). */
+const ANGC={side:'#dc2626',arrow:'#2563eb',green:'#16a34a'};
+function angSVG(th,lab,back,upto){if(upto==null)upto=th;const c=140,R=118;const P=(r,d)=>pt(c,r,d);
+  const arc=(r,a0,a1)=>{const n=Math.max(2,Math.ceil(Math.abs(a1-a0)/3));let d='';for(let i=0;i<=n;i++){const [x,y]=P(r,a0+(a1-a0)*i/n);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}return d;};
+  let s=`<svg viewBox="6 6 268 268" class="angsvg" style="width:100%;max-width:400px;display:block;margin:0 auto">`;
+  s+=`<line x1="8" y1="${c}" x2="270" y2="${c}" stroke="${C2.mut}" stroke-width="1.3"/><path d="M270 ${c} l-8 -4 v8z" fill="${C2.mut}"/><text x="262" y="${c+17}" font-style="italic" font-size="16" fill="${C2.mut}" font-family="Times New Roman,serif">x</text>`;
+  s+=`<line x1="${c}" y1="272" x2="${c}" y2="10" stroke="${C2.mut}" stroke-width="1.3"/><path d="M${c} 10 l-4 8 h8z" fill="${C2.mut}"/><text x="${c+8}" y="22" font-style="italic" font-size="16" fill="${C2.mut}" font-family="Times New Roman,serif">y</text>`;
+  const AR=R*.34,meas=(r,a0,a1,txt)=>{const [lx,ly]=P(r+12,(a0+a1)/2);return `<path d="${arc(r,a0,a1)}" fill="none" stroke="${ANGC.green}" stroke-width="1.6"/><text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="bold" fill="${ANGC.green}" font-family="Times New Roman,serif">${txt}</text>`;};
+  const phi=((th%360)+360)%360,done=upto===th;
+  /* the reference angle in quadrant I, shaded (under everything else) */
+  if(back&&done&&phi%90!==0){const r=phi<90?phi:phi<180?180-phi:phi<270?phi-180:360-phi;const [qx,qy]=P(R,r);let sec=`M${c} ${c} L${c+R} ${c} `;const n=Math.ceil(r/3);for(let i=1;i<=n;i++){const [x,y]=P(R,r*i/n);sec+=`L${x.toFixed(1)} ${y.toFixed(1)} `;}
+    s+=`<path d="${sec}Z" fill="${ANGC.green}" fill-opacity=".15"/><line x1="${c}" y1="${c}" x2="${qx.toFixed(1)}" y2="${qy.toFixed(1)}" stroke="${ANGC.green}" stroke-width="2.5" stroke-linecap="round"/>`+meas(AR+9,0,r,back);
+    s+=`<text x="${c}" y="40" text-anchor="middle" font-size="11.5" font-weight="bold" fill="${ANGC.green}" stroke="#fff" stroke-width="4" paint-order="stroke" font-family="Nunito,sans-serif"><tspan x="${c}" dy="0">The shaded angle is the reference angle</tspan><tspan x="${c}" dy="15">in standard position</tspan></text>`;}
+  /* both sides of the angle */
+  const [px,py]=P(R,upto);s+=`<line x1="${c}" y1="${c}" x2="${c+R}" y2="${c}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/>`;
+  /* the turning arrow: a spiral, its head lying on the curve */
+  if(Math.abs(upto)>2){const r0=Math.abs(th)<90?26:20,at=t=>P(r0+6*Math.abs(t)/360,t),dir=Math.sign(th)||1;const rr=r0+6*Math.abs(upto)/360,dA=Math.min(Math.abs(upto),9/(rr*Math.PI/180)),bt=upto-dir*dA;
+    const n=Math.max(2,Math.ceil(Math.abs(bt)/3));let d='';for(let i=0;i<=n;i++){const [x,y]=at(bt*i/n);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}
+    const [ex,ey]=at(upto),[bx,by]=at(bt);let ux=ex-bx,uy=ey-by;const L=Math.hypot(ux,uy)||1;ux/=L;uy/=L;const nx=-uy,ny=ux,hw=3.2;
+    s+=`<path d="${d}" fill="none" stroke="${ANGC.arrow}" stroke-width="2"/><path d="M${ex.toFixed(1)} ${ey.toFixed(1)} L${(bx+nx*hw).toFixed(1)} ${(by+ny*hw).toFixed(1)} L${(bx-nx*hw).toFixed(1)} ${(by-ny*hw).toFixed(1)}z" fill="${ANGC.arrow}"/>`;}
+  if(done&&phi%90!==0){
+    if(lab){const ax=Math.round(phi/90)*90;s+=meas(AR,ax,phi,lab);}
+    if(back){const ax=phi<90?0:phi<270?180:360;s+=meas(AR,ax,phi,back);}}
   return s+'</svg>';}
+/* the front: the angle opens like a clock hand, then its label appears; ↻ plays it again */
+let ANGANIM=0;
+function angAnim(box,th,lab,after){const id=++ANGANIM;const dur=Math.min(3000,1200+Math.abs(th)*2.5),t0=performance.now();
+  const step=t=>{if(id!==ANGANIM||!box.isConnected)return;const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    box.innerHTML=angSVG(th,k>=1?lab:'',null,k>=1?th:th*e);if(k<1)requestAnimationFrame(step);else if(after)after();};requestAnimationFrame(step);}
+function angFront(th,lab){return `<div class="angbox"></div><button class="key word angrp" type="button">↻ replay</button>`;}
+function angFrontWire(th,lab,after){const box=document.querySelector('#card .angbox');if(!box)return;angAnim(box,th,lab,after);const b=document.querySelector('#card .angrp');if(b)b.onclick=()=>angAnim(box,th,lab,after);}
 
 /* ---- shared plain answer boxes (angles, conversions, periods) ---- */
 function t2Inputs(rows,opts){/* rows: [{id,label}] */
   return `${rows.map(r=>`<div class="t2row"><label for="${r.id}">${r.label}</label><input id="${r.id}" class="lbox t2in" autocomplete="off" autocapitalize="off" spellcheck="false">${r.unit?`<span class="t2u${r.unit==='°'?' deg':''}">${r.unit}</span>`:''}</div>`).join('')}
     <div class="t2keys"><button class="key word" data-t2k="π">π</button>${opts&&opts.none?'<button class="key word" data-t2k="none">none</button>':''}<span class="sm">You can type p for π.${opts&&opts.expr?' Expressions like 3p − p/7 are accepted.':''}</span></div>`;}
 function t2Wire(onCheck){let last=null;const ins=[...document.querySelectorAll('.t2in')];
-  ins.forEach(i=>{i.addEventListener('focus',()=>last=i);i.addEventListener('input',()=>{let p=i.selectionStart;const v0=i.value.replace(/p/gi,'π');const v=v0.replace(/πi/gi,(m,o)=>{if(o<p)p--;return 'π';});if(v!==i.value){i.value=v;i.setSelectionRange(p,p);}});
+  const grow=i=>{i.style.width=Math.max(5,[...i.value].length+1)+'ch';};
+  ins.forEach(i=>{i.addEventListener('input',()=>grow(i));i.addEventListener('focus',()=>last=i);i.addEventListener('input',()=>{let p=i.selectionStart;const v0=i.value.replace(/p/gi,'π');const v=v0.replace(/πi/gi,(m,o)=>{if(o<p)p--;return 'π';});if(v!==i.value){i.value=v;i.setSelectionRange(p,p);}});
     i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();onCheck();}});});
   document.querySelectorAll('[data-t2k]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{const i=last||ins[0];if(!i)return;
     if(b.dataset.t2k==='none'){const r=ins[ins.length-1];r.value='none';r.focus();return;}
@@ -1099,9 +1126,9 @@ function angLab(I){const phi=((I.th%360)+360)%360,ax=Math.round(phi/90)*90,dd=Ma
   /* exact: θ = (p/q)π; the closest semi-axis is a multiple of π/2 */
   const [p,q]=I.c;const pn=((p%(2*q))+2*q)%(2*q);const k=Math.round(2*pn/q);return radTxt(Math.abs(2*pn-k*q),2*q);}
 const R_ANG={
-  show(card){const I=CUR.inst=angGen(card.unit);saveStore();const U=card.unit==='deg'?'degrees':'radians';
+  show(card){const I=CUR.inst=angGen(card.unit);saveStore();const U=card.unit==='deg'?'°':'radians';
     $('card').innerHTML=header(card)+`<div class="q">Find the measure of the angle and its reference angle.</div>
-      <div style="text-align:center">${angSVG(I.th,angLab(I))}</div>${t2Inputs([{id:'a1',label:'Angle =',unit:U},{id:'a2',label:'Reference angle =',unit:U}],{none:true,expr:true})}${t2Ftr}`;
+      ${angFront(I.th,angLab(I))}${t2Inputs([{id:'a1',label:'Angle =',unit:U},{id:'a2',label:'Reference angle =',unit:U}],{none:true,expr:true})}${t2Ftr}`;angFrontWire(I.th,angLab(I));
     t2Wire(()=>{const v1=$('a1').value.trim(),v2=$('a2').value.trim();if(!v1||!v2){(!v1?$('a1'):$('a2')).focus();return;}
       const t1=I.unit==='deg'?{deg:I.th}:{rad:I.c},t2=I.r==null?{none:true}:I.unit==='deg'?{deg:I.r}:{rad:I.r};
       const c1=cmpA(parseAx(v1),t1),c2=cmpA(parseAx(v2),t2);CUR.typed=v1+' ; '+v2;
@@ -1109,7 +1136,7 @@ const R_ANG={
   answer(card){const I=CUR.inst;const m=I.unit==='deg'?degTxt(I.th):radTxt(...I.c),r=I.r==null?null:I.unit==='deg'?I.r+'°':radTxt(...I.r);
     const phi=((I.th%360)+360)%360,turns=Math.trunc(I.th/360);
     return `${CUR.noSched?`<div class="msg t2warn">Right numbers, but answer in ${I.unit==='deg'?'degrees':'radians'}. This card will come back.</div>`:''}
-      <div style="text-align:center">${angSVG(I.th,angLab(I),r)}</div>
+      ${angSVG(I.th,'',r)}
       <div class="eqrow" style="font-size:22px">Angle = ${M(I.unit==='deg'?degTxt(I.th):radHTML(...I.c))}</div>
       <div class="eqrow" style="font-size:22px">Reference angle = ${r?M(I.unit==='deg'?r:radHTML(...I.r)):'none'}</div>
       <div class="msg">${r?'The reference angle is the acute angle between the terminal side and the <b>x-axis</b>.':'The terminal side lies on an axis, so there is no reference angle.'}${turns?` The arrow makes ${Math.abs(turns)} full turn${Math.abs(turns)>1?'s':''} ${I.th<0?'clockwise':'counterclockwise'} first.`:''}</div>`;},
@@ -1293,7 +1320,6 @@ const R_SGN={
 
 /* ---- initial side / terminal side (terminology; angles in standard position) ---- */
 function sideSVG(th,mark){const W=280,c=140,R=118;let s=angSVG(th,'').replace('</svg>','');const [px,py]=pt(c,R,th);
-  s+=`<line x1="${c}" y1="${c}" x2="${c+R}" y2="${c}" stroke="${C2.ink}" stroke-width="2.5"/>`;
   if(mark){const lab=(x,y,t,col)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-size="14" font-weight="bold" fill="${col}" font-family="Nunito,sans-serif">${t}</text>`;
     const col=k=>k===mark?C2.good:C2.mut;
     s+=`<line x1="${c}" y1="${c}" x2="${c+R}" y2="${c}" stroke="${col('init')}" stroke-width="${mark==='init'?5:2.5}"/>`+lab(c+R*0.62,(Math.sin(th*Math.PI/180)<0&&Math.cos(th*Math.PI/180)>0)?c-9:c+20,'initial side',col('init'));
@@ -1310,8 +1336,10 @@ function sideGen(){const unit=Math.random()<0.5?'deg':'rad';for(;;){const I=angG
 const R_SIDE={
   show(card){const I=CUR.inst=sideGen();saveStore();const nm=card.sd==='init'?'initial':'terminal';
     $('card').innerHTML=header(card)+`<div class="q">Tap the <b>${nm} side</b> of the angle ${M(I.unit==='deg'?degTxt(I.th):radHTML(...I.c))}.</div>
-      <div style="text-align:center">${sideSVG(I.th)}</div><div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
-    document.querySelectorAll('[data-sd]').forEach(h=>h.onclick=()=>{CUR.typed=h.dataset.sd==='init'?'initial side':'terminal side';finish(h.dataset.sd===card.sd,CUR.typed);});
+      <div class="angbox"></div><button class="key word angrp" type="button">↻ replay</button><div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
+    /* the angle opens first; then its two sides can be tapped */
+    angFrontWire(I.th,'',()=>{const box=document.querySelector('#card .angbox');box.innerHTML=sideSVG(I.th);
+      box.querySelectorAll('[data-sd]').forEach(h=>h.onclick=()=>{CUR.typed=h.dataset.sd==='init'?'initial side':'terminal side';finish(h.dataset.sd===card.sd,CUR.typed);});});
     $('idk').onclick=()=>finish(false,"(I don't know)");},
   answer(card){const I=CUR.inst;return `<div style="text-align:center">${sideSVG(I.th,card.sd)}</div>
       <div class="msg">An angle in standard position starts on the <b>initial side</b> (always the positive x-axis) and turns to the <b>terminal side</b>.</div>`;},
