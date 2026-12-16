@@ -186,6 +186,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
   38%{width:var(--w,3.2em);opacity:0;transform:translateY(16px);outline-color:var(--accent);animation-timing-function:ease-in-out}
   51%,100%{width:0;opacity:0;transform:translateY(16px);outline-color:transparent}}
 @keyframes cbfade{0%{opacity:0}4%,94%{opacity:1}100%{opacity:0}}
+.rref2{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;font-size:.9em}.rref2>div{display:flex;flex-direction:column;align-items:center;gap:12px}.refsec{font:800 13px Nunito,sans-serif;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line);width:100%;text-align:left;padding-bottom:2px;margin-top:4px}.ldef{border:2.5px solid var(--accent);border-radius:12px;padding:6px 12px;background:rgba(47,111,222,.06)}.lrsmall{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:.78em;justify-items:center}.brc{display:flex;align-items:stretch;justify-content:center;gap:8px}.brl{width:9px;border:2px solid var(--accent);border-right:0;border-radius:9px 0 0 9px;margin:4px 0}.brin{display:flex;flex-direction:column;gap:10px}
 .lg{font-style:normal;margin-right:2px}.lss{display:inline-flex;flex-direction:column;vertical-align:.42em;line-height:1.05;font-size:.6em;margin:0 1px}.lg sub{font-size:.6em}
 .xslot.sm{min-width:12px;min-height:14px}
 .xbuf{color:var(--muted);font:italic .8em Nunito,sans-serif}
@@ -750,7 +751,7 @@ const CBF=(rev)=>`<span class="cbanim${rev?' rev':''}">log<sub>${vi('b')}</sub><
 addP({id:'L-CBP-F',set:22,spec:{q:'Simplify.',L:LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')),R:LG(vi('b'),vi('c')),A:['log_{b}(c)'],
   back:()=>{const cl=(c,h)=>`<span style="color:${c}">${h}</span>`,C1='#dc2626',C2='#16a34a',C3='#2563eb',A1=cl(C1,LG(vi('b'),vi('a'))),A2=cl(C2,LG(vi('a'),vi('c'))),A3=cl(C3,LG(vi('b'),vi('c')));
     return `<div class="eqrow bl">${M(A1+' · '+A2+' = '+A3)}</div><div class="eqrow bl" style="font-size:30px">${M(CBF(false))}</div><div class="msg">It comes from the change of base formula you know:</div><div class="eqrow ctr">${M(A2+' = '+fr(A3,A1))}</div>`;}}});
-addP({id:'L-CBP-B',set:22,spec:{q:'Using the change of base formula, write as a product of two logarithms.',L:LG(vi('b'),vi('c')),R:LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')),A:[...'adefghkmnpqrstuvwxyz'].flatMap(x=>[`log_{b}(${x})log_{${x}}(c)`,`log_{${x}}(c)log_{b}(${x})`]),/* any letter in the middle */
+addP({id:'L-CBP-B',set:22,spec:{v:2,q:'Using the change of base formula, write as a product of two logarithms.',L:LG(vi('b'),vi('c')),R:LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')),A:[...'adefghkmnpqrstuvwxyz'].flatMap(x=>[`log_{b}(${x})log_{${x}}(c)`,`log_{${x}}(c)log_{b}(${x})`]),/* any letter in the middle */
   back:()=>`<div class="eqrow bl">${M(LG(vi('b'),vi('c'))+' = '+LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')))}</div><div class="eqrow bl" style="font-size:30px">${M(CBF(true))}</div><div class="msg">Put <b style="color:var(--accent)">a</b> in twice: as the first argument and as the second base.</div>`}});
 const cbX=()=>{const X=rnd(2,10);return {X,B:X===10?'':String(X),Bh:X===10?'':String(X)};};
 addP({id:'L-CBX-F',set:22,spec:{gen:()=>{const {X,B}=cbX();const LGX=a=>X===10?LGB(a):LG(String(X),a);
@@ -1076,10 +1077,26 @@ function xNote(){const n=[];if(CUR.dot)n.push("next time you don't need the mult
   if(CUR.flag==='idx2')n.push("don't write 2 for a square root");if(CUR.flag==='one')n.push("don't write the exponent 1");
   return n.length?`<div class="msg">Correct — but ${n.join(', and ')}.</div>`:'';}
 /* reference pages */
-function xRefHTML(set){const C=CARDS.filter(c=>c.set===set&&!c.spec.dom&&!c.spec.gen&&!c.spec.eq&&!/-B$/.test(c.id));
-  return `<div class="eqs">${C.map(c=>`<div class="bl">${M(c.spec.L+XEQ+c.spec.R)}${c.spec.cond?`<div class="xcond">${c.spec.cond}</div>`:''}</div>`).join('')}
-    ${set===22?`<div>${M(XP('b','a')+XEQ+'<i>c</i>')} <span class="m">⇔</span> ${M(LG('<i>b</i>','<i>c</i>')+XEQ+'<i>a</i>')}</div>`:''}
-    ${set===22?CARDS.filter(c=>c.spec&&c.spec.dom).map(c=>`<div>Domain of ${M(c.spec.L)}: ${M(c.spec.A.map(x=>I_(x.replace(/([>≠])/,' $1 '))).join(', '))}</div>`).join(''):''}</div>`;}
+function xRefHTML(set){if(set===22)return logRefHTML();
+  if(set===21){const one=(id,fr_)=>{const c=byId(id);return `<div class="bl${fr_?' ldef':''}">${M(c.spec.L+XEQ+c.spec.R)}${c.spec.cond?`<div class="xcond">${c.spec.cond}</div>`:''}</div>`;};
+    return `<div class="eqs"><div class="rref2"><div>${one('R-RAT-F',1)}${one('R-HALF-F')}${one('R-THIRD-F')}</div><div>${one('R-SQA-F',1)}${one('R-SQP-F')}${one('R-SQQ-F')}</div></div><div class="msg" style="margin:0">All exponent rules apply to radicals written as powers.</div></div>`;}
+  if(set===20){const G=[['Same base',['X-PROD-F','X-QUOT-F','X-POW-F']],['Same exponent',['X-PRODP-F','X-QUOTP-F']],['Negative exponent',['X-NEG-F','X-INV-F','X-NEGQ-F']],['',['X-ZERO-F']]];
+    return `<div class="eqs">${G.map(([h,ids])=>(h?`<div class="refsec">${h}</div>`:'<div class="refsec"></div>')+ids.map(id=>{const c=byId(id);return `<div class="bl">${M(c.spec.L+XEQ+c.spec.R)}</div>`;}).join('')).join('')}</div>`;}const C=CARDS.filter(c=>c.set===set&&!c.spec.dom&&!c.spec.gen&&!c.spec.eq&&!/-B$/.test(c.id)&&!(c.spec.A&&['undefined','cant'].includes(c.spec.A[0])));
+  return `<div class="eqs">${C.map(c=>`<div class="bl">${M(c.spec.L+XEQ+c.spec.R)}${c.spec.cond?`<div class="xcond">${c.spec.cond}</div>`:''}</div>`).join('')}</div>`;}
+/* logarithms reference: the definition (with its conditions), small facts that follow from it, then the rules; the two change-of-base forms braced together */
+function logRefHTML(){const b=vi('b'),a=vi('a'),c=vi('c'),m=vi('m'),n=vi('n'),E=(L,R)=>M(L+XEQ+R);
+  return `<div class="eqs">
+    <div class="bl ldef">${E(LG(b,c),a)} <span class="m">⇔</span> ${M(XP('b','a')+XEQ+c)}<div class="xcond"><i>b</i> > 0, <i>b</i> ≠ 1, <i>c</i> > 0</div></div>
+    <div class="bl">${E(LG(b,`(${m}${n})`),LG(b,m)+' + '+LG(b,n))}</div>
+    <div class="bl">${E(LG(b,'('+fr(m,n)+')'),LG(b,m)+' − '+LG(b,n))}</div>
+    <div class="bl">${E(LG(b,XP('a','n')),n+' '+LG(b,a))}</div>
+    <div class="bl">${E(`<span class="lg">log<sub>${b}<sup style="font-size:1.05em;vertical-align:.5em">${n}</sup></sub></span><span class="lgarg">${a}</span>`,fr('1',n)+' '+LG(b,a))}</div>
+    <div class="bl">${E(LG(b,a),fr('1',LG(a,b)))}</div>
+    <div class="brc"><span class="brl"></span><div class="brin"><div class="bl">${E(LG(b,a)+' · '+LG(a,c),LG(b,c))}</div><div class="bl">${E(LG(a,c),fr(LG(b,c),LG(b,a)))}</div></div></div>
+    <div class="lrsmall">${E(LG(b,b),'1')}${E(LG(b,'1'),'0')}${E(LG(b,fr('1',b)),'−1')}${E(`<i>b</i><sup>${LG(b,a)}</sup>`,a)}</div></div>`;}
+/* power rule cards (new) */
+addP({id:'L-PW-F',set:22,spec:{q:'',L:LG(vi('b'),XP('a','n')),R:vi('n')+' '+LG(vi('b'),vi('a')),A:['nlog_{b}(a)']}});
+addP({id:'L-PW-B',set:22,spec:{q:'',L:vi('n')+' '+LG(vi('b'),vi('a')),R:LG(vi('b'),XP('a','n')),A:['log_{b}(a^{n})']}});
 /* cards answered right with a 2 on a square root or an exponent 1 come back once more after 3 minutes (not counted as a miss) */
 function xSched(s,ok,now,card){const extra=s.rep&&s.rep<=now&&s.mode!=='new';delete s.rep;
   if(extra){if(!ok)schedule(s,false,now,card);else{s.n=(s.n||0)+1;s.last=now;}}else schedule(s,ok,now,card);
