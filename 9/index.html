@@ -1330,6 +1330,7 @@ const R_PER={
     const half=card.f==='tan'||card.f==='cot';
     t2Wire(()=>{const v=$('a1').value.trim();if(!v){$('a1').focus();return;}CUR.typed=v;const c=cmpA(parseA(v),half?{rad:[1,1]}:{rad:[2,1]});finish(c.val,v);});},
   answer(card){const half=card.f==='tan'||card.f==='cot';
+    if(half)return `<div class="eqrow" style="font-size:24px">Period = ${M('π (180°)')}</div><div class="eqrow" style="font-size:22px"><span class="m" style="white-space:nowrap">${card.f}(<i>α</i> + π) = ${card.f} <i>α</i></span><span style="margin-left:16px;white-space:nowrap">for every ${M('<i>α</i>')}</span></div>`;
     setTimeout(()=>perAnim(half),0);
     return `<div class="eqrow" style="font-size:24px">Period = ${M(half?'π':'2π')} (${half?'180°':'360°'})</div><div class="perbox"></div>
       <div class="msg">${half?`After half a turn (π), P moves to the opposite point (−cos α, −sin α). ${card.f==='tan'?'sin α / cos α':'cos α / sin α'} stays the same, because both signs change. So ${card.f} repeats every π.`:
