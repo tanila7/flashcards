@@ -595,7 +595,7 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
   const dotNote=((card.cls==='P'||card.xe)&&ok?xNote():'')+(card.xe?spNote(card):'');
   const sc=!PREVIEW&&card.streak?ST.cards[card.id]:null;const streak=sc?(sc.mode==='done'?`<div class="yours">🏁 ${card.streak} in a row — you won't see this card again!</div>`:ok?`<div class="yours">${sc.st} of ${card.streak} in a row</div>`:''):'';
   ED=null;XE=null;
-  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div class="msg" style="font-weight:800;font-size:17px;color:var(--ink);margin:2px 0 6px">Tangent and cotangent are reciprocals.</div>':''}${dotNote}${yours}${streak}${body}
+  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div style="background:var(--accent-soft);color:var(--accent);border:2px solid var(--accent);border-radius:12px;padding:10px 14px;margin:4px 0 10px;font:800 20px Nunito,sans-serif;text-align:center">Tangent and cotangent are reciprocals.</div>':''}${dotNote}${yours}${streak}${body}
     <div class="ftr"><button class="btn primary" id="nx">${PREVIEW==='list'?'Close preview':'Next'}</button></div>`;
   $('nx').onclick=()=>{const wasP=PREVIEW==='list';PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
 
@@ -1152,51 +1152,81 @@ function spGen(f,d){return ()=>{const unit=Math.random()<.5?'deg':'rad';const v=
 
 /* ---- 4. unit circle segments ---- */
 const SEGC=['#e5484d','#30a46c','#3e63dd','#f5a524'];
-function segGen(){const q=rnd(0,3),a=q*90+rnd(25,65);const cols=[...SEGC].sort(()=>Math.random()-.5);return {a,q,cols};}
-function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),t=y/x,ct=x/y;const R=90;
-  /* the picture is only as tall and as wide as it needs to be */
-  const x0=Math.min(-1.2,ct-.25),xe=Math.max(1.35,ct+.3),y0=Math.min(-1.2,t-.25),ye=Math.max(1.35,t+.3),M_=22;
+/* α stays 35°–55° from the x-axis, so the sine segment is clear of the tangent axis and P of the cotangent axis */
+function segGen(){const q=rnd(0,3),a=q*90+rnd(35,55);const cols=[...SEGC].sort(()=>Math.random()-.5);return {a,q,cols};}
+function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),t=y/x,ct=x/y;const R=120;
+  const x0=Math.min(-1.12,ct-.12),xe=Math.max(back?1.55:1.22,ct+.22),y0=Math.min(-1.12,t-.12),ye=Math.max(1.22,t+.22),M_=8;
   const W=(xe-x0)*R+2*M_,H=(ye-y0)*R+2*M_,cx=M_-x0*R,cy=M_+ye*R;const X=u=>cx+u*R,Y=v=>cy-v*R;
-  const segs={cos:[[0,0],[x,0]],sin:[[x,0],[x,y]],tan:[[1,0],[1,t]],cot:[[0,1],[ct,1]]};
-  const mut='var(--muted)',ink='var(--ink)';
-  const arrR=(x2,y2)=>`<path d="M${x2} ${y2} l-9 -4.5 v9z" fill="${mut}"/>`,arrU=(x2,y2)=>`<path d="M${x2} ${y2} l-4.5 9 h9z" fill="${mut}"/>`;
-  const tx=(x1,y1,str,o)=>`<text x="${x1.toFixed(1)}" y="${y1.toFixed(1)}" font-size="${(o&&o.fs)||14}" fill="${(o&&o.col)||ink}" font-family="${(o&&o.ff)||'Times New Roman,serif'}" text-anchor="${(o&&o.anc)||'middle'}"${o&&o.rot?` transform="rotate(-90 ${x1.toFixed(1)} ${y1.toFixed(1)})"`:''}>${str}</text>`;
-  let s=`<svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" width="${Math.min(W,340).toFixed(0)}" style="max-width:100%;display:block;margin:0 auto">`;
-  /* x and y axes, and the tangent (x = 1) and cotangent (y = 1) axes, with arrows */
-  s+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(xe)}" y2="${Y(0)}" stroke="${mut}" stroke-width="1.3"/>`+arrR(X(xe),Y(0));
-  s+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="1.3"/>`+arrU(X(0),Y(ye));
-  s+=`<line x1="${X(1)}" y1="${Y(y0)}" x2="${X(1)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="1" stroke-dasharray="4 4"/>`+arrU(X(1),Y(ye));
-  s+=`<line x1="${X(x0)}" y1="${Y(1)}" x2="${X(xe)}" y2="${Y(1)}" stroke="${mut}" stroke-width="1" stroke-dasharray="4 4"/>`+arrR(X(xe),Y(1));
-  s+=tx(X(xe)-4,Y(0)+16,'<tspan font-style="italic">x</tspan>',{col:mut})+tx(X(0)-10,Y(ye)+12,'<tspan font-style="italic">y</tspan>',{col:mut});
-  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${ink}" stroke-width="1.6"/>`;
-  /* the line through O and P, long enough to reach both axes */
-  {const lim=u=>{let lo=-1e9,hi=1e9;[[x,x0,xe],[y,y0,ye]].forEach(([d,a0,a1])=>{if(Math.abs(d)<1e-9)return;let p=a0/d,q=a1/d;if(p>q)[p,q]=[q,p];lo=Math.max(lo,p);hi=Math.min(hi,q);});return [lo,hi];};
-    const [lo,hi]=lim();s+=`<line x1="${X(lo*x)}" y1="${Y(lo*y)}" x2="${X(hi*x)}" y2="${Y(hi*y)}" stroke="${mut}" stroke-width="1" stroke-dasharray="2 3"/>`;}
-  s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(y)}" stroke="${ink}" stroke-width="1.8"/>`;
-  /* the angle α: an arc from the positive x-axis to OP */
-  {const r=.24;let d='';const n=Math.max(4,Math.ceil(I.a/6));for(let k=0;k<=n;k++){const u=a*k/n;d+=(k?'L':'M')+X(r*Math.cos(u)).toFixed(1)+' '+Y(r*Math.sin(u)).toFixed(1);}
-    s+=`<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2"/>`+tx(X(.38*Math.cos(a/2)),Y(.38*Math.sin(a/2))+5,'<tspan font-style="italic">α</tspan>',{col:'var(--accent)',fs:17});}
-  ['cos','sin','tan','cot'].forEach((f,i)=>{const [[x1,y1],[x2,y2]]=segs[f];const col=I.cols[i];const wd=hiF===f?8:5;
-    s+=`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${col}" stroke-width="${wd}" stroke-linecap="round"/>`;});
+  const segs={cos:[[0,0],[x,0]],sin:[[x,0],[x,y]],tan:[[1,0],[1,t]],cot:[[0,1],[ct,1]]};const FN=['cos','sin','tan','cot'];
+  const mut='var(--muted)',ink='var(--ink)',AC='#8e4ec6';
+  /* label placement: each label tries its spots in order and takes the first one clear of segments, the radius, the α arc and other labels */
+  const obst=[];FN.forEach(f=>{const [[a1,b1],[a2,b2]]=segs[f];obst.push({x1:X(a1),y1:Y(b1),x2:X(a2),y2:Y(b2),w:10});});
+  obst.push({x1:X(0),y1:Y(0),x2:X(x),y2:Y(y),w:5});
+  const boxes=[];
+  const segHit=(r,o)=>{const n=16;for(let k=0;k<=n;k++){const px=o.x1+(o.x2-o.x1)*k/n,py=o.y1+(o.y2-o.y1)*k/n;if(px>r.l-o.w/2&&px<r.r+o.w/2&&py>r.t-o.w/2&&py<r.b+o.w/2)return 1;}return 0;};
+  const cost=r=>{let c=0;if(r.l<0||r.t<0||r.r>W||r.b>H)c+=50;obst.forEach(o=>c+=segHit(r,o)*10);boxes.forEach(b=>{if(!(r.r<b.l||r.l>b.r||r.b<b.t||r.t>b.b))c+=10;});return c;};
+  /* spots: [x, y, anchor]; the label's size comes from its length */
+  const place=(str,len,fs,spots,o)=>{o=o||{};const w=len*fs*.55,h=fs;let best=null;
+    for(const [sx,sy,anc] of spots){let r;
+      if(o.rot){r=anc==='end'?{l:sx-h,r:sx+2,t:sy,b:sy+w}:{l:sx-h,r:sx+2,t:sy-w,b:sy};}
+      else{const l=anc==='start'?sx:anc==='end'?sx-w:sx-w/2;r={l,r:l+w,t:sy-h*.8,b:sy+h*.25};}
+      const c=cost(r);if(!best||c<best.c)best={c,sx,sy,anc,r};if(c===0)break;}
+    boxes.push(best.r);
+    return `<text x="${best.sx.toFixed(1)}" y="${best.sy.toFixed(1)}" font-size="${fs}" fill="${o.col||ink}" font-family="${o.ff||'Times New Roman,serif'}" text-anchor="${best.anc}"${o.fw?` font-weight="${o.fw}"`:''}${o.rot?` transform="rotate(-90 ${best.sx.toFixed(1)} ${best.sy.toFixed(1)})"`:''}>${str}</text>`;};
+  const arrR=(x2,y2)=>`<path d="M${x2} ${y2} l-10 -5 v10z" fill="${mut}"/>`,arrU=(x2,y2)=>`<path d="M${x2} ${y2} l-5 10 h10z" fill="${mut}"/>`;
+  /* as big as the card allows: full width, and no taller than the screen leaves room for */
+  let s=`<svg class="segsvg" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" preserveAspectRatio="xMidYMid meet" style="display:block;margin:0 auto;width:100%;height:auto;max-height:calc(100svh - 250px)">`;
+  s+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(xe)}" y2="${Y(0)}" stroke="${mut}" stroke-width="1.4"/>`+arrR(X(xe),Y(0));
+  s+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="1.4"/>`+arrU(X(0),Y(ye));
+  s+=`<line x1="${X(1)}" y1="${Y(y0)}" x2="${X(1)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="5 5"/>`+arrU(X(1),Y(ye));
+  s+=`<line x1="${X(x0)}" y1="${Y(1)}" x2="${X(xe)}" y2="${Y(1)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="5 5"/>`+arrR(X(xe),Y(1));
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${ink}" stroke-width="1.8"/>`;
+  {let lo=-1e9,hi=1e9;[[x,x0,xe],[y,y0,ye]].forEach(([d,a0,a1])=>{if(Math.abs(d)<1e-9)return;let p=a0/d,q=a1/d;if(p>q)[p,q]=[q,p];lo=Math.max(lo,p);hi=Math.min(hi,q);});
+    s+=`<line x1="${X(lo*x)}" y1="${Y(lo*y)}" x2="${X(hi*x)}" y2="${Y(hi*y)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="2 4"/>`;}
+  s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(y)}" stroke="${ink}" stroke-width="2"/>`;
+  FN.forEach((f,i)=>{const [[x1,y1],[x2,y2]]=segs[f];s+=`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${I.cols[i]}" stroke-width="${hiF===f?9:6}" stroke-linecap="round"/>`;});
   /* where the tangent and cotangent axes have their zero */
-  s+=`<circle cx="${X(1)}" cy="${Y(0)}" r="5" fill="${I.cols[2]}"/><circle cx="${X(0)}" cy="${Y(1)}" r="5" fill="${I.cols[3]}"/>`;
-  /* 0 and 1: it is the unit circle */
-  s+=tx(X(0)+(x<0?9:-9),Y(0)+(y>0?16:-6),'0')+tx(X(1)+(t>0?9:9),Y(0)+(t>0?17:-8),'1',{anc:'start'})+tx(X(0)+(ct>0?-9:9),Y(1)-8,'1',{anc:ct>0?'end':'start'});
-  s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="${ink}"/>`+tx(X(x)+(x>0?8:-8),Y(y)+(y>0?-9:18),'<tspan font-style="italic">P</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>)',{anc:x>0?'start':'end'});
-  if(back){const nf={ff:'Nunito,sans-serif',fs:12};
-    /* tangent axis written along the axis, at the end away from the tangent segment */
-    s+=(t>0?tx(X(1)+14,Y(y0)-6,'tangent axis',{...nf,anc:'start',rot:true}):tx(X(1)+14,Y(ye)+16,'tangent axis',{...nf,anc:'end',rot:true}))+tx(ct>0?X(x0)+4:X(1)-8,Y(1)+(ct>0?-6:15),'cotangent axis',{...nf,anc:ct>0?'start':'end'});
-    s+=tx(X(x)+(x>0?14:-6),Y(y/2),'opposite',{...nf,rot:true})+(y>0?tx(X(x/2),Y(0)+16,'adjacent',nf):Math.abs(x)>.6?tx(X(x/2),Y(0)-8,'adjacent',nf):tx(X(x)+(x<0?-5:5),Y(0)-6,'adjacent',{...nf,anc:x<0?'end':'start'}));}
-  else ['cos','sin','tan','cot'].forEach((f,i)=>{const [[x1,y1],[x2,y2]]=segs[f];
-    s+=`<line class="segtap" data-seg="${i}" x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="transparent" stroke-width="26" stroke-linecap="round" style="cursor:pointer"/>`;});
+  s+=`<circle cx="${X(1)}" cy="${Y(0)}" r="6" fill="${I.cols[2]}"/><circle cx="${X(0)}" cy="${Y(1)}" r="6" fill="${I.cols[3]}"/>`;
+  /* the angle α: a purple arc from the x-axis with an arrow at OP */
+  {const r=.3,n=Math.max(6,Math.ceil(I.a/5)),end=a-.1;let d='';for(let k=0;k<=n;k++){const u=end*k/n;d+=(k?'L':'M')+X(r*Math.cos(u)).toFixed(1)+' '+Y(r*Math.sin(u)).toFixed(1);}
+    const ex=X(r*Math.cos(a)),ey=Y(r*Math.sin(a));const tx=-Math.sin(a),ty=-Math.cos(a);const bx=ex-tx*13,by=ey-ty*13,nx=Math.cos(a),ny=-Math.sin(a);
+    s+=`<path d="${d}" fill="none" stroke="${AC}" stroke-width="3"/><path d="M${ex.toFixed(1)} ${ey.toFixed(1)} L${(bx+nx*6).toFixed(1)} ${(by+ny*6).toFixed(1)} L${(bx-nx*6).toFixed(1)} ${(by-ny*6).toFixed(1)}z" fill="${AC}"/>`;
+    for(let k=0;k<4;k++){const u1=end*k/4,u2=end*(k+1)/4;obst.push({x1:X(r*Math.cos(u1)),y1:Y(r*Math.sin(u1)),x2:X(r*Math.cos(u2)),y2:Y(r*Math.sin(u2)),w:6});}
+    const m=a/2,sp=[];[.48,.58,.4].forEach(rr=>[m,m*.7,m*1.3].forEach(mm=>sp.push([X(rr*Math.cos(mm)),Y(rr*Math.sin(mm))+9,'middle'])));
+    s+=place('<tspan font-style="italic">α</tspan>',1.2,28,sp,{col:AC,fw:'bold'});}
+  s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="${ink}"/>`;
+  /* P: on the origin side or outside the circle, whichever is free */
+  {const pl=back?'<tspan font-style="italic">P</tspan>(cos <tspan font-style="italic">α</tspan>, sin <tspan font-style="italic">α</tspan>)':'<tspan font-style="italic">P</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>)';const len=back?13:6.5;
+    const px=X(x),py=Y(y),sx=x>0?1:-1,sy=y>0?1:-1;const out=sx>0?'start':'end',inn=sx>0?'end':'start';const up=py-12,dn=py+24;
+    const far=sy>0?up:dn,near=sy>0?dn:up;
+    s+=place(pl,len,18,[[px-sx*10,far,inn],[px+sx*10,far,out],[px-sx*14,py+6,inn],[px+sx*14,py+6,out],[px-sx*10,near,inn],[px+sx*10,near,out],[px-sx*10,far+(sy>0?-22:22),inn]]);}
+  s+=place('0',.8,17,[[X(0)+(x<0?11:-11),Y(0)+(y>0?21:-8),'middle'],[X(0)+(x<0?-11:11),Y(0)+(y>0?21:-8),'middle'],[X(0)+(x<0?11:-11),Y(0)+(y>0?-8:21),'middle']]);
+  s+=place('1',.8,17,[[X(1)+10,Y(0)+(t>0?21:-8),'start'],[X(1)-10,Y(0)+(t>0?21:-8),'end'],[X(1)+10,Y(0)+(t>0?-8:21),'start']]);
+  s+=place('1',.8,17,[[X(0)+(ct>0?-10:10),Y(1)-8,ct>0?'end':'start'],[X(0)+(ct>0?-10:10),Y(1)+21,ct>0?'end':'start'],[X(0)+(ct>0?10:-10),Y(1)-8,ct>0?'start':'end']]);
+  s+=place('<tspan font-style="italic">x</tspan>',.8,18,[[X(xe)-6,Y(0)+21,'end'],[X(xe)-6,Y(0)-10,'end']],{col:mut})+place('<tspan font-style="italic">y</tspan>',.8,18,[[X(0)-12,Y(ye)+14,'end'],[X(0)+12,Y(ye)+14,'start']],{col:mut});
+  if(back){const nf={ff:'Nunito,sans-serif',col:mut};
+    /* each segment named next to it, in its color (the asked one in bold) */
+    FN.forEach((f,i)=>{const [[x1,y1],[x2,y2]]=segs[f];const mx=X((x1+x2)/2),my=Y((y1+y2)/2),vert=x1===x2;const str=`${f} <tspan font-style="italic">α</tspan>`;const o={col:I.cols[i],fw:hiF===f?'bold':null};
+      const L=Math.abs(vert?Y(y2)-Y(y1):X(x2)-X(x1))/2;
+      /* preferred side: tan outside (away from the circle's middle), sin toward the y-axis, cos away from P, cot above its axis */
+      const sd=f==='tan'?1:f==='sin'?(x>0?-1:1):0,ab=f==='cos'?(y>0?1:-1):f==='cot'?-1:0;
+      const V=(k,dy)=>k>0?[mx+13,my+6+dy,'start']:[mx-13,my+6+dy,'end'],Hh=(k,dx)=>[mx+dx,k<0?my-12:my+25,'middle'];
+      const sp=vert?[V(sd,0),V(sd,L*.5),V(sd,-L*.5),V(-sd,0),V(-sd,L*.5),V(-sd,-L*.5)]
+        :[Hh(ab,0),Hh(ab,-L*.5),Hh(ab,L*.5),Hh(-ab,0),Hh(-ab,-L*.5),Hh(-ab,L*.5)];
+      s+=place(str,4.6,19,sp,o);});
+    s+=place('tangent axis',11.5,13,t>0?[[X(1)+16,Y(y0)-6,'start'],[X(1)-5,Y(y0)-6,'start'],[X(1)+16,Y(ye)+22,'end']]:[[X(1)+16,Y(ye)+22,'end'],[X(1)-5,Y(ye)+22,'end'],[X(1)+16,Y(y0)-6,'start']],{...nf,rot:true});
+    s+=place('cotangent axis',13.5,13,ct>0?[[X(x0)+4,Y(1)-8,'start'],[X(x0)+4,Y(1)+19,'start']]:[[X(xe)-14,Y(1)-8,'end'],[X(xe)-14,Y(1)+19,'end'],[X(1)-8,Y(1)+19,'end'],[X(1)-8,Y(1)-8,'end']],nf);}
+  else FN.forEach((f,i)=>{const [[x1,y1],[x2,y2]]=segs[f];
+    s+=`<line class="segtap" data-seg="${i}" x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="transparent" stroke-width="30" stroke-linecap="round" style="cursor:pointer"/>`;});
   return s+'</svg>';}
+
 const R_SEG={
   show(card){const I=CUR.inst=segGen();const fi=['cos','sin','tan','cot'].indexOf(card.f);
     $('card').innerHTML=header(card)+`<div class="q">Tap the segment that shows ${M(card.f+' <i>α</i>')}.</div>${segSVG(I,false)}
       <div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
     const go_=i=>{CUR.tapSeg=i;finish(i===fi,'segment '+(i+1));};
     document.querySelectorAll('[data-seg]').forEach(e=>e.addEventListener('click',()=>go_(+e.dataset.seg)));$('idk').onclick=()=>finish(false,"(I don't know)");},
-  answer(card){const I=CUR.inst;const W={sin:'the <b>y</b>-coordinate of P: the leg opposite α, because OP = 1',cos:'the <b>x</b>-coordinate of P: the leg adjacent to α, because OP = 1',
+  answer(card){const I=CUR.inst;const W={sin:'the <b>y</b>-coordinate of P (OP = 1)',cos:'the <b>x</b>-coordinate of P (OP = 1)',
       tan:'the segment of the tangent axis (x = 1) from the x-axis to where line OP meets it',cot:'the segment of the cotangent axis (y = 1) from the y-axis to where line OP meets it'};
     return `<div style="text-align:center">${segSVG(I,true,card.f)}</div><div class="msg">${M(card.f+' <i>α</i>')} is ${W[card.f]}.</div>`;},
   yours(){return '';}};
