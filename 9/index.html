@@ -131,7 +131,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .t2row{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0}.t2row label{font:700 16px Nunito,sans-serif;min-width:130px;text-align:right}
 .t2in{width:170px;font:22px 'Times New Roman',serif}
 .spl{position:absolute;transform:translate(-50%,-50%);font-size:22px;color:var(--warn);font-weight:bold;white-space:nowrap}
-.spwrap{position:relative;display:inline-block;padding-bottom:22px}.spx{position:absolute;transform:translate(-50%,-50%);width:58px;height:32px;font:18px 'Times New Roman',serif;padding:0 2px;border-radius:7px}
+.spwrap{position:relative;display:inline-block;padding-bottom:22px}.spnote{font-size:13px;color:var(--muted);text-align:center;margin:0 0 2px}.spx{position:absolute;width:34px;height:30px;font:18px 'Times New Roman',serif;padding:0 2px;border-radius:7px}
 .sohl{display:flex;align-items:baseline;justify-content:center;gap:10px;font:900 30px Nunito,sans-serif}.sohk{font:700 14px Nunito,sans-serif;color:var(--muted);width:62px;text-align:right}
 .xpw.xsel{background:#bcd3fb;border-radius:3px}/* the answer box shows its cursor only while it is the active box */
 .ed.xed:not(.on) .caret{visibility:hidden}
@@ -955,12 +955,12 @@ function xBind(){const inp=$('xin'),box=$('xed'),wrap=box.parentNode;
   inp.onblur=()=>box.classList.remove('on');inp.onfocus=()=>{box.classList.add('on');reset();};
   /* buttons keep the keyboard open */
   document.querySelectorAll('[data-xk]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=e=>{e.preventDefault();const k=b.dataset.xk;
-    if(k==='rad'&&LASTSPX){const i=LASTSPX,p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+'√'+i.value.slice(p);i.focus();i.setSelectionRange(p+1,p+1);return;}
+    if(k==='rad'&&LASTSPX){const i=LASTSPX,p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+'√'+i.value.slice(p);fitW(i,34);i.focus();i.setSelectionRange(p+1,p+1);return;}
     if(k==='rad')xRad();else if(k==='log')xLog();else if(k.startsWith('fn:')){const [,f,p]=k.split(':');xFn(f,p);}xPaint();inp.focus({preventScroll:true});};});
   if(matchMedia('(hover:hover)').matches)setTimeout(foc,50);}
 function xTip(card){return '';}
 function xCardHTML(card){const S=xside(card);
-  const btns=`${(card.set===21||card.set===32)&&(!S.tmpl||S.tmpl===TFRAC)?'<button class="key word" data-xk="rad" title="Root">√</button>':''}${card.set===22&&!S.tmpl?'<button class="key word" data-xk="log">log</button>':''}`;
+  const btns=`${(card.set===21||card.set===32)&&(!S.tmpl||S.tmpl===TFRAC)?'<button class="key word" data-xk="rad" title="Root"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><path d="M2 12 L5.5 10 L9.5 19 L14 3 H28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="7" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button>':''}${card.set===22&&!S.tmpl?'<button class="key word" data-xk="log">log</button>':''}`;
   return header(card)+`${S.q?`<div class="q">${S.q}</div>`:''}${S.pic?`<div style="text-align:center">${S.pic}</div>`:''}
     ${S.eq?`<div class="eqrow bl">${M(S.L)}</div><div class="eqrow bl">`:`<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M(S.L)} <span class="m${/class="frac"/.test(S.L+S.R)?'':' eqd'}">=</span>`}
       <div class="xwrap"><div class="ed xed ${S.tmpl===TPOW?'bare':'slim'}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
@@ -968,7 +968,9 @@ function xCardHTML(card){const S=xside(card);
     <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">${btns}${xTip(card)?`<span class="sm">${xTip(card)}</span>`:''}</div>
     <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;}
 let LASTSPX=null;
-function spxWire(){LASTSPX=null;document.querySelectorAll('.spx').forEach(i=>{i.addEventListener('focus',()=>LASTSPX=i);
+function fitW(i,minPx){const cs=getComputedStyle(i),cx=(fitW.cv||(fitW.cv=document.createElement('canvas'))).getContext('2d');cx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+  const pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth);i.style.width=Math.max(minPx||0,Math.ceil(cx.measureText(i.value).width+pad+parseFloat(cs.fontSize)*.6))+'px';}
+function spxWire(){LASTSPX=null;document.querySelectorAll('.spx').forEach(i=>{fitW(i,34);i.addEventListener('focus',()=>LASTSPX=i);i.addEventListener('input',()=>fitW(i,34));
   i.addEventListener('input',()=>{const p=i.selectionStart,v=i.value.replace(/sqrt|r/gi,'√');if(v!==i.value){const d=i.value.length-v.length;i.value=v;i.setSelectionRange(p-d,p-d);}});
   i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('xin')&&$('xin').focus();}});});
   $('xed')&&$('xed').parentNode.addEventListener('pointerdown',()=>LASTSPX=null);}
@@ -1102,14 +1104,15 @@ function angFrontWire(th,lab,after){const box=document.querySelector('#card .ang
 /* ---- shared plain answer boxes (angles, conversions, periods) ---- */
 function t2Inputs(rows,opts){/* rows: [{id,label}] */
   return `${rows.map(r=>`<div class="t2row"><label for="${r.id}">${r.label}</label><input id="${r.id}" class="lbox t2in" autocomplete="off" autocapitalize="off" spellcheck="false">${r.unit?`<span class="t2u${r.unit==='°'?' deg':''}">${r.unit}</span>`:''}</div>`).join('')}
-    <div class="t2keys"><button class="key word" data-t2k="π">π</button>${opts&&opts.none?'<button class="key word" data-t2k="none">none</button>':''}<span class="sm">You can type p for π.${opts&&opts.expr?' Expressions like 3p − p/7 are accepted.':''}</span></div>`;}
+    <div class="t2keys"><button class="key word" data-t2k="π">π</button>${opts&&opts.none?'<button class="key word" data-t2k="none">none</button>':''}<span class="sm">You can type p for ${M('π')}.${opts&&opts.expr?' Expressions like 3p − p/7 are accepted.':''}</span></div>`;}
 function t2Wire(onCheck){let last=null;const ins=[...document.querySelectorAll('.t2in')];
-  const grow=i=>{i.style.width=Math.max(5,[...i.value].length+1)+'ch';};
-  ins.forEach(i=>{i.addEventListener('input',()=>grow(i));i.addEventListener('focus',()=>last=i);i.addEventListener('input',()=>{let p=i.selectionStart;const v0=i.value.replace(/p/gi,'π');const v=v0.replace(/πi/gi,(m,o)=>{if(o<p)p--;return 'π';});if(v!==i.value){i.value=v;i.setSelectionRange(p,p);}});
+  const grow=i=>{const cs=getComputedStyle(i),cx=(t2Wire.cv||(t2Wire.cv=document.createElement('canvas'))).getContext('2d');cx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth);i.style.width=Math.ceil(cx.measureText(i.value).width+pad+parseFloat(cs.fontSize)*.8)+'px';};
+  ins.forEach(i=>{grow(i);i.addEventListener('input',()=>grow(i));i.addEventListener('focus',()=>last=i);i.addEventListener('input',()=>{let p=i.selectionStart;const v0=i.value.replace(/p/gi,'π');const v=v0.replace(/πi/gi,(m,o)=>{if(o<p)p--;return 'π';});if(v!==i.value){i.value=v;i.setSelectionRange(p,p);}});
     i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();onCheck();}});});
   document.querySelectorAll('[data-t2k]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{const i=last||ins[0];if(!i)return;
-    if(b.dataset.t2k==='none'){const r=ins[ins.length-1];r.value='none';r.focus();return;}
-    const p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+'π'+i.value.slice(i.selectionEnd??p);i.focus();i.setSelectionRange(p+1,p+1);};});
+    if(b.dataset.t2k==='none'){const r=ins[ins.length-1];r.value='none';grow(r);r.focus();return;}
+    const p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+'π'+i.value.slice(i.selectionEnd??p);grow(i);i.focus();i.setSelectionRange(p+1,p+1);};});
   if(ins[0]&&matchMedia('(hover:hover)').matches)setTimeout(()=>ins[0].focus(),30);
   $('chk').onclick=onCheck;$('idk').onclick=()=>finish(false,"(I don't know)");}
 const t2Ftr=`<div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
@@ -1181,7 +1184,7 @@ const R_CONV={
   answer(card){const I=CUR.inst,toRad=card.dir==='r';
     return `${CUR.noSched?`<div class="msg t2warn">Right value, but answer in ${toRad?'radians':'degrees'}. This card will come back.</div>`:''}
       <div class="eqrow bl" style="font-size:26px">${M(degTxt(I.d)+' = '+radHTML(...I.c))}</div>
-      <div class="msg">π rad = 180°, so ${toRad?`multiply by ${M(fr('π','180°'))}`:`multiply by ${M(fr('180°','π'))}`}:</div>
+      <div class="msg">${M('π')} rad = 180°, so ${toRad?`multiply by ${M(fr('π','180°'))}`:`multiply by ${M(fr('180°','π'))}`}:</div>
       <div class="eqrow bl" style="font-size:24px">${M(toRad?degTxt(I.d)+' · '+fr('π','180°')+' = '+(I.d<0?'<span class="op">−</span>':'')+fr(Math.abs(I.d)+'π','180')+' = '+radHTML(...I.c)
         :radHTML(...I.c)+' · '+fr('180°','π')+' = '+(I.c[0]<0?'<span class="op">−</span>':'')+(I.c[1]===1?Math.abs(I.c[0])+' · 180°':fr((Math.abs(I.c[0])===1?'':Math.abs(I.c[0])+' · ')+'180°',String(I.c[1])))+' = '+degTxt(I.d))}</div>`;},
   yours(){return esc(CUR.typed||'');}};
@@ -1214,8 +1217,9 @@ function spTriH(d,unit,S){const leg={30:[1,Math.sqrt(3)],45:[1,1],60:[Math.sqrt(
   return `<div class="spwrap" style="padding-left:${P}px;padding-right:20px">${spTri(d,unit,null)}${lb(C[0]-24,(C[1]+A[1])/2,S.o)}${lb((C[0]+B[0])/2,C[1]+24,S.a)}${lb((A[0]+B[0])/2+24,(A[1]+B[1])/2-14,S.h)}</div>`;}
 function spScratch(d,unit){const leg={30:[1,Math.sqrt(3)],45:[1,1],60:[Math.sqrt(3),1]}[d];const sc=Math.min(150/leg[0],210/leg[1]);
   const C=[30,175],B=[30+leg[1]*sc,175],A=[30,175-leg[0]*sc],P=44;
-  const box=(x,y,id,v)=>`<input id="${id}" class="lbox spx" value="${v||''}" style="left:${x+P}px;top:${y}px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="side length (scratch)">`;
-  return `<div class="spwrap" style="padding-left:${P}px">${spTri(d,unit,null)}${box(C[0]-26,(C[1]+A[1])/2,'spo')}${box((C[0]+B[0])/2,C[1]+20,'spa')}${box((A[0]+B[0])/2+30,(A[1]+B[1])/2-14,'sph','1')}</div>`;}
+  const box=(x,y,tr,id,v)=>`<input id="${id}" class="lbox spx" value="${v||''}" style="left:${x+P}px;top:${y}px;transform:${tr}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="side length (scratch)">`;
+  const L=Math.hypot(B[0]-A[0],B[1]-A[1]),nx=(A[1]-B[1])/L*-1,ny=(B[0]-A[0])/L*-1,mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;/* outward normal (up-right) */
+  return `<div class="spwrap" style="padding-left:${P}px;padding-right:24px">${spTri(d,unit,null)}${box(C[0]-7,(C[1]+A[1])/2,'translate(-100%,-50%)','spo')}${box((C[0]+B[0])/2,C[1]+5,'translate(-50%,0)','spa')}${box(mx+nx*7,my+ny*7,'translate(0,-100%)','sph','1')}</div><div class="spnote">Feel free to write the side lengths here to help you. They aren't graded.</div>`;}
 function spGen(f,d){return ()=>{const unit=Math.random()<.5?'deg':'rad';const v=SPV[f][d];
   return {q:'',unit,f,d,L:`${f} ${angH(d,unit)}`,R:SPH[v],A:[v,...(SPALT[v]||[])],alt:SPALT[v]||[],rad1:true,flat:true,back:spBack,
     pic:spScratch(d,unit)};};}
@@ -1334,7 +1338,7 @@ const R_PER={
     setTimeout(()=>perAnim(half),0);
     return `<div class="eqrow" style="font-size:24px">Period = ${M(half?'π':'2π')} (${half?'180°':'360°'})</div><div class="perbox"></div>
       <div class="msg">${half?`After half a turn (π), P moves to the opposite point (−cos α, −sin α). ${card.f==='tan'?'sin α / cos α':'cos α / sin α'} stays the same, because both signs change. So ${card.f} repeats every π.`:
-      `After a full turn (2π), P comes back to the same point, so its ${card.f==='sin'?'y':'x'}-coordinate repeats.`}</div>`;},
+      `After a full turn (${M('2π')}), <i>P</i> comes back to the same point, so its ${card.f==='sin'?'y':'x'}-coordinate repeats.`}</div>`;},
   yours(){return esc(CUR.typed||'');}};
 
 /* ---- 6. signs in the quadrants ---- */
@@ -1348,10 +1352,10 @@ const R_SGN={
       <div class="t2keys"><button class="btn primary" style="flex:none" data-sg="1">Positive</button><button class="btn primary" style="flex:none" data-sg="-1">Negative</button></div>
       <div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
     document.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{CUR.typed=b.textContent;finish(+b.dataset.sg===sgnOf(card.f,card.qd),b.textContent);});$('idk').onclick=()=>finish(false,"(I don't know)");},
-  answer(card){const q=card.qd,[x,y]=QS[q],s=sgnOf(card.f,q);const X=x>0?'x > 0':'x < 0',Y=y>0?'y > 0':'y < 0';
-    const why={sin:`sin = y`,cos:`cos = x`,tan:`tan = y / x`,cot:`cot = x / y`}[card.f];
+  answer(card){const q=card.qd,[x,y]=QS[q],s=sgnOf(card.f,q);const X=`<i>x</i> (cos) ${x>0?'>':'<'} 0`,Y=`<i>y</i> (sin) ${y>0?'>':'<'} 0`,xi='<i>x</i>',yi='<i>y</i>';
+    const why={sin:`sin = ${yi}`,cos:`cos = ${xi}`,tan:`tan = ${fr('sin','cos')} = ${fr(yi,xi)}`,cot:`cot = ${fr('cos','sin')} = ${fr(xi,yi)}`}[card.f];const N=h=>`<span class="m" style="white-space:nowrap">${h}</span>`;
     return `<div style="text-align:center">${crossSVG(card.f,card.qd)}</div><div class="eqrow" style="font-size:24px">${M(card.f)} is <b>${s>0?'positive':'negative'}</b> in quadrant ${QN[q]}</div>
-      <div class="msg">In quadrant ${QN[q]}: ${M(I_(X))} and ${M(I_(Y))}. ${M(I_(why))}, so it is ${s>0?'positive':'negative'}.</div>`;},
+      <div class="msg" style="text-align:center;line-height:1.6">In quadrant ${QN[q]}: ${N(X)} and ${N(Y)}.<br>${N(why)}, so it is ${s>0?'positive':'negative'}.</div>`;},
   yours(){return esc(CUR.typed||'');}};
 
 /* ---- initial side / terminal side (terminology; angles in standard position) ---- */
@@ -1398,7 +1402,7 @@ function spNote(card){const I=CUR.inst;if(!I||!I.alt||!CUR.lastS)return '';const
   return `<div class="t2remind">We write it as ${M(I.R)} — no root in the denominator.</div>`;}
 function spBack(card){const I=CUR.inst,[a,b]=SPR[I.f],S=SP[I.d];
   const why=I.d===45?`The hypotenuse is 1 and the legs are congruent: <i>x</i><sup>2</sup> + <i>x</i><sup>2</sup> = 1, so each leg is ${M(fr('1',RT('','2'))+' = '+fr(RT('','2'),'2'))}.`:
-    `The hypotenuse is 1. The leg opposite the ${I.unit==='deg'?'30°':'π/6'} angle is half of it: ${M(fr('1','2'))}. By the Pythagorean theorem, the other leg is ${M(RT('','1<sup>2</sup> − ('+fr('1','2')+')<sup>2</sup>')+' = '+fr(RT('','3'),'2'))}.`;
+    `The hypotenuse is 1. The leg opposite the ${I.unit==='deg'?'30°':M(fr('π','6'))} angle is half of the hypotenuse: ${M(fr('1','2'))}. By the Pythagorean theorem, the other leg is ${M(RT('','1<sup>2</sup> − ('+fr('1','2')+')<sup>2</sup>')+' = '+fr(RT('','3'),'2'))}.`;
   return `<div style="text-align:center">${spTriH(I.d,I.unit,S)}</div><div class="msg">${why}</div>
     <div class="eqrow bl" style="font-size:22px">${M(`${I.f} ${angH(I.d,I.unit)} = `+fr(SPW[a],SPW[b])+' = '+(b==='h'?S[a]:S[a]+' : '+S[b]+' = '+I.R))}</div>`;}
 /* reference pages */
