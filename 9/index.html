@@ -1143,11 +1143,11 @@ const t2Ftr=`<div class="ftr"><button class="btn" id="idk">I don't know</button>
 const REFR=[[1,3],[1,4],[1,5],[1,6],[1,8],[3,8]];
 /* angles from −720° to 720°; angles between −90° and 90° are rare: 0°…90° one card in 20, −90°…0° one in 10; an angle on an axis one in 10 */
 function angGen(unit){ST.angN=(ST.angN||0)+1;const n=ST.angN;const big=th=>Math.abs(th)<=720&&!(th>-90&&th<90);
-  if(unit==='deg'){
+  if(unit==='deg'){/* reference angles 20°–70°: smaller (or closer to 90°) arcs get too squished to read */
     if(n%10===0){let k=0;while(!k)k=rnd(-8,8);return {th:90*k,r:null,unit};}
-    if(n%20===5){const r=5*rnd(1,17);return {th:r,r,unit};}
-    if(n%10===3){const r=5*rnd(1,17);return {th:-r,r,unit};}
-    for(;;){const r=5*rnd(1,17),q=rnd(0,3),base=[r,180-r,180+r,360-r][q],t=rnd(-2,1),th=base+360*t;if(big(th))return {th,r,unit};}}
+    if(n%20===5){const r=5*rnd(4,14);return {th:r,r,unit};}
+    if(n%10===3){const r=5*rnd(4,14);return {th:-r,r,unit};}
+    for(;;){const r=5*rnd(4,14),q=rnd(0,3),base=[r,180-r,180+r,360-r][q],t=rnd(-2,1),th=base+360*t;if(big(th))return {th,r,unit};}}
   /* radians: θ = c·π, c = a/b */
   if(n%10===0){let k=0;while(!k)k=rnd(-8,8);return {th:90*k,c:radRed(k,2),r:null,unit};}
   if(n%20===5){const [p,q]=pick1(REFR.filter(x=>x[1]!==5));return {th:180*p/q,c:[p,q],r:[p,q],unit};}
