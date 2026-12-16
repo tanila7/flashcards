@@ -1227,7 +1227,9 @@ function spGen(f,d){return ()=>{const unit=Math.random()<.5?'deg':'rad';const v=
 /* ---- 4. unit circle segments ---- */
 const SEGC=['#e5484d','#30a46c','#3e63dd','#f5a524'];
 /* α stays 35°–55° from the x-axis, so the sine segment is clear of the tangent axis and P of the cotangent axis */
-function segGen(){const q=rnd(0,3),a=q*90+rnd(35,55);const cols=[...SEGC].sort(()=>Math.random()-.5);return {a,q,cols};}
+/* colors change every time (4 different color families out of 8), so students learn the position, not the color */
+const SEGF=[['#e5484d'],['#f5a524'],['#30a46c','#5c9e1f'],['#12a594'],['#3e63dd','#0091c2'],['#d6409f'],['#a1662f'],['#64748b']];
+function segGen(){const q=rnd(0,3),a=q*90+rnd(35,55);const cols=[...SEGF].sort(()=>Math.random()-.5).slice(0,4).map(f=>f[rnd(0,f.length-1)]);return {a,q,cols};}
 function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),t=y/x,ct=x/y;const R=120;
   const x0=Math.min(-1.12,ct-.12),xe=Math.max(back?1.55:1.22,ct+.22),y0=Math.min(-1.12,t-.12),ye=Math.max(1.22,t+.22),M_=8;
   const W=(xe-x0)*R+2*M_,H=(ye-y0)*R+2*M_,cx=M_-x0*R,cy=M_+ye*R;const X=u=>cx+u*R,Y=v=>cy-v*R;
@@ -1410,7 +1412,7 @@ const T2REF=[
   ()=>`<div class="msg">The <b>reference angle</b> is the acute angle between the terminal side and the <b>x-axis</b>. An angle whose terminal side lies on an axis has no reference angle.</div><div style="text-align:center">${angSVG(150,'',  '30°')}</div>`,
   ()=>`<div class="eqs">${M('π rad = 180°')}${M('30° = '+fr('π','6'))}${M('45° = '+fr('π','4'))}${M('60° = '+fr('π','3'))}${M('90° = '+fr('π','2'))}</div>`,
   ()=>`<div style="text-align:center">${spTriH(30,'deg',SP[30])}${spTriH(45,'deg',SP[45])}</div><div class="msg">With hypotenuse 1: opposite 30° is half the hypotenuse. In a 45° right triangle the legs are congruent. The Pythagorean theorem gives the third side.</div>`,
-  ()=>`<div style="text-align:center">${segSVG({a:50,q:0,cols:SEGC},true,null)}</div><div class="msg">${SEGC.map((c,i)=>`<b style="color:${c}">${['cos','sin','tan','cot'][i]}</b>`).join(' · ')}</div>`,
+  ()=>`<div style="text-align:center">${segSVG({a:50,q:0,cols:Array(4).fill('#64748b')},true,null)}</div>`,
   ()=>`<div class="eqs">${M('sin, cos: period 2π (360°)')}${M('tan, cot: period π (180°)')}</div>`,
   ()=>`<div class="msg">Quadrant I: all positive. II: sin. III: tan, cot. IV: cos.</div><div style="text-align:center">${crossSVG('',0)}</div>`];
 
