@@ -1342,17 +1342,19 @@ function perFrame(half,turn){const c=140,R=100,a0=50,P=(r,d)=>pt(c,r,d),A=a0+tur
   s+=`<line x1="12" y1="${c}" x2="268" y2="${c}" stroke="${C2.mut}" stroke-width="1.3"/><path d="M268 ${c} l-8 -4 v8z" fill="${C2.mut}"/><line x1="${c}" y1="268" x2="${c}" y2="12" stroke="${C2.mut}" stroke-width="1.3"/><path d="M${c} 12 l-4 8 h8z" fill="${C2.mut}"/>`;
   s+=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="${C2.ink}" stroke-width="1.5"/>`;
   /* the path P has travelled */
-  if(turn>1){let d='';const n=Math.ceil(turn/3);for(let i=0;i<=n;i++){const [x,y]=P(R,a0+turn*i/n);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}s+=`<path d="${d}" fill="none" stroke="${ANGC.arrow}" stroke-width="3" opacity=".55"/>`;}
+  if(turn>1){let d='';const n=Math.ceil(turn/3);for(let i=0;i<=n;i++){const [x,y]=P(R,a0+turn*i/n);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}s+=`<path d="${d}" fill="none" stroke="${ANGC.purple}" stroke-width="3" opacity=".5"/>`;}
   const [px,py]=P(R,A),[sx,sy]=P(R,a0);
-  s+=`<line x1="${c}" y1="${c}" x2="${c+R}" y2="${c}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/>`;
+  s+=`<line x1="${c}" y1="${c}" x2="${c+R}" y2="${c}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/>`;
+  /* the original side stays; a purple side runs around the circle */
+  if(turn>.5)s+=`<line x1="${c}" y1="${c}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${ANGC.purple}" stroke-width="3" stroke-linecap="round"/>`;
   {let d='';for(let i=0;i<=12;i++){const [x,y]=P(30,a0*i/12);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}const [lx,ly]=P(44,a0/2);s+=`<path d="${d}" fill="none" stroke="${ANGC.green}" stroke-width="1.6"/><text x="${lx.toFixed(1)}" y="${(ly+5).toFixed(1)}" text-anchor="middle" font-size="15" font-style="italic" font-weight="bold" fill="${ANGC.green}" font-family="Times New Roman,serif">α</text>`;}
-  const lab=(x,y,t,anc)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" font-size="14" fill="${C2.ink}" font-family="Times New Roman,serif" style="stroke:var(--card)" stroke-width="3" paint-order="stroke">${t}</text>`;
+  const lab=(x,y,t,anc)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" font-size="16" font-weight="bold" fill="var(--accent)" font-family="Times New Roman,serif" style="stroke:var(--card)" stroke-opacity=".85" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
   s+=`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4.5" fill="${C2.ink}"/>`+lab(sx+6,sy-8,'<tspan font-style="italic">P</tspan>(cos <tspan font-style="italic">α</tspan>, sin <tspan font-style="italic">α</tspan>)','start');
-  if(half&&turn>=180){s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.arrow}"/>`+lab(px-6,py+18,'(−cos <tspan font-style="italic">α</tspan>, −sin <tspan font-style="italic">α</tspan>)','end');}
-  else if(turn>0&&turn<(half?180:360))s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.arrow}"/>`;
+  if(half&&turn>=180){s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.purple}"/>`+lab(px-6,py+18,'(−cos <tspan font-style="italic">α</tspan>, −sin <tspan font-style="italic">α</tspan>)','end');}
+  else if(turn>0&&turn<(half?180:360))s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.purple}"/>`;
   return s+'</svg>';}
 function perAnim(half){const box=document.querySelector('#card .perbox');if(!box)return;const end=half?180:360,dur=half?1600:2600,t0=performance.now(),id=++ANGANIM;
-  const step=t=>{if(id!==ANGANIM||!box.isConnected)return;const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;box.innerHTML=perFrame(half,end*e);if(k<1)requestAnimationFrame(step);};
+  const step=t=>{if(id!==ANGANIM||!box.isConnected)return;const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;box.innerHTML=perFrame(half,end*e);if(k<1)requestAnimationFrame(step);else setTimeout(()=>{if(id===ANGANIM&&box.isConnected)perAnim(half);},4000);};
   box.innerHTML=perFrame(half,0);setTimeout(()=>requestAnimationFrame(step),300);}
 function perSVG(half){const W=200,c=100,R=70,a=50*Math.PI/180;const P=[c+R*Math.cos(a),c-R*Math.sin(a)],Q=half?[c-R*Math.cos(a),c+R*Math.sin(a)]:P;
   return `<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}">${axesSVG(W,c,R+18)}<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
@@ -1476,7 +1478,7 @@ const T2REF=[
   ()=>`<div class="msg">The <b>reference angle</b> is the acute angle between the terminal side and the <b>x-axis</b>. An angle whose terminal side lies on an axis has no reference angle.</div><div style="text-align:center">${angSVG(150,'',  '30°')}</div>`,
   ()=>`<div class="eqs">${M('π rad = 180°')}${M('30° = '+fr('π','6'))}${M('45° = '+fr('π','4'))}${M('60° = '+fr('π','3'))}${M('90° = '+fr('π','2'))}</div>`,
   ()=>`<div style="text-align:center">${spTriH(30,'deg',SP[30])}${spTriH(45,'deg',SP[45])}</div><div class="msg">With hypotenuse 1: opposite 30° is half the hypotenuse. In a 45° right triangle the legs are congruent. The Pythagorean theorem gives the third side.</div>`,
-  ()=>`<div style="text-align:center">${segSVG({a:50,q:0,cols:Array(4).fill('#64748b')},true,null)}</div>`,
+  ()=>`<div style="text-align:center">${segSVG({a:50,q:0,cols:SEGC},true,null)}</div>`,
   ()=>`<div class="eqs">${M('sin, cos: period 2π (360°)')}${M('tan, cot: period π (180°)')}</div>`,
   ()=>`<div class="msg">Quadrant I: all positive. II: sin. III: tan, cot. IV: cos.</div><div style="text-align:center">${crossSVG('',0)}</div>`];
 
