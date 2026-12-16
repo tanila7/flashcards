@@ -144,7 +144,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 #card.ang .q,#card.ang .verdict{height:30px;margin:2px 0;display:flex;align-items:center;justify-content:center;text-align:center}
 #card.ang .q{font-size:18px}#card.ang .angsvg{max-width:100%}#card.ang .angbox{width:100%}
 #card.ang .angans{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;min-height:66px;margin:2px 0;font:700 15px Nunito,sans-serif}
-#card.ang .angans .p{display:flex;align-items:center;gap:5px;white-space:nowrap}#card.ang .angans .t2in{font-size:18px;width:4ch;min-width:4ch;padding:6px 6px}
+#card.ang .angans .p{display:flex;align-items:center;gap:5px;white-space:nowrap}#card.ang .angans .t2in{font-size:18px;width:4ch;min-width:4ch;padding:2px 6px;height:30px;box-sizing:border-box}
 #card.ang .angval{font-size:22px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;min-width:5ch}
 #card.ang .angval small{font:700 12px Nunito,sans-serif;color:var(--bad)}
 #card.ang .angmid{min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -1078,7 +1078,7 @@ function angSVG(th,lab,back,upto){if(upto==null)upto=th;const c=140,R=118;const 
   const phi=((th%360)+360)%360,done=upto===th;
   /* the reference angle in quadrant I, shaded (under everything else) */
   if(back&&done&&phi%90!==0){const r=phi<90?phi:phi<180?180-phi:phi<270?phi-180:360-phi;const [qx,qy]=P(R,r);let sec=`M${c} ${c} L${c+R} ${c} `;const n=Math.ceil(r/3);for(let i=1;i<=n;i++){const [x,y]=P(R,r*i/n);sec+=`L${x.toFixed(1)} ${y.toFixed(1)} `;}
-    s+=`<path d="${sec}Z" fill="${ANGC.green}" fill-opacity=".15"/><line x1="${c}" y1="${c}" x2="${qx.toFixed(1)}" y2="${qy.toFixed(1)}" stroke="${ANGC.green}" stroke-width="2.5" stroke-linecap="round"/>`+meas(AR+9,0,r,back);
+    s+=`<path d="${sec}Z" fill="${ANGC.green}" fill-opacity=".15"/>`+(phi<90?'':`<line x1="${c}" y1="${c}" x2="${qx.toFixed(1)}" y2="${qy.toFixed(1)}" stroke="${ANGC.green}" stroke-width="2.5" stroke-linecap="round"/>`+meas(AR+9,0,r,back));
     s+=`<text x="${c}" y="40" text-anchor="middle" font-size="11.5" font-weight="bold" fill="${ANGC.green}" style="stroke:var(--card)" stroke-width="4" paint-order="stroke" font-family="Nunito,sans-serif"><tspan x="${c}" dy="0">The shaded angle is the reference angle</tspan><tspan x="${c}" dy="15">in standard position</tspan></text>`;}
   /* both sides of the angle */
   const [px,py]=P(R,upto);s+=`<line x1="${c}" y1="${c}" x2="${c+R}" y2="${c}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/>`;
@@ -1127,14 +1127,14 @@ function angGen(unit){ST.angN=(ST.angN||0)+1;const n=ST.angN;const big=th=>Math.
     for(;;){const r=5*rnd(1,17),q=rnd(0,3),base=[r,180-r,180+r,360-r][q],t=rnd(-2,1),th=base+360*t;if(big(th))return {th,r,unit};}}
   /* radians: θ = c·π, c = a/b */
   if(n%10===0){let k=0;while(!k)k=rnd(-8,8);return {th:90*k,c:radRed(k,2),r:null,unit};}
-  if(n%20===5){const [p,q]=pick1(REFR);return {th:180*p/q,c:[p,q],r:[p,q],unit};}
+  if(n%20===5){const [p,q]=pick1(REFR.filter(x=>x[1]!==5));return {th:180*p/q,c:[p,q],r:[p,q],unit};}
   if(n%10===3){const [p,q]=pick1(REFR);return {th:-180*p/q,c:[-p,q],r:[p,q],unit};}
-  for(;;){const [p,q]=pick1(REFR),k=rnd(0,3),t=rnd(-2,1);const num=[p,q-p,q+p,2*q-p][k]+2*q*t;const c=radRed(num,q);const th=180*num/q;
+  for(;;){const [p,q]=pick1(REFR),k=rnd(0,3),t=rnd(-2,1);if(k===0&&q===5)continue;const num=[p,q-p,q+p,2*q-p][k]+2*q*t;const c=radRed(num,q);const th=180*num/q;
     if(big(th))return {th,c,r:[p,q],unit};}}
 /* the front label: the angle between the terminal side and the x-axis or the y-axis, picked at random (I.ly), as {t, from} */
 function angLab(I){const phi=((I.th%360)+360)%360;if(phi%90===0)return null;
   /* π/5 next to the y-axis would be 3π/10: denominators stay 3, 4, 5, 6, 8 */
-  if(I.ly==null)I.ly=Math.random()<.5&&!(I.unit==='rad'&&I.r&&I.r[1]===5);
+  if(I.ly==null)I.ly=phi<90||(Math.random()<.5&&!(I.unit==='rad'&&I.r&&I.r[1]===5));
   const from=I.ly?(phi<180?90:270):(phi<90?0:phi<270?180:360),d=Math.abs(phi-from);
   if(I.unit==='deg')return {t:Math.round(d)+'°',from};
   const [p,q]=I.c;const pn=((p%(2*q))+2*q)%(2*q);const fk=from/90;return {t:radTxt(Math.abs(2*pn-fk*q),2*q),from};}
