@@ -590,7 +590,7 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
   const dotNote=((card.cls==='P'||card.xe)&&ok?xNote():'')+(card.xe?spNote(card):'');
   const sc=!PREVIEW&&card.streak?ST.cards[card.id]:null;const streak=sc?(sc.mode==='done'?`<div class="yours">🏁 ${card.streak} in a row — you won't see this card again!</div>`:ok?`<div class="yours">${sc.st} of ${card.streak} in a row</div>`:''):'';
   ED=null;XE=null;
-  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${dotNote}${yours}${streak}${body}
+  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div class="msg" style="font-weight:800;font-size:17px;color:var(--ink);margin:2px 0 6px">Tangent and cotangent are reciprocals.</div>':''}${dotNote}${yours}${streak}${body}
     <div class="ftr"><button class="btn primary" id="nx">${PREVIEW==='list'?'Close preview':'Next'}</button></div>`;
   $('nx').onclick=()=>{const wasP=PREVIEW==='list';PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
 
