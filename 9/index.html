@@ -177,7 +177,16 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .ridx{position:absolute;left:-.3em;bottom:50%;font-size:.48em;line-height:1;min-width:.7em;text-align:right}
 .xidx{border:1px dashed color-mix(in srgb,var(--muted) 60%,transparent);border-radius:3px;min-width:.8em;min-height:1em;padding:0 1px}
 .xidx.cur{outline:2px solid var(--accent);outline-offset:1px}
-.lg{font-style:normal;margin-right:2px}.lg sub{font-size:.6em}
+.cbanim{display:inline-block;animation:cbfade 8s linear infinite}.cbanim .cbh{color:var(--accent);font-weight:bold}
+.cbf{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:bottom;width:var(--w,3.2em);outline:2px solid transparent;outline-offset:1px;border-radius:5px;animation:cbdrop 8s infinite}
+.cbanim.rev,.cbanim.rev .cbf{animation-direction:reverse}
+/* 1 the whole product, 2 the frame appears, 3 the framed part drops and fades, 4 the gap closes smoothly, 5 the result stays, then everything fades and starts again */
+@keyframes cbdrop{0%,10%{width:var(--w,3.2em);opacity:1;transform:none;outline-color:transparent;animation-timing-function:ease-out}
+  18%,26%{width:var(--w,3.2em);opacity:1;transform:none;outline-color:var(--accent);animation-timing-function:ease-in}
+  38%{width:var(--w,3.2em);opacity:0;transform:translateY(16px);outline-color:var(--accent);animation-timing-function:ease-in-out}
+  51%,100%{width:0;opacity:0;transform:translateY(16px);outline-color:transparent}}
+@keyframes cbfade{0%{opacity:0}4%,94%{opacity:1}100%{opacity:0}}
+.lg{font-style:normal;margin-right:2px}.lss{display:inline-flex;flex-direction:column;vertical-align:.42em;line-height:1.05;font-size:.6em;margin:0 1px}.lg sub{font-size:.6em}
 .xslot.sm{min-width:12px;min-height:14px}
 .xbuf{color:var(--muted);font:italic .8em Nunito,sans-serif}
 .xcond{font:600 13px Nunito,sans-serif;color:var(--muted);text-align:center}
@@ -623,7 +632,7 @@ function finish(ok,typed){const card=CUR.card,el=$('card');CUR.fin=true;REUSE=nu
   else if(card.R)body=card.R.answer(card,ok);
   else if(card.cls==='P'||card.xe){body=xAnswerHTML(card);
     /* wrong answer: the right one and the student's one, both big, one under the other */
-    if(!ok){const S=xside(card),yv=typed==="(I don't know)"?'<span style="font:700 20px Nunito,sans-serif;color:var(--muted)">I don\'t know</span>':S.dom?esc(CUR.dom||''):M(S.L+XEQ)+xYours(card);
+    if(!ok){const S=xside(card),yv=typed==="(I don't know)"?'<span style="font:700 20px Nunito,sans-serif;color:var(--muted)">I don\'t know</span>':S.dom?esc(CUR.dom||''):CUR.word?'<span>'+M(S.L)+' '+WD(CUR.lastS==='undefined'?'is undefined.':"can't be simplified.")+'</span>':M(S.L+XEQ)+xYours(card);
       const k=body.indexOf('</div>')+6;body=`<div class="cylab">Correct:</div>${body.slice(0,k)}<div class="cylab">Yours:</div><div class="eqrow bl cyours">${yv}</div>${body.slice(k)}`;}}
   else if(XE&&XE.trig&&!ok){body=`<div class="cylab">Correct:</div>`+answerHTML(card)+`<div class="cylab">Yours:</div><div class="eqrow bl cyours" style="font-size:22px">${typed==="(I don't know)"?'<span style="font:700 20px Nunito,sans-serif;color:var(--muted)">I don\'t know</span>':xYours(card)}</div>`;}
   else body=answerHTML(card);
@@ -724,6 +733,52 @@ CARDS.push({id:'L-EQ-F',set:22,cls:'P',spec:{q:'Rewrite as a logarithm.',eq:true
 CARDS.push({id:'L-EQ-B',set:22,cls:'P',spec:{q:'Rewrite as a power.',eq:true,expL:'a',v:2,cond:'<i>b</i>, <i>c</i> > 0, <i>b</i> ≠ 1',L:LG('<i>b</i>','<i>c</i>')+' = <i>a</i>',R:XP('b','a')+' = <i>c</i>',A:['b^{a}=c','c=b^{a}']}});
 CARDS.push({id:'L-INV',set:22,cls:'P',spec:{q:'',v:2,L:LG('<i>b</i>',fr('1','<i>b</i>')),R:'−1',A:['-1']}});
 CARDS.push({id:'L-EXP',set:22,cls:'P',spec:{q:'',v:2,L:`<i>b</i><sup>${LG('<i>b</i>','<i>a</i>')}</sup>`,R:'<i>a</i>',A:['a']}});
+/* ===== new log cards (Dec 16 draft; teacher-only until released) ===== */
+const vi=x=>`<i>${x}</i>`,LGB=(arg,nm)=>`<span class="lg">${nm||'log'}</span><span class="lgarg">(${arg})</span>`;
+const pm=()=>Math.random()<.5?'+':'−';
+const NEWP=[];const WD=t=>`<span style="font-family:Nunito,sans-serif;font-style:normal;font-size:.8em">${t}</span>`;const addP=c=>{c.cls='P';c.tonly=true;CARDS.push(c);NEWP.push(c.id);};
+/* undefined logs */
+const UNDN='The base of a logarithm must be positive and not 1, and the argument must be positive.';
+addP({id:'L-UND-B0',set:22,spec:{q:'',L:LG('0',vi('a')),R:WD('undefined'),A:['undefined'],note:`The base can't be 0. ${UNDN}`}});
+addP({id:'L-UND-B1',set:22,spec:{q:'',L:LG('1',vi('a')),R:WD('undefined'),A:['undefined'],note:`The base can't be 1: every power of 1 is 1. ${UNDN}`}});
+addP({id:'L-UND-A0',set:22,spec:{q:'',L:LG(vi('b'),'0'),R:WD('undefined'),A:['undefined'],note:`No power of a positive base is 0. ${UNDN}`}});
+addP({id:'L-UND-AN',set:22,spec:{q:'',L:LG(vi('b'),'(−1)'),R:WD('undefined'),A:['undefined'],note:`No power of a positive base is negative. ${UNDN}`}});
+addP({id:'L-UND-NB',set:22,spec:{gen:()=>{const k=rnd(2,5),n=rnd(2,3),v=(-k)**n;return {q:'',L:LG('−'+k,v<0?'(−'+(-v)+')':String(v)),R:WD('undefined'),A:['undefined'],note:`The base can't be negative, even though (−${k})<sup>${n}</sup> = ${v<0?'−'+(-v):v}. ${UNDN}`};}}});
+addP({id:'L-UND-AA',set:22,spec:{q:'',L:LG(vi('a'),'(−'+XP('a','3')+')'),R:WD('undefined'),A:['undefined'],note:`−<i>a</i><sup>3</sup> is negative, and the argument must be positive. ${UNDN}`}});
+/* change of base */
+const CBF=(rev)=>`<span class="cbanim${rev?' rev':''}">log<sub>${vi('b')}</sub><span class="cbf"><span class="cbh">${vi('a')}</span> · log<sub class="cbh">${vi('a')}</sub></span> ${vi('c')}</span>`;
+addP({id:'L-CBP-F',set:22,spec:{q:'Simplify.',L:LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')),R:LG(vi('b'),vi('c')),A:['log_{b}(c)'],
+  back:()=>{const cl=(c,h)=>`<span style="color:${c}">${h}</span>`,C1='#dc2626',C2='#16a34a',C3='#2563eb',A1=cl(C1,LG(vi('b'),vi('a'))),A2=cl(C2,LG(vi('a'),vi('c'))),A3=cl(C3,LG(vi('b'),vi('c')));
+    return `<div class="eqrow bl">${M(A1+' · '+A2+' = '+A3)}</div><div class="eqrow bl" style="font-size:30px">${M(CBF(false))}</div><div class="msg">It comes from the change of base formula you know:</div><div class="eqrow ctr">${M(A2+' = '+fr(A3,A1))}</div>`;}}});
+addP({id:'L-CBP-B',set:22,spec:{q:`Using the change of base formula, write as a product of two logarithms with ${M(vi('a'))}.`,L:LG(vi('b'),vi('c')),R:LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')),A:['log_{b}(a)log_{a}(c)','log_{a}(c)log_{b}(a)'],
+  back:()=>`<div class="eqrow bl">${M(LG(vi('b'),vi('c'))+' = '+LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')))}</div><div class="eqrow bl" style="font-size:30px">${M(CBF(true))}</div><div class="msg">Put <b style="color:var(--accent)">a</b> in twice: as the first argument and as the second base.</div>`}});
+const cbX=()=>{const X=rnd(2,10);return {X,B:X===10?'':String(X),Bh:X===10?'':String(X)};};
+addP({id:'L-CBX-F',set:22,spec:{gen:()=>{const {X,B}=cbX();const LGX=a=>X===10?LGB(a):LG(String(X),a);
+  return {q:`Use the change of base formula to write with base ${X}.`,L:LG(vi('b'),vi('a')),R:fr(LGX(vi('a')),LGX(vi('b'))),A:[`(log_{${B}}(a))/(log_{${B}}(b))`],note:X===10?'Base 10 is written as just "log", with no 10.':''};}}});
+addP({id:'L-CBX-B',set:22,spec:{gen:()=>{const {X,B}=cbX();const LGX=a=>X===10?LGB(a):LG(String(X),a);
+  return {q:'Simplify.',L:fr(LGX(vi('a')),LGX(vi('b'))),R:LG(vi('b'),vi('a')),A:['log_{b}(a)']};}}});
+addP({id:'L-CBR',set:22,spec:{q:`Write in terms of ${M(LG(vi('a'),vi('b')))}.`,L:LG(vi('b'),vi('a')),R:fr('1',LG(vi('a'),vi('b'))),A:['(1)/(log_{a}(b))']}});
+addP({id:'L-CBS',set:22,spec:{q:'Write with a single variable in the base.',L:LG(vi('ab'),vi('b')),R:fr('1',LG(vi('b'),vi('ab'))),A:['(1)/(log_{b}(ab))','(1)/(log_{b}(ba))','(1)/(log_{b}([ab]))','(1)/(log_{b}([ba]))']}});
+/* traps: the answer is "can't be simplified" */
+const TRAP=(id,set,L,note)=>addP({id,set,spec:{gen:()=>{const o=pm();return {q:'Simplify.',L:L(o),R:WD("can't be simplified"),A:['cant'],note:note(o)};}}});
+addP({id:'TR-LSQ',set:22,spec:{q:'Simplify.',L:`<span class="lg">log<span class="lss"><span>2</span><span>${vi('b')}</span></span></span><span class="lgarg">${vi('a')}</span>`,R:WD("can't be simplified"),A:['cant']}});
+TRAP('TR-LARG',22,o=>LG(vi('b'),`(${vi('a')} ${o} ${vi('c')})`),o=>`There is no rule for the logarithm of a ${o==='+'?'sum':'difference'}.`);
+TRAP('TR-LBASE',22,o=>LG(`${vi('a')}${o==='+'?'+':'−'}${vi('b')}`,vi('c')),o=>`There is no rule for a ${o==='+'?'sum':'difference'} in the base.`);
+TRAP('TR-LPROD',22,o=>LG(vi('b'),vi('a'))+' · '+LG(vi('b'),vi('c')),o=>`A product of logs with the same base doesn't simplify. (log<sub><i>b</i></sub> <i>a</i> + log<sub><i>b</i></sub> <i>c</i> does.)`);
+TRAP('TR-RSQ',21,o=>RT('',`${XP('a','2')} + ${XP('b','2')}`),o=>`${RT('',`<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>`)} is not <i>a</i> + <i>b</i>.`);
+TRAP('TR-RS',21,o=>RT('',`${vi('a')} ${o} ${vi('b')}`),o=>`${RT('',`<i>a</i> ${o} <i>b</i>`)} is not ${RT('','<i>a</i>')} ${o} ${RT('','<i>b</i>')}.`);
+TRAP('TR-PW',20,o=>`(${vi('a')} ${o} ${vi('b')})<sup><i>m</i></sup>`,o=>`(<i>a</i> ${o} <i>b</i>)<sup><i>m</i></sup> is not <i>a</i><sup><i>m</i></sup> ${o} <i>b</i><sup><i>m</i></sup>.`);
+/* what is the base? (log = base 10, ln = base e) */
+function baseArg(){const r=Math.random();const P=a=>a[Math.floor(Math.random()*a.length)];
+  if(r<.2)return P(['<i>e</i>','<i>e</i><sup>2</sup>','<i>e</i><sup>3</sup>',fr('1','<i>e</i>')]);
+  if(r<.4)return P(['10','100','1000','0.1','0.01','0.001']);
+  if(r<.6)return vi(P(['x','a','b','y','t']));
+  if(r<.7)return RT('',String(P([2,3,5,7,10])));
+  if(r<.9)return P(['2.5','0.5','1.5',fr('1','2'),fr('3','4'),fr('2','3')]);
+  return String(rnd(2,29));}
+['log','ln'].forEach(nm=>addP({id:'L-WB-'+nm.toUpperCase(),set:22,spec:{gen:()=>{const b=nm==='log'?'10':'e';
+  const L=LGB(baseArg(),nm),R=nm==='log'?'10':vi('e');
+  return {q:'What is the <b>base</b> of this logarithm?',L,R,A:[b],back:()=>`<div class="eqrow bl" style="font-size:24px">The base of ${M(L)} is ${M(R)}.</div><div class="msg">${nm==='log'?'"log" with no base means base 10.':'"ln" means base <i>e</i>.'} The question is the base, not the value of the logarithm.</div>`,note:`${nm==='log'?'"log" with no base means base 10.':'"ln" means base <i>e</i>.'} The question is the base, not the value of the logarithm.`};}}}));
 const DOMOPT=['x > 0','x ≥ 0','x ≠ 0','x ≠ 1','x > 1','x < 1'];
 CARDS.push({id:'L-DOM-X',set:22,cls:'P',spec:{dom:true,v:2,L:LG('<i>x</i>','<i>a</i>'),A:['x>0','x≠1']}});
 CARDS.push({id:'L-DOM-B',set:22,cls:'P',spec:{dom:true,v:2,L:LG('<i>b</i>','<i>x</i>'),A:['x>0']}});
@@ -979,7 +1034,7 @@ function xCardHTML(card){const S=xside(card);
     ${S.eq?`<div class="eqrow bl">${M(S.L)}</div><div class="eqrow bl">`:`<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M(S.L)} <span class="m${/class="frac"/.test(S.L+S.R)?'':' eqd'}">=</span>`}
       <div class="xwrap"><div class="ed xed ${S.tmpl===TPOW?'bare':'slim'}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
     ${S.cond?`<div class="xcond">${S.cond}</div>`:''}
-    <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">${btns}${xTip(card)?`<span class="sm">${xTip(card)}</span>`:''}</div>
+    <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">${btns}${card.cls==='P'&&!S.tmpl&&!S.eq?'<button class="key word" data-xw="undefined">undefined</button><button class="key word" data-xw="cant">can\'t be simplified</button>':''}${xTip(card)?`<span class="sm">${xTip(card)}</span>`:''}</div>
     <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;}
 let LASTSPX=null;
 function fitW(i,minPx){const cs=getComputedStyle(i),cx=(fitW.cv||(fitW.cv=document.createElement('canvas'))).getContext('2d');cx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
@@ -998,6 +1053,7 @@ function spxWire(){LASTSPX=null;document.querySelectorAll('.spx').forEach(i=>{fi
 function xShow(card){if(card.spec.gen)CUR.inst=RU('inst',()=>card.spec.gen());const S=xside(card);if(S.dom){xDomShow(card);return;}xNew(S.tmpl,S.flat,S.expL,S.rad1);XE.slashOut=!!S.slashOut;$('card').innerHTML=xCardHTML(card);xPaint();xBind();spxWire();
   $('chk').onclick=()=>{const emptyAns=S.tmpl?xStr(XE.root)===XE.init:!XE.root.length;if(emptyAns){$('xin').focus();return;}
     const r=xCheck(card);CUR.dot=r.dot;CUR.lastS=r.s;CUR.flag=r.ok&&(r.idx2||r.one)?(r.idx2?'idx2':'one'):'';finish(r.ok,r.s);};
+  document.querySelectorAll('[data-xw]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{const w=b.dataset.xw;CUR.word=b.textContent;CUR.lastS=w;finish((S.A||[]).includes(w),b.textContent);};});
   $('idk').onclick=()=>finish(false,"(I don't know)");}
 /* domain cards: tap the conditions, or type them */
 const domNorm=t=>t.replace(/\s/g,'').replace(/!=|=\/|<>/g,'≠').replace(/>=/g,'≥').replace(/<=/g,'≤').replace(/^X/,'x');
@@ -1010,11 +1066,12 @@ function xDomShow(card){const S=xside(card);
   const check=()=>{const typed=$('dtxt').value.trim();const got=(typed?typed.split(/,|;|\band\b/i):[...sel]).map(domNorm).filter(Boolean);
     if(!got.length){$('dtxt').focus();return;}const want=S.A;const ok=got.length===want.length&&want.every(w=>got.includes(w));CUR.dom=got.join(', ');finish(ok,got.join(', '));};
   $('chk').onclick=check;$('dtxt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check();}};$('idk').onclick=()=>finish(false,"(I don't know)");}
-function xAnswerHTML(card){const S=xside(card);if(S.back)return S.back(card);
+function xAnswerHTML(card){const S=xside(card);if(S.back){setTimeout(()=>document.querySelectorAll('.cbf').forEach(f=>{f.style.animation='none';f.style.width='auto';const w=f.getBoundingClientRect().width;f.style.width='';f.style.setProperty('--w',w+'px');f.style.animation='';}),0);return S.back(card);}
+  if(S.A&&(S.A[0]==='undefined'||S.A[0]==='cant'))return `<div class="eqrow bl"><span>${M(S.L)} ${WD(S.A[0]==='undefined'?'is undefined.':"can't be simplified.")}</span></div>${S.note?`<div class="msg">${S.note}</div>`:''}`;
   if(S.dom)return `<div class="eqrow" style="font-size:22px">Domain of ${M(S.L)}: ${M(S.A.map(x=>I_(x.replace(/([>≠])/,' $1 '))).join(', '))}</div>`;
   if(S.eq)return `<div class="eqrow bl">${M(S.L.replace(' = ',XEQ))} <span class="m" style="margin:0 10px">⇔</span> ${M(S.R.replace(' = ',XEQ))}</div>`;
   return `<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M(S.L+(/class="frac"/.test(S.L+S.R)?' = ':XEQ)+S.R)}</div>${S.cond?`<div class="xcond">${S.cond}</div>`:''}${S.rule?`<div class="msg">It is the rule ${M(S.rule.replace(' = ',XEQ))} read backwards.</div>`:''}${S.note?`<div class="msg">${S.note}</div>`:''}`;}
-function xYours(card){if(XE&&XE.trig)return M(xHTML(XE.root,false))||'(empty)';const S=xside(card);if(S.dom)return esc(CUR.dom||'');return M(xHTML(XE.root,false))||'(empty)';}
+function xYours(card){if(CUR&&CUR.word)return esc(CUR.word);if(XE&&XE.trig)return M(xHTML(XE.root,false))||'(empty)';const S=xside(card);if(S.dom)return esc(CUR.dom||'');return M(xHTML(XE.root,false))||'(empty)';}
 function xNote(){const n=[];if(CUR.dot)n.push("next time you don't need the multiplication sign");
   if(CUR.flag==='idx2')n.push("don't write 2 for a square root");if(CUR.flag==='one')n.push("don't write the exponent 1");
   return n.length?`<div class="msg">Correct — but ${n.join(', and ')}.</div>`:'';}
