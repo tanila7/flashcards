@@ -2720,7 +2720,7 @@ const B3=[S_('Segment vs. its length',segVsLenCard,{self:true}),S_('Size of a po
 const angNotationCard=FLIP(()=>`<div class="sym">${ANG('ABC')}</div><div class="vs">vs</div><div class="sym">${MANG('ABC')}</div><div class="ask">What is the difference?</div>`,()=>{const m=ri(30,140),A=pol(100,m),C=pol(100,0);return [[E.ray(P(0,0),A),E.ray(P(0,0),C),E.arc(P(0,0),C,A,{r:26,col:ACC,w:4}),E.alab(P(0,0),C,A,m+'°',{r:50,col:ACC}),pt(P(0,0),'B',mul(add(unit(A),unit(C)),-1)),pt(pol(70,m),'A'),pt(pol(70,0),'C',P(0,1))],`${ANG('ABC')} is the angle.<br>${MANG('ABC')} is its size.`,`Here ${MANG('ABC')} = ${m}°`];});
 /* definition cards for acute / right / obtuse (added Dec 2026; not shown to students who already finished Angles 1, and not part of its mastery) */
 /* groups A and B (and the teacher view) get angle-type questions as 6 cards each, one per type; other groups keep one random-type card */
-function a0Six(){if(TEACHER)return true;const g=((typeof prof==='function'&&prof(PID))||{}).g;return g==='A'||g==='B';}
+function a0Six(){if(window.__realT!==undefined?window.__realT:TEACHER)return true;const g=((typeof prof==='function'&&prof(PID))||{}).g;return g==='A'||g==='B';}
 function a0L(){const six=a0Six();return A0.filter(x=>six?!x.one:!x.six);}
 const ADEF_IDS=['What is an acute angle?','What is a right angle?','What is an obtuse angle?'];
 const angDefCard=(t,mk,txt,sm)=>S_(t,FLIP(TERMQ(t),()=>{const m=mk();return [angleEls(m,{len:100,label:m+'°'}),txt,sm];}),{self:true,six:true});
@@ -2890,7 +2890,7 @@ function seqCtrl(specs){
       if(ok===true){F[id]=0;R[id]=(R[id]||0)+1;if(R[id]>=(NEED[id]||(RUNMODE==='left'?2:1))){if(window.LEFTRUN)LEFTRUN.delete(id);return;}}
       else{R[id]=0;if(ok===false){F[id]=(F[id]||0)+1;NEED[id]=2;if(s.remedial&&!(inst&&inst.aOk===true))q.unshift(...s.remedial().map(x=>({...x,_now:true})));}}
       if(inQ())return;
-      if((F[id]||0)>=5||V[id]>=leftCap()){if(window.LEFTRUN)LEFTRUN.add(id);return;}
+      if(!noCap()&&((F[id]||0)>=5||V[id]>=leftCap())){if(window.LEFTRUN)LEFTRUN.add(id);return;}
       q.splice(Math.min(q.length,ri(3,6)),0,s);},
     status(plain){if(!step||typeof MLV==='undefined'||!MLV[step.id])return '';const L=MLV[step.id](),n=L.length;
       const g=isDone(step.id)?n:L.filter(x=>(V[x.id]||0)>0&&(R[x.id]||0)>=(NEED[x.id]||1)).length;
@@ -4440,7 +4440,7 @@ function tmCtrl(sid,keys,G,M,specFor,o={}){const mrun=MASTRUN();const saved=((ST
         if(ok_===true){fails[k]=0;st[k]++;best[k]=Math.max(best[k],st[k]);const g=miss[k]?Math.max(2,G(k)):G(k);if(st[k]>=g)grad.add(k);const mt=miss[k]&&o.mAfterMiss?o.mAfterMiss(k):M(k);if(st[k]>=Math.max(g,mt)){mast.add(k);grad.add(k);}
           if(grad.has(k)&&window.LEFTRUN)LEFTRUN.delete((s.id||''));}
         else{st[k]=0;if(ok_===false){miss[k]=1;fails[k]=(fails[k]||0)+1;}}
-        if(!grad.has(k)&&!mrun&&((fails[k]||0)>=5||views[k]>=(typeof leftCap==='function'?leftCap():10))){gave.add(k);if(window.LEFTRUN&&s.id)LEFTRUN.add(s.id);}}
+        if(!grad.has(k)&&!mrun&&!noCap()&&((fails[k]||0)>=5||views[k]>=(typeof leftCap==='function'?leftCap():10))){gave.add(k);if(window.LEFTRUN&&s.id)LEFTRUN.add(s.id);}}
       else if(ok_===true){st[k]++;best[k]=Math.max(best[k],st[k]);if(st[k]>=G(k))grad.add(k);if(st[k]>=M(k)){mast.add(k);grad.add(k);}}
       else if(ok_===false)st[k]=0;
       if(o.follow&&o.follow[k]&&!used.has('f'+k)&&!mrun){used.add('f'+k);queue.push({...o.follow[k],extraId:'f'+k});}
@@ -4501,9 +4501,9 @@ function cloudSave(now){if(!cloudOn()||!CLOUD_READY)return;clearTimeout(CLOUD_T)
     cloudPost({type:'save',done:(ST.done||[]).length,data:s,mid:midSummary()},()=>{CLOUD_LAST='';});};
   if(now)go();else CLOUD_T=setTimeout(go,3000);}
 /* readable summary of unfinished levels for the Tracker: "Basics Level 3: 29/38, 50 cards in; ..." */
-const LVTOT={};
+const LVTOT={},LVIDS={};
 function midSummary(){try{return Object.keys(ST.res||{}).filter(id=>ST.res[id]&&ST.res[id].log&&ST.res[id].log.length&&!(ST.done||[]).includes(id)).map(id=>{const st=STEPS.find(x=>x.id===id);if(!st)return '';
-  if(!(id in LVTOT))LVTOT[id]=lvTotal(st);const t=LVTOT[id];return `${lvName(st)}: ${Math.min(lvLearned(id),t)}/${t}, ${ST.res[id].log.length} cards in`;}).filter(Boolean).join('; ');}catch(_){return '';}}
+  if(!(id in LVIDS)){LVIDS[id]=lvIds(st);LVTOT[id]=LVIDS[id].size;}const t=LVTOT[id];return `${lvName(st)}: ${Math.min(lvLearned(id,LVIDS[id]),t)}/${t} learned, ${ST.res[id].log.length} cards in`;}).filter(Boolean).join('; ');}catch(_){return '';}}
 /* send one message to the spreadsheet script; on a network error call fail() (the next save retries) */
 function cloudPost(o,fail){if(!SAVE_URL)return;const body=JSON.stringify({code:PID,...o});
   try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<60000}).then(()=>{},()=>{fail&&fail();});}catch(_){fail&&fail();}}
@@ -4587,9 +4587,12 @@ function openCardByCode(code){const f=findCardByCode(code);const msg=$('cfmsg');
 /* ---------- claude.ai version: students are sent to the app's own website (one tap) ---------- */
 const NEW_SITE='https://flashcards.tersaakov.com/';
 /* how many different cards a level has, and how many of them a student has learned (latest answer right) */
-function lvTotal(st){const oS=step,oT=TEACHER;TEACHER=true;step=st;const seen=new Set();
-  try{for(const g of st.groups()){let s,k=0;while(k<500&&(s=g.next())){k++;seen.add(s.id);try{g.result&&g.result(s,true,{});}catch(_){}}}}catch(_){}finally{step=oS;TEACHER=oT;}return seen.size;}
-function lvLearned(id){const last={};((ST.res&&ST.res[id]&&ST.res[id].log)||[]).forEach(([sid,ok])=>{last[sid]=ok;});return Object.values(last).filter(v=>v===true).length;}
+function lvIds(st){const oS=step,oT=TEACHER;window.__realT=oT;TEACHER=true;step=st;const seen=new Set();
+  try{for(const g of st.groups()){let s,k=0;while(k<500&&(s=g.next())){k++;seen.add(s.id);try{g.result&&g.result(s,true,{});}catch(_){}}}}catch(_){}finally{step=oS;TEACHER=oT;window.__realT=undefined;}return seen;}
+function lvTotal(st){return lvIds(st).size;}
+/* learned = right on the first try, or 2 right in a row after the last miss (review cards from other levels don't count) */
+function lvLearned(id,ids){const c={};((ST.res&&ST.res[id]&&ST.res[id].log)||[]).forEach(([sid,ok])=>{if(ids&&!ids.has(sid))return;const x=c[sid]=c[sid]||{miss:false,run:0};if(ok===false){x.miss=true;x.run=0;}else if(ok===true)x.run++;});
+  return Object.values(c).filter(x=>x.miss?x.run>=2:x.run>=1).length;}
 function lvProgTxt(st){const t=lvTotal(st),l=Math.min(lvLearned(st.id),t||Infinity);return `learned ${l} of the ${t} cards in ${lvName(st)}`;}
 
 function showMoved(force){if(!force&&(SAVE_URL||TEACHER)||document.getElementById('moved'))return;
@@ -4687,6 +4690,8 @@ function teacherPreview(kind){
    ST.left[levelId] = [card ids], ST.leftT[levelId] = when the level ended.
    The level still counts as finished (next levels open), the map shows "N cards left",
    and after 2 hours the student has to start with those cards (same rules). */
+/* Angles 3, 4 and 5: no limit, a card keeps coming back until it is learned */
+function noCap(){return typeof step!=='undefined'&&step&&['l1','l2','l3'].includes(step.id);}
 function leftCap(){const g=((typeof prof==='function'&&prof(PID))||{}).g;return g==='A'?6:10;}
 function leftOf(id){return ((ST.left||{})[id]||[]).filter(x=>SPEC_BY_ID[x]);}
 const LEFT_WAIT=2*60*60*1000;
