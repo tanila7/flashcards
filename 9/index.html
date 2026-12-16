@@ -133,7 +133,9 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .spl{position:absolute;transform:translate(-50%,-50%);font-size:22px;color:var(--warn);font-weight:bold;white-space:nowrap}
 .spwrap{position:relative;display:inline-block;padding-bottom:22px}.spx{position:absolute;transform:translate(-50%,-50%);width:58px;height:32px;font:18px 'Times New Roman',serif;padding:0 2px;border-radius:7px}
 .sohl{display:flex;align-items:baseline;justify-content:center;gap:10px;font:900 30px Nunito,sans-serif}.sohk{font:700 14px Nunito,sans-serif;color:var(--muted);width:62px;text-align:right}
-.xpw.xsel{background:#bcd3fb;border-radius:3px}.xi.xsel{background:#bcd3fb;border-radius:3px}
+.xpw.xsel{background:#bcd3fb;border-radius:3px}/* the answer box shows its cursor only while it is the active box */
+.ed.xed:not(.on) .caret{visibility:hidden}
+.xi.xsel{background:#bcd3fb;border-radius:3px}
 .keys.fgrid{display:grid;gap:8px;max-width:560px;margin-left:auto;margin-right:auto}.keys.fgrid .key{min-width:0;width:100%}
 .t2u.deg{min-width:0;font:22px 'Times New Roman',serif;color:var(--ink);margin-left:-6px}
 .t2u{font:600 15px Nunito,sans-serif;color:var(--muted);min-width:62px}
@@ -1098,7 +1100,7 @@ const R_ANG={
   yours(){return esc(CUR.typed||'');}};
 
 /* ---- 2. radians ↔ degrees ---- */
-function convGen(){for(;;){const step=pick1([30,45]),k=rnd(-60,60),d=step*k;if(Math.abs(d)<=1800&&d!==0)return {d,c:radRed(d,180)};}}
+function convGen(){for(;;){const step=pick1([30,45]),k=rnd(-24,24),d=step*k;if(Math.abs(d)<=720&&d!==0)return {d,c:radRed(d,180)};}}
 function calcHTML(){return `<div class="t2calc"><div class="t2c1">Calculator (+ − * / and parentheses)</div><div class="t2cline"><input id="cx" class="lbox" autocomplete="off" spellcheck="false"><span id="cxr" class="t2cr"></span></div></div>`;}
 /* a division that doesn't come out even: 150/45 = 3 R 15 */
 function calcVal(s){const ev=x=>Function('"use strict";return ('+x+')')();const v=ev(s);if(!Number.isFinite(v))return '';if(Number.isInteger(v))return String(v);
