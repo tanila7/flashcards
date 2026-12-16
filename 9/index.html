@@ -258,7 +258,7 @@ const isTeacher=c=>!!c&&hc(c)===TEACHER_H;
 const TEST_H='1bk9hya.1kc0sbv'; /* the trig test code: gets reset buttons */
 const canReset=()=>TEACHER||hc(PID)===TEST_H;
 /* card versions: raise a card's number whenever it is changed; teacher and test code see "new" on its level until they answer it */
-const CARD_V={'ID-TC':2,'ID-TAN':1,'ID-COT':1,'E-TAN':1,'E-COT':1};
+const CARD_V={'ID-TC':2,'ID-TAN':1,'ID-COT':1,'E-TAN':2,'E-COT':2};
 /* (Pre-Calc cards get version 1 below, after they are made) */
 let CHG=[];
 const changed=c=>canReset()&&(CARD_V[c.id]||0)>((ST.seenv||{})[c.id]||0);
@@ -743,7 +743,7 @@ function tanWhy(f){const R='#dc2626',G='#16a34a',cl=(c,h)=>`<span style="color:$
     <path d="M52 105 A32 32 0 0 0 48 90" fill="none" stroke="#9333ea" stroke-width="1.8"/><text x="58" y="100" font-size="15" font-style="italic" fill="#9333ea" font-family="Times New Roman">α</text>
     <text x="95" y="120" font-size="17" font-style="italic" fill="${G}" font-family="Times New Roman" text-anchor="middle">b</text><text x="180" y="70" font-size="17" font-style="italic" fill="${R}" font-family="Times New Roman">a</text><text x="86" y="56" font-size="17" font-style="italic" fill="var(--ink)" font-family="Times New Roman">c</text></svg>`;
   const row=f==='tan'?M(fnH('tan')+' = '+fr(a,b)+' = '+fr(fr(a,c),fr(b,c))+' = '+fr(cl(R,fnH('sin')),cl(G,fnH('cos')))):M(fnH('cot')+' = '+fr(b,a)+' = '+fr(fr(b,c),fr(a,c))+' = '+fr(cl(G,fnH('cos')),cl(R,fnH('sin'))));
-  return `${svg}<div class="msg" style="margin:0">Why: divide the top and the bottom by the hypotenuse <i>c</i>.</div><div class="eqrow ctr" style="font-size:20px">${row}</div>`;}
+  return `${svg}<div class="msg" style="margin:0">Why: divide the top and the bottom of the definition fraction by the hypotenuse <i>c</i>:</div><div class="eqrow ctr" style="font-size:20px">${row}</div>`;}
 /* periods: f(α ± 2π), f(±2π + α) (π for tan and cot); answer with a button: f α */
 const R_PER2={show(card){const f=card.f,P=f==='tan'||f==='cot'?'π':'2π',forms=[`<i>α</i> + ${P}`,`<i>α</i> − ${P}`,`${P} + <i>α</i>`,`−${P} + <i>α</i>`];const g=CUR.inst=RU('inst',()=>({form:forms[rnd(0,3)]}));
     $('card').innerHTML=header(card)+`<div class="eqrow bl" style="font-size:28px"><span class="m" style="white-space:nowrap">${f}(${g.form}) =</span></div>
@@ -1216,7 +1216,7 @@ function xCardHTML(card){const S=xside(card);
     ${S.eq?`<div class="eqrow bl">${M(S.L)}</div><div class="eqrow bl">`:`<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M(S.L)} <span class="m${/class="frac"/.test(S.L+S.R)?'':' eqd'}">=</span>`}
       <div class="xwrap"><div class="ed xed ${S.tmpl===TPOW?'bare':'slim'}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
     ${S.cond?`<div class="xcond">${S.cond}</div>`:''}
-    <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">${btns}${card.cls==='P'&&!S.tmpl&&!S.eq?'<button class="key word" data-xw="undefined">undefined</button><button class="key word" data-xw="cant">can\'t be simplified</button>':''}${xTip(card)?`<span class="sm">${xTip(card)}</span>`:''}</div>
+    <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">${btns}${card.cls==='P'&&!S.tmpl&&!S.eq?'<button class="key word" data-xw="undefined">undefined</button><button class="key word" data-xw="cant">mission impossible</button>':''}${xTip(card)?`<span class="sm">${xTip(card)}</span>`:''}</div>
     <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;}
 let LASTSPX=null;
 function fitW(i,minPx){const cs=getComputedStyle(i),cx=(fitW.cv||(fitW.cv=document.createElement('canvas'))).getContext('2d');cx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
