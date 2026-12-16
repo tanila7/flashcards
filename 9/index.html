@@ -276,8 +276,8 @@ const byId=id=>CARDS.find(c=>c.id===id);
 /* Pre-Calc groups, by code: A = Rishi, Arnav (and the test code) */
 const CODE_PG={'ffl8di.fruvxm':'A','17aedcd.18guujn':'A','1bk9hya.1kc0sbv':'A'};let PGRP='';
 const MYC=()=>CARDS.filter(c=>!c.hidden&&(!c.tonly||canReset())&&(TEACHER||((CLS==='X'?(c.cls==='P'&&c.set===20):CLS.includes(c.cls||'T'))&&(!c.groups||c.groups.includes(GRP))&&(!c.pgroups||(PGRP&&c.pgroups.includes(PGRP))))));
-const LEVELS=[{name:'Basics',sets:[0,5,1],map:'Trig'},{name:'Identities 1',sets:[2,7],map:'Trig'},{name:'Identities 2',sets:[3,6,4],map:'Trig'},{name:'Exponent rules',sets:[20],map:'Pre-Calc'},{name:'Radicals',sets:[21],map:'Pre-Calc'},{name:'Logarithms',sets:[22],map:'Pre-Calc'},
-  {name:'Angles',sets:[30],map:'Trig'},{name:'Radians and degrees',sets:[31],map:'Trig'},{name:'Special angles',sets:[32],map:'Trig'},{name:'Unit circle',sets:[33],map:'Trig'},{name:'Periods',sets:[34],map:'Trig'},{name:'Signs',sets:[35],map:'Trig'}];
+const LEVELS=[{name:'Definitions',sets:[0,5,1],map:'Trig'},{name:'Basic identities',sets:[2,7],map:'Trig'},{name:'Main trig identity',sets:[3,6,4],map:'Trig'},{name:'Exponent rules',sets:[20],map:'Pre-Calc'},{name:'Radicals',sets:[21],map:'Pre-Calc'},{name:'Logarithms',sets:[22],map:'Pre-Calc'},
+  {name:'General angles. Reference angle.',sets:[30],map:'Trig'},{name:'Radians and degrees',sets:[31],map:'Trig'},{name:'Special angles',sets:[32],map:'Trig'},{name:'Unit circle',sets:[33],map:'Trig'},{name:'Periods',sets:[34],map:'Trig'},{name:'Signs of trig functions by quadrant',sets:[35],map:'Trig'}];
 const levelOf=card=>LEVELS.find(l=>l.sets.includes(card.set));
 const NEW_PER_DAY=10;
 
@@ -383,6 +383,7 @@ function availFor(sub){const sv=[SUBJ,FOCUS,FCLS,CHG];SUBJ=sub;FOCUS=null;FCLS=n
 /* TSKIP: cards the teacher skipped; hidden for the rest of her session, not counted as answered */
 const TSKIP=new Set();
 function nextCard(){const now=Date.now();const PL=()=>POOL().filter(c=>!TSKIP.has(c.id));
+  if(FORCE){const c=byId(FORCE);FORCE=null;if(c&&!TSKIP.has(c.id)&&MYC().includes(c))return c;}
   CHG=CHG.filter(id=>{const c=byId(id);return c&&!TSKIP.has(id)&&changed(c)&&MYC().includes(c);});if(CHG.length)return byId(CHG[0]);
   const due=PL().filter(c=>isDue(ST.cards[c.id],now)).sort((a,b)=>effDue(ST.cards[a.id])-effDue(ST.cards[b.id]));
   /* a tapped topic: its due cards, then the same subject's other topics, then the other subject */
@@ -597,7 +598,7 @@ function derivHTML(f){const t=f==='tan',a=t?'cos':'sin',b=t?'sin':'cos';
    ${M(idLeft(f)+' = '+fr('1',fnH(a,'2')))}</div>`;}
 /* tan² + 1 and 1 + cot²: the order that comes out of sin² + cos² = 1 */
 const idLeft=f=>f==='tan'?fnH('tan','2')+' + 1':'1 + '+fnH('cot','2');
-function finish(ok,typed){const card=CUR.card,el=$('card');
+function finish(ok,typed){const card=CUR.card,el=$('card');CUR.fin=true;
   if(!PREVIEW&&!CUR.noSched){const now=Date.now();const s=cs(card.id);const dueB=dueCount(now);if(s.mode==='new'){const k=todayKey();ST.intro[k]=(ST.intro[k]||0)+1;}(card.sched==='ladder'?ladSched:(card.cls==='P'||card.xe)?xSched:schedule)(s,ok,now,card);if(!TEACHER)sessRec(card,ok,now,CUR.t0);if(CARD_V[card.id]){ST.seenv=ST.seenv||{};ST.seenv[card.id]=CARD_V[card.id];}saveStore();
     clogAdd({q:card.set===1||card.set===5?`${card.f||card.side} (${CUR.T.side.CA},${CUR.T.side.CB},${CUR.T.side.AB})`:card.id,t:now,level:(card.cls==='P'?'Pre-Calc: ':'Trig: ')+SETS[card.set],card:card.id,res:ok?'right':'wrong',typed,
       /* for the parents' daily report: seconds on this card (at most 8), due cards before and after this answer */
@@ -710,14 +711,14 @@ const LOGS=[
           b:{q:'Fill in the base.',L:fr('1','<i>n</i>')+' '+LG('<i>b</i>','<i>a</i>'),R:LG(XP('b','n'),'<i>a</i>'),A:['log_{b^{n}}(a)'],tmpl:TLOGBASE('a')}},
   {k:'PR',f:{q:'Write as a sum of logarithms.',L:LG('<i>b</i>','(<i>mn</i>)'),R:LG('<i>b</i>','<i>m</i>')+' + '+LG('<i>b</i>','<i>n</i>'),A:['log_{b}(m)+log_{b}(n)','log_{b}(n)+log_{b}(m)']},
           b:{q:'Write as one logarithm.',L:LG('<i>b</i>','<i>m</i>')+' + '+LG('<i>b</i>','<i>n</i>'),R:LG('<i>b</i>','(<i>mn</i>)'),A:['log_{b}([mn])','log_{b}([nm])'],v:2}},
-  {k:'QU',f:{q:'Write as a difference of logarithms.',L:LG('<i>b</i>',XPG(fr('<i>m</i>','<i>n</i>'),'')),R:LG('<i>b</i>','<i>m</i>')+' − '+LG('<i>b</i>','<i>n</i>'),A:['log_{b}(m)-log_{b}(n)']},
+  {k:'QU',f:{q:'',v:2,L:LG('<i>b</i>',XPG(fr('<i>m</i>','<i>n</i>'),'')),R:LG('<i>b</i>','<i>m</i>')+' − '+LG('<i>b</i>','<i>n</i>'),A:['log_{b}(m)-log_{b}(n)']},
           b:{q:'Write as one logarithm.',L:LG('<i>b</i>','<i>m</i>')+' − '+LG('<i>b</i>','<i>n</i>'),R:LG('<i>b</i>',XPG(fr('<i>m</i>','<i>n</i>'),'')),A:['log_{b}([(m)/(n)])','log_{b}((m)/(n))'],v:3}}];
 LOGS.forEach(r=>['f','b'].forEach(d=>(d==='b'&&r.k==='CB')||CARDS.push({id:'L-'+r.k+'-'+d.toUpperCase(),set:22,cls:'P',spec:{...r[d],rule:d==='b'?r.f.L+' = '+r.f.R:''}})));
 CARDS.push({id:'L-ONE',set:22,cls:'P',spec:{q:'Write as a logarithm.',L:'1',R:LG('<i>b</i>','<i>b</i>'),A:[],
   check:s=>{const m=s.match(/^log_\{(.+)\}\((.+)\)$/);if(!m||m[1]!==m[2])return false;const b=m[1];return !/^-/.test(b)&&!/^0*$/.test(b)&&b!=='1'&&!/^0\d/.test(b);},
   note:'Any base works, as long as it is positive and not 1.'}});
 CARDS.push({id:'L-EQ-F',set:22,cls:'P',spec:{q:'Rewrite as a logarithm.',eq:true,L:XP('b','a')+' = <i>c</i>',R:LG('<i>b</i>','<i>c</i>')+' = <i>a</i>',A:['log_{b}(c)=a','a=log_{b}(c)']}});
-CARDS.push({id:'L-EQ-B',set:22,cls:'P',spec:{q:'Rewrite as a power.',eq:true,expL:'a',L:LG('<i>b</i>','<i>c</i>')+' = <i>a</i>',R:XP('b','a')+' = <i>c</i>',A:['b^{a}=c','c=b^{a}']}});
+CARDS.push({id:'L-EQ-B',set:22,cls:'P',spec:{q:'Rewrite as a power.',eq:true,expL:'a',cond:'<i>b</i>, <i>c</i> > 0, <i>b</i> ≠ 1',L:LG('<i>b</i>','<i>c</i>')+' = <i>a</i>',R:XP('b','a')+' = <i>c</i>',A:['b^{a}=c','c=b^{a}']}});
 CARDS.push({id:'L-INV',set:22,cls:'P',spec:{q:'',v:2,L:LG('<i>b</i>',fr('1','<i>b</i>')),R:'−1',A:['-1']}});
 CARDS.push({id:'L-EXP',set:22,cls:'P',spec:{q:'',v:2,L:`<i>b</i><sup>${LG('<i>b</i>','<i>a</i>')}</sup>`,R:'<i>a</i>',A:['a']}});
 const DOMOPT=['x > 0','x ≥ 0','x ≠ 0','x ≠ 1','x > 1','x < 1'];
@@ -1034,7 +1035,7 @@ function wireSupport(){$('support').onclick=()=>{const b=$('supportbox');b.style
     setTimeout(()=>{$('supportmsg').value='';$('supportbox').style.display='none';$('supportthanks').style.display='';setTimeout(()=>$('supportthanks').style.display='none',5000);},50);};}
 wireSupport();
 /* ===== Trig sections 2: angles, radians/degrees, special angles, unit circle, periods, signs (teacher-only until released) ===== */
-const TRIG2_ONLY=true; /* set to false to release these sections to students */
+const TRIG2_ONLY=false; /* set to false to release these sections to students */
 const g2=(a,b)=>b?g2(b,a%b):Math.abs(a);
 const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick1=a=>a[Math.floor(Math.random()*a.length)];
@@ -1295,9 +1296,10 @@ function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),
   /* where the tangent and cotangent axes have their zero */
   if(has('tan'))s+=`<circle cx="${X(1)}" cy="${Y(0)}" r="6" fill="${CI('tan')}"/>`;if(has('cot'))s+=`<circle cx="${X(0)}" cy="${Y(1)}" r="6" fill="${CI('cot')}"/>`;
   /* the angle α: a purple arc from the x-axis with an arrow at OP */
-  {const r=.3,n=Math.max(6,Math.ceil(I.a/5)),end=a-.1;let d='';for(let k=0;k<=n;k++){const u=end*k/n;d+=(k?'L':'M')+X(r*Math.cos(u)).toFixed(1)+' '+Y(r*Math.sin(u)).toFixed(1);}
-    const ex=X(r*Math.cos(a)),ey=Y(r*Math.sin(a));const tx=-Math.sin(a),ty=-Math.cos(a);const bx=ex-tx*13,by=ey-ty*13,nx=Math.cos(a),ny=-Math.sin(a);
-    s+=`<path d="${d}" fill="none" stroke="${AC}" stroke-width="3"/><path d="M${ex.toFixed(1)} ${ey.toFixed(1)} L${(bx+nx*6).toFixed(1)} ${(by+ny*6).toFixed(1)} L${(bx-nx*6).toFixed(1)} ${(by-ny*6).toFixed(1)}z" fill="${AC}"/>`;
+  {const r=.3,rp=r*R,dA=10/rp,end=Math.max(.05,a-dA),n=Math.max(6,Math.ceil(I.a/5));let d='';for(let k=0;k<=n;k++){const u=end*k/n;d+=(k?'L':'M')+X(r*Math.cos(u)).toFixed(1)+' '+Y(r*Math.sin(u)).toFixed(1);}
+    /* the head lies on the arc (as on the Angles cards): from the arc point 10px back to the end point, narrow and symmetric */
+    const ex=X(r*Math.cos(a)),ey=Y(r*Math.sin(a)),bx=X(r*Math.cos(end)),by=Y(r*Math.sin(end));let ux=ex-bx,uy=ey-by;const LL=Math.hypot(ux,uy)||1;ux/=LL;uy/=LL;const nx=-uy,ny=ux,hw=3.6;
+    s+=`<path d="${d}" fill="none" stroke="${AC}" stroke-width="2.2"/><path d="M${ex.toFixed(1)} ${ey.toFixed(1)} L${(bx+nx*hw).toFixed(1)} ${(by+ny*hw).toFixed(1)} L${(bx-nx*hw).toFixed(1)} ${(by-ny*hw).toFixed(1)}z" fill="${AC}"/>`;
     for(let k=0;k<4;k++){const u1=end*k/4,u2=end*(k+1)/4;obst.push({x1:X(r*Math.cos(u1)),y1:Y(r*Math.sin(u1)),x2:X(r*Math.cos(u2)),y2:Y(r*Math.sin(u2)),w:6});}
     const m=a/2,sp=[];[.48,.58,.4].forEach(rr=>[m,m*.7,m*1.3].forEach(mm=>sp.push([X(rr*Math.cos(mm)),Y(rr*Math.sin(mm))+9,'middle'])));
     s+=place('<tspan font-style="italic">α</tspan>',1.2,28,sp,{col:AC,fw:'bold'});}
@@ -1316,7 +1318,7 @@ function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),
     FN.forEach(f=>{const [[x1,y1],[x2,y2]]=segs[f];const mx=X((x1+x2)/2),my=Y((y1+y2)/2),vert=x1===x2;const str=`${f} <tspan font-style="italic">α</tspan>`;const o={col:CI(f),fw:hiF===f?'bold':null};
       const L=Math.abs(vert?Y(y2)-Y(y1):X(x2)-X(x1))/2;
       /* preferred side: tan outside (away from the circle's middle), sin toward the y-axis, cos away from P, cot above its axis */
-      const sd=f==='tan'?1:f==='sin'?(x>0?-1:1):0,ab=f==='cos'?(y>0?1:-1):f==='cot'?-1:0;
+      const sd=f==='tan'?1:f==='sin'?(x>0?(has('tan')?-1:1):-1):0,ab=f==='cos'?(y>0?1:-1):f==='cot'?-1:0;
       const V=(k,dy)=>k>0?[mx+13,my+6+dy,'start']:[mx-13,my+6+dy,'end'],Hh=(k,dx)=>[mx+dx,k<0?my-12:my+25,'middle'];
       const sp=vert?[V(sd,0),V(sd,L*.5),V(sd,-L*.5),V(-sd,0),V(-sd,L*.5),V(-sd,-L*.5)]
         :[Hh(ab,0),Hh(ab,-L*.5),Hh(ab,L*.5),Hh(-ab,0),Hh(-ab,-L*.5),Hh(-ab,L*.5)];
@@ -1529,7 +1531,13 @@ let WAIT_T=null,AUTO=false;
 function lvlInfo(L,now){const cs_=MYC().filter(c=>L.sets.includes(c.set));let due=0,nw=0;
   const dots=cs_.map(c=>{const s=ST.cards[c.id];if(isDue(s,now)||!s||s.mode==='new'){due++;return 'd';}
     return s.mode==='grow'||s.mode==='done'?'l':'g';});return {due,nw,dots,n:cs_.length};}
-function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');el.classList.remove('pc');
+/* leaving an unanswered card (map, home, a reference card): the card comes back first next time; half the time it also counts as wrong. Logged as "left". */
+let FORCE=null;
+function leaveCard(){if(!CUR||!CUR.card||CUR.fin||PREVIEW||TEACHER)return;const card=CUR.card;FORCE=card.id;
+  if(Math.random()<.5){finish(false,'(left the card: counted as wrong)');return;}
+  ST.left=(ST.left||0)+1;try{saveStore();}catch(e){}
+  clogAdd({q:card.id,t:Date.now(),level:(card.cls==='P'?'Pre-Calc: ':'Trig: ')+SETS[card.set],card:card.id,res:'left',typed:'(left the card)',sec:Math.round(Math.min(8000,Math.max(0,Date.now()-(CUR.t0||Date.now())))/100)/10});}
+function showHome(msg){leaveCard();clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');el.classList.remove('pc');
   const avail=availFor(null);
   el.innerHTML=`<div class="home">${msg?`<div style="text-align:center"><div class="big">🎉</div><div class="q" style="text-align:center;text-align-last:center;max-width:none">${msg}</div></div>`:''}
     ${['Trig','Pre-Calc'].map(mp=>{const ks=LEVELS.map((L,k)=>k).filter(k=>LEVELS[k].map===mp&&lvlInfo(LEVELS[k],now).n);if(!ks.length)return '';
@@ -1548,7 +1556,7 @@ function showHome(msg){clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats
     const fc=L.map==='Trig'?'T':'P';
     if(ch.length){CHG=ch.map(c=>c.id);SUBJ=null;FOCUS=L.sets;FCLS=fc;AUTO=true;go();return;}
     CHG=[];
-    if(d.dataset.due==='1'){SUBJ=null;FOCUS=L.sets;FCLS=fc;if(nextCard()){AUTO=true;go();}}else showRef(+d.dataset.lv);});
+    if(d.dataset.due==='1'){SUBJ=null;FOCUS=L.sets;FCLS=fc;const nc=nextCard();if(nc&&L.sets.includes(nc.set)){AUTO=true;go();return;}FOCUS=null;}showRef(+d.dataset.lv);});
   if(avail&&$('practice'))$('practice').onclick=()=>{CHG=[];SUBJ=null;FOCUS=null;FCLS=null;AUTO=true;go();};
   el.querySelectorAll('[data-subj]').forEach(b=>b.onclick=()=>{if(b.disabled)return;CHG=[];SUBJ=b.dataset.subj;FOCUS=null;FCLS=null;AUTO=true;go();});
   WAIT_T=setInterval(()=>{if(!el.querySelector('.home'))return clearInterval(WAIT_T);if(nextCard()){clearInterval(WAIT_T);if(AUTO)go();else showHome();}},15000);}
@@ -1574,20 +1582,20 @@ const REFN=['REF-B','REF-I1','REF-I2','REF-X','REF-R','REF-L','REF-A','REF-C','R
 const refOpen=k=>{const L=LEVELS[k];return L&&lvlInfo(L,Date.now()).n>0&&lvlInfo(L,Date.now()).due===0;};
 const refStep=(k,d)=>{for(let x=k+d;x>=0&&x<LEVELS.length;x+=d)if(refOpen(x))return x;return -1;};
 let REFK=-1;
-function showRef(k){clearInterval(WAIT_T);ED=null;CUR=null;REFK=k;const el=$('card');el.classList.add('plain');el.classList.toggle('pc',k>=3);let h='';
+function showRef(k){leaveCard();clearInterval(WAIT_T);ED=null;CUR=null;REFK=k;const el=$('card');el.classList.add('plain');el.classList.toggle('pc',k>=3);let h='';
   const pv=refStep(k,-1),nx=refStep(k,1);
   const nav=`<button class="rnav" id="rprev" ${pv<0?'disabled':''} title="Previous">‹</button><button class="rnav" id="rnext" ${nx<0?'disabled':''} title="Next">›</button>`;
   const title=t=>`<div class="rtitle">${nav.split('</button>')[0]}</button><h2>${t}</h2>${nav.split('</button>')[1]}</button></div>`;
-  if(k===0)h=title('Basics')+`${refBasics()}
+  if(k===0)h=title(LEVELS[0].name)+`${refBasics()}
     <div class="soh">SOH CAH TOA</div><div class="eqs">${[['sin','opp','hyp'],['cos','adj','hyp'],['tan','opp','adj'],['cot','adj','opp']].map(([f,a,b])=>{const W={opp:'opposite',adj:'adjacent',hyp:'hypotenuse'};
       return M(fnH(f)+' = '+`<span class="frac"><span class="fn c-${a}">${W[a]}</span><span class="fd" style="border-top-color:var(--accent)"><span class="c-${b}">${W[b]}</span></span></span>`);}).join('')}</div>`;
-  else if(k===1)h=title('Identities 1')+`<div class="eqs">${M(fnH('tan')+' = '+fr(fnH('sin'),fnH('cos')))}${M(fnH('cot')+' = '+fr(fnH('cos'),fnH('sin')))}${M(fnH('sec')+' = '+fr('1',fnH('cos')))}${M(fnH('csc')+' = '+fr('1',fnH('sin')))}
+  else if(k===1)h=title(LEVELS[1].name)+`<div class="eqs">${M(fnH('tan')+' = '+fr(fnH('sin'),fnH('cos')))}${M(fnH('cot')+' = '+fr(fnH('cos'),fnH('sin')))}${M(fnH('sec')+' = '+fr('1',fnH('cos')))}${M(fnH('csc')+' = '+fr('1',fnH('sin')))}
     <div class="idrow">${M(fnH('tan')+' · '+fnH('cot')+' = 1')}<details><summary>How do we know? <span class="ar">▸</span></summary>${tcDeriv()}</details></div></div>`;
   else if(k===3)h=title('Exponent rules')+xRefHTML(20);
   else if(k===4)h=title('Radicals')+xRefHTML(21);
   else if(k===5)h=title('Logarithms')+xRefHTML(22);
   else if(k>=6&&k<=11)h=title(LEVELS[k].name)+T2REF[k-6]();
-  else h=title('Identities 2')+`<div class="eqs"><span class="bigid">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</span>
+  else h=title(LEVELS[2].name)+`<div class="eqs"><span class="bigid">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</span>
     ${M(fnH('sin','2')+' = 1 − '+fnH('cos','2'))}${M(fnH('cos','2')+' = 1 − '+fnH('sin','2'))}
     <div class="idrow">${M(idLeft('tan')+' = '+fr('1',fnH('cos','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('tan')}</details></div>
     <div class="idrow">${M('1 + '+fnH('cot','2')+' = '+fr('1',fnH('sin','2')))}<details><summary>How do we know? <span class="ar">▸</span></summary>${derivHTML('cot')}</details></div></div>`;
