@@ -1111,8 +1111,9 @@ function calcWire(){const i=$('cx');if(!i)return;i.oninput=()=>{const s=i.value.
 const R_CONV={
   show(card){const I=CUR.inst=convGen();const toRad=card.dir==='r';
     $('card').innerHTML=header(card)+`<div class="q">Convert to ${toRad?'radians':'degrees'}.</div>
-      <div class="eqrow bl" style="font-size:30px">${M(toRad?degTxt(I.d):radHTML(...I.c))}</div>
-      <div class="t2wrap"><div>${t2Inputs([{id:'a1',label:'=',unit:toRad?'':'°'}])}</div>${calcHTML()}</div>${t2Ftr}`;calcWire();
+      <div class="t2row convrow"><span class="eqrow bl" style="font-size:30px;gap:8px">${M(toRad?degTxt(I.d):radHTML(...I.c))} <span class="m eqd">=</span></span><input id="a1" class="lbox t2in" autocomplete="off" autocapitalize="off" spellcheck="false">${toRad?'':'<span class="t2u deg">°</span>'}</div>
+      ${t2Inputs([]).trim()}
+      <div style="display:flex;justify-content:center;margin-top:10px">${calcHTML()}</div>${t2Ftr}`;calcWire();
     t2Wire(()=>{const v=$('a1').value.trim();if(!v){$('a1').focus();return;}CUR.typed=v;const c=cmpA(parseA(v),toRad?{rad:I.c}:{deg:I.d});
       if(c.same)finish(true,v);else if(c.val){CUR.noSched=true;finish(false,v);}else finish(false,v);});},
   answer(card){const I=CUR.inst,toRad=card.dir==='r';
