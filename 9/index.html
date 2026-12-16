@@ -39,7 +39,9 @@ h1{font-size:26px;font-weight:700;margin:0 0 8px}
 svg.tri{width:100%;max-width:340px;height:auto}
 .eqrow{display:flex;align-items:center;justify-content:center;gap:10px;font-size:28px;flex-wrap:wrap}
 .frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.05}
-.frac>.fn{padding:0 3px 0;line-height:0}.frac .fi{display:inline-block;vertical-align:baseline;line-height:1}.frac>.fd{padding:0 3px 0;line-height:0;border-top:2px solid currentColor}
+.frac>.fn{padding:0 3px 0;line-height:1.05}.frac .fi{display:inline-block;vertical-align:baseline;line-height:1}.frac>.fd{padding:0 3px 0;line-height:1.05;border-top:2px solid currentColor}
+/* the tight spacing (letters measured to sit close to the bar) only where the parts are wrapped for measuring */
+.frac>.fn:has(>.fi),.frac>.fd:has(>.fi){line-height:0}
 .frac>.fn,.frac>.fd{align-self:stretch;text-align:center}
 .lbox{width:54px;height:50px;font:italic 30px "Times New Roman",serif;text-align:center;border:2px solid var(--line);border-radius:10px;
   background:var(--bg);color:var(--ink);outline:none}
@@ -565,7 +567,11 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
       sec:Math.round(Math.min(8000,Math.max(0,now-(CUR.t0||now)))/100)/10,dueB,dueA:dueCount(now)});}
   let body='';
   const WORD={opp:'opposite',adj:'adjacent',hyp:'hypotenuse'};
-  if(card.set===0)body=`<b style="font:900 30px Nunito,sans-serif;color:var(--accent)">SOH CAH TOA</b>
+  /* SOH CAH TOA answered wrong: the student's letters under the right ones, wrong letters in red */
+  const sohYours=()=>{const R='SOHCAHTOA',v=String(typed||'').toUpperCase().replace(/[^A-Z]/g,'');if(!v)return '';const n=Math.max(R.length,v.length);let h='';
+    for(let i=0;i<n;i++){if(i&&i%3===0)h+=' ';const c=v[i]||'_';h+=c===R[i]?esc(c):`<span style="color:var(--bad)">${esc(c)}</span>`;}
+    return `<div style="font:900 30px Nunito,sans-serif;color:var(--ink);margin-top:2px">${h}</div>`;};
+  if(card.set===0)body=`<b style="font:900 30px Nunito,sans-serif;color:var(--accent)">SOH CAH TOA</b>${ok?'':sohYours()}
     <div class="eqrow" style="font-size:22px">${M(fnH('sin'))} = ${fr('opposite','hypotenuse')}</div><div class="eqrow" style="font-size:22px;margin-top:-4px">${M(fnH('cos'))} = ${fr('adjacent','hypotenuse')}</div><div class="eqrow" style="font-size:22px;margin-top:-4px">${M(fnH('tan'))} = ${fr('opposite','adjacent')}</div>`;
   else if(card.set===5){const T=CUR.T;const hi={};if(CUR.tapped&&CUR.tapped!==T[card.side])hi[CUR.tapped]='var(--bad)';hi[T[card.side]]='var(--good)';
     body=triSVG(T,hi)+`<div class="msg">${card.side==='hyp'?`The hypotenuse is <b class="v">${T.side.AB}</b>: the side across from the right angle.`:
