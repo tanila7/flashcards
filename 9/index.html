@@ -141,14 +141,14 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .angrp{display:block;margin:2px auto 6px;font-size:13px;padding:4px 12px;min-width:0}
 .t2in{width:5ch;min-width:5ch;max-width:100%;box-sizing:content-box;padding-left:8px;padding-right:8px;text-align:center}
 /* angle cards: front and back keep every part in the same place; flipping only adds things */
-#card.ang .q,#card.ang .verdict{height:30px;margin:2px 0;display:flex;align-items:center;justify-content:center;text-align:center}
-#card.ang .q{font-size:18px}#card.ang .angsvg{max-width:100%}#card.ang .angbox{width:100%}
-#card.ang .angans{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;min-height:66px;margin:2px 0;font:700 15px Nunito,sans-serif}
+#card.ang .q,#card.ang .verdict{height:28px;margin:0;gap:8px;white-space:nowrap;display:flex;align-items:center;justify-content:center;text-align:center}
+#card.ang .q{font-size:18px}#card.ang .verdict.no{font-size:17px}#card.ang .vy{font:700 15px Nunito,sans-serif;color:var(--ink)}#card.ang .angsvg{max-width:100%}#card.ang .angbox{width:100%}
+#card.ang .angans{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;min-height:40px;margin:0;font:700 15px Nunito,sans-serif}
 #card.ang .angans .p{display:flex;align-items:center;gap:5px;white-space:nowrap}#card.ang .angans .t2in{font-size:18px;width:4ch;min-width:4ch;padding:2px 6px;height:30px;box-sizing:border-box}
 #card.ang .angval{font-size:22px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;min-width:5ch}
 #card.ang .angval small{font:700 12px Nunito,sans-serif;color:var(--bad)}
-#card.ang .angmid{min-height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center}
-#card.ang .angmid .t2keys{margin:0}#card.ang .angmid .msg{margin:0;font-size:14px;text-align:center}
+#card.ang .angmid{height:70px;gap:2px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#card.ang .angmid .t2keys{margin:0;gap:6px;row-gap:2px}#card.ang .angmid .t2keys .sm{font-size:12px;line-height:1.25}#card.ang .ftr{margin-top:4px}#card.ang .angmid .msg{margin:0;font-size:14px;text-align:center}
 #card.ang .yours{display:none}
 .t2u.deg{min-width:0;font:22px 'Times New Roman',serif;color:var(--ink);margin-left:-6px}
 .t2u{font:600 15px Nunito,sans-serif;color:var(--muted);min-width:62px}
@@ -619,7 +619,7 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
   const dotNote=((card.cls==='P'||card.xe)&&ok?xNote():'')+(card.xe?spNote(card):'');
   const sc=!PREVIEW&&card.streak?ST.cards[card.id]:null;const streak=sc?(sc.mode==='done'?`<div class="yours">🏁 ${card.streak} in a row — you won't see this card again!</div>`:ok?`<div class="yours">${sc.st} of ${card.streak} in a row</div>`:''):'';
   ED=null;XE=null;
-  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div style="background:var(--accent-soft);color:var(--accent);border:2px solid var(--accent);border-radius:12px;padding:10px 14px;margin:4px 0 10px;font:800 20px Nunito,sans-serif;text-align:center">Tangent and cotangent are reciprocals.</div>':''}${dotNote}${yours}${streak}${body}
+  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${card.R&&card.R.verdict?card.R.verdict(card,ok):ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div style="background:var(--accent-soft);color:var(--accent);border:2px solid var(--accent);border-radius:12px;padding:10px 14px;margin:4px 0 10px;font:800 20px Nunito,sans-serif;text-align:center">Tangent and cotangent are reciprocals.</div>':''}${dotNote}${yours}${streak}${body}
     <div class="ftr"><button class="btn primary" id="nx">${PREVIEW==='list'?'Close preview':'Next'}</button></div>`;
   $('nx').onclick=()=>{const wasP=PREVIEW==='list';PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
 
@@ -1147,12 +1147,16 @@ const R_ANG={
       const t1=I.unit==='deg'?{deg:I.th}:{rad:I.c},t2=I.r==null?{none:true}:I.unit==='deg'?{deg:I.r}:{rad:I.r};
       const c1=cmpA(parseAx(v1),t1),c2=cmpA(parseAx(v2),t2);CUR.typed=v1+' ; '+v2;CUR.angY=[c1.same?'':v1,c2.same?'':v2];
       if(c1.same&&c2.same)finish(true,CUR.typed);else if(c1.val&&c2.val){CUR.noSched=true;finish(false,CUR.typed);}else finish(false,CUR.typed);});},
+  /* the top line: the verdict and, when wrong, the student's answer */
+  verdict(card,ok){if(ok)return '✓ Correct!';const I=CUR.inst,[v1,v2]=String(CUR.typed||'').split(' ; ');const U=I.unit==='deg'?'°':'';
+    const y=`<span class="vy">Yours: ${esc(v1||'')}${/°|π|none/.test(v1||'')?'':U}, ${esc(v2||'')}${/°|π|none/.test(v2||'')?'':U}</span>`;
+    return (CUR.noSched?`Right numbers, but answer in ${I.unit==='deg'?'degrees':'radians'}.`:'✗ Not quite.')+' '+y;},
   /* the back: same picture, same rows; the right values take the boxes' places, a wrong answer shows small under its value */
   answer(card,ok){const I=CUR.inst;$('card').classList.add('ang');const r=I.r==null?null:I.unit==='deg'?I.r+'°':radTxt(...I.r);const U=I.unit==='deg'?'':' <span class="t2u">radians</span>';
-    const turns=Math.trunc(I.th/360),Y=CUR.angY||['',''];const yv=v=>v?`<small>yours: ${esc(v)}</small>`:'';
+    const turns=Math.trunc(I.th/360);const yv=()=>'';
     return `${angSVG(I.th,angLab(I),r)}
-      <div class="angans"><span class="p">Angle = <span class="angval">${M(I.unit==='deg'?degTxt(I.th):radHTML(...I.c))}${yv(Y[0])}</span>${U}</span><span class="p">Reference angle = <span class="angval">${r?M(I.unit==='deg'?r:radHTML(...I.r)):'none'}${yv(Y[1])}</span>${r?U:''}</span></div>
-      <div class="angmid">${CUR.noSched?`<div class="msg t2warn">Right numbers, but answer in ${I.unit==='deg'?'degrees':'radians'}. This card will come back.</div>`:`<div class="msg">${r?'The reference angle is the acute angle between the terminal side and the <b>x-axis</b>.':'The terminal side lies on an axis, so there is no reference angle.'}${turns?` The arrow makes ${Math.abs(turns)} full turn${Math.abs(turns)>1?'s':''} ${I.th<0?'clockwise':'counterclockwise'} first.`:''}</div>`}</div>`;},
+      <div class="angans"><span class="p">Angle = <span class="angval">${M(I.unit==='deg'?degTxt(I.th):radHTML(...I.c))}</span>${U}</span><span class="p">Reference angle = <span class="angval">${r?M(I.unit==='deg'?r:radHTML(...I.r)):'none'}</span>${r?U:''}</span></div>
+      <div class="angmid">${`<div class="msg">${r?'The reference angle is the acute angle between the terminal side and the <b>x-axis</b>.':'The terminal side lies on an axis, so there is no reference angle.'}${turns?` The arrow makes ${Math.abs(turns)} full turn${Math.abs(turns)>1?'s':''} ${I.th<0?'clockwise':'counterclockwise'} first.`:''}</div>`}</div>`;},
   yours(){return esc(CUR.typed||'');}};
 
 /* ---- 2. radians ↔ degrees ---- */
@@ -1298,6 +1302,23 @@ const R_SEG={
   yours(){return '';}};
 
 /* ---- 5. periods ---- */
+/* period cards: an angle α on the unit circle; its terminal side turns a full circle (or half a circle), P moving with it */
+function perFrame(half,turn){const c=140,R=100,a0=50,P=(r,d)=>pt(c,r,d),A=a0+turn;let s=`<svg viewBox="-36 10 352 262" style="width:100%;max-width:420px;display:block;margin:0 auto">`;
+  s+=`<line x1="12" y1="${c}" x2="268" y2="${c}" stroke="${C2.mut}" stroke-width="1.3"/><path d="M268 ${c} l-8 -4 v8z" fill="${C2.mut}"/><line x1="${c}" y1="268" x2="${c}" y2="12" stroke="${C2.mut}" stroke-width="1.3"/><path d="M${c} 12 l-4 8 h8z" fill="${C2.mut}"/>`;
+  s+=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="${C2.ink}" stroke-width="1.5"/>`;
+  /* the path P has travelled */
+  if(turn>1){let d='';const n=Math.ceil(turn/3);for(let i=0;i<=n;i++){const [x,y]=P(R,a0+turn*i/n);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}s+=`<path d="${d}" fill="none" stroke="${ANGC.arrow}" stroke-width="3" opacity=".55"/>`;}
+  const [px,py]=P(R,A),[sx,sy]=P(R,a0);
+  s+=`<line x1="${c}" y1="${c}" x2="${c+R}" y2="${c}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/>`;
+  {let d='';for(let i=0;i<=12;i++){const [x,y]=P(30,a0*i/12);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}const [lx,ly]=P(44,a0/2);s+=`<path d="${d}" fill="none" stroke="${ANGC.green}" stroke-width="1.6"/><text x="${lx.toFixed(1)}" y="${(ly+5).toFixed(1)}" text-anchor="middle" font-size="15" font-style="italic" font-weight="bold" fill="${ANGC.green}" font-family="Times New Roman,serif">α</text>`;}
+  const lab=(x,y,t,anc)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" font-size="14" fill="${C2.ink}" font-family="Times New Roman,serif" style="stroke:var(--card)" stroke-width="3" paint-order="stroke">${t}</text>`;
+  s+=`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4.5" fill="${C2.ink}"/>`+lab(sx+6,sy-8,'<tspan font-style="italic">P</tspan>(cos <tspan font-style="italic">α</tspan>, sin <tspan font-style="italic">α</tspan>)','start');
+  if(half&&turn>=180){s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.arrow}"/>`+lab(px-6,py+18,'(−cos <tspan font-style="italic">α</tspan>, −sin <tspan font-style="italic">α</tspan>)','end');}
+  else if(turn>0&&turn<(half?180:360))s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.arrow}"/>`;
+  return s+'</svg>';}
+function perAnim(half){const box=document.querySelector('#card .perbox');if(!box)return;const end=half?180:360,dur=half?1600:2600,t0=performance.now(),id=++ANGANIM;
+  const step=t=>{if(id!==ANGANIM||!box.isConnected)return;const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;box.innerHTML=perFrame(half,end*e);if(k<1)requestAnimationFrame(step);};
+  box.innerHTML=perFrame(half,0);setTimeout(()=>requestAnimationFrame(step),300);}
 function perSVG(half){const W=200,c=100,R=70,a=50*Math.PI/180;const P=[c+R*Math.cos(a),c-R*Math.sin(a)],Q=half?[c-R*Math.cos(a),c+R*Math.sin(a)]:P;
   return `<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}">${axesSVG(W,c,R+18)}<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
     <path d="${arcPath(c,R*.45,50,half?230:410)}" fill="none" stroke="var(--accent)" stroke-width="2"/>
@@ -1309,9 +1330,10 @@ const R_PER={
     const half=card.f==='tan'||card.f==='cot';
     t2Wire(()=>{const v=$('a1').value.trim();if(!v){$('a1').focus();return;}CUR.typed=v;const c=cmpA(parseA(v),half?{rad:[1,1]}:{rad:[2,1]});finish(c.val,v);});},
   answer(card){const half=card.f==='tan'||card.f==='cot';
-    return `<div class="eqrow" style="font-size:24px">Period = ${M(half?'π':'2π')} (${half?'180°':'360°'})</div><div style="text-align:center">${perSVG(half)}</div>
-      <div class="msg">${half?`After half a turn (π), P moves to the opposite point (−x, −y). ${card.f==='tan'?'y/x':'x/y'} stays the same, because both signs change. So ${card.f} repeats every π.`:
-      `After a full turn (2π), P comes back to the same point, so its ${card.f==='sin'?'y':'x'}-coordinate repeats. A smaller turn doesn't bring every point back, so the period is 2π.`}</div>`;},
+    setTimeout(()=>perAnim(half),0);
+    return `<div class="eqrow" style="font-size:24px">Period = ${M(half?'π':'2π')} (${half?'180°':'360°'})</div><div class="perbox"></div>
+      <div class="msg">${half?`After half a turn (π), P moves to the opposite point (−cos α, −sin α). ${card.f==='tan'?'sin α / cos α':'cos α / sin α'} stays the same, because both signs change. So ${card.f} repeats every π.`:
+      `After a full turn (2π), P comes back to the same point, so its ${card.f==='sin'?'y':'x'}-coordinate repeats.`}</div>`;},
   yours(){return esc(CUR.typed||'');}};
 
 /* ---- 6. signs in the quadrants ---- */
