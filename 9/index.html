@@ -353,17 +353,19 @@ let FCLS=null;  /* subject of that level (T or P): its other topics come next, t
 let SUBJ=null;  /* practising one subject only (T or P), or everything (null) */
 const POOL=()=>MYC().filter(c=>!SUBJ||(c.cls||'T')===SUBJ);
 function availFor(sub){const sv=[SUBJ,FOCUS,FCLS,CHG];SUBJ=sub;FOCUS=null;FCLS=null;CHG=[];const r=!!nextCard();[SUBJ,FOCUS,FCLS,CHG]=sv;return r;}
-function nextCard(){const now=Date.now();
-  CHG=CHG.filter(id=>{const c=byId(id);return c&&changed(c)&&MYC().includes(c);});if(CHG.length)return byId(CHG[0]);
-  const due=POOL().filter(c=>isDue(ST.cards[c.id],now)).sort((a,b)=>effDue(ST.cards[a.id])-effDue(ST.cards[b.id]));
+/* TSKIP: cards the teacher skipped; hidden for the rest of her session, not counted as answered */
+const TSKIP=new Set();
+function nextCard(){const now=Date.now();const PL=()=>POOL().filter(c=>!TSKIP.has(c.id));
+  CHG=CHG.filter(id=>{const c=byId(id);return c&&!TSKIP.has(id)&&changed(c)&&MYC().includes(c);});if(CHG.length)return byId(CHG[0]);
+  const due=PL().filter(c=>isDue(ST.cards[c.id],now)).sort((a,b)=>effDue(ST.cards[a.id])-effDue(ST.cards[b.id]));
   /* a tapped topic: its due cards, then the same subject's other topics, then the other subject */
   if(FOCUS){const f=due.filter(c=>FOCUS.includes(c.set));if(f.length)return pickApart(f);
     /* then the tapped section's new cards, before other sections */
-    const nf=POOL().filter(c=>FOCUS.includes(c.set)&&cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));if(nf.length)return pickApart(nf);}
+    const nf=PL().filter(c=>FOCUS.includes(c.set)&&cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));if(nf.length)return pickApart(nf);}
   if(FCLS){const f=due.filter(c=>(c.cls||'T')===FCLS);if(f.length)return pickApart(f);}
   if(due.length)return pickApart(due);
   {
-    let fresh=POOL().filter(c=>cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));
+    let fresh=PL().filter(c=>cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));
     if(FCLS&&fresh.some(c=>(c.cls||'T')===FCLS))fresh=fresh.filter(c=>(c.cls||'T')===FCLS);
     /* unanswered cards come in order: tap the side, SOH CAH TOA, ratio cards, Identities 1, Identities 2 (random within each step) */
     /* Pre-Calc cards: random order; when both classes have new cards, pick one of the two at random */
@@ -1298,7 +1300,7 @@ function addTNav(){if(!TEACHER||!CUR||!CUR.card||$('tnav'))return;const el=$('ca
   d.innerHTML=`<button class="btn" id="tback" ${THIST.length>1?'':'disabled style="opacity:.4"'}>← Back</button><button class="btn" id="tskip">Skip →</button>`;el.appendChild(d);
   $('tback').onclick=()=>{if(THIST.length<2)return;THIST.pop();const id=THIST[THIST.length-1];TBACK=true;showCard(byId(id),true);};
   /* Skip counts the card as reviewed (it leaves the "new" list) but changes no schedule */
-  $('tskip').onclick=()=>{const cur=CUR&&CUR.card;if(cur&&CARD_V[cur.id]){ST.seenv=ST.seenv||{};ST.seenv[cur.id]=CARD_V[cur.id];try{saveStore();}catch(e){}}const c=nextCard();if(c)showCard(c);else showHome();};}
+  $('tskip').onclick=()=>{const cur=CUR&&CUR.card;if(cur)TSKIP.add(cur.id);if(cur&&CARD_V[cur.id]){ST.seenv=ST.seenv||{};ST.seenv[cur.id]=CARD_V[cur.id];try{saveStore();}catch(e){}}const c=nextCard();if(c)showCard(c);else showHome();};}
 {const _sr=showRef;showRef=function(k){_sr(k);fitMath($('card'));};
  const _sh=showHome;showHome=function(m){_sh(m);};
  const _sc=showCard;showCard=function(card,preview){if(TEACHER){if(!TBACK&&THIST[THIST.length-1]!==card.id)THIST.push(card.id);TBACK=false;if(THIST.length>200)THIST.shift();}_sc(card,preview);addTNav();fitMath($('card'));};
