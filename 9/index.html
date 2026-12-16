@@ -132,6 +132,8 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .t2in{width:170px;font:22px 'Times New Roman',serif}
 .spwrap{position:relative;display:inline-block;padding-bottom:22px}.spx{position:absolute;transform:translate(-50%,-50%);width:58px;height:32px;font:18px 'Times New Roman',serif;padding:0 2px;border-radius:7px}
 .sohl{display:flex;align-items:baseline;justify-content:center;gap:10px;font:900 30px Nunito,sans-serif}.sohk{font:700 14px Nunito,sans-serif;color:var(--muted);width:62px;text-align:right}
+.xpw.xsel{background:#bcd3fb;border-radius:3px}.xi.xsel{background:#bcd3fb;border-radius:3px}
+.keys.fgrid{display:grid;gap:8px;max-width:560px;margin-left:auto;margin-right:auto}.keys.fgrid .key{min-width:0;width:100%}
 .t2u.deg{min-width:0;font:22px 'Times New Roman',serif;color:var(--ink);margin-left:-6px}
 .t2u{font:600 15px Nunito,sans-serif;color:var(--muted);min-width:62px}
 .t2keys{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
@@ -513,12 +515,15 @@ function showCard(card,preview){REFK=-1;$('card').classList.remove('plain');$('c
   // expression cards: typed in the same editor as the Pre-Calc cards (cursor anywhere, arrows, clicks)
   const fns=card.set===2?['sin','cos']:(card.set===3||card.set===7)?['sin','cos','tan','cot']:['sin','cos','tan','cot','sec','csc'];
   xNew(null);XE.trig=fns;el.classList.add('pc');
+  /* buttons in columns: each squared function right under its function (6 functions on a narrow phone: 3 columns, two blocks) */
+  const fcols=fns.length<=4?fns.length:(innerWidth<520?3:6);let fgrid='';for(let i=0;i<fns.length;i+=fcols){const g=fns.slice(i,i+fcols);
+    fgrid+=g.map(f=>`<button class="key" data-xk="fn:${f}:">${M(fnH(f))}</button>`).join('')+g.map(f=>`<button class="key" data-xk="fn:${f}:2">${M(fnH(f,'2'))}</button>`).join('');}
   const q=card.set===2?(card.f==='sec'||card.f==='csc'?'':`Express ${M(fnH(card.f))} in terms of ${M(fnH('sin'))} and ${M(fnH('cos'))}.`):
     card.set===3?'Write the main trigonometric identity.':card.set===7?`Write an identity that connects ${M(fnH('tan'))} and ${M(fnH('cot'))}.`:`Finish the formula.`;
   const lead=card.set===2?M(fnH(card.f))+' <span class="m eqd">=</span>':card.set===6?M(fnH(card.f,'2'))+' <span class="m eqd">=</span>':card.set===4?M(idLeft(card.f))+' <span class="m eqd">=</span>':'';
   el.innerHTML=header(card)+`${q?`<div class="q">${q}</div>`:""}<div class="eqrow bl">${lead}
       <div class="xwrap"><div class="ed xed slim" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
-    <div class="keys" id="keys">${fns.map(f=>`<button class="key" data-xk="fn:${f}:">${M(fnH(f))}</button>`).join('')}${fns.map(f=>`<button class="key" data-xk="fn:${f}:2">${M(fnH(f,'2'))}</button>`).join('')}</div>
+    <div class="keys fgrid" id="keys" style="grid-template-columns:repeat(${fcols},minmax(0,1fr))">${fgrid}</div>
     <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
   xPaint();xBind();
   $('chk').onclick=()=>{if(!XE.root.length){$('xin').focus();return;}const s=xTrigStr();finish(checkEd(card,s),s);};
@@ -724,17 +729,30 @@ const isArgList=L=>L.up&&L.up.t==='log'&&L===L.up.arg;
 function xOut(kinds){let L=XE.cur,own=null;while(L.up&&kinds.includes(L.up.t)&&!L.up.lock){if(L.up.t==='frac'&&L!==L.up.d)break;own=L.up;L=L.up.up;}if(own)xAfter(own);}
 function xPwType(c){const it=XE.pw;it.p=it.p.slice(0,XE.pp)+c+it.p.slice(XE.pp);XE.pp+=c.length;}
 /* a function button: sin, sin² … ; the cursor stays right after it */
-function xFn(f,p){if(!XE)return;XE.buf='';XE.pw=null;xIns({t:'fn',f,p:p||''});}
-function xRad(){if(XE.expOnly)return;xLeave();XE.buf='';
+/* ===== selection: ⌘A / Ctrl+A or dragging with the mouse; Backspace deletes it, typing replaces it =====
+   XE.sel = {L, a, b}: items a…b−1 of list L (a fraction, root or exponent is selected as a whole) */
+function xDelSel(){if(XE&&XE.selP){XE.selP=false;if(XE.pw){XE.pw.p='';XE.pp=0;}return true;}const S=XE&&XE.sel;if(!S)return false;XE.sel=null;const {L,a,b}=S;let k=a,kept=0;
+  for(let i=a;i<b;i++){if(L[k]&&L[k].lock){k++;kept++;}else L.splice(k,1);}XE.pw=null;XE.ri=null;XE.buf='';XE.cur=L;XE.pos=a+kept;return true;}
+function xSelAll(){if(!XE)return;if(XE.expOnly){XE.selP=!!(XE.pw&&XE.pw.p);return;}const H=XE.home;XE.pw=null;XE.ri=null;XE.buf='';XE.sel=H.length?{L:H,a:0,b:H.length}:null;XE.cur=H;XE.pos=H.length;}
+/* where a click would put the cursor, as a list and a place in it (an exponent or root index counts as its item) */
+function xPosOf(e){const sv={cur:XE.cur,pos:XE.pos,pw:XE.pw,pp:XE.pp,ri:XE.ri,buf:XE.buf};xClick(e);
+  let r=XE.pw?{L:XE.pw.up,lo:XE.pw.up.indexOf(XE.pw),hi:XE.pw.up.indexOf(XE.pw)+1}:XE.ri?{L:XE.ri.up,lo:XE.ri.up.indexOf(XE.ri),hi:XE.ri.up.indexOf(XE.ri)+1}:{L:XE.cur,lo:XE.pos,hi:XE.pos};
+  Object.assign(XE,sv);return r;}
+function xSelBetween(A,B){const chain=P=>{const out=[];let L=P.L,lo=P.lo,hi=P.hi;while(L){out.push({L,lo,hi});const it=L.up;if(!it||!it.up)break;const i=it.up.indexOf(it);L=it.up;lo=i;hi=i+1;}return out;};
+  const ca=chain(A),cb=chain(B);for(const x of ca){const y=cb.find(z=>z.L===x.L);if(y){const a=Math.min(x.lo,y.lo),b=Math.max(x.hi,y.hi);
+    if(!xInHome(x.L))return null;return b>a?{L:x.L,a,b}:null;}}return null;}
+function xFn(f,p){if(!XE)return;xDelSel();XE.buf='';XE.pw=null;xIns({t:'fn',f,p:p||''});}
+function xRad(){if(XE.expOnly)return;xDelSel();xLeave();XE.buf='';
   /* √a / √ … typed without leaving the first root: make it (√a)/(√ …), not a root inside a root */
   {const C=XE.cur,f=C.up;if(f&&f.t==='frac'&&C===f.d&&!C.length&&f.up.up&&f.up.up.t==='rad'&&f.up.length===1&&!f.up.up.lock){
     const R=f.up.up,P=R.up,i=P.indexOf(R);R.in=f.n;xOwn(R.in,R);const nf={t:'frac',n:xList(),d:xList()};nf.n.up=nf;nf.d.up=nf;nf.up=P;
     R.up=nf.n;nf.n.push(R);P.splice(i,1,nf);XE.cur=nf.d;XE.pos=0;}}
   xOut(['rad','log']);const r=xIns({t:'rad',idx:'',in:xList()});r.in.up=r;
   if(XE.flat){XE.cur=r.in;XE.pos=0;}else XE.ri=r;}
-function xLog(){if(XE.expOnly)return;xLeave();XE.buf='';xOut(['rad','log','frac']);const g=xIns({t:'log',base:xList(),arg:xList()});g.base.up=g;g.arg.up=g;XE.cur=g.base;XE.pos=0;}
+function xLog(){if(XE.expOnly)return;xDelSel();xLeave();XE.buf='';xOut(['rad','log','frac']);const g=xIns({t:'log',base:xList(),arg:xList()});g.base.up=g;g.arg.up=g;XE.cur=g.base;XE.pos=0;}
 function xType(ch){
   if(!XE)return;
+  xDelSel();
   /* trig cards: sin, cos… typed letter by letter; ^ opens the power of the function before the cursor; the power takes digits only */
   if(XE.trig){
     if(XE.pw){if(/^[0-9]$/.test(ch)){xPwType(ch);return;}XE.pw=null;}
@@ -781,18 +799,18 @@ function xType(ch){
     if(isArgList(C.up.up))xAfter(C.up);else xPwIn(C.up);return;}
 }
 /* space or → : out of the power, then out of the fraction / root / log */
-function xDown(){if(!XE||XE.expOnly)return;XE.buf='';if(XE.pw){const empty=!XE.pw.p;XE.pw=null;if(!empty)return;}if(XE.ri){xLeave();return;}const L=XE.cur,o=L.up;if(!o)return;
+function xDown(){if(!XE||XE.expOnly)return;if(XE.sel){const S=XE.sel;XE.sel=null;XE.cur=S.L;XE.pos=S.b;return;}XE.buf='';if(XE.pw){const empty=!XE.pw.p;XE.pw=null;if(!empty)return;}if(XE.ri){xLeave();return;}const L=XE.cur,o=L.up;if(!o)return;
   if(o.lock&&o.t==='frac'){if(L===o.n){XE.cur=o.d;XE.pos=0;}return;}
   if(o.lock&&o.t!=='log')return;
   if(o.t==='frac'){if(L===o.n){XE.cur=o.d;XE.pos=0;}else xAfter(o);return;}
   if(o.t==='par'){xPwIn(o);return;}
   if(o.t==='log'){if(L===o.base){XE.cur=o.arg;XE.pos=o.arg.length;return;}if(!o.lock)xAfter(o);return;}
   if(o.t==='rad')xAfter(o);}
-function xLeft(){if(!XE)return;XE.buf='';
+function xLeft(){if(!XE)return;if(XE.selP){XE.selP=false;XE.pp=0;return;}if(XE.sel){const S=XE.sel;XE.sel=null;XE.cur=S.L;XE.pos=S.a;XE.pw=null;XE.ri=null;return;}XE.buf='';
   if(XE.pw){if(XE.pp>0){XE.pp--;return;}if(XE.expOnly)return;const it=XE.pw;XE.pw=null;XE.cur=it.up;XE.pos=it.up.indexOf(it);return;}
   if(XE.ri)return;if(XE.pos>0)XE.pos--;}
-function xRight(){if(!XE)return;if(XE.pw&&XE.pp<XE.pw.p.length){XE.pp++;return;}if(XE.pos<XE.cur.length&&!XE.pw&&!XE.ri){XE.pos++;return;}xDown();}
-function xBack(){if(!XE)return;if(XE.buf){XE.buf=XE.buf.slice(0,-1);return;}
+function xRight(){if(!XE)return;if(XE.selP){XE.selP=false;return;}if(XE.sel){const S=XE.sel;XE.sel=null;XE.cur=S.L;XE.pos=S.b;XE.pw=null;XE.ri=null;return;}if(XE.pw&&XE.pp<XE.pw.p.length){XE.pp++;return;}if(XE.pos<XE.cur.length&&!XE.pw&&!XE.ri){XE.pos++;return;}xDown();}
+function xBack(){if(!XE)return;if(xDelSel())return;if(XE.buf){XE.buf=XE.buf.slice(0,-1);return;}
   if(XE.ri){const r=XE.ri;if(r.idx){r.idx='';return;}XE.ri=null;const P=r.up,i=P.indexOf(r);P.splice(i,1);XE.cur=P;XE.pos=i;return;}
   if(XE.pw){const it=XE.pw;
     if(XE.pp>0){it.p=it.p.slice(0,XE.pp-1)+it.p.slice(XE.pp);XE.pp--;return;}
@@ -821,7 +839,7 @@ function xBack(){if(!XE)return;if(XE.buf){XE.buf=XE.buf.slice(0,-1);return;}
 /* drawing: every list, item and power character carries its place, so a click can put the cursor exactly there */
 let XREG=null;
 function xHTML(L,caret){const reg=XREG;const lid=reg?reg.L.push(L)-1:0;
-  const isCur=caret&&XE.cur===L&&!XE.pw&&!XE.ri;
+  const isCur=caret&&XE.cur===L&&!XE.pw&&!XE.ri&&!XE.sel;const SL=caret&&XE.sel&&XE.sel.L===L?XE.sel:null;
   const car=()=>`${XE.buf?`<span class="xbuf">${XE.buf}</span>`:''}<span class="caret xc"></span>`;
   const sub=(K,cls)=>{const h=xHTML(K,caret);if(h)return h;const cur=caret&&XE.cur===K&&!XE.pw&&!XE.ri;
     return cur?'':`<span class="xslot${cls?' '+cls:''}"${reg?` data-l="${reg.L.indexOf(K)}"`:''}></span>`;};
@@ -829,7 +847,7 @@ function xHTML(L,caret){const reg=XREG;const lid=reg?reg.L.push(L)-1:0;
     const cr='<span class="caret xc"></span>',p=it.p,k=p.indexOf('/');
     const chs=(a,b)=>{let h='';for(let j=a;j<b;j++){if(cur&&XE.pp===j)h+=cr;const c=p[j];h+=`<span data-pc="${j}">${c==='-'?'−':/[a-z]/.test(c)?`<i>${c}</i>`:esc(c)}</span>`;}if(cur&&XE.pp===b&&(b===p.length||k===b))h+=cr;return h;};
     const body=k>=0?`<span class="frac sfr"><span class="fn"><span class="fi">${chs(0,k)||'&nbsp;'}</span></span><span class="fd"><span class="fi">${chs(k+1,p.length)||(cur&&XE.pp>k?'':'&nbsp;')}</span></span></span>`:chs(0,p.length);
-    return `<sup class="xpw${p?'':' empty'}${cur?' cur':''}${hi?' hi':''}" data-pw="${iid}">${body}</sup>`;};
+    return `<sup class="xpw${p?'':' empty'}${cur?' cur':''}${hi?' hi':''}${cur&&XE.selP?' xsel':''}" data-pw="${iid}">${body}</sup>`;};
   const item=it=>{
     if(it.t==='b'||it.t==='v')return `<i>${it.v}</i>${it.t==='b'?pwHTML(it):''}`;
     if(it.t==='fn')return `${it.f}${pwHTML(it)}&#8202;<i>α</i>`;
@@ -842,7 +860,7 @@ function xHTML(L,caret){const reg=XREG;const lid=reg?reg.L.push(L)-1:0;
       return `<span class="rad${idx?' hasidx':''}">${idx}${RSVG}<span class="rb">${sub(it.in)}</span></span>`;}
     if(it.t==='log')return `<span class="lg">log<sub>${sub(it.base,'sm')}</sub></span><span class="lgarg">${sub(it.arg)}</span>`;
     return '';};
-  let h='';L.forEach((it,i)=>{if(isCur&&XE.pos===i)h+=car();h+=`<span class="xi"${reg?` data-l="${lid}" data-i="${i}"`:''}>${item(it)}</span>`;});
+  let h='';L.forEach((it,i)=>{if(isCur&&XE.pos===i)h+=car();h+=`<span class="xi${SL&&i>=SL.a&&i<SL.b?' xsel':''}"${reg?` data-l="${lid}" data-i="${i}"`:''}>${item(it)}</span>`;});
   if(isCur&&XE.pos===L.length)h+=car();return h;}
 const xNormExp=e=>{e=e.replace(/\s/g,'').replace(/−/g,'-');if(e==='1'){XFL.one=true;return '';}if(/^[mn]+$/.test(e))return e.split('').sort().join('');
   const m=e.match(/^([mn])\+([mn])$/);if(m)return [m[1],m[2]].sort().join('+');return e;};
@@ -885,13 +903,20 @@ function xBind(){const inp=$('xin'),box=$('xed'),wrap=box.parentNode;
     else{const add=v.startsWith(XSENT)?v.slice(XSENT.length):v.replace(/^\s+/,'');[...add].forEach(ch=>{if(ch===' ')xDown();else xType(/[A-Z]/.test(ch)?ch.toLowerCase():ch);});}
     reset();xPaint();});
   inp.addEventListener('keydown',e=>{
+    if((e.metaKey||e.ctrlKey)&&(e.key==='a'||e.key==='A')){e.preventDefault();xSelAll();xPaint();return;}
     if(e.key==='Enter'){e.preventDefault();$('chk')&&$('chk').click();return;}
     if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='Tab'){e.preventDefault();xRight();xPaint();return;}
     if(e.key==='ArrowLeft'){e.preventDefault();xLeft();xPaint();return;}
     if(e.key==='ArrowUp'||e.key==='Home'||e.key==='End'){e.preventDefault();}});
   inp.addEventListener('focus',reset);inp.addEventListener('select',reset);
   const foc=()=>{inp.focus({preventScroll:true});reset();box.classList.add('on');};
-  wrap.addEventListener('pointerdown',e=>{e.preventDefault();xClick(e);xPaint();foc();});
+  let anc=null;
+  wrap.addEventListener('pointerdown',e=>{e.preventDefault();XE.sel=null;XE.selP=false;anc=e.pointerType==='mouse'&&!XE.expOnly?xPosOf(e):null;xClick(e);xPaint();foc();
+    if(anc)try{wrap.setPointerCapture(e.pointerId);}catch(_){}});
+  wrap.addEventListener('pointermove',e=>{if(!anc||!(e.buttons&1))return;const t=document.elementFromPoint(e.clientX,e.clientY);if(!t||!box.contains(t))return;
+    const S=xSelBetween(anc,xPosOf({target:t,clientX:e.clientX,clientY:e.clientY}));const was=JSON.stringify(XE.sel&&[XE.sel.a,XE.sel.b]);XE.sel=S;
+    if(S){XE.pw=null;XE.ri=null;XE.cur=S.L;XE.pos=S.b;}if(JSON.stringify(S&&[S.a,S.b])!==was||(S&&!XE.sel))xPaint();});
+  wrap.addEventListener('pointerup',()=>{anc=null;});
   wrap.addEventListener('click',()=>{if(document.activeElement!==inp)foc();}); /* phones: make sure the keyboard comes up */
   inp.onblur=()=>box.classList.remove('on');inp.onfocus=()=>{box.classList.add('on');reset();};
   /* buttons keep the keyboard open */
