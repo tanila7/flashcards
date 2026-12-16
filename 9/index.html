@@ -1272,24 +1272,26 @@ function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),
   const arrR=(x2,y2)=>`<path d="M${x2} ${y2} l-10 -5 v10z" fill="${mut}"/>`,arrU=(x2,y2)=>`<path d="M${x2} ${y2} l-5 10 h10z" fill="${mut}"/>`;
   /* as big as the card allows: full width, and no taller than the screen leaves room for */
   let s=`<svg class="segsvg" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" preserveAspectRatio="xMidYMid meet" style="display:block;margin:0 auto;width:100%;height:auto;max-height:calc(100svh - 250px)">`;
-  s+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(xe)}" y2="${Y(0)}" stroke="${mut}" stroke-width="1.4"/>`+arrR(X(xe),Y(0));
-  s+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="1.4"/>`+arrU(X(0),Y(ye));
+  s+=`<g${I.arrows?' opacity=".55"':''}><line x1="${X(x0)}" y1="${Y(0)}" x2="${X(xe)}" y2="${Y(0)}" stroke="${mut}" stroke-width="${I.arrows?1.1:1.4}"/>`+arrR(X(xe),Y(0));
+  s+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="${I.arrows?1.1:1.4}"/>`+arrU(X(0),Y(ye))+'</g>';
   if(has('tan'))s+=`<line x1="${X(1)}" y1="${Y(y0)}" x2="${X(1)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="5 5"/>`+arrU(X(1),Y(ye));
   if(has('cot'))s+=`<line x1="${X(x0)}" y1="${Y(1)}" x2="${X(xe)}" y2="${Y(1)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="5 5"/>`+arrR(X(xe),Y(1));
-  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${ink}" stroke-width="1.8"/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${I.arrows?mut:ink}" stroke-width="${I.arrows?1.3:1.8}"${I.arrows?' opacity=".6"':''}/>`;
   /* signs on the tangent / cotangent axis, and the ASTC letters in the far corners (registered first, so labels keep clear of them) */
   const fix=(tx,ty,str,fs,col,anc)=>{const w=str.length*fs*.6;const l=anc==='start'?tx:anc==='end'?tx-w:tx-w/2;boxes.push({l,r:l+w,t:ty-fs*.8,b:ty+fs*.2});
     return `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${fs}" font-weight="bold" fill="${col}" font-family="Nunito,sans-serif" text-anchor="${anc}">${str}</text>`;};
   if(I.pm){if(has('tan'))s+=fix(X(1)+9,Y(.55)+7,'+',22,mut,'start')+fix(X(1)+9,Y(-.55)+7,'−',22,mut,'start');
-    if(has('cot'))s+=fix(X(.55),Y(1)-9,'+',22,mut,'middle')+fix(X(-.55),Y(1)-9,'−',22,mut,'middle');}
+    if(has('cot'))s+=fix(X(.55),Y(1)+22,'+',22,mut,'middle')+fix(X(-.55),Y(1)+22,'−',22,mut,'middle');}
   if(I.astc!=null){const L=['A','S','T','C'],TY=has('cot')?Y(1)+30:M_+22,P4=[[W-M_-4,TY,'end'],[M_+4,TY,'start'],[M_+4,H-M_-6,'start'],[W-M_-4,H-M_-6,'end']];
     L.forEach((c,k)=>{const on=k===I.astc;s+=fix(P4[k][0],P4[k][1],c,on?28:22,on?'var(--accent)':mut,P4[k][2]);});}
   if(has('tan')||has('cot')){let lo=-1e9,hi=1e9;[[x,x0,xe],[y,y0,ye]].forEach(([d,a0,a1])=>{if(Math.abs(d)<1e-9)return;let p=a0/d,q=a1/d;if(p>q)[p,q]=[q,p];lo=Math.max(lo,p);hi=Math.min(hi,q);});
-    s+=`<line x1="${X(lo*x)}" y1="${Y(lo*y)}" x2="${X(hi*x)}" y2="${Y(hi*y)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="2 4"/>`;}
-  s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(y)}" stroke="${ink}" stroke-width="2"/>`;
+    s+=`<line x1="${X(lo*x)}" y1="${Y(lo*y)}" x2="${X(hi*x)}" y2="${Y(hi*y)}" stroke="${mut}" stroke-width="${I.arrows?1.4:1.1}" stroke-dasharray="${I.arrows?'6 4':'2 4'}"/>`;}
+  /* the angle's sides (thicker on the signs cards, so the angle itself is easy to see) */
+  if(I.arrows)s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(0)}" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>`;
+  s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(y)}" stroke="${ink}" stroke-width="${I.arrows?4.5:2}" stroke-linecap="round"/>`;
   FN.forEach(f=>{const [[x1,y1],[x2,y2]]=segs[f];let ex=X(x2),ey=Y(y2);const sx=X(x1),sy=Y(y1),L=Math.hypot(ex-sx,ey-sy),ux=(ex-sx)/L,uy=(ey-sy)/L;
-    if(I.arrows&&L>20){s+=`<path d="M${ex} ${ey} L${ex-ux*18+uy*9} ${ey-uy*18-ux*9} L${ex-ux*18-uy*9} ${ey-uy*18+ux*9}z" fill="${CI(f)}"/>`;ex-=ux*14;ey-=uy*14;}
-    s+=`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${CI(f)}" stroke-width="6" stroke-linecap="${I.arrows?'butt':'round'}"/>`;});
+    if(I.arrows&&L>20){s+=`<path d="M${ex} ${ey} L${ex-ux*14+uy*4.5} ${ey-uy*14-ux*4.5} L${ex-ux*14-uy*4.5} ${ey-uy*14+ux*4.5}z" fill="${CI(f)}"/>`;ex-=ux*11;ey-=uy*11;}
+    s+=`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${CI(f)}" stroke-width="${I.arrows?3.5:6}" stroke-linecap="${I.arrows?'butt':'round'}"/>`;});
   /* where the tangent and cotangent axes have their zero */
   if(has('tan'))s+=`<circle cx="${X(1)}" cy="${Y(0)}" r="6" fill="${CI('tan')}"/>`;if(has('cot'))s+=`<circle cx="${X(0)}" cy="${Y(1)}" r="6" fill="${CI('cot')}"/>`;
   /* the angle α: a purple arc from the x-axis with an arrow at OP */
@@ -1391,8 +1393,8 @@ const R_SGN={
     const W=(g,cap)=>{const w=NM[g];return `<b style="color:${C(g)}">${cap?w[0].toUpperCase()+w.slice(1):w}</b>`;};
     const wf=(n,d)=>`<span class="frac" style="font-size:1em"><span class="fn"><span class="fi">${n}</span></span><span class="fd"><span class="fi">${d}</span></span></span>`;
     const way1={sin:`The ${W('sin')} segment points ${y>0?'up':'down'}, so sine is <b>${PN(y)}</b>.`,cos:`The ${W('cos')} segment points ${x>0?'right':'left'}, so cosine is <b>${PN(x)}</b>.`,
-      tan:`Line <i>OP</i> crosses the tangent axis on its <b>${s>0?'positive':'negative'} side</b>: the ${W('tan')} segment points ${s>0?'up':'down'}, so tangent is <b>${PN(s)}</b>.`,
-      cot:`Line <i>OP</i> crosses the cotangent axis on its <b>${s>0?'positive':'negative'} side</b>: the ${W('cot')} segment points ${s>0?'right':'left'}, so cotangent is <b>${PN(s)}</b>.`}[f];
+      tan:`The extension of the angle's terminal side (dashed line) crosses the tangent axis on its <b>${s>0?'positive':'negative'} side</b>: the ${W('tan')} segment points ${s>0?'up':'down'}, so tangent is <b>${PN(s)}</b>.`,
+      cot:`The extension of the angle's terminal side (dashed line) crosses the cotangent axis on its <b>${s>0?'positive':'negative'} side</b>: the ${W('cot')} segment points ${s>0?'right':'left'}, so cotangent is <b>${PN(s)}</b>.`}[f];
     const ways=[`<b>On the unit circle.</b> ${way1}`];
     if(f==='tan'||f==='cot')ways.push(`<b>From sine and cosine.</b> ${W('sin',1)} is <b>${PN(y)}</b>, ${W('cos')} is <b>${PN(x)}</b>. ${W(f,1)} = ${f==='tan'?wf('sine','cosine'):wf('cosine','sine')}, so it is <b>${PN(s)}</b>.`);
     const AW=['All','Sine','Tangent','Cosine'][q];
