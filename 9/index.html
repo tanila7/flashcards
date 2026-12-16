@@ -131,6 +131,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .t2row{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0}.t2row label{font:700 16px Nunito,sans-serif;min-width:130px;text-align:right}
 .t2in{width:170px;font:22px 'Times New Roman',serif}
 .spl{position:absolute;transform:translate(-50%,-50%);font-size:22px;color:var(--warn);font-weight:bold;white-space:nowrap}
+.spxr{position:absolute;align-items:center;justify-content:center;pointer-events:none;font-size:18px;color:var(--ink);box-sizing:border-box}.spxr .rad>.rs{stroke-width:1.6px}.spxr .frac{font-size:.9em}
 .spl .rad>.rs{stroke-width:2.6px}.spl .rb{padding:.2em 2px 0 3px}
 .spwrap{position:relative;display:inline-block;padding-bottom:22px}.spnote{font-size:13px;color:var(--muted);text-align:center;margin:0 0 2px}.spx{position:absolute;width:34px;height:30px;font:18px 'Times New Roman',serif;padding:0 2px;border-radius:7px}
 .sohl{display:flex;align-items:baseline;justify-content:center;gap:10px;font:900 30px Nunito,sans-serif}.sohk{font:700 14px Nunito,sans-serif;color:var(--muted);width:62px;text-align:right}
@@ -971,8 +972,15 @@ function xCardHTML(card){const S=xside(card);
 let LASTSPX=null;
 function fitW(i,minPx){const cs=getComputedStyle(i),cx=(fitW.cv||(fitW.cv=document.createElement('canvas'))).getContext('2d');cx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
   const pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth);i.style.width=Math.max(minPx||0,Math.ceil(cx.measureText(i.value).width+pad+parseFloat(cs.fontSize)*.6))+'px';}
-function spxWire(){LASTSPX=null;document.querySelectorAll('.spx').forEach(i=>{fitW(i,34);i.addEventListener('focus',()=>LASTSPX=i);i.addEventListener('input',()=>fitW(i,34));
-  i.addEventListener('input',()=>{const p=i.selectionStart,v=i.value.replace(/sqrt|r/gi,'√');if(v!==i.value){const d=i.value.length-v.length;i.value=v;i.setSelectionRange(p-d,p-d);}});
+/* scratch boxes: plain text while typing, real math (root sign, stacked fraction) once the student taps away */
+function spxFmt(v){const rt=t=>t.replace(/√\s*(\([^()]*\)|[0-9a-zA-Z.]+)/g,(m,x)=>RT('',x.replace(/^\((.*)\)$/,'$1')));const p=v.split('/');
+  return p.length===2&&p[0].trim()&&p[1].trim()?fr(rt(p[0].trim()),rt(p[1].trim())):rt(v);}
+function spxShow(i){let sp=i.nextElementSibling;if(!sp||!sp.classList.contains('spxr')){sp=document.createElement('span');sp.className='spxr m';i.after(sp);}
+  const v=i.value.trim();if(!v||document.activeElement===i){sp.style.display='none';i.style.color='';i.style.height='';fitW(i,34);return;}
+  sp.innerHTML=spxFmt(v);sp.style.cssText=`display:inline-flex;left:${i.style.left};top:${i.style.top};transform:${i.style.transform};width:auto;height:auto`;
+  const w=Math.max(34,sp.offsetWidth+12),h=Math.max(30,sp.offsetHeight+6);i.style.width=w+'px';i.style.height=h+'px';sp.style.width=w+'px';sp.style.height=h+'px';i.style.color='transparent';}
+function spxWire(){LASTSPX=null;document.querySelectorAll('.spx').forEach(i=>{fitW(i,34);spxShow(i);i.addEventListener('focus',()=>{LASTSPX=i;spxShow(i);});i.addEventListener('blur',()=>spxShow(i));i.addEventListener('input',()=>fitW(i,34));
+  i.addEventListener('input',()=>{const p=i.selectionStart,v=i.value.replace(/sqrt|r/gi,'√').replace(/sq√t/gi,'√');if(v!==i.value){const d=i.value.length-v.length;i.value=v;i.setSelectionRange(p-d,p-d);}});
   i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('xin')&&$('xin').focus();}});});
   $('xed')&&$('xed').parentNode.addEventListener('pointerdown',()=>LASTSPX=null);}
 function xShow(card){if(card.spec.gen)CUR.inst=card.spec.gen();const S=xside(card);if(S.dom){xDomShow(card);return;}xNew(S.tmpl,S.flat,S.expL,S.rad1);XE.slashOut=!!S.slashOut;$('card').innerHTML=xCardHTML(card);xPaint();xBind();spxWire();
