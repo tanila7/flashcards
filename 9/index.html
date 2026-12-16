@@ -117,6 +117,13 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .ref details .deriv .note{font-size:11px}
 .deriv .note{display:block;font:600 14px Nunito,sans-serif;color:var(--muted);line-height:1.2;margin:-4px 0 6px}
 @media (max-width:520px){.eqrow{font-size:22px}.deriv{font-size:19px}.card{padding:30px 12px 16px}.key{min-width:44px;padding:9px 9px;font-size:18px}}
+.astc{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:4px 0;border:0;width:100%;max-width:360px;margin-left:auto;margin-right:auto}.astc .aq{padding:6px;border-color:var(--muted);border-style:solid;border-width:0}
+.astc .aq:nth-child(1){border-right-width:2px;border-bottom-width:2px}.astc .aq:nth-child(2){border-bottom-width:2px}.astc .aq:nth-child(3){border-right-width:2px}
+.astc .an{font:700 15px Nunito,sans-serif;color:var(--muted);text-align:center}.astc .ac{display:flex;justify-content:center;align-items:center;gap:14px}
+.astc .acf,.astc .acw{display:flex;flex-direction:column;align-items:center}
+.ach{font:20px 'Times New Roman',serif;padding:1px 8px;border:0;background:none;color:var(--muted);cursor:pointer;line-height:1.25}
+.ach.w{font:700 15px Nunito,sans-serif;padding:4px 8px}.ach.on{color:var(--accent);font-weight:bold}.ach:disabled{cursor:default;opacity:1}
+.ach.ok{color:#16a34a;font-weight:bold}.ach.ok.miss{color:var(--bad,#dc2626)}.ach.bad{color:var(--bad,#dc2626);font-weight:bold;text-decoration:line-through}
 .msg{font-size:18px;text-align:justify;text-align-last:center;max-width:480px;color:var(--muted)}
 .big{font-size:44px}
 .tlist{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
@@ -1241,11 +1248,13 @@ const SEGC=['#e5484d','#30a46c','#3e63dd','#f5a524'];
 /* colors change every time (4 different color families out of 8), so students learn the position, not the color */
 const SEGF=[['#e5484d'],['#f5a524'],['#30a46c','#5c9e1f'],['#12a594'],['#3e63dd','#0091c2'],['#d6409f'],['#a1662f'],['#64748b']];
 function segGen(){const q=rnd(0,3),a=q*90+rnd(35,55);const cols=[...SEGF].sort(()=>Math.random()-.5).slice(0,4).map(f=>f[rnd(0,f.length-1)]);return {a,q,cols};}
-function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),t=y/x,ct=x/y;const R=120;
-  const x0=Math.min(-1.12,ct-.12),xe=Math.max(back?1.55:1.22,ct+.22),y0=Math.min(-1.12,t-.12),ye=Math.max(1.22,t+.22),M_=8;
+/* I.only: draw only these segments (and only their axes); I.arrows: arrowheads show each segment's direction */
+function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),t=y/x,ct=x/y;const R=120;const has=f=>!I.only||I.only.includes(f);
+  const tb=has('tan')?t:0,cb=has('cot')?ct:0;
+  const x0=Math.min(-1.12,cb-.12),xe=Math.max(back&&has('tan')?1.55:1.22,cb+.22),y0=Math.min(-1.12,tb-.12),ye=Math.max(1.22,tb+.22),M_=8;
   const W=(xe-x0)*R+2*M_,H=(ye-y0)*R+2*M_,cx=M_-x0*R,cy=M_+ye*R;const X=u=>cx+u*R,Y=v=>cy-v*R;
-  const segs={cos:[[0,0],[x,0]],sin:[[x,0],[x,y]],tan:[[1,0],[1,t]],cot:[[0,1],[ct,1]]};const FN=['cos','sin','tan','cot'];
-  const mut='var(--muted)',ink='var(--ink)',AC='#8e4ec6';
+  const segs={cos:[[0,0],[x,0]],sin:[[x,0],[x,y]],tan:[[1,0],[1,t]],cot:[[0,1],[ct,1]]};const FN=['cos','sin','tan','cot'].filter(has);
+  const mut='var(--muted)',ink='var(--ink)',AC='#8e4ec6';const CI=f=>I.cols[['cos','sin','tan','cot'].indexOf(f)];
   /* label placement: each label tries its spots in order and takes the first one clear of segments, the radius, the α arc and other labels */
   const obst=[];FN.forEach(f=>{const [[a1,b1],[a2,b2]]=segs[f];obst.push({x1:X(a1),y1:Y(b1),x2:X(a2),y2:Y(b2),w:10});});
   obst.push({x1:X(0),y1:Y(0),x2:X(x),y2:Y(y),w:5});
@@ -1259,21 +1268,30 @@ function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),
       else{const l=anc==='start'?sx:anc==='end'?sx-w:sx-w/2;r={l,r:l+w,t:sy-h*.8,b:sy+h*.25};}
       const c=cost(r);if(!best||c<best.c)best={c,sx,sy,anc,r};if(c===0)break;}
     boxes.push(best.r);
-    return `<text x="${best.sx.toFixed(1)}" y="${best.sy.toFixed(1)}" font-size="${fs}" fill="${o.col||ink}" font-family="${o.ff||'Times New Roman,serif'}" text-anchor="${best.anc}"${o.fw?` font-weight="${o.fw}"`:''}${o.rot?` transform="rotate(-90 ${best.sx.toFixed(1)} ${best.sy.toFixed(1)})"`:''}>${str}</text>`;};
+    return `<text x="${best.sx.toFixed(1)}" y="${best.sy.toFixed(1)}" font-size="${fs}" fill="${o.col||ink}" font-family="${o.ff||'Times New Roman,serif'}" text-anchor="${best.anc}"${o.fw?` font-weight="${o.fw}"`:''}${o.halo?` stroke="var(--card,#fff)" stroke-opacity=".85" stroke-width="6" stroke-linejoin="round" paint-order="stroke"`:''}${o.rot?` transform="rotate(-90 ${best.sx.toFixed(1)} ${best.sy.toFixed(1)})"`:''}>${str}</text>`;};
   const arrR=(x2,y2)=>`<path d="M${x2} ${y2} l-10 -5 v10z" fill="${mut}"/>`,arrU=(x2,y2)=>`<path d="M${x2} ${y2} l-5 10 h10z" fill="${mut}"/>`;
   /* as big as the card allows: full width, and no taller than the screen leaves room for */
   let s=`<svg class="segsvg" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" preserveAspectRatio="xMidYMid meet" style="display:block;margin:0 auto;width:100%;height:auto;max-height:calc(100svh - 250px)">`;
   s+=`<line x1="${X(x0)}" y1="${Y(0)}" x2="${X(xe)}" y2="${Y(0)}" stroke="${mut}" stroke-width="1.4"/>`+arrR(X(xe),Y(0));
   s+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="1.4"/>`+arrU(X(0),Y(ye));
-  s+=`<line x1="${X(1)}" y1="${Y(y0)}" x2="${X(1)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="5 5"/>`+arrU(X(1),Y(ye));
-  s+=`<line x1="${X(x0)}" y1="${Y(1)}" x2="${X(xe)}" y2="${Y(1)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="5 5"/>`+arrR(X(xe),Y(1));
+  if(has('tan'))s+=`<line x1="${X(1)}" y1="${Y(y0)}" x2="${X(1)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="5 5"/>`+arrU(X(1),Y(ye));
+  if(has('cot'))s+=`<line x1="${X(x0)}" y1="${Y(1)}" x2="${X(xe)}" y2="${Y(1)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="5 5"/>`+arrR(X(xe),Y(1));
   s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${ink}" stroke-width="1.8"/>`;
-  {let lo=-1e9,hi=1e9;[[x,x0,xe],[y,y0,ye]].forEach(([d,a0,a1])=>{if(Math.abs(d)<1e-9)return;let p=a0/d,q=a1/d;if(p>q)[p,q]=[q,p];lo=Math.max(lo,p);hi=Math.min(hi,q);});
+  /* signs on the tangent / cotangent axis, and the ASTC letters in the far corners (registered first, so labels keep clear of them) */
+  const fix=(tx,ty,str,fs,col,anc)=>{const w=str.length*fs*.6;const l=anc==='start'?tx:anc==='end'?tx-w:tx-w/2;boxes.push({l,r:l+w,t:ty-fs*.8,b:ty+fs*.2});
+    return `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${fs}" font-weight="bold" fill="${col}" font-family="Nunito,sans-serif" text-anchor="${anc}">${str}</text>`;};
+  if(I.pm){if(has('tan'))s+=fix(X(1)+9,Y(.55)+7,'+',22,mut,'start')+fix(X(1)+9,Y(-.55)+7,'−',22,mut,'start');
+    if(has('cot'))s+=fix(X(.55),Y(1)-9,'+',22,mut,'middle')+fix(X(-.55),Y(1)-9,'−',22,mut,'middle');}
+  if(I.astc!=null){const L=['A','S','T','C'],TY=has('cot')?Y(1)+30:M_+22,P4=[[W-M_-4,TY,'end'],[M_+4,TY,'start'],[M_+4,H-M_-6,'start'],[W-M_-4,H-M_-6,'end']];
+    L.forEach((c,k)=>{const on=k===I.astc;s+=fix(P4[k][0],P4[k][1],c,on?28:22,on?'var(--accent)':mut,P4[k][2]);});}
+  if(has('tan')||has('cot')){let lo=-1e9,hi=1e9;[[x,x0,xe],[y,y0,ye]].forEach(([d,a0,a1])=>{if(Math.abs(d)<1e-9)return;let p=a0/d,q=a1/d;if(p>q)[p,q]=[q,p];lo=Math.max(lo,p);hi=Math.min(hi,q);});
     s+=`<line x1="${X(lo*x)}" y1="${Y(lo*y)}" x2="${X(hi*x)}" y2="${Y(hi*y)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="2 4"/>`;}
   s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(y)}" stroke="${ink}" stroke-width="2"/>`;
-  FN.forEach((f,i)=>{const [[x1,y1],[x2,y2]]=segs[f];s+=`<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="${I.cols[i]}" stroke-width="${hiF===f?9:6}" stroke-linecap="round"/>`;});
+  FN.forEach(f=>{const [[x1,y1],[x2,y2]]=segs[f];let ex=X(x2),ey=Y(y2);const sx=X(x1),sy=Y(y1),L=Math.hypot(ex-sx,ey-sy),ux=(ex-sx)/L,uy=(ey-sy)/L;
+    if(I.arrows&&L>20){s+=`<path d="M${ex} ${ey} L${ex-ux*18+uy*9} ${ey-uy*18-ux*9} L${ex-ux*18-uy*9} ${ey-uy*18+ux*9}z" fill="${CI(f)}"/>`;ex-=ux*14;ey-=uy*14;}
+    s+=`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${CI(f)}" stroke-width="6" stroke-linecap="${I.arrows?'butt':'round'}"/>`;});
   /* where the tangent and cotangent axes have their zero */
-  s+=`<circle cx="${X(1)}" cy="${Y(0)}" r="6" fill="${I.cols[2]}"/><circle cx="${X(0)}" cy="${Y(1)}" r="6" fill="${I.cols[3]}"/>`;
+  if(has('tan'))s+=`<circle cx="${X(1)}" cy="${Y(0)}" r="6" fill="${CI('tan')}"/>`;if(has('cot'))s+=`<circle cx="${X(0)}" cy="${Y(1)}" r="6" fill="${CI('cot')}"/>`;
   /* the angle α: a purple arc from the x-axis with an arrow at OP */
   {const r=.3,n=Math.max(6,Math.ceil(I.a/5)),end=a-.1;let d='';for(let k=0;k<=n;k++){const u=end*k/n;d+=(k?'L':'M')+X(r*Math.cos(u)).toFixed(1)+' '+Y(r*Math.sin(u)).toFixed(1);}
     const ex=X(r*Math.cos(a)),ey=Y(r*Math.sin(a));const tx=-Math.sin(a),ty=-Math.cos(a);const bx=ex-tx*13,by=ey-ty*13,nx=Math.cos(a),ny=-Math.sin(a);
@@ -1281,19 +1299,19 @@ function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),
     for(let k=0;k<4;k++){const u1=end*k/4,u2=end*(k+1)/4;obst.push({x1:X(r*Math.cos(u1)),y1:Y(r*Math.sin(u1)),x2:X(r*Math.cos(u2)),y2:Y(r*Math.sin(u2)),w:6});}
     const m=a/2,sp=[];[.48,.58,.4].forEach(rr=>[m,m*.7,m*1.3].forEach(mm=>sp.push([X(rr*Math.cos(mm)),Y(rr*Math.sin(mm))+9,'middle'])));
     s+=place('<tspan font-style="italic">α</tspan>',1.2,28,sp,{col:AC,fw:'bold'});}
-  s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="${ink}"/>`;
+  s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5.5" fill="${ink}"/>`;
   /* P: on the origin side or outside the circle, whichever is free */
   {const pl=back?'<tspan font-style="italic">P</tspan>(cos <tspan font-style="italic">α</tspan>, sin <tspan font-style="italic">α</tspan>)':'<tspan font-style="italic">P</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>)';const len=back?13:6.5;
     const px=X(x),py=Y(y),sx=x>0?1:-1,sy=y>0?1:-1;const out=sx>0?'start':'end',inn=sx>0?'end':'start';const up=py-12,dn=py+24;
     const far=sy>0?up:dn,near=sy>0?dn:up;
-    s+=place(pl,len,18,[[px-sx*10,far,inn],[px+sx*10,far,out],[px-sx*14,py+6,inn],[px+sx*14,py+6,out],[px-sx*10,near,inn],[px+sx*10,near,out],[px-sx*10,far+(sy>0?-22:22),inn]]);}
+    s+=place(pl,len,18,[[px-sx*10,far,inn],[px+sx*10,far,out],[px-sx*14,py+6,inn],[px+sx*14,py+6,out],[px-sx*10,near,inn],[px+sx*10,near,out],[px-sx*10,far+(sy>0?-22:22),inn]],{fw:'bold',halo:1});}
   s+=place('0',.8,17,[[X(0)+(x<0?11:-11),Y(0)+(y>0?21:-8),'middle'],[X(0)+(x<0?-11:11),Y(0)+(y>0?21:-8),'middle'],[X(0)+(x<0?11:-11),Y(0)+(y>0?-8:21),'middle']]);
   s+=place('1',.8,17,[[X(1)+10,Y(0)+(t>0?21:-8),'start'],[X(1)-10,Y(0)+(t>0?21:-8),'end'],[X(1)+10,Y(0)+(t>0?-8:21),'start']]);
-  s+=place('1',.8,17,[[X(0)+(ct>0?-10:10),Y(1)-8,ct>0?'end':'start'],[X(0)+(ct>0?-10:10),Y(1)+21,ct>0?'end':'start'],[X(0)+(ct>0?10:-10),Y(1)-8,ct>0?'start':'end']]);
+  if(has('cot')||!I.only)s+=place('1',.8,17,[[X(0)+(ct>0?-10:10),Y(1)-8,ct>0?'end':'start'],[X(0)+(ct>0?-10:10),Y(1)+21,ct>0?'end':'start'],[X(0)+(ct>0?10:-10),Y(1)-8,ct>0?'start':'end']]);
   s+=place('<tspan font-style="italic">x</tspan>',.8,18,[[X(xe)-6,Y(0)+21,'end'],[X(xe)-6,Y(0)-10,'end']],{col:mut})+place('<tspan font-style="italic">y</tspan>',.8,18,[[X(0)-12,Y(ye)+14,'end'],[X(0)+12,Y(ye)+14,'start']],{col:mut});
   if(back){const nf={ff:'Nunito,sans-serif',col:mut};
     /* each segment named next to it, in its color (the asked one in bold) */
-    FN.forEach((f,i)=>{const [[x1,y1],[x2,y2]]=segs[f];const mx=X((x1+x2)/2),my=Y((y1+y2)/2),vert=x1===x2;const str=`${f} <tspan font-style="italic">α</tspan>`;const o={col:I.cols[i],fw:hiF===f?'bold':null};
+    FN.forEach(f=>{const [[x1,y1],[x2,y2]]=segs[f];const mx=X((x1+x2)/2),my=Y((y1+y2)/2),vert=x1===x2;const str=`${f} <tspan font-style="italic">α</tspan>`;const o={col:CI(f),fw:hiF===f?'bold':null};
       const L=Math.abs(vert?Y(y2)-Y(y1):X(x2)-X(x1))/2;
       /* preferred side: tan outside (away from the circle's middle), sin toward the y-axis, cos away from P, cot above its axis */
       const sd=f==='tan'?1:f==='sin'?(x>0?-1:1):0,ab=f==='cos'?(y>0?1:-1):f==='cot'?-1:0;
@@ -1301,8 +1319,8 @@ function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),
       const sp=vert?[V(sd,0),V(sd,L*.5),V(sd,-L*.5),V(-sd,0),V(-sd,L*.5),V(-sd,-L*.5)]
         :[Hh(ab,0),Hh(ab,-L*.5),Hh(ab,L*.5),Hh(-ab,0),Hh(-ab,-L*.5),Hh(-ab,L*.5)];
       s+=place(str,4.6,19,sp,o);});
-    s+=place('tangent axis',11.5,13,t>0?[[X(1)+16,Y(y0)-6,'start'],[X(1)-5,Y(y0)-6,'start'],[X(1)+16,Y(ye)+22,'end']]:[[X(1)+16,Y(ye)+22,'end'],[X(1)-5,Y(ye)+22,'end'],[X(1)+16,Y(y0)-6,'start']],{...nf,rot:true});
-    s+=place('cotangent axis',13.5,13,ct>0?[[X(x0)+4,Y(1)-8,'start'],[X(x0)+4,Y(1)+19,'start']]:[[X(xe)-14,Y(1)-8,'end'],[X(xe)-14,Y(1)+19,'end'],[X(1)-8,Y(1)+19,'end'],[X(1)-8,Y(1)-8,'end']],nf);}
+    if(has('tan'))s+=place('tangent axis',11.5,13,t>0?[[X(1)+16,Y(y0)-6,'start'],[X(1)-5,Y(y0)-6,'start'],[X(1)+16,Y(ye)+22,'end']]:[[X(1)+16,Y(ye)+22,'end'],[X(1)-5,Y(ye)+22,'end'],[X(1)+16,Y(y0)-6,'start']],{...nf,rot:true});
+    if(has('cot'))s+=place('cotangent axis',13.5,13,ct>0?[[X(x0)+4,Y(1)-8,'start'],[X(x0)+4,Y(1)+19,'start']]:[[X(xe)-14,Y(1)-8,'end'],[X(xe)-14,Y(1)+19,'end'],[X(1)-8,Y(1)+19,'end'],[X(1)-8,Y(1)-8,'end']],nf);}
   else FN.forEach((f,i)=>{const [[x1,y1],[x2,y2]]=segs[f];
     s+=`<line class="segtap" data-seg="${i}" x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="transparent" stroke-width="30" stroke-linecap="round" style="cursor:pointer"/>`;});
   return s+'</svg>';}
@@ -1365,10 +1383,21 @@ const R_SGN={
       <div class="t2keys"><button class="btn primary" style="flex:none" data-sg="1">Positive</button><button class="btn primary" style="flex:none" data-sg="-1">Negative</button></div>
       <div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
     document.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{CUR.typed=b.textContent;finish(+b.dataset.sg===sgnOf(card.f,card.qd),b.textContent);});$('idk').onclick=()=>finish(false,"(I don't know)");},
-  answer(card){const q=card.qd,[x,y]=QS[q],s=sgnOf(card.f,q);const X=`<i>x</i> (cos) ${x>0?'>':'<'} 0`,Y=`<i>y</i> (sin) ${y>0?'>':'<'} 0`,xi='<i>x</i>',yi='<i>y</i>';
-    const why={sin:`sin = ${yi}`,cos:`cos = ${xi}`,tan:`tan = ${fr('sin','cos')} = ${fr(yi,xi)}`,cot:`cot = ${fr('cos','sin')} = ${fr(xi,yi)}`}[card.f];const N=h=>`<span class="m" style="white-space:nowrap">${h}</span>`;
-    return `<div style="text-align:center">${crossSVG(card.f,card.qd)}</div><div class="eqrow" style="font-size:24px">${M(card.f)} is <b>${s>0?'positive':'negative'}</b> in quadrant ${QN[q]}</div>
-      <div class="msg" style="text-align:center;line-height:1.6">In quadrant ${QN[q]}: ${N(X)} and ${N(Y)}.<br>${N(why)}, so it is ${s>0?'positive':'negative'}.</div>`;},
+  answer(card){const q=card.qd,[x,y]=QS[q],s=sgnOf(card.f,q),f=card.f;const I=segGen();I.cols=[...SEGC].sort(()=>Math.random()-.5);I.a=q*90+rnd(35,55);I.q=q;I.arrows=true;
+    I.only=f==='tan'||f==='cot'?['cos','sin',f]:['cos','sin'];const C=g=>I.cols[['cos','sin','tan','cot'].indexOf(g)];
+    I.pm=true;I.astc=q;const PN=v=>v>0?'positive':'negative',NM={sin:'sine',cos:'cosine',tan:'tangent',cot:'cotangent'};
+    const W=(g,cap)=>{const w=NM[g];return `<b style="color:${C(g)}">${cap?w[0].toUpperCase()+w.slice(1):w}</b>`;};
+    const wf=(n,d)=>`<span class="frac" style="font-size:1em"><span class="fn"><span class="fi">${n}</span></span><span class="fd"><span class="fi">${d}</span></span></span>`;
+    const way1={sin:`The ${W('sin')} segment points ${y>0?'up':'down'}, so sine is <b>${PN(y)}</b>.`,cos:`The ${W('cos')} segment points ${x>0?'right':'left'}, so cosine is <b>${PN(x)}</b>.`,
+      tan:`Line <i>OP</i> crosses the tangent axis on its <b>${s>0?'positive':'negative'} side</b>: the ${W('tan')} segment points ${s>0?'up':'down'}, so tangent is <b>${PN(s)}</b>.`,
+      cot:`Line <i>OP</i> crosses the cotangent axis on its <b>${s>0?'positive':'negative'} side</b>: the ${W('cot')} segment points ${s>0?'right':'left'}, so cotangent is <b>${PN(s)}</b>.`}[f];
+    const ways=[`<b>On the unit circle.</b> ${way1}`];
+    if(f==='tan'||f==='cot')ways.push(`<b>From sine and cosine.</b> ${W('sin',1)} is <b>${PN(y)}</b>, ${W('cos')} is <b>${PN(x)}</b>. ${W(f,1)} = ${f==='tan'?wf('sine','cosine'):wf('cosine','sine')}, so it is <b>${PN(s)}</b>.`);
+    const AW=['All','Sine','Tangent','Cosine'][q];
+    ways.push(`<b>All Students Take Calculus.</b> Quadrant ${QN[q]} is <b style="color:var(--accent)">${AW[0]}</b>: ${q===0?'all are positive':`only ${q===1?'sine':q===2?'tangent and cotangent':'cosine'} ${q===2?'are':'is'} positive`}, so ${NM[f]} is <b>${PN(s)}</b>.`);
+    const t=`<div style="text-align:left;text-align-last:left;margin-bottom:2px">There are several ways to see this:</div><ol style="text-align:left;margin:0;padding-left:22px">${ways.map(w=>`<li style="margin:3px 0;text-align:left;text-align-last:left">${w}</li>`).join('')}</ol>`;
+    return `<div class="eqrow" style="font-size:24px">${M(f)} is <b>${PN(s)}</b> in quadrant ${QN[q]}</div><div style="text-align:center">${segSVG(I,true,f==='sin'||f==='cos'?f:f)}</div>
+      <div class="msg" style="line-height:1.45">${t}</div>`;},
   yours(){return esc(CUR.typed||'');}};
 
 /* ---- initial side / terminal side (terminology; angles in standard position) ---- */
@@ -1405,7 +1434,31 @@ CARDS.push({id:'CONV-R',set:31,dir:'r',R:R_CONV},{id:'CONV-D',set:31,dir:'d',R:R
 ['sin','cos','tan','cot'].forEach(f=>[30,45,60].forEach(d=>CARDS.push({id:`SP-${f.toUpperCase()}${d}`,set:32,xe:true,spec:{gen:spGen(f,d)}})));
 ['sin','cos','tan','cot'].forEach(f=>CARDS.push({id:'SEG-'+f.toUpperCase(),set:33,f,R:R_SEG}));
 ['sin','cos','tan','cot'].forEach(f=>CARDS.push({id:'PER-'+f.toUpperCase(),set:34,f,R:R_PER}));
-['sin','cos','tan','cot'].forEach(f=>[0,1,2,3].forEach(q=>CARDS.push({id:`SG-${f.toUpperCase()}${q+1}`,set:35,f,qd:q,R:R_SGN})));
+/* All Students Take Calculus: tap what is positive in each quadrant */
+const ASTC_OK=[['sin','cos','tan','cot'],['sin'],['tan','cot'],['cos']],ASTC_F=['sin','cos','tan','cot'];
+/* mode: front (sel = taps), or back (sel = taps, marked against the right answers) */
+function astcGrid(sel,back){const Q=[1,0,2,3];/* screen order: II I / III IV */
+  const w=(q,o)=>{const ok=ASTC_OK[q],tap=o==='all'?false:sel[q].includes(o);let c='ach'+(o==='all'||o==='none'?' w':'');
+    if(!back){if(tap)c+=' on';}else{const right=o==='none'?false:o==='all'?false:ok.includes(o);if(right)c+=' ok'+(tap?'':' miss');else if(tap)c+=' bad';}
+    return `<button class="${c}" data-q="${q}" data-o="${o}"${back?' disabled':''}>${o}</button>`;};
+  return `<div class="astc">${Q.map(q=>`<div class="aq"><div class="an">${QN[q]}</div><div class="ac"><div class="acf">${ASTC_F.map(o=>w(q,o)).join('')}</div><div class="acw">${w(q,'all')}${w(q,'none')}</div></div></div>`).join('')}</div>`;}
+const astcKey=a=>[...a].sort().join(',');
+const R_ASTC={
+  show(card){CUR.sel=[[],[],[],[]];const draw=()=>{const m=$('astcm')?$('astcm').innerHTML:'';$('card').innerHTML=header(card)+`<div class="q" style="text-align:center;text-align-last:center">Using <b>All Students Take Calculus</b>, tap what is positive in each quadrant.</div>${astcGrid(CUR.sel)}<div class="msg" id="astcm" style="min-height:0">${m}</div>${t2Ftr}`;wire();};
+    const wire=()=>{document.querySelectorAll('.ach').forEach(b=>b.onclick=()=>{const q=+b.dataset.q,o=b.dataset.o;let a=CUR.sel[q];
+        if(o==='all')a=ASTC_F.every(f=>a.includes(f))?[]:[...ASTC_F];else if(o==='none')a=a.includes('none')?[]:['none'];
+        else a=a.includes(o)?a.filter(v=>v!==o):a.filter(v=>v!=='none').concat(o);CUR.sel[q]=a;if($('astcm'))$('astcm').innerHTML='';draw();});
+      $('chk').onclick=()=>{if(CUR.sel.some(a=>!a.length)){$('astcm').innerHTML='<b>Tap something in every quadrant.</b>';return;}
+        CUR.typed='astc';finish(CUR.sel.every((a,q)=>astcKey(a)===astcKey(ASTC_OK[q])),CUR.sel.map((a,q)=>QN[q]+': '+a.join(', ')).join('; '));};
+      $('idk').onclick=()=>{CUR.sel=[[],[],[],[]];finish(false,"(I don't know)");};};
+    draw();},
+  answer(card){const sel=CUR.sel||[[],[],[],[]],ok=sel.every((a,q)=>astcKey(a)===astcKey(ASTC_OK[q]));const III=sel[2];
+    const recip=III.includes('tan')!==III.includes('cot');
+    return `${astcGrid(sel,true)}<div class="msg">${ok?'Good job getting the cotangent right in quadrant III!':
+      (recip?'<b>Tangent and cotangent are reciprocals, so they always have the same sign.</b><br>':'')+'<b>A</b>ll, <b>S</b>ine, <b>T</b>angent, <b>C</b>osine are positive in quadrants I, II, III, IV.'}</div>`;},
+  yours(){return '';}};
+CARDS.push({id:'SG-ASTC',set:35,R:R_ASTC});
+['sin','cos','tan','cot'].forEach(f=>[0,1,2,3].forEach(q=>CARDS.push({id:`SG-${f.toUpperCase()}${q+1}`,set:35,f,qd:q,req:'SG-ASTC',R:R_SGN})));
 CARDS.filter(c=>c.set>=30&&c.set<=35).forEach(c=>{c.tonly=TRIG2_ONLY;CARD_V[c.id]=1;});
 CARD_V['ANG-D']=CARD_V['ANG-R']=2;
 /* the angle cards: the full ladder first, then the regular schedule; any miss starts the full ladder again */
