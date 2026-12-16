@@ -307,7 +307,7 @@ const SAVE_URL=/(^|\.)github\.io$|(^|\.)tersaakov\.com$/.test(location.hostname)
 let CLOUD_READY=false,CLOUD_T=null,CLOUD_LAST='';
 function cloudPost(o,fail){if(!SAVE_URL)return;const body=JSON.stringify({code:PID,...o});
   try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<60000}).then(()=>{},()=>{fail&&fail();});}catch(_){fail&&fail();}}
-function cloudSave(now){if(!SAVE_URL||!CLOUD_READY)return;clearTimeout(CLOUD_T);
+function cloudSave(now){if(!SAVE_URL||!CLOUD_READY)return;if(!TEACHER)try{rptSnap();}catch(e){}clearTimeout(CLOUD_T);
   const go=()=>{const s=JSON.stringify(ST);if(s===CLOUD_LAST)return;CLOUD_LAST=s;cloudPost({type:'save',done:learnedCount(),data:s,mid:summary()},()=>{CLOUD_LAST='';});};
   if(now)go();else CLOUD_T=setTimeout(go,3000);}
 let CLOG=[],CLOG_T=null;
