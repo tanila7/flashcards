@@ -947,7 +947,8 @@ function xBind(){const inp=$('xin'),box=$('xed'),wrap=box.parentNode;
   const reset=()=>{inp.value=XSENT;try{inp.setSelectionRange(XSENT.length,XSENT.length);}catch(e){}};reset();
   inp.addEventListener('input',()=>{const v=inp.value;
     if(v.length<XSENT.length){for(let i=v.length;i<XSENT.length;i++)xBack();}
-    else{const add=v.startsWith(XSENT)?v.slice(XSENT.length):v.replace(/^\s+/,'');[...add].forEach(ch=>{if(ch===' ')xDown();else xType(/[A-Z]/.test(ch)?ch.toLowerCase():ch);});}
+    else{const add=v.startsWith(XSENT)?v.slice(XSENT.length):v.replace(/^\s+/,'');const rk=!!document.querySelector('#card [data-xk="rad"]');/* where the √ button is shown, r types a root (as in the side boxes) */
+      [...add].forEach(ch=>{if(ch===' ')xDown();else if(rk&&(ch==='r'||ch==='R'))xRad();else xType(/[A-Z]/.test(ch)?ch.toLowerCase():ch);});}
     reset();xPaint();});
   inp.addEventListener('keydown',e=>{
     if((e.metaKey||e.ctrlKey)&&(e.key==='a'||e.key==='A')){e.preventDefault();xSelAll();xPaint();return;}
@@ -1214,7 +1215,7 @@ const R_CONV={
 const SP={get 30(){return {o:fr('1','2'),a:fr(RT('','3'),'2'),h:'1'};},get 60(){return {o:fr(RT('','3'),'2'),a:fr('1','2'),h:'1'};},get 45(){return {o:fr(RT('','2'),'2'),a:fr(RT('','2'),'2'),h:'1'};}};
 const SPV={sin:{30:'(1)/(2)',45:'(r{}[2])/(2)',60:'(r{}[3])/(2)'},cos:{30:'(r{}[3])/(2)',45:'(r{}[2])/(2)',60:'(1)/(2)'},
   tan:{30:'(r{}[3])/(3)',45:'1',60:'r{}[3]'},cot:{30:'r{}[3]',45:'1',60:'(r{}[3])/(3)'}};
-const SPALT={'(r{}[3])/(3)':['(1)/(r{}[3])'],'(r{}[2])/(2)':['(1)/(r{}[2])']};
+const SPALT={'(r{}[3])/(3)':['(1)/(r{}[3])','r{}[(1)/(3)]'],'(r{}[2])/(2)':['(1)/(r{}[2])','r{}[(1)/(2)]']};
 const SPH={'(1)/(2)':fr('1','2'),'(r{}[2])/(2)':fr(RT('','2'),'2'),'(r{}[3])/(2)':fr(RT('','3'),'2'),'(r{}[3])/(3)':fr(RT('','3'),'3'),'1':'1','r{}[3]':RT('','3')};
 const SPR={sin:['o','h'],cos:['a','h'],tan:['o','a'],cot:['a','o']};
 const SPW={o:'opposite',a:'adjacent',h:'hypotenuse'};
@@ -1357,8 +1358,6 @@ const R_SEG={
 function perFrame(half,turn){const c=140,R=100,a0=50,P=(r,d)=>pt(c,r,d),A=a0+turn;let s=`<svg viewBox="-36 10 352 262" style="width:100%;max-width:420px;display:block;margin:0 auto"><defs><filter id="lblbg" x="-0.04" y="-0.12" width="1.08" height="1.24"><feFlood style="flood-color:var(--card)" flood-opacity=".88"/><feComposite in="SourceGraphic"/></filter></defs>`;
   s+=`<line x1="12" y1="${c}" x2="268" y2="${c}" stroke="${C2.mut}" stroke-width="1.3"/><path d="M268 ${c} l-8 -4 v8z" fill="${C2.mut}"/><line x1="${c}" y1="268" x2="${c}" y2="12" stroke="${C2.mut}" stroke-width="1.3"/><path d="M${c} 12 l-4 8 h8z" fill="${C2.mut}"/>`;
   s+=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="${C2.ink}" stroke-width="1.5"/>`;
-  /* the path P has travelled */
-  if(turn>1){let d='';const n=Math.ceil(turn/3);for(let i=0;i<=n;i++){const [x,y]=P(R,a0+turn*i/n);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}s+=`<path d="${d}" fill="none" stroke="${ANGC.purple}" stroke-width="3" opacity=".5"/>`;}
   const [px,py]=P(R,A),[sx,sy]=P(R,a0);
   s+=`<line x1="${c}" y1="${c}" x2="${c+R}" y2="${c}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/>`;
   /* the original side stays; a purple side runs around the circle */
