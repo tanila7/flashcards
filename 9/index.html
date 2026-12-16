@@ -137,6 +137,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .ed.xed:not(.on) .caret{visibility:hidden}
 .xi.xsel{background:#bcd3fb;border-radius:3px}
 .keys.fgrid{display:grid;gap:8px;max-width:560px;margin-left:auto;margin-right:auto}.keys.fgrid .key{min-width:0;width:100%}
+.cylab{font:700 14px Nunito,sans-serif;color:var(--muted);text-align:left;margin:10px 0 -4px}.eqrow.cyours{color:var(--ink)}
 .t2u.deg{min-width:0;font:22px 'Times New Roman',serif;color:var(--ink);margin-left:-6px}
 .t2u{font:600 15px Nunito,sans-serif;color:var(--muted);min-width:62px}
 .t2keys{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
@@ -592,9 +593,13 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
     body=triSVG(T,hi)+`<div class="eqrow">${M(fnH(card.f,'',T.g))} = <span class="frac" style="font-size:1.15em"><span class="fn v" style="color:var(--accent);font-weight:bold">${T.side[T[a]]}</span><span class="fd v" style="color:var(--warn);font-weight:bold">${T.side[T[b]]}</span></span></div>
       <div class="msg">${({sin:'SOH: ',cos:'CAH: ',tan:'TOA: '})[card.f]||''}${M(fnH(card.f,'',T.g))} = <span style="color:var(--accent)">${WORD[a]}</span> / <span style="color:var(--warn)">${WORD[b]}</span></div>`;}
   else if(card.R)body=card.R.answer(card,ok);
-  else if(card.cls==='P'||card.xe)body=xAnswerHTML(card);
+  else if(card.cls==='P'||card.xe){body=xAnswerHTML(card);
+    /* wrong answer: the right one and the student's one, both big, one under the other */
+    if(!ok){const S=xside(card),yv=typed==="(I don't know)"?'<span style="font:700 20px Nunito,sans-serif;color:var(--muted)">I don\'t know</span>':S.dom?esc(CUR.dom||''):M(S.L+XEQ)+xYours(card);
+      const k=body.indexOf('</div>')+6;body=`<div class="cylab">Correct:</div>${body.slice(0,k)}<div class="cylab">Yours:</div><div class="eqrow bl cyours">${yv}</div>${body.slice(k)}`;}}
+  else if(XE&&XE.trig&&!ok){body=`<div class="cylab">Correct:</div>`+answerHTML(card)+`<div class="cylab">Yours:</div><div class="eqrow bl cyours" style="font-size:22px">${typed==="(I don't know)"?'<span style="font:700 20px Nunito,sans-serif;color:var(--muted)">I don\'t know</span>':xYours(card)}</div>`;}
   else body=answerHTML(card);
-  const yours=ok||typed==="(I don't know)"||card.set===5||(card.id==='SOH'&&/[a-z]/i.test(typed||''))||(card.R&&!card.R.yours(card))?'':`<div class="yours">Your answer: ${card.set===1||card.set===0?esc(typed):card.R?card.R.yours(card):xYours(card)}</div>`;
+  const yours=ok||typed==="(I don't know)"||card.set===5||card.cls==='P'||card.xe||(XE&&XE.trig)||(card.id==='SOH'&&/[a-z]/i.test(typed||''))||(card.R&&!card.R.yours(card))?'':`<div class="yours">Your answer: ${card.set===1||card.set===0?esc(typed):card.R?card.R.yours(card):xYours(card)}</div>`;
   const dotNote=((card.cls==='P'||card.xe)&&ok?xNote():'')+(card.xe?spNote(card):'');
   const sc=!PREVIEW&&card.streak?ST.cards[card.id]:null;const streak=sc?(sc.mode==='done'?`<div class="yours">🏁 ${card.streak} in a row — you won't see this card again!</div>`:ok?`<div class="yours">${sc.st} of ${card.streak} in a row</div>`:''):'';
   ED=null;XE=null;
@@ -633,7 +638,7 @@ const XRULES=[
    b:{q:'',v:2,L:XP('a','m-n'),R:fr(XP('a','m'),XP('a','n')),A:['(a^{m})/(a^{n})']}},
   {k:'POW',
    f:{q:`Write as a power of ${XA}.`,L:XPAR(XP('a','m'),'n'),R:XP('a','mn'),A:['a^{mn}'],tmpl:TPOW,v:2},
-   b:{q:`Write as a power of a power.`,L:XP('a','mn'),R:XPAR(XP('a','m'),'n'),A:['[a^{m}]^{n}','[a^{n}]^{m}']}},
+   b:{q:'',L:XP('a','mn'),R:XPAR(XP('a','m'),'n'),A:['[a^{m}]^{n}','[a^{n}]^{m}']}},
   {k:'ZERO',
    f:{q:'',v:2,L:XP('a','0'),R:'1',A:['1']},
    b:{q:`Write 1 as a power of ${XA}.`,L:'1',R:XP('a','0'),A:['a^{0}'],tmpl:TPOW,v:2}},
@@ -755,6 +760,7 @@ function xRad(){if(XE.expOnly)return;xDelSel();xLeave();XE.buf='';
 function xLog(){if(XE.expOnly)return;xDelSel();xLeave();XE.buf='';xOut(['rad','log','frac']);const g=xIns({t:'log',base:xList(),arg:xList()});g.base.up=g;g.arg.up=g;XE.cur=g.base;XE.pos=0;}
 function xType(ch){
   if(!XE)return;
+  if(ch==='–'||ch==='—'||ch==='−')ch='-';
   xDelSel();
   /* trig cards: sin, cos… typed letter by letter; ^ opens the power of the function before the cursor; the power takes digits only */
   if(XE.trig){
@@ -897,6 +903,12 @@ function xClick(e){const b=$('xed'),reg=b&&b._reg;if(!XE||!reg)return;XE.buf='';
   const H=XE.start&&XE.start!==XE.home?XE.start:XE.home;XE.cur=H;XE.pos=half(b)?0:H.length;}
 document.addEventListener('keydown',e=>{const inp=$('xin');if(!inp||!XE||document.activeElement===inp||e.ctrlKey||e.metaKey||e.altKey)return;
   if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='ArrowLeft')xLeft();else if(e.key!=='ArrowUp')xRight();xPaint();inp.focus({preventScroll:true});}},true);
+/* only one place has focus: the answer box. Buttons on a card never take focus (mouse or touch), and a key never presses one:
+   Enter in a card with an answer box checks the answer. */
+document.addEventListener('mousedown',e=>{const b=e.target.closest&&e.target.closest('#card button');if(b&&document.querySelector('#card input, #xin'))e.preventDefault();},true);
+document.addEventListener('keydown',e=>{const a=document.activeElement;if(!(a&&a.tagName==='BUTTON'&&a.closest('#card')))return;
+  if(a.id==='nx')return;if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();const inp=$('xin')||document.querySelector('#card input.t2in, #card input.lbox');
+    if(e.key==='Enter'&&$('chk')&&(XE?XE.root.length:inp&&inp.value.trim()))$('chk').click();else if(inp)inp.focus();}},true);
 /* a tiny hidden text box catches typing (and brings up the keyboard on phones) */
 const XSENT='  ';
 function xBind(){const inp=$('xin'),box=$('xed'),wrap=box.parentNode;
