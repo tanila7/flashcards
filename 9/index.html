@@ -1068,13 +1068,13 @@ function arcPath(c,r,a0,a1){const n=Math.max(2,Math.ceil(Math.abs(a1-a0)/4));let
 /* an angle in standard position. Both sides red and thick; the turning arrow blue; green arcs (the measures).
    lab: front label (angle to the nearest axis). back: the reference angle's measure — then the reference angle is drawn
    in standard position in quadrant I and shaded. upto: how far the angle has opened (for the opening animation). */
-const ANGC={side:'#dc2626',arrow:'#2563eb',green:'#16a34a'};
+const ANGC={side:'#dc2626',arrow:'#2563eb',green:'#16a34a',purple:'#9333ea'};
 function angSVG(th,lab,back,upto){if(upto==null)upto=th;const c=140,R=118;const P=(r,d)=>pt(c,r,d);
   const arc=(r,a0,a1)=>{const n=Math.max(2,Math.ceil(Math.abs(a1-a0)/3));let d='';for(let i=0;i<=n;i++){const [x,y]=P(r,a0+(a1-a0)*i/n);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}return d;};
   let s=`<svg viewBox="6 6 268 268" class="angsvg" style="width:100%;max-width:400px;display:block;margin:0 auto">`;
   s+=`<line x1="8" y1="${c}" x2="270" y2="${c}" stroke="${C2.mut}" stroke-width="1.3"/><path d="M270 ${c} l-8 -4 v8z" fill="${C2.mut}"/><text x="262" y="${c+17}" font-style="italic" font-size="16" fill="${C2.mut}" font-family="Times New Roman,serif">x</text>`;
   s+=`<line x1="${c}" y1="272" x2="${c}" y2="10" stroke="${C2.mut}" stroke-width="1.3"/><path d="M${c} 10 l-4 8 h8z" fill="${C2.mut}"/><text x="${c+8}" y="22" font-style="italic" font-size="16" fill="${C2.mut}" font-family="Times New Roman,serif">y</text>`;
-  const AR=R*.34,meas=(r,a0,a1,txt)=>{const [lx,ly]=P(r+12,(a0+a1)/2);return `<path d="${arc(r,a0,a1)}" fill="none" stroke="${ANGC.green}" stroke-width="1.6"/><text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="bold" fill="${ANGC.green}" font-family="Times New Roman,serif">${txt}</text>`;};
+  const AR=R*.34,meas=(r,a0,a1,txt,col)=>{col=col||ANGC.green;const [lx,ly]=P(r+12,(a0+a1)/2);return `<path d="${arc(r,a0,a1)}" fill="none" stroke="${col}" stroke-width="1.6"/><text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="bold" fill="${col}" font-family="Times New Roman,serif">${txt}</text>`;};
   const phi=((th%360)+360)%360,done=upto===th;
   /* the reference angle in quadrant I, shaded (under everything else) */
   if(back&&done&&phi%90!==0){const r=phi<90?phi:phi<180?180-phi:phi<270?phi-180:360-phi;const [qx,qy]=P(R,r);let sec=`M${c} ${c} L${c+R} ${c} `;const n=Math.ceil(r/3);for(let i=1;i<=n;i++){const [x,y]=P(R,r*i/n);sec+=`L${x.toFixed(1)} ${y.toFixed(1)} `;}
@@ -1088,8 +1088,8 @@ function angSVG(th,lab,back,upto){if(upto==null)upto=th;const c=140,R=118;const 
     const [ex,ey]=at(upto),[bx,by]=at(bt);let ux=ex-bx,uy=ey-by;const L=Math.hypot(ux,uy)||1;ux/=L;uy/=L;const nx=-uy,ny=ux,hw=3.2;
     s+=`<path d="${d}" fill="none" stroke="${ANGC.arrow}" stroke-width="2"/><path d="M${ex.toFixed(1)} ${ey.toFixed(1)} L${(bx+nx*hw).toFixed(1)} ${(by+ny*hw).toFixed(1)} L${(bx-nx*hw).toFixed(1)} ${(by-ny*hw).toFixed(1)}z" fill="${ANGC.arrow}"/>`;}
   if(done&&phi%90!==0){
-    if(lab){const ax=Math.round(phi/90)*90;s+=meas(AR,ax,phi,lab);}
-    if(back){const ax=phi<90?0:phi<270?180:360;s+=meas(AR,ax,phi,back);}}
+    if(lab)s+=meas(AR,lab.from,phi,lab.t,ANGC.purple);
+    if(back&&!(lab&&lab.from%180===0)){const ax=phi<90?0:phi<270?180:360;s+=meas(AR,ax,phi,back);}}
   return s+'</svg>';}
 /* the front: the angle opens like a clock hand, then its label appears; ↻ plays it again */
 let ANGANIM=0;
@@ -1122,19 +1122,22 @@ const REFR=[[1,3],[1,4],[1,5],[1,6],[1,8],[3,8]];
 function angGen(unit){ST.angN=(ST.angN||0)+1;const n=ST.angN;const big=th=>Math.abs(th)<=720&&!(th>-90&&th<90);
   if(unit==='deg'){
     if(n%10===0){let k=0;while(!k)k=rnd(-8,8);return {th:90*k,r:null,unit};}
-    if(n%20===5){const r=10*rnd(1,8);return {th:r,r,unit};}
-    if(n%10===3){const r=10*rnd(1,8);return {th:-r,r,unit};}
-    for(;;){const r=10*rnd(1,8),q=rnd(0,3),base=[r,180-r,180+r,360-r][q],t=rnd(-2,1),th=base+360*t;if(big(th))return {th,r,unit};}}
+    if(n%20===5){const r=5*rnd(1,17);return {th:r,r,unit};}
+    if(n%10===3){const r=5*rnd(1,17);return {th:-r,r,unit};}
+    for(;;){const r=5*rnd(1,17),q=rnd(0,3),base=[r,180-r,180+r,360-r][q],t=rnd(-2,1),th=base+360*t;if(big(th))return {th,r,unit};}}
   /* radians: θ = c·π, c = a/b */
   if(n%10===0){let k=0;while(!k)k=rnd(-8,8);return {th:90*k,c:radRed(k,2),r:null,unit};}
   if(n%20===5){const [p,q]=pick1(REFR);return {th:180*p/q,c:[p,q],r:[p,q],unit};}
   if(n%10===3){const [p,q]=pick1(REFR);return {th:-180*p/q,c:[-p,q],r:[p,q],unit};}
   for(;;){const [p,q]=pick1(REFR),k=rnd(0,3),t=rnd(-2,1);const num=[p,q-p,q+p,2*q-p][k]+2*q*t;const c=radRed(num,q);const th=180*num/q;
     if(big(th))return {th,c,r:[p,q],unit};}}
-function angLab(I){const phi=((I.th%360)+360)%360,ax=Math.round(phi/90)*90,dd=Math.abs(phi-ax);if(!dd)return '';
-  if(I.unit==='deg')return dd+'°';
-  /* exact: θ = (p/q)π; the closest semi-axis is a multiple of π/2 */
-  const [p,q]=I.c;const pn=((p%(2*q))+2*q)%(2*q);const k=Math.round(2*pn/q);return radTxt(Math.abs(2*pn-k*q),2*q);}
+/* the front label: the angle between the terminal side and the x-axis or the y-axis, picked at random (I.ly), as {t, from} */
+function angLab(I){const phi=((I.th%360)+360)%360;if(phi%90===0)return null;
+  /* π/5 next to the y-axis would be 3π/10: denominators stay 3, 4, 5, 6, 8 */
+  if(I.ly==null)I.ly=Math.random()<.5&&!(I.unit==='rad'&&I.r&&I.r[1]===5);
+  const from=I.ly?(phi<180?90:270):(phi<90?0:phi<270?180:360),d=Math.abs(phi-from);
+  if(I.unit==='deg')return {t:Math.round(d)+'°',from};
+  const [p,q]=I.c;const pn=((p%(2*q))+2*q)%(2*q);const fk=from/90;return {t:radTxt(Math.abs(2*pn-fk*q),2*q),from};}
 const R_ANG={
   show(card){const I=CUR.inst=angGen(card.unit);saveStore();const U=card.unit==='deg'?'°':'radians';$('card').classList.add('ang');
     const bx=(id,lab)=>`<span class="p">${lab} <input id="${id}" class="lbox t2in" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="t2u${U==='°'?' deg':''}">${U}</span></span>`;
@@ -1147,7 +1150,7 @@ const R_ANG={
   /* the back: same picture, same rows; the right values take the boxes' places, a wrong answer shows small under its value */
   answer(card,ok){const I=CUR.inst;$('card').classList.add('ang');const r=I.r==null?null:I.unit==='deg'?I.r+'°':radTxt(...I.r);const U=I.unit==='deg'?'':' <span class="t2u">radians</span>';
     const turns=Math.trunc(I.th/360),Y=CUR.angY||['',''];const yv=v=>v?`<small>yours: ${esc(v)}</small>`:'';
-    return `${angSVG(I.th,'',r)}
+    return `${angSVG(I.th,angLab(I),r)}
       <div class="angans"><span class="p">Angle = <span class="angval">${M(I.unit==='deg'?degTxt(I.th):radHTML(...I.c))}${yv(Y[0])}</span>${U}</span><span class="p">Reference angle = <span class="angval">${r?M(I.unit==='deg'?r:radHTML(...I.r)):'none'}${yv(Y[1])}</span>${r?U:''}</span></div>
       <div class="angmid">${CUR.noSched?`<div class="msg t2warn">Right numbers, but answer in ${I.unit==='deg'?'degrees':'radians'}. This card will come back.</div>`:`<div class="msg">${r?'The reference angle is the acute angle between the terminal side and the <b>x-axis</b>.':'The terminal side lies on an axis, so there is no reference angle.'}${turns?` The arrow makes ${Math.abs(turns)} full turn${Math.abs(turns)>1?'s':''} ${I.th<0?'clockwise':'counterclockwise'} first.`:''}</div>`}</div>`;},
   yours(){return esc(CUR.typed||'');}};
