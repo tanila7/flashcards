@@ -750,7 +750,7 @@ const CBF=(rev)=>`<span class="cbanim${rev?' rev':''}">log<sub>${vi('b')}</sub><
 addP({id:'L-CBP-F',set:22,spec:{q:'Simplify.',L:LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')),R:LG(vi('b'),vi('c')),A:['log_{b}(c)'],
   back:()=>{const cl=(c,h)=>`<span style="color:${c}">${h}</span>`,C1='#dc2626',C2='#16a34a',C3='#2563eb',A1=cl(C1,LG(vi('b'),vi('a'))),A2=cl(C2,LG(vi('a'),vi('c'))),A3=cl(C3,LG(vi('b'),vi('c')));
     return `<div class="eqrow bl">${M(A1+' · '+A2+' = '+A3)}</div><div class="eqrow bl" style="font-size:30px">${M(CBF(false))}</div><div class="msg">It comes from the change of base formula you know:</div><div class="eqrow ctr">${M(A2+' = '+fr(A3,A1))}</div>`;}}});
-addP({id:'L-CBP-B',set:22,spec:{q:`Using the change of base formula, write as a product of two logarithms with ${M(vi('a'))}.`,L:LG(vi('b'),vi('c')),R:LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')),A:['log_{b}(a)log_{a}(c)','log_{a}(c)log_{b}(a)'],
+addP({id:'L-CBP-B',set:22,spec:{q:'Using the change of base formula, write as a product of two logarithms.',L:LG(vi('b'),vi('c')),R:LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')),A:[...'adefghkmnpqrstuvwxyz'].flatMap(x=>[`log_{b}(${x})log_{${x}}(c)`,`log_{${x}}(c)log_{b}(${x})`]),/* any letter in the middle */
   back:()=>`<div class="eqrow bl">${M(LG(vi('b'),vi('c'))+' = '+LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')))}</div><div class="eqrow bl" style="font-size:30px">${M(CBF(true))}</div><div class="msg">Put <b style="color:var(--accent)">a</b> in twice: as the first argument and as the second base.</div>`}});
 const cbX=()=>{const X=rnd(2,10);return {X,B:X===10?'':String(X),Bh:X===10?'':String(X)};};
 addP({id:'L-CBX-F',set:22,spec:{gen:()=>{const {X,B}=cbX();const LGX=a=>X===10?LGB(a):LG(String(X),a);
