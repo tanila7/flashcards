@@ -131,6 +131,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .t2row{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0}.t2row label{font:700 16px Nunito,sans-serif;min-width:130px;text-align:right}
 .t2in{width:170px;font:22px 'Times New Roman',serif}
 .spwrap{position:relative;display:inline-block;padding-bottom:22px}.spx{position:absolute;transform:translate(-50%,-50%);width:58px;height:32px;font:18px 'Times New Roman',serif;padding:0 2px;border-radius:7px}
+.sohl{display:flex;align-items:baseline;justify-content:center;gap:10px;font:900 30px Nunito,sans-serif}.sohk{font:700 14px Nunito,sans-serif;color:var(--muted);width:62px;text-align:right}
 .t2u.deg{min-width:0;font:22px 'Times New Roman',serif;color:var(--ink);margin-left:-6px}
 .t2u{font:600 15px Nunito,sans-serif;color:var(--muted);min-width:62px}
 .t2keys{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
@@ -569,9 +570,10 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
   const WORD={opp:'opposite',adj:'adjacent',hyp:'hypotenuse'};
   /* SOH CAH TOA answered wrong: the student's letters under the right ones, wrong letters in red */
   const sohYours=()=>{const R='SOHCAHTOA',v=String(typed||'').toUpperCase().replace(/[^A-Z]/g,'');if(!v)return '';const n=Math.max(R.length,v.length);let h='';
-    for(let i=0;i<n;i++){if(i&&i%3===0)h+=' ';const c=v[i]||'_';h+=c===R[i]?esc(c):`<span style="color:var(--bad)">${esc(c)}</span>`;}
-    return `<div style="font:900 30px Nunito,sans-serif;color:var(--ink);margin-top:2px">${h}</div>`;};
-  if(card.set===0)body=`<b style="font:900 30px Nunito,sans-serif;color:var(--accent)">SOH CAH TOA</b>${ok?'':sohYours()}
+    for(let i=0;i<n;i++){if(i&&i%3===0)h+=' ';const c=v[i]||'_';h+=`<span style="color:var(${c===R[i]?'--good':'--bad'})">${esc(c)}</span>`;}
+    return `<div class="sohl"><span class="sohk">Yours:</span><b>${h}</b></div>`;};
+  if(card.set===0)body=ok||!sohYours()?`<b style="font:900 30px Nunito,sans-serif;color:var(--accent)">SOH CAH TOA</b>`:`<div class="sohl"><span class="sohk">Correct:</span><b style="color:var(--accent)">SOH CAH TOA</b></div>${sohYours()}`;
+  if(card.set===0)body+=`
     <div class="eqrow" style="font-size:22px">${M(fnH('sin'))} = ${fr('opposite','hypotenuse')}</div><div class="eqrow" style="font-size:22px;margin-top:-4px">${M(fnH('cos'))} = ${fr('adjacent','hypotenuse')}</div><div class="eqrow" style="font-size:22px;margin-top:-4px">${M(fnH('tan'))} = ${fr('opposite','adjacent')}</div>`;
   else if(card.set===5){const T=CUR.T;const hi={};if(CUR.tapped&&CUR.tapped!==T[card.side])hi[CUR.tapped]='var(--bad)';hi[T[card.side]]='var(--good)';
     body=triSVG(T,hi)+`<div class="msg">${card.side==='hyp'?`The hypotenuse is <b class="v">${T.side.AB}</b>: the side across from the right angle.`:
@@ -582,7 +584,7 @@ function finish(ok,typed){const card=CUR.card,el=$('card');
   else if(card.R)body=card.R.answer(card,ok);
   else if(card.cls==='P'||card.xe)body=xAnswerHTML(card);
   else body=answerHTML(card);
-  const yours=ok||typed==="(I don't know)"||card.set===5||(card.R&&!card.R.yours(card))?'':`<div class="yours">Your answer: ${card.set===1||card.set===0?esc(typed):card.R?card.R.yours(card):xYours(card)}</div>`;
+  const yours=ok||typed==="(I don't know)"||card.set===5||(card.id==='SOH'&&/[a-z]/i.test(typed||''))||(card.R&&!card.R.yours(card))?'':`<div class="yours">Your answer: ${card.set===1||card.set===0?esc(typed):card.R?card.R.yours(card):xYours(card)}</div>`;
   const dotNote=((card.cls==='P'||card.xe)&&ok?xNote():'')+(card.xe?spNote(card):'');
   const sc=!PREVIEW&&card.streak?ST.cards[card.id]:null;const streak=sc?(sc.mode==='done'?`<div class="yours">🏁 ${card.streak} in a row — you won't see this card again!</div>`:ok?`<div class="yours">${sc.st} of ${card.streak} in a row</div>`:''):'';
   ED=null;XE=null;
