@@ -368,11 +368,15 @@ function nextCard(){const now=Date.now();const PL=()=>POOL().filter(c=>!TSKIP.ha
   if(FOCUS){const f=due.filter(c=>FOCUS.includes(c.set));if(f.length)return pickApart(f);
     /* then the tapped section's new cards, before other sections */
     const nf=PL().filter(c=>FOCUS.includes(c.set)&&cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));if(nf.length)return pickApart(nf);}
-  if(FCLS){const f=due.filter(c=>(c.cls||'T')===FCLS);if(f.length)return pickApart(f);}
+  /* the subject being practiced (from the subject button, or from the tapped section): its due cards, then its new cards; only then the other subject */
+  const SUBJ_=FCLS||(FOCUS?((CARDS.find(c=>FOCUS.includes(c.set))||{}).cls||'T'):null);
+  const freshAll=PL().filter(c=>cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));
+  if(SUBJ_){const f=due.filter(c=>(c.cls||'T')===SUBJ_);if(f.length)return pickApart(f);
+    const nf=freshAll.filter(c=>(c.cls||'T')===SUBJ_);if(nf.length&&SUBJ_==='P')return pickApart(nf);
+    if(nf.length){const rank=c=>({5:0,0:1,1:2,2:3,7:3,3:4,6:4,4:4,30:5,31:5,32:5,33:5,34:5,35:5})[c.set];const top=Math.min(...nf.map(rank));const pool=nf.filter(c=>rank(c)===top);return pool[Math.floor(Math.random()*pool.length)];}}
   if(due.length)return pickApart(due);
   {
-    let fresh=PL().filter(c=>cs(c.id).mode==='new'&&(!c.req||(ST.cards[c.req]&&ST.cards[c.req].n)));
-    if(FCLS&&fresh.some(c=>(c.cls||'T')===FCLS))fresh=fresh.filter(c=>(c.cls||'T')===FCLS);
+    let fresh=freshAll;
     /* unanswered cards come in order: tap the side, SOH CAH TOA, ratio cards, Identities 1, Identities 2 (random within each step) */
     /* Pre-Calc cards: random order; when both classes have new cards, pick one of the two at random */
     const fT=fresh.filter(c=>(c.cls||'T')==='T'),fP=fresh.filter(c=>c.cls==='P');
