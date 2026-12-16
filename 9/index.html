@@ -84,12 +84,12 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .how .deriv .note{font-size:12px}
 /* map */
 .home{width:100%;display:flex;flex-direction:column;gap:8px;align-items:stretch}
-.lvl{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;background:var(--card);text-align:left;font:inherit;color:var(--ink)}
+.lvl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:'nm st rs' 'dt st rs';align-items:center;gap:5px 10px;border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--card);text-align:left;font:inherit;color:var(--ink)}
 .lvl.green{border-color:var(--good);background:var(--good-soft)}
 .lvl.open{cursor:pointer}.lvl.open:hover{border-color:var(--accent)}
-.lvl .nm{font-weight:800;font-size:17px;flex:1}
+.lvl .nm{grid-area:nm;font-weight:800;font-size:17px;line-height:1.2}.lvl .st{grid-area:st}.lvl .rnav{grid-area:rs}
 .lvl .st{font-size:14px;font-weight:700;color:var(--muted)}.lvl.green .st{color:var(--good)}
-.lvl .dots{display:flex;gap:4px;flex-wrap:wrap;max-width:200px}
+.lvl .dots{grid-area:dt;display:flex;gap:4px;flex-wrap:wrap}
 .lvl .dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
 .lvl .dots i.l{background:var(--good)}.lvl .dots i.g{background:var(--accent)}.lvl .dots i.d{background:var(--warn)}
 .ref{width:100%;text-align:justify;font-size:15px;line-height:1.55}
@@ -277,7 +277,7 @@ const byId=id=>CARDS.find(c=>c.id===id);
 const CODE_PG={'ffl8di.fruvxm':'A','17aedcd.18guujn':'A','1bk9hya.1kc0sbv':'A'};let PGRP='';
 const MYC=()=>CARDS.filter(c=>!c.hidden&&(!c.tonly||canReset())&&(TEACHER||((CLS==='X'?(c.cls==='P'&&c.set===20):CLS.includes(c.cls||'T'))&&(!c.groups||c.groups.includes(GRP))&&(!c.pgroups||(PGRP&&c.pgroups.includes(PGRP))))));
 const LEVELS=[{name:'Definitions',sets:[0,5,1],map:'Trig'},{name:'Basic identities',sets:[2,7],map:'Trig'},{name:'Main trig identity',sets:[3,6,4],map:'Trig'},{name:'Exponent rules',sets:[20],map:'Pre-Calc'},{name:'Radicals',sets:[21],map:'Pre-Calc'},{name:'Logarithms',sets:[22],map:'Pre-Calc'},
-  {name:'General angles. Reference angle.',sets:[30],map:'Trig'},{name:'Radians and degrees',sets:[31],map:'Trig'},{name:'Special angles',sets:[32],map:'Trig'},{name:'Unit circle',sets:[33],map:'Trig'},{name:'Periods',sets:[34],map:'Trig'},{name:'Signs of trig functions by quadrant',sets:[35],map:'Trig'}];
+  {name:'General and reference angles',sets:[30],map:'Trig'},{name:'Radians and degrees',sets:[31],map:'Trig'},{name:'Special angles',sets:[32],map:'Trig'},{name:'Unit circle',sets:[33],map:'Trig'},{name:'Periods',sets:[34],map:'Trig'},{name:'Signs of trig functions',sets:[35],map:'Trig'}];
 const levelOf=card=>LEVELS.find(l=>l.sets.includes(card.set));
 const NEW_PER_DAY=10;
 
@@ -381,7 +381,7 @@ let SUBJ=null;  /* practising one subject only (T or P), or everything (null) */
 const POOL=()=>MYC().filter(c=>!SUBJ||(c.cls||'T')===SUBJ);
 function availFor(sub){const sv=[SUBJ,FOCUS,FCLS,CHG];SUBJ=sub;FOCUS=null;FCLS=null;CHG=[];const r=!!nextCard();[SUBJ,FOCUS,FCLS,CHG]=sv;return r;}
 /* TSKIP: cards the teacher skipped; hidden for the rest of her session, not counted as answered */
-const TSKIP=new Set();
+const TSKIP=new Set();let RANDQ=null; /* teacher's "10 random cards" queue */
 /* a card the student left comes back after 0–9 other cards (or sooner, if nothing else is left) */
 function nextCard(){if(FORCE){const c=byId(FORCE.id);if(!c||TSKIP.has(c.id)||!MYC().includes(c))FORCE=null;else if(FORCE.n<=0)return c;}
   const r=nextCard0();if(r)return r;return FORCE?byId(FORCE.id):null;}
@@ -633,7 +633,8 @@ function finish(ok,typed){const card=CUR.card,el=$('card');CUR.fin=true;REUSE=nu
   ED=null;XE=null;
   el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${card.R&&card.R.verdict?card.R.verdict(card,ok):ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div style="background:var(--accent-soft);color:var(--accent);border:2px solid var(--accent);border-radius:12px;padding:10px 14px;margin:4px 0 10px;font:800 20px Nunito,sans-serif;text-align:center">Tangent and cotangent are reciprocals.</div>':''}${dotNote}${yours}${streak}${body}
     <div class="ftr"><button class="btn primary" id="nx">${PREVIEW==='list'?'Close preview':'Next'}</button></div>`;
-  $('nx').onclick=()=>{const wasP=PREVIEW==='list';PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
+  if(PREVIEW==='list'&&RANDQ&&RANDQ.length)$('nx').textContent=`Next random card (${RANDQ.length} left)`;
+  $('nx').onclick=()=>{const wasP=PREVIEW==='list';if(wasP&&RANDQ&&RANDQ.length){showCard(RANDQ.shift(),'list');return;}RANDQ=null;PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
 
 /* ===== Pre-Calc: exponent rules, radicals, logarithms =====
    exponent rules: each rule has a forward card (-F) and a backward card (-B); the student types the whole right side.
@@ -1248,11 +1249,11 @@ function spGen(f,d){return ()=>{const unit=Math.random()<.5?'deg':'rad';const v=
 /* ---- 4. unit circle segments ---- */
 const SEGC=['#e5484d','#30a46c','#3e63dd','#f5a524'];
 /* α stays 35°–55° from the x-axis, so the sine segment is clear of the tangent axis and P of the cotangent axis */
-/* colors change every time (4 different color families out of 8), so students learn the position, not the color */
+/* the 4 basic colors, shuffled every time, so students learn the position, not the color */
 const SEGF=[['#e5484d'],['#f5a524'],['#30a46c','#5c9e1f'],['#12a594'],['#3e63dd','#0091c2'],['#d6409f'],['#a1662f'],['#64748b']];
-function segGen(){const q=rnd(0,3),a=q*90+rnd(35,55);const cols=[...SEGF].sort(()=>Math.random()-.5).slice(0,4).map(f=>f[rnd(0,f.length-1)]);return {a,q,cols};}
+function segGen(){const q=rnd(0,3),a=q*90+rnd(35,55);const cols=[...SEGC].sort(()=>Math.random()-.5);return {a,q,cols};}
 /* I.only: draw only these segments (and only their axes); I.arrows: arrowheads show each segment's direction */
-function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),t=y/x,ct=x/y;const R=120;const has=f=>!I.only||I.only.includes(f);
+function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),t=y/x,ct=x/y;const R=120;const has=f=>!I.only||I.only.includes(f);const AS=I.arrows||I.segArr;
   const tb=has('tan')?t:0,cb=has('cot')?ct:0;
   const x0=Math.min(-1.12,cb-.12),xe=Math.max(back&&has('tan')?1.55:1.22,cb+.22),y0=Math.min(-1.12,tb-.12),ye=Math.max(1.22,tb+.22),M_=8;
   const W=(xe-x0)*R+2*M_,H=(ye-y0)*R+2*M_,cx=M_-x0*R,cy=M_+ye*R;const X=u=>cx+u*R,Y=v=>cy-v*R;
@@ -1271,15 +1272,15 @@ function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),
       else{const l=anc==='start'?sx:anc==='end'?sx-w:sx-w/2;r={l,r:l+w,t:sy-h*.8,b:sy+h*.25};}
       const c=cost(r);if(!best||c<best.c)best={c,sx,sy,anc,r};if(c===0)break;}
     boxes.push(best.r);
-    return `<text x="${best.sx.toFixed(1)}" y="${best.sy.toFixed(1)}" font-size="${fs}" fill="${o.col||ink}" font-family="${o.ff||'Times New Roman,serif'}" text-anchor="${best.anc}"${o.fw?` font-weight="${o.fw}"`:''}${o.halo?` stroke="var(--card,#fff)" stroke-opacity=".85" stroke-width="6" stroke-linejoin="round" paint-order="stroke"`:''}${o.rot?` transform="rotate(-90 ${best.sx.toFixed(1)} ${best.sy.toFixed(1)})"`:''}>${str}</text>`;};
+    return `<text x="${best.sx.toFixed(1)}" y="${best.sy.toFixed(1)}" font-size="${fs}" fill="${o.col||ink}" font-family="${o.ff||'Times New Roman,serif'}" text-anchor="${best.anc}"${o.fw?` font-weight="${o.fw}"`:''}${o.halo?' filter="url(#lblbg)"':''}${o.rot?` transform="rotate(-90 ${best.sx.toFixed(1)} ${best.sy.toFixed(1)})"`:''}>${str}</text>`;};
   const arrR=(x2,y2)=>`<path d="M${x2} ${y2} l-10 -5 v10z" fill="${mut}"/>`,arrU=(x2,y2)=>`<path d="M${x2} ${y2} l-5 10 h10z" fill="${mut}"/>`;
   /* as big as the card allows: full width, and no taller than the screen leaves room for */
-  let s=`<svg class="segsvg" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" preserveAspectRatio="xMidYMid meet" style="display:block;margin:0 auto;width:100%;height:auto;max-height:calc(100svh - 250px)">`;
-  s+=`<g${I.arrows?' opacity=".55"':''}><line x1="${X(x0)}" y1="${Y(0)}" x2="${X(xe)}" y2="${Y(0)}" stroke="${mut}" stroke-width="${I.arrows?1.1:1.4}"/>`+arrR(X(xe),Y(0));
-  s+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="${I.arrows?1.1:1.4}"/>`+arrU(X(0),Y(ye))+'</g>';
+  let s=`<svg class="segsvg" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" preserveAspectRatio="xMidYMid meet" style="display:block;margin:0 auto;width:100%;height:auto;max-height:calc(100svh - 250px)"><defs><filter id="lblbg" x="-0.04" y="-0.12" width="1.08" height="1.24"><feFlood style="flood-color:var(--card)" flood-opacity=".88"/><feComposite in="SourceGraphic"/></filter></defs>`;
+  s+=`<g${AS?' opacity=".35"':''}><line x1="${X(x0)}" y1="${Y(0)}" x2="${X(xe)}" y2="${Y(0)}" stroke="${mut}" stroke-width="${AS?1.1:1.4}"/>`+arrR(X(xe),Y(0));
+  s+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="${AS?1.1:1.4}"/>`+arrU(X(0),Y(ye))+'</g>';
   if(has('tan'))s+=`<line x1="${X(1)}" y1="${Y(y0)}" x2="${X(1)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="5 5"/>`+arrU(X(1),Y(ye));
   if(has('cot'))s+=`<line x1="${X(x0)}" y1="${Y(1)}" x2="${X(xe)}" y2="${Y(1)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="5 5"/>`+arrR(X(xe),Y(1));
-  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${I.arrows?mut:ink}" stroke-width="${I.arrows?1.3:1.8}"${I.arrows?' opacity=".6"':''}/>`;
+  s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${AS?mut:ink}" stroke-width="${AS?1.3:1.8}"${AS?' opacity=".38"':''}/>`;
   /* signs on the tangent / cotangent axis, and the ASTC letters in the far corners (registered first, so labels keep clear of them) */
   const fix=(tx,ty,str,fs,col,anc)=>{const w=str.length*fs*.6;const l=anc==='start'?tx:anc==='end'?tx-w:tx-w/2;boxes.push({l,r:l+w,t:ty-fs*.8,b:ty+fs*.2});
     return `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${fs}" font-weight="bold" fill="${col}" font-family="Nunito,sans-serif" text-anchor="${anc}">${str}</text>`;};
@@ -1288,29 +1289,38 @@ function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),
   if(I.astc!=null){const L=['A','S','T','C'],TY=has('cot')?Y(1)+30:M_+22,P4=[[W-M_-4,TY,'end'],[M_+4,TY,'start'],[M_+4,H-M_-6,'start'],[W-M_-4,H-M_-6,'end']];
     L.forEach((c,k)=>{const on=k===I.astc;s+=fix(P4[k][0],P4[k][1],c,on?28:22,on?'var(--accent)':mut,P4[k][2]);});}
   if(has('tan')||has('cot')){let lo=-1e9,hi=1e9;[[x,x0,xe],[y,y0,ye]].forEach(([d,a0,a1])=>{if(Math.abs(d)<1e-9)return;let p=a0/d,q=a1/d;if(p>q)[p,q]=[q,p];lo=Math.max(lo,p);hi=Math.min(hi,q);});
-    s+=`<line x1="${X(lo*x)}" y1="${Y(lo*y)}" x2="${X(hi*x)}" y2="${Y(hi*y)}" stroke="${mut}" stroke-width="${I.arrows?1.4:1.1}" stroke-dasharray="${I.arrows?'6 4':'2 4'}"/>`;}
+    s+=`<line x1="${X(lo*x)}" y1="${Y(lo*y)}" x2="${X(hi*x)}" y2="${Y(hi*y)}" stroke="${mut}" stroke-width="${AS?1.4:1.1}" stroke-dasharray="${AS?'6 4':'2 4'}"/>`;}
   /* the angle's sides (thicker on the signs cards, so the angle itself is easy to see) */
-  if(I.arrows)s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(0)}" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>`;
-  s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(y)}" stroke="${ink}" stroke-width="${I.arrows?4.5:2}" stroke-linecap="round"/>`;
+  /* the initial side (the cosine segment is drawn on top of it) */
+  if(AS)s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(0)}" stroke="${ink}" stroke-width="2"/>`;
+  s+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(x)}" y2="${Y(y)}" stroke="${ink}" stroke-width="2"/>`;
   FN.forEach(f=>{const [[x1,y1],[x2,y2]]=segs[f];let ex=X(x2),ey=Y(y2);const sx=X(x1),sy=Y(y1),L=Math.hypot(ex-sx,ey-sy),ux=(ex-sx)/L,uy=(ey-sy)/L;
-    if(I.arrows&&L>20){s+=`<path d="M${ex} ${ey} L${ex-ux*14+uy*4.5} ${ey-uy*14-ux*4.5} L${ex-ux*14-uy*4.5} ${ey-uy*14+ux*4.5}z" fill="${CI(f)}"/>`;ex-=ux*11;ey-=uy*11;}
-    s+=`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${CI(f)}" stroke-width="${I.arrows?3.5:6}" stroke-linecap="${I.arrows?'butt':'round'}"/>`;});
+    if(AS&&L>20){s+=`<path d="M${ex} ${ey} L${ex-ux*14+uy*4.5} ${ey-uy*14-ux*4.5} L${ex-ux*14-uy*4.5} ${ey-uy*14+ux*4.5}z" fill="${CI(f)}"/>`;ex-=ux*11;ey-=uy*11;}
+    s+=`<line x1="${sx}" y1="${sy}" x2="${ex}" y2="${ey}" stroke="${CI(f)}" stroke-width="${AS?3.5:6}" stroke-linecap="${AS?'butt':'round'}"/>`;});
   /* where the tangent and cotangent axes have their zero */
   if(has('tan'))s+=`<circle cx="${X(1)}" cy="${Y(0)}" r="6" fill="${CI('tan')}"/>`;if(has('cot'))s+=`<circle cx="${X(0)}" cy="${Y(1)}" r="6" fill="${CI('cot')}"/>`;
   /* the angle α: a purple arc from the x-axis with an arrow at OP */
   {const r=.3,rp=r*R,dA=10/rp,end=Math.max(.05,a-dA),n=Math.max(6,Math.ceil(I.a/5));let d='';for(let k=0;k<=n;k++){const u=end*k/n;d+=(k?'L':'M')+X(r*Math.cos(u)).toFixed(1)+' '+Y(r*Math.sin(u)).toFixed(1);}
     /* the head lies on the arc (as on the Angles cards): from the arc point 10px back to the end point, narrow and symmetric */
     const ex=X(r*Math.cos(a)),ey=Y(r*Math.sin(a)),bx=X(r*Math.cos(end)),by=Y(r*Math.sin(end));let ux=ex-bx,uy=ey-by;const LL=Math.hypot(ux,uy)||1;ux/=LL;uy/=LL;const nx=-uy,ny=ux,hw=3.6;
+    {let sd='M'+X(0)+' '+Y(0);const m=Math.max(6,Math.ceil(I.a/5));for(let k=0;k<=m;k++){const u=a*k/m;sd+='L'+X(r*Math.cos(u)).toFixed(1)+' '+Y(r*Math.sin(u)).toFixed(1);}s+=`<path d="${sd}z" fill="${AC}" opacity=".13"/>`;}
     s+=`<path d="${d}" fill="none" stroke="${AC}" stroke-width="2.2"/><path d="M${ex.toFixed(1)} ${ey.toFixed(1)} L${(bx+nx*hw).toFixed(1)} ${(by+ny*hw).toFixed(1)} L${(bx-nx*hw).toFixed(1)} ${(by-ny*hw).toFixed(1)}z" fill="${AC}"/>`;
     for(let k=0;k<4;k++){const u1=end*k/4,u2=end*(k+1)/4;obst.push({x1:X(r*Math.cos(u1)),y1:Y(r*Math.sin(u1)),x2:X(r*Math.cos(u2)),y2:Y(r*Math.sin(u2)),w:6});}
     const m=a/2,sp=[];[.48,.58,.4].forEach(rr=>[m,m*.7,m*1.3].forEach(mm=>sp.push([X(rr*Math.cos(mm)),Y(rr*Math.sin(mm))+9,'middle'])));
     s+=place('<tspan font-style="italic">α</tspan>',1.2,28,sp,{col:AC,fw:'bold'});}
-  s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5.5" fill="${ink}"/>`;
+  s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4.5" fill="${ink}"/>`;
   /* P: on the origin side or outside the circle, whichever is free */
   {const pl=back?'<tspan font-style="italic">P</tspan>(cos <tspan font-style="italic">α</tspan>, sin <tspan font-style="italic">α</tspan>)':'<tspan font-style="italic">P</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>)';const len=back?13:6.5;
-    const px=X(x),py=Y(y),sx=x>0?1:-1,sy=y>0?1:-1;const out=sx>0?'start':'end',inn=sx>0?'end':'start';const up=py-12,dn=py+24;
+    const px=X(x),py=Y(y),sx=x>0?1:-1,sy=y>0?1:-1;const out=sx>0?'start':'end',inn=sx>0?'end':'start';const up=py-9,dn=py+20;
     const far=sy>0?up:dn,near=sy>0?dn:up;
-    s+=place(pl,len,18,[[px-sx*10,far,inn],[px+sx*10,far,out],[px-sx*14,py+6,inn],[px+sx*14,py+6,out],[px-sx*10,near,inn],[px+sx*10,near,out],[px-sx*10,far+(sy>0?-22:22),inn]],{fw:'bold',halo:1});}
+    /* the full label just above or below the point (a bit to the left) when it fits cleanly; otherwise just "P", wherever it is clearest */
+    const bx=(sx_,sy_,anc,ln,fs)=>{const w=ln*fs*.55,l=anc==='start'?sx_:anc==='end'?sx_-w:sx_-w/2;return {l,r:l+w,t:sy_-fs*.8,b:sy_+fs*.25};};
+    const txt=(sx_,sy_,anc,fs,str)=>`<text x="${sx_.toFixed(1)}" y="${sy_.toFixed(1)}" font-size="${fs}" fill="${ink}" font-family="Times New Roman,serif" text-anchor="${anc}" font-weight="bold">${str}</text>`;
+    const wl=len*18*.55,st=Math.max(4,Math.min(W-wl-4,px-8));let best=null;
+    const tryL=(a1,b1,c1,ln,str)=>{const r=bx(a1,b1,c1,ln,18),c=cost(r);if(!best||c<best.c)best={c,parts:[[a1,b1,c1,18,str]],rs:[r]};};
+    tryL(st,py-10,'start',len,pl);if(best.c)tryL(st,py+23,'start',len,pl);
+    if(best.c){best=null;const P1='<tspan font-style="italic">P</tspan>';[[px-8,py-10,'start'],[px-8,py+23,'start'],[px-9,py+6,'end'],[px+9,py+6,'start']].forEach(([a1,b1,c1])=>tryL(a1,b1,c1,.9,P1));}
+    best.rs.forEach(r=>boxes.push(r));s+=best.parts.map(q=>txt(q[0],q[1],q[2],q[3],q[4])).join('');}
   s+=place('0',.8,17,[[X(0)+(x<0?11:-11),Y(0)+(y>0?21:-8),'middle'],[X(0)+(x<0?-11:11),Y(0)+(y>0?21:-8),'middle'],[X(0)+(x<0?11:-11),Y(0)+(y>0?-8:21),'middle']]);
   s+=place('1',.8,17,[[X(1)+10,Y(0)+(t>0?21:-8),'start'],[X(1)-10,Y(0)+(t>0?21:-8),'end'],[X(1)+10,Y(0)+(t>0?-8:21),'start']]);
   if(has('cot')||!I.only)s+=place('1',.8,17,[[X(0)+(ct>0?-10:10),Y(1)-8,ct>0?'end':'start'],[X(0)+(ct>0?-10:10),Y(1)+21,ct>0?'end':'start'],[X(0)+(ct>0?10:-10),Y(1)-8,ct>0?'start':'end']]);
@@ -1325,26 +1335,26 @@ function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),
       const sp=vert?[V(sd,0),V(sd,L*.5),V(sd,-L*.5),V(-sd,0),V(-sd,L*.5),V(-sd,-L*.5)]
         :[Hh(ab,0),Hh(ab,-L*.5),Hh(ab,L*.5),Hh(-ab,0),Hh(-ab,-L*.5),Hh(-ab,L*.5)];
       s+=place(str,4.6,19,sp,o);});
-    if(has('tan'))s+=place('tangent axis',11.5,13,t>0?[[X(1)+16,Y(y0)-6,'start'],[X(1)-5,Y(y0)-6,'start'],[X(1)+16,Y(ye)+22,'end']]:[[X(1)+16,Y(ye)+22,'end'],[X(1)-5,Y(ye)+22,'end'],[X(1)+16,Y(y0)-6,'start']],{...nf,rot:true});
-    if(has('cot'))s+=place('cotangent axis',13.5,13,ct>0?[[X(x0)+4,Y(1)-8,'start'],[X(x0)+4,Y(1)+19,'start']]:[[X(xe)-14,Y(1)-8,'end'],[X(xe)-14,Y(1)+19,'end'],[X(1)-8,Y(1)+19,'end'],[X(1)-8,Y(1)-8,'end']],nf);}
+    if(has('tan'))s+=place('tangent axis',11.5,13,t>0?[[X(1)+16,Y(y0)-6,'start'],[X(1)-5,Y(y0)-6,'start'],[X(1)+16,Y(ye)+22,'end']]:[[X(1)+16,Y(ye)+22,'end'],[X(1)-5,Y(ye)+22,'end'],[X(1)+16,Y(y0)-6,'start']],{...nf,col:CI('tan'),rot:true});
+    if(has('cot'))s+=place('cotangent axis',13.5,13,ct>0?[[X(x0)+4,Y(1)-8,'start'],[X(x0)+4,Y(1)+19,'start']]:[[X(xe)-14,Y(1)-8,'end'],[X(xe)-14,Y(1)+19,'end'],[X(1)-8,Y(1)+19,'end'],[X(1)-8,Y(1)-8,'end']],{...nf,col:CI('cot')});}
   else FN.forEach((f,i)=>{const [[x1,y1],[x2,y2]]=segs[f];
     s+=`<line class="segtap" data-seg="${i}" x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" stroke="transparent" stroke-width="30" stroke-linecap="round" style="cursor:pointer"/>`;});
   return s+'</svg>';}
 
 const R_SEG={
-  show(card){const I=CUR.inst=RU('inst',()=>segGen());const fi=['cos','sin','tan','cot'].indexOf(card.f);
+  show(card){const I=CUR.inst=RU('inst',()=>segGen());I.segArr=true;const fi=['cos','sin','tan','cot'].indexOf(card.f);
     $('card').innerHTML=header(card)+`<div class="q">Tap the segment that shows ${M(card.f+' <i>α</i>')}.</div>${segSVG(I,false)}
       <div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
     const go_=i=>{CUR.tapSeg=i;finish(i===fi,'segment '+(i+1));};
     document.querySelectorAll('[data-seg]').forEach(e=>e.addEventListener('click',()=>go_(+e.dataset.seg)));$('idk').onclick=()=>finish(false,"(I don't know)");},
   answer(card){const I=CUR.inst;const W={sin:'the <b>y</b>-coordinate of P (OP = 1)',cos:'the <b>x</b>-coordinate of P (OP = 1)',
-      tan:'the segment of the tangent axis (x = 1) from the x-axis to where line OP meets it',cot:'the segment of the cotangent axis (y = 1) from the y-axis to where line OP meets it'};
+      tan:'the segment of the tangent axis (x = 1) from the x-axis to where the extension of the angle\'s terminal side (dashed line) meets it',cot:'the segment of the cotangent axis (y = 1) from the y-axis to where the extension of the angle\'s terminal side (dashed line) meets it'};
     return `<div style="text-align:center">${segSVG(I,true,card.f)}</div><div class="msg">${M(card.f+' <i>α</i>')} is ${W[card.f]}.</div>`;},
   yours(){return '';}};
 
 /* ---- 5. periods ---- */
 /* period cards: an angle α on the unit circle; its terminal side turns a full circle (or half a circle), P moving with it */
-function perFrame(half,turn){const c=140,R=100,a0=50,P=(r,d)=>pt(c,r,d),A=a0+turn;let s=`<svg viewBox="-36 10 352 262" style="width:100%;max-width:420px;display:block;margin:0 auto">`;
+function perFrame(half,turn){const c=140,R=100,a0=50,P=(r,d)=>pt(c,r,d),A=a0+turn;let s=`<svg viewBox="-36 10 352 262" style="width:100%;max-width:420px;display:block;margin:0 auto"><defs><filter id="lblbg" x="-0.04" y="-0.12" width="1.08" height="1.24"><feFlood style="flood-color:var(--card)" flood-opacity=".88"/><feComposite in="SourceGraphic"/></filter></defs>`;
   s+=`<line x1="12" y1="${c}" x2="268" y2="${c}" stroke="${C2.mut}" stroke-width="1.3"/><path d="M268 ${c} l-8 -4 v8z" fill="${C2.mut}"/><line x1="${c}" y1="268" x2="${c}" y2="12" stroke="${C2.mut}" stroke-width="1.3"/><path d="M${c} 12 l-4 8 h8z" fill="${C2.mut}"/>`;
   s+=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="${C2.ink}" stroke-width="1.5"/>`;
   /* the path P has travelled */
@@ -1354,7 +1364,7 @@ function perFrame(half,turn){const c=140,R=100,a0=50,P=(r,d)=>pt(c,r,d),A=a0+tur
   /* the original side stays; a purple side runs around the circle */
   if(turn>.5)s+=`<line x1="${c}" y1="${c}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${ANGC.purple}" stroke-width="3" stroke-linecap="round"/>`;
   {let d='';for(let i=0;i<=12;i++){const [x,y]=P(30,a0*i/12);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}const [lx,ly]=P(44,a0/2);s+=`<path d="${d}" fill="none" stroke="${ANGC.green}" stroke-width="1.6"/><text x="${lx.toFixed(1)}" y="${(ly+5).toFixed(1)}" text-anchor="middle" font-size="15" font-style="italic" font-weight="bold" fill="${ANGC.green}" font-family="Times New Roman,serif">α</text>`;}
-  const lab=(x,y,t,anc)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" font-size="16" font-weight="bold" fill="var(--accent)" font-family="Times New Roman,serif" style="stroke:var(--card)" stroke-opacity=".85" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${t}</text>`;
+  const lab=(x,y,t,anc)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" font-size="16" font-weight="bold" fill="var(--accent)" font-family="Times New Roman,serif" filter="url(#lblbg)">${t}</text>`;
   s+=`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4.5" fill="${C2.ink}"/>`+lab(sx+6,sy-8,'<tspan font-style="italic">P</tspan>(cos <tspan font-style="italic">α</tspan>, sin <tspan font-style="italic">α</tspan>)','start');
   if(half&&turn>=180){s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.purple}"/>`+lab(px-6,py+18,'(−cos <tspan font-style="italic">α</tspan>, −sin <tspan font-style="italic">α</tspan>)','end');}
   else if(turn>0&&turn<(half?180:360))s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.purple}"/>`;
@@ -1393,7 +1403,7 @@ const R_SGN={
     document.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{CUR.typed=b.textContent;finish(+b.dataset.sg===sgnOf(card.f,card.qd),b.textContent);});$('idk').onclick=()=>finish(false,"(I don't know)");},
   answer(card){const q=card.qd,[x,y]=QS[q],s=sgnOf(card.f,q),f=card.f;const I=segGen();I.cols=[...SEGC].sort(()=>Math.random()-.5);I.a=q*90+rnd(35,55);I.q=q;I.arrows=true;
     I.only=f==='tan'||f==='cot'?['cos','sin',f]:['cos','sin'];const C=g=>I.cols[['cos','sin','tan','cot'].indexOf(g)];
-    I.pm=true;I.astc=q;const PN=v=>v>0?'positive':'negative',NM={sin:'sine',cos:'cosine',tan:'tangent',cot:'cotangent'};
+    I.astc=q;const PN=v=>v>0?'positive':'negative',NM={sin:'sine',cos:'cosine',tan:'tangent',cot:'cotangent'};
     const W=(g,cap)=>{const w=NM[g];return `<b style="color:${C(g)}">${cap?w[0].toUpperCase()+w.slice(1):w}</b>`;};
     const wf=(n,d)=>`<span class="frac" style="font-size:1em"><span class="fn"><span class="fi">${n}</span></span><span class="fd"><span class="fi">${d}</span></span></span>`;
     const way1={sin:`The ${W('sin')} segment points ${y>0?'up':'down'}, so sine is <b>${PN(y)}</b>.`,cos:`The ${W('cos')} segment points ${x>0?'right':'left'}, so cosine is <b>${PN(x)}</b>.`,
@@ -1618,10 +1628,15 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
-  $('tbar').innerHTML=`<details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).map(c=>`<button class="chip" data-p="${c.id}">${c.cls==='P'?shortId(c.id):c.id}</button>`).join('')}
+  $('tbar').innerHTML=`<button class="chip" id="trand">Show 10 random cards</button> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).map(c=>`<button class="chip" data-p="${c.id}">${c.cls==='P'?shortId(c.id):c.id}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
   $('tbar').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{clearInterval(WAIT_T);b.closest('details').open=false;showCard(byId(b.dataset.p),'list');});
-  $('treset').onclick=()=>askInline($('treset'),'Reset everything?',()=>resetCards(CARDS.map(c=>c.id)));}
+  $('treset').onclick=()=>askInline($('treset'),'Reset everything?',()=>resetCards(CARDS.map(c=>c.id)));
+  /* 10 random cards from different series (sections first, then sets), for testing; nothing is scheduled */
+  $('trand').onclick=()=>{const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);const pool=CARDS.filter(c=>!c.hidden);
+    const bySet={};pool.forEach(c=>(bySet[c.set]=bySet[c.set]||[]).push(c));const sets=sh(Object.keys(bySet));const q=[];let r=0;
+    while(q.length<10&&r<20){sets.forEach(k=>{if(q.length>=10)return;const left=bySet[k].filter(c=>!q.includes(c));if(left.length)q.push(left[Math.floor(Math.random()*left.length)]);});r++;}
+    RANDQ=sh(q);clearInterval(WAIT_T);showCard(RANDQ.shift(),'list');};}
 /* "Are you sure?" inside the page (the app's built-in browser cancels pop-up questions) */
 function askInline(btn,label,yes){const w=document.createElement('span');w.className='askin';
   w.innerHTML=`<b>${label}</b> <button class="chip ay" style="color:var(--bad);font-weight:800">Yes</button> <button class="chip an">No</button>`;
