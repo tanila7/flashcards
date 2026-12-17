@@ -522,7 +522,7 @@ const SHORTK={'X-PROD':'P','X-QUOT':'Q','X-POW':'PW','X-ZERO':'Z','X-PRODP':'PP'
   'L-BB':'LB','L-B1':'L1','L-BM':'LM','L-CB':'LC','L-PR':'LP','L-QU':'LQ','L-ONE':'LO','L-INV':'LI','L-EXP':'LE','L-DOM-X':'DX','L-DOM-B':'DB','L-EQ-F':'EQF','L-EQ-B':'EQB','N-S2':'N2','N-P2':'NP2','N-S3':'N3','N-P3':'NP3','N-S0':'N0','N-P0':'NP0'};
 function shortId(id){if(SHORTK[id])return SHORTK[id];const m=id.match(/^(.+)-([FB])$/);return m&&SHORTK[m[1]]?SHORTK[m[1]]+m[2]:id;}
 function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${shortId(card.id)}</div>`;}
-function showCard(card,preview){REFK=-1;if(!preview&&FORCE){if(card.id===FORCE.id)FORCE=null;else FORCE.n--;}if(REUSE&&REUSE.id!==card.id)REUSE=null;$('card').classList.remove('plain','ang');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);CUR={card,T:null,typed:'',t0:Date.now()};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;
+function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();return;}REFK=-1;if(!preview&&FORCE){if(card.id===FORCE.id)FORCE=null;else FORCE.n--;}if(REUSE&&REUSE.id!==card.id)REUSE=null;$('card').classList.remove('plain','ang');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);CUR={card,T:null,typed:'',t0:Date.now()};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;
   const el=$('card');
   if(card.R){CUR.noSched=false;card.R.show(card);return;}
   if(card.cls==='P'||card.xe){xShow(card);return;}
@@ -1810,6 +1810,12 @@ let WAIT_T=null,AUTO=false;
 function lvlInfo(L,now){const cs_=MYC().filter(c=>L.sets.includes(c.set));let due=0,nw=0;
   const dots=cs_.map(c=>{const s=ST.cards[c.id];if(isDue(s,now)||!s||s.mode==='new'){due++;return 'd';}
     return s.mode==='grow'||s.mode==='done'?'l':'g';});return {due,nw,dots,n:cs_.length};}
+/* new version published while the app is open: the next card is "tap to refresh" (checked every 3 minutes) */
+let UPDATE=false,APPH=null;const hsh=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;};
+function verCheck(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{if(!t)return;const h=hsh(t);if(APPH==null)APPH=h;else if(h!==APPH)UPDATE=true;}).catch(()=>{});}
+function showUpdate(){$('card').innerHTML=`<div class="tag">Update</div><div style="font:700 20px Nunito,sans-serif;margin:18px 0 8px;text-align:center">There's a new version of the app.</div><div class="msg">Your progress is saved.</div><div class="ftr"><button class="btn primary" id="upd" style="flex:1">Tap to refresh</button></div>`;
+  $('upd').onclick=()=>{try{saveStore();}catch(e){}setTimeout(()=>location.reload(),300);};}
+verCheck();setInterval(verCheck,180000);
 /* messages from Ms. Alina (msgs.json, by student code): shown once as a card before practice */
 let LASTMSG=Date.now();
 function showMsgs(done,quiet){fetch('msgs.json?'+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const seen=(ST.msgSeen=ST.msgSeen||{});
@@ -1829,7 +1835,7 @@ const RU=(k,f)=>REUSE&&CUR&&CUR.card&&REUSE.id===CUR.card.id&&REUSE[k]?REUSE[k]:
 function leaveCard(){if(!CUR||!CUR.card||CUR.fin||PREVIEW||TEACHER)return;const card=CUR.card;FORCE={id:card.id,n:Math.floor(Math.random()*10)};REUSE=Math.random()<.5?{id:card.id,inst:CUR.inst,T:CUR.T}:null;
   ST.left=(ST.left||0)+1;try{saveStore();}catch(e){}
   clogAdd({q:card.id,t:Date.now(),level:(card.cls==='P'?'Pre-Calc: ':'Trig: ')+SETS[card.set],card:card.id,res:'left',typed:REUSE?'(left the card; same one comes back)':'(left the card; new version comes back)',sec:Math.round(Math.min(8000,Math.max(0,Date.now()-(CUR.t0||Date.now())))/100)/10});}
-function showHome(msg){leaveCard();/* new messages are checked on the map too, at most once a minute */if(Date.now()-LASTMSG>60000){LASTMSG=Date.now();showMsgs(()=>{if(!CUR)showHome(msg);},true);}clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');el.classList.remove('pc');
+function showHome(msg){leaveCard();if(UPDATE&&!TEACHER){showUpdate();return;}/* new messages are checked on the map too, at most once a minute */if(Date.now()-LASTMSG>60000){LASTMSG=Date.now();showMsgs(()=>{if(!CUR)showHome(msg);},true);}clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');el.classList.remove('pc');
   const avail=availFor(null);
   el.innerHTML=`<div class="home">${msg?`<div style="text-align:center"><div class="big">🎉</div><div class="q" style="text-align:center;text-align-last:center;max-width:none">${msg}</div></div>`:''}
     ${['Trig','Pre-Calc'].map(mp=>{const ks0=LEVELS.map((L,k)=>k).filter(k=>LEVELS[k].map===mp&&lvlInfo(LEVELS[k],now).n);if(!ks0.length)return '';const ks=LEVELS.map((L,k)=>k).filter(k=>LEVELS[k].map===mp&&(ks0.includes(k)||LEVELS[k].soon));
