@@ -266,6 +266,8 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 .thhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--ink);margin-bottom:8px;flex-wrap:wrap}.thn{color:var(--muted);font-weight:700}
 .thcard{min-height:260px;cursor:pointer}.thhint{text-align:center;margin-top:10px;color:var(--muted)}.thnav{display:flex;justify-content:space-between;margin-top:10px}
 .thgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 10px;margin:4px 0}.thang{text-align:center}
+.remindt{font-size:15px;font-weight:700;color:#8a5a00;background:#fff3cd;border-radius:8px;padding:4px 12px;display:inline-block;margin-bottom:8px}
+.ref .rcap .capbig{font-size:18px!important;line-height:1.4}
 .refchg{display:inline-block;font-size:13px;font-weight:600;color:#8a5a00;background:#fff3cd;border:1px solid #f0d78c;border-radius:8px;padding:3px 10px;margin:0 0 8px}
 .thbtn.thnew{position:relative}.thbtn.thnew::after{content:'';position:absolute;top:-2px;right:-2px;width:9px;height:9px;border-radius:50%;background:#e8590c}
 /* reference sheet: each angle in its own subtle frame, so a name can't be read as the caption of the picture above it */
@@ -286,15 +288,15 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 .rgrid>.rcell>svg.fig{max-width:290px;width:100%;margin:0 auto;display:block}.rgrid.one>.rcell>svg.fig{max-width:420px}
 .rgrid.r22>.rcell{flex-basis:calc(50% - 6px)!important}.ranim{position:relative}.ranim svg g[id]{display:none}.rplay{position:absolute;top:-38px;right:0;margin:0}.rgrid>.rcell{position:relative}.thbox.wide{width:min(1000px,100%)}
 .rname{font-size:26px;font-weight:900;color:var(--accent,#2f6fde);text-align:center;letter-spacing:1px;margin:2px 0 4px}
-.ift{display:grid;grid-template-columns:auto minmax(0,1.5fr) auto auto minmax(0,1fr);align-items:center;gap:0 34px;position:relative;margin:6px 0 4px}
-.ift.prop{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1.5fr) auto}
+.ift{display:grid;grid-template-columns:auto max-content auto auto minmax(0,1fr);align-items:center;gap:0 34px;position:relative;margin:6px 0 4px}
+.ift.prop{grid-template-columns:auto minmax(120px,1fr) auto max-content auto}#card .ift{gap:0 22px}#card .ift-big{font-size:38px}
 .ift-big{font-size:40px;font-weight:900;color:var(--accent,#2f6fde);letter-spacing:1px;grid-row:1 / span 2}
 .ift .grp{border:1.5px solid var(--line,#d9dde6);border-radius:10px;padding:7px 11px;background:rgba(47,111,222,.04);font-size:16px;line-height:1.55;text-align:left}
 .ift .grp.lo,.ift .res.lo{margin-top:12px}.ift .res{font-size:18px;font-weight:800;white-space:nowrap}.ift .res.c{color:#1f9d6b}.ift .res.s{color:#ee8a1f}
 .ift .par{grid-row:1 / span 2;font-size:19px;font-weight:800;text-align:left}.ift .arw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .ift.crit .ift-big.i{grid-column:1}.ift.crit .g1{grid-column:2;grid-row:1}.ift.crit .r1{grid-column:3;grid-row:1}.ift.crit .ift-big.t{grid-column:4}.ift.crit .par{grid-column:5}.ift.crit .g2{grid-column:2;grid-row:2}.ift.crit .r2{grid-column:3;grid-row:2}
 .ift.prop .ift-big.i{grid-column:1}.ift.prop .par{grid-column:2}.ift.prop .ift-big.t{grid-column:3}.ift.prop .g1{grid-column:4;grid-row:1}.ift.prop .r1{grid-column:5;grid-row:1}.ift.prop .g2{grid-column:4;grid-row:2}.ift.prop .r2{grid-column:5;grid-row:2}
-.iftn{cursor:pointer;border-bottom:1.5px dotted #e8590c;padding:0 2px;border-radius:4px}.iftn.on{background:rgba(232,89,12,.15);color:#c2410c}
+.iftn{cursor:pointer;border-bottom:1.5px dotted #1f9d6b;padding:0 2px;border-radius:4px}.ift .g2 .iftn{border-bottom-color:#ee8a1f}.ift .grp.g1{background:rgba(31,157,107,.07);border-color:rgba(31,157,107,.35)}.ift .grp.g2{background:rgba(238,138,31,.08);border-color:rgba(238,138,31,.4)}.iftn.on{background:rgba(31,157,107,.14);color:#167a52}.ift .g2 .iftn.on{background:rgba(238,138,31,.16);color:#b45309}
 .iftfig{margin:0 auto}
 .ift .iftrow{white-space:nowrap;padding:3px 0;line-height:1.3}.ift .iftrow+.iftrow{border-top:1px solid var(--line,#d9dde6)}.ift .grp{padding:3px 11px}.ift.prop .ift-big.t{margin-left:30px}.ift.crit .ift-big.t{margin-left:20px}@media (max-width:860px){
  .ift .iftrow{white-space:nowrap}.ift .grp{font-size:14.5px}.ift-big{font-size:30px}
@@ -2843,7 +2845,10 @@ const pendSend=id=>!TEACHER&&(ST.pend||[]).includes(id);
 /* open for every student while progress keeps getting lost (Nov 2026) */
 const OPEN_ALL=['b1','b2','b3','a0','a1','tri1','tri2','tri3','c0','cm'];
 /* Dec 3, 2026: levels unlock in order again (OPEN_ALL no longer used); anything a student started or finished stays open */
-const unlocked=s=>TEACHER||(((prof(PID)||{}).open||[]).includes(s.id))||s.req.every(r=>isDone(r)&&!pendSend(r))||isDone(s.id)||!!(ST.lv&&ST.lv[s.id]&&ST.lv[s.id].total>0);
+/* strict students: a level opens only when the level(s) before it are fully finished, with no cards left over */
+const STRICT=new Set(['182ifyo.15nvq1x']);
+const fullyDone=r=>isDone(r)&&!pendSend(r)&&!(ST.left&&ST.left[r]&&ST.left[r].length);
+const unlocked=s=>TEACHER?true:(PID&&STRICT.has(hc(PID)))?(isDone(s.id)||s.req.every(fullyDone)):(((prof(PID)||{}).open||[]).includes(s.id))||s.req.every(r=>isDone(r)&&!pendSend(r))||isDone(s.id)||!!(ST.lv&&ST.lv[s.id]&&ST.lv[s.id].total>0);
 function cardRec(id){return ST.cards[id]=ST.cards[id]||{views:0,got:0,wrong:0,sv:{},lastT:0,lastSess:0,firstSess:0,firstT:0,phase2:0,askedSess:0};}
 /* review rules for self-marked cards (by group) */
 const MIN=60000,HR=3600000,DAY=24*HR;
@@ -2964,6 +2969,7 @@ function pull(){
     slots.push({spec:{id:'Message from Ms. Alina',gen:()=>({kind:'flip',front:`<div class="term" style="font-size:26px;line-height:1.5">${m.f}</div>`,back:`<div class="def" style="text-align:left;line-height:1.55">${m.b}</div>`})},ctrl:null,rev:true,hi:true});return true;}}
   if(!UPDONLY&&!(typeof CC!=='undefined'&&CC&&CC.on)&&step&&ST.hi&&!ST.hi.shown&&ST.hi.n>=ST.hi.t){const nm=hiName();if(nm){ST.hi.shown=true;saveStore();slots.push({spec:HI_SPEC(nm),ctrl:null,rev:true,hi:true});return true;}}
   if(rid){REV.n=0;REV.t=NOW();if(TEACHER){const c=cardRec(rid);c.revShown=NOW();saveStore();}slots.push({spec:SPEC_BY_ID[rid],ctrl:null,rev:true});return true;}REV.n++;
+  if(!UPDONLY&&!(typeof CC!=='undefined'&&CC&&CC.on)&&step&&typeof ladReview==='function'){const lr=ladReview();if(lr){LADREVN=0;slots.push({spec:lr,ctrl:LADREV,rev:true});return true;}LADREVN++;}
   while(ci<ctrls.length){const s=ctrls[ci].next();if(s){slots.push({spec:s,ctrl:ctrls[ci],ccT0:Date.now()});return true;}ci++;}
   return false;
 }
@@ -2981,7 +2987,8 @@ function stepDone(){if(step&&step.cc!==undefined){ccLevel(step.cc+1);return;}if(
 function mapHTML(){
   const nu=nextUp();
   const pid0=JUSTDONE&&pendSend(JUSTDONE)?JUSTDONE:(ST.pend||[]).find(x=>STEPS.some(y=>y.id===x)&&!TEACHER);const jd=pid0?STEPS.find(x=>x.id===pid0):(JUSTDONE?STEPS.find(x=>x.id===JUSTDONE):null);const jdP=jd&&pendSend(jd.id);
-  let h=(jd?`<div class="donebox">🎉 You finished <b>${jd.topic} · ${jd.name}</b>!${jdP?`<a class="btn primary" id="donesend" data-id="${jd.id}" href="${levelDoneHref(jd.id)}" target="_blank" rel="noopener">💾 Click this button to save your progress<span class="btnsub">(a page might open - just close it)</span></a>`:''}</div>`:'')+`${TEACHER?'<div class="codefind"><input id="cfbox" class="codein" placeholder="Card code, e.g. B3-EG3" autocomplete="off"><button class="btn small" id="cfgo">Open card</button><span id="cfmsg"></span></div><div class="pvlinks">Preview: <a href="#" data-pv="fin-new">Level finished</a> · <a href="#" data-pv="fin-old">Level finished (old link)</a> · <a href="#" data-pv="move-none">Moving screen</a> · <a href="#" data-pv="move-go">Moving (a little done)</a> · <a href="#" data-pv="move-stay">Moving (¾ done)</a></div>':''}<div class="maphead"><b>${TEACHER?'Teacher view: everything is unlocked':'Your path'}</b>${nu?`<button class="btn primary small" id="gonext">▶ Next up: ${nu.topic} · ${nu.name}</button>`:jdP?'':'<span class="champ">🏆 You finished everything!</span>'}</div>`;
+  const lm=LADMSG?`<div class="donebox" style="background:#fff3cd">⏳ ${LADMSG}</div>`:'';LADMSG='';
+  let h=lm+(jd?`<div class="donebox">🎉 You finished <b>${jd.topic} · ${jd.name}</b>!${jdP?`<a class="btn primary" id="donesend" data-id="${jd.id}" href="${levelDoneHref(jd.id)}" target="_blank" rel="noopener">💾 Click this button to save your progress<span class="btnsub">(a page might open - just close it)</span></a>`:''}</div>`:'')+`${TEACHER?'<div class="codefind"><input id="cfbox" class="codein" placeholder="Card code, e.g. B3-EG3" autocomplete="off"><button class="btn small" id="cfgo">Open card</button><span id="cfmsg"></span></div><div class="pvlinks">Preview: <a href="#" data-pv="fin-new">Level finished</a> · <a href="#" data-pv="fin-old">Level finished (old link)</a> · <a href="#" data-pv="move-none">Moving screen</a> · <a href="#" data-pv="move-go">Moving (a little done)</a> · <a href="#" data-pv="move-stay">Moving (¾ done)</a></div>':''}<div class="maphead"><b>${TEACHER?'Teacher view: everything is unlocked':'Your path'}</b>${nu?`<button class="btn primary small" id="gonext">▶ Next up: ${nu.topic} · ${nu.name}</button>`:jdP?'':'<span class="champ">🏆 You finished everything!</span>'}</div>`;
   TOPIC_ORDER.forEach(t=>{h+=`<div class="maprow"><div class="maptopic">${t}</div><div class="mapsteps">`+STEPS.filter(s=>s.topic===t).map(s=>{const nw=isDone(s.id)&&pendUpd(s.id).length>0,d=isDone(s.id)&&!nw,u=unlocked(s)||nw;
       const mp=d&&s.mastery?mPct(s.id):null,gold=mp>=100;const tip=s.mastery?(()=>{const m=String(((ST.lv||{})[s.id]||{}).extra||'').match(/Graduated: (\d+) of (\d+).*Mastered: (\d+) of (\d+)/);if(m){const g=((ST.gm||{})[s.id])||{},N=g.n||+m[4],mm=Math.min(N,Math.max(+m[3],Math.round(mPct(s.id)*N/100)));return `${d?N:Math.min(+m[1],N)}/${N} graduated, ${mm}/${N} mastered`;}const g2=((ST.gm||{})[s.id])||{};if(g2.n&&d){const N=g2.n,mm=Math.min(N,Math.max((g2.mast||[]).length,Math.round((mp||0)*N/100)));return `${N}/${N} graduated, ${mm}/${N} mastered`;}return mp!=null?`100% graduated, ${mp}% mastered`:'';})():'';
       const sty='';const inner=`${gold?'★ ':d?'✓ ':u?'':'🔒 '}${s.name}${nw?' <span class="newtag">NEW</span>':''}${mp!=null&&!gold?`<span class="mpsub">${mp}% mastered</span>`:''}`;const fill=mp!=null&&mp>0&&!gold?`<span class="mfill" style="width:${mp}%"><span class="mfx" style="width:${(10000/mp).toFixed(3)}%">${inner}</span></span>`:'';
@@ -3989,7 +3996,7 @@ const thLevels=()=>STEPS.filter(thOK);
 /* teacher only: which reference sheets changed, and when (a dot on the 📖 button until you open that sheet) */
 const REF_CHANGED={'Ref: a1-1':['Dec 9','notation in the title in the notation font'],'Ref: a0-1':['Dec 13','a subtle frame around each angle'],
   'Ref: a0-2':['Dec 13','"They share a vertex…", "They add up to…"'],'Ref: a0-3':['Dec 13','staggered arcs'],
-  'Ref: l3-1':['Dec 13','⇒ before THEN, braces instead of arrows, each angle pair on its own line'],'Ref: l3-3':['Dec 13','braces instead of arrows, ⇒ before THEN, each angle pair on its own line']};
+  'Ref: l1-1':['Dec 16','the transversal is labeled'],'Ref: l1-2':['Dec 16','the transversal is labeled'],'Ref: l3-1':['Dec 16','no arrows from THEN; green/orange underlines and boxes for the two groups'],'Ref: l3-2':['Dec 16','larger drawings and text'],'Ref: l3-3':['Dec 16','green/orange underlines and boxes for the two groups']};
 const refChgKey=id=>id+'|'+(REF_CHANGED[id]||[''])[0];
 const refUnseen=sid=>TEACHER&&(thIds(sid)||[]).flat(3).some(sp=>sp&&REF_CHANGED[sp.id]&&!((ST.refSeen||{})[refChgKey(sp.id)]));
 function thOpen(sid,at){const L=thIds(sid);if(!L.length)return;const st=STEPS.find(x=>x.id===sid);TH={sid,L,k:at==='last'?L.length-1:0,face:'front',inst:null,end:false,name:`${st.topic} · ${st.name}`};
@@ -4276,7 +4283,8 @@ function xShade(mode,o={}){/* parallel (or tilted) lines + transversal, with who
   else{h+=`<path d="M0,0 L${tx(0)},0 L${tx(H)},${H} L0,${H}Z" fill="${WARN}" fill-opacity=".16"/><path d="M${tx(0)},0 L${W},0 L${W},${H} L${tx(H)},${H}Z" fill="${ACC}" fill-opacity=".14"/>`+
       sTx(80,H/2,'one side',WARN,{s:26})+sTx(W-90,H/2,'other side',ACC,{s:26});}
   const ln=(x1,y1_,x2,y2_,c,w)=>`<line x1="${x1}" y1="${y1_}" x2="${x2}" y2="${y2_}" stroke="${c}" stroke-width="${w||3.4}" stroke-linecap="round"/>`;
-  h+=ln(0,y1,W,y1,'currentColor')+ln(0,ly2(0),W,ly2(W),'currentColor')+ln(tx(0),0,tx(H),H,GRAY,3);
+  h+=ln(0,y1,W,y1,'currentColor')+ln(0,ly2(0),W,ly2(W),'currentColor')+ln(tx(0),0,tx(H),H,'#4b5563',4.6);
+  h+=`<g>${sTx(tx(20)+12,24,'transversal','#4b5563',{s:30,a:'start'})}</g>`;/* name the transversal */
   if(!o.tilt){h+=`<path d="M${W-70},${y1-7} L${W-60},${y1} L${W-70},${y1+7}" fill="none" stroke="${ACC}" stroke-width="3"/><path d="M${W-70},${y2-7} L${W-60},${y2} L${W-70},${y2+7}" fill="none" stroke="${ACC}" stroke-width="3"/>`;}
   return svgW(h,`0 0 ${W} ${H}`,o.mw||420);}
 REF_L1[0]=REFP('l1-1','Transversal; interior and exterior angles',rGrid([rCell(xShade('io'),'Parallel lines and a transversal'),rCell(xShade('io',{tilt:10}),'Non-parallel lines and a transversal')],2)+
@@ -4286,17 +4294,17 @@ REF_L1[1]=REFP('l1-2','Same side vs alternate (other) sides',rGrid([rCell(xShade
 REF_L2[0]=REFP('l2-1','The 5 angle pairs',rNote('These names work <b>whether the lines are parallel or not</b>.')+
   rGrid([['Corresponding',0,0,true],['Alternate interior',3,1,false],['Same-side interior',3,0,true],['Alternate exterior',1,3,false],['Same-side exterior',0,3,true]].map(([n,a,b,par])=>rCell(RF(xCross({par,tilt:par?0:12,top:[[a,ACC]],bot:[[b,ACC]]}),230,150),`<b>${n}</b>`))));
 /* 8 angles for A5 */
-const X8=(lab,o={})=>{const W=460,H=260,y1=85,y2=185;const ang=o.perp?90:64;const r=ang*D2R;const T1=[o.perp?230:255,y1];const T2=[T1[0]-(y2-y1)/Math.tan(r),y2];
+const X8=(lab,o={})=>{const W=460,H=o.big?460:260,y1=o.big?100:85,y2=o.big?345:185;const ang=o.perp?90:64;const r=ang*D2R;const T1=[o.perp?230:255,y1];const T2=[T1[0]-(y2-y1)/Math.tan(r),y2];const RA=o.big?24:16,RL=o.big?(o.perp?36:54):(o.perp?26:36),FS=o.big?(o.perp?21:24):14;
   const dirs=[[1,0],[Math.cos(r),-Math.sin(r)],[-1,0],[-Math.cos(r),Math.sin(r)]];const meas=[ang,180-ang,ang,180-ang];
   let h=`<line x1="10" y1="${y1}" x2="${W-10}" y2="${y1}" stroke="currentColor" stroke-width="3.4"/><line x1="10" y1="${y2}" x2="${W-10}" y2="${y2}" stroke="currentColor" stroke-width="3.4"/>`+
     `<line x1="${T1[0]+Math.cos(r)*70}" y1="${y1-Math.sin(r)*70}" x2="${T2[0]-Math.cos(r)*70}" y2="${y2+Math.sin(r)*70}" stroke="${GRAY}" stroke-width="3"/>`+
     [y1,y2].map(y=>`<path d="M${W-60},${y-7} L${W-50},${y} L${W-60},${y+7}" fill="none" stroke="${ACC}" stroke-width="3"/>`).join('');
   [T1,T2].forEach(V=>{for(let k=0;k<4;k++){const a=[V[0]+dirs[k][0]*40,V[1]+dirs[k][1]*40],b=[V[0]+dirs[(k+1)%4][0]*40,V[1]+dirs[(k+1)%4][1]*40];const col=o.perp?WARN:(meas[k]<90?ACC:WARN);
-    if(o.perp){if(k===0)h+=`<path d="M${V[0]+12},${V[1]} L${V[0]+12},${V[1]-12} L${V[0]},${V[1]-12}" fill="none" stroke="${WARN}" stroke-width="2.6"/>`;}else h+=sArc(V,a,b,16,col,{fill:true,w:2.4});
-    if(lab){const m=sMid(V,a,b,o.perp?26:36);h+=sTx(m[0],m[1],meas[k]+'°',col,{s:14});}}});
+    if(o.perp){if(k===0)h+=`<path d="M${V[0]+12},${V[1]} L${V[0]+12},${V[1]-12} L${V[0]},${V[1]-12}" fill="none" stroke="${WARN}" stroke-width="2.6"/>`;}else h+=sArc(V,a,b,RA,col,{fill:true,w:2.4});
+    if(lab){const m=sMid(V,a,b,RL);h+=sTx(m[0],m[1],meas[k]+'°',col,{s:FS});}}});
   return svgW(h,`0 0 ${W} ${H}`,o.mw||440);};
-REF_L3[1]=REFP('l3-2','Only 2 different measures',rGrid([rCell(X8(true),''),rCell(X8(true,{perp:true,mw:340}),'Perpendicular transversal: all 8 angles are 90°.')],2)+
-  rNote('With parallel lines, all 8 angles have only <b>2 different measures</b>, and those 2 add up to 180°. (If the transversal is perpendicular, all 8 angles are 90°.)<br>So if we know <b>just 1 angle</b>, we know all 8!'));
+REF_L3[1]=REFP('l3-2','Only 2 different measures',rGrid([rCell(X8(true,{big:true}),''),rCell(X8(true,{perp:true,big:true}),'<span class="capbig">Perpendicular transversal: all 8 angles are 90°.</span>')],2)+
+  rNote('<span style="font-size:19px;line-height:1.5">With parallel lines, all 8 angles have only <b>2 different measures</b>, and those 2 add up to 180°. (If the transversal is perpendicular, all 8 angles are 90°.)<br>So if we know <b>just 1 angle</b>, we know all 8!</span>'));
 /* IF / THEN with arrows; hovering a name lights up those angle pairs on the drawing (in turns) */
 const IFT_PAIRS={corr:[[0,0],[1,1],[2,2],[3,3]],ai:[[3,1],[2,0]],ae:[[1,3],[0,2]],si:[[3,0],[2,1]],se:[[0,3],[1,2]]};
 const IFT_NAMES={corr:'corresponding angles',ai:'alternate interior angles',ae:'alternate exterior angles',si:'same-side interior angles',se:'same-side exterior angles'};
@@ -4320,7 +4328,7 @@ function iftMount(el){const card=el.closest('.ref')||document;const fig=card.que
     const a=(x1,y1,x2,y2)=>{const L=Math.hypot(x2-x1,y2-y1)||1,ux=(x2-x1)/L,uy=(y2-y1)/L,hx=x2-ux*9,hy=y2-uy*9;return `<line x1="${x1}" y1="${y1}" x2="${x2-ux*2}" y2="${y2-uy*2}" stroke="#9aa0b0" stroke-width="2"/><path d="M${hx-uy*5},${hy+ux*5} L${x2},${y2} L${hx+uy*5},${hy-ux*5}" fill="none" stroke="#9aa0b0" stroke-width="2" stroke-linejoin="round"/>`;};
     const IF=r(el.querySelector('.ift-big.i')),TH=r(el.querySelector('.ift-big.t')),G=[...el.querySelectorAll('.grp')].map(r),S=[...el.querySelectorAll('.res span')].map(r),PA=r(el.querySelector('.par span'));const off=[-14,14];let h='';
     if(el.classList.contains('crit')){G.forEach((g,k)=>h+=br(g.r+3,g.t+2,g.b-2));if(TH.l>S[0].r)S.forEach((s,k)=>h+=da(s.r+6,s.cy,TH.l-6,TH.cy+off[k]));}
-    else{h+=da(PA.r+6,PA.cy,TH.l-6,TH.cy);if(G[0]&&G[0].l>TH.r)G.forEach((g,k)=>h+=a(TH.r+6,TH.cy+off[k],g.l-3,g.cy));G.forEach((g,k)=>h+=br(g.r+3,g.t+2,g.b-2));}
+    else{h+=da(PA.r+6,PA.cy,TH.l-6,TH.cy);G.forEach((g,k)=>h+=br(g.r+3,g.t+2,g.b-2));}
     svg.innerHTML=h;};
   requestAnimationFrame(arrows);setTimeout(arrows,120);window.addEventListener('resize',arrows);
   let timer=null,cur=null;const clear=()=>{if(timer)clearInterval(timer);timer=null;cur=null;if(fig)fig.querySelectorAll('.iftang').forEach(g=>g.setAttribute('opacity','0'));el.querySelectorAll('.iftn').forEach(n=>n.classList.remove('on'));};
@@ -4480,6 +4488,84 @@ function tr3Ctrl(){const gap=[0,ri(2,3),ri(2,3),ri(2,3)];
       if(defOf[k])return a.seen(defOf[k]);if(hm[k])return a.best(hm[k])>=2;if(ty[k])return a.grad(ty[k]);if(k==='ob')return true;return true;},
     gate:{key:'ob',after:'alt',n:2,intro:tOutsideQ},atStreak:{key:'ob',n:2,spec:tTapRight()}});}
 TRI3_STEP.req=['tri1'];TRI3_STEP.groups=()=>[tr3Ctrl()];
+/* ---------- Group A ladder (Angles 3–4, special segments) ----------
+   Each graded card climbs its own ladder of waits: 1, 5, 10, 15, 30, 60 min, 2 h, 12 h, 24 h (then every 24 h).
+   Right -> next wait. Graduated (for finishing the level) once it reaches the 30-minute wait; after that it keeps coming back as review.
+   Wrong -> re-shown after 1 min, then 5, 10 … while still wrong; the first right answer after that sets the wait to half of what it was
+   (rounded down to a ladder step, e.g. 24 h -> 12 h). Due cards come first; when none is due, a new card.
+   Definition / picture-only cards are shown once. The level is done when every card has graduated. */
+const LAD_MIN=[1,5,10,15,30,60,120,720,1440],LAD_LV=['l1','l2','tri3'],LAD_GRAD=30;
+const ladOn=id=>LAD_LV.includes(id)&&GRP==='A'&&!TEACHER&&!(typeof CC!=='undefined'&&CC&&CC.on);
+let LADPAUSE=null;
+function ladSpecs(id){
+  if(id==='l1')return [...LINES[0][0],...LINES[1][0]];
+  if(id==='l2')return [DIFFX,...LINES[2].flat()];
+  if(id==='tri3')return [tDefSeg('alt','height'),tIdSeg('alt',['acute','right']),tDefSeg('median','median'),tIdSeg('median',['acute','right']),tDefSeg('alt','altitude'),
+    tDefSeg('bis','angle bisector'),tIdSeg('bis',['acute','right']),tHowMany('median','median'),tHowMany('alt','altitude'),tHowMany('bis','angle bisector'),
+    tOutsideQ,tObHeight(),tTyped('median'),tTyped('alt'),tTyped('bis')];
+  return [];}
+const ladOnce=x=>!!(x.self||x.def||/^Def: |^Watch: /.test(x.id)||x===DIFFX);
+const ladStep=m=>{let k=0;LAD_MIN.forEach((v,n)=>{if(v<=m)k=n;});return k;};
+/* apply one answer to a card's ladder */
+function ladApply(sid,ok,isOnce){ST.lad=ST.lad||{};const r=ST.lad[sid]=ST.lad[sid]||{k:0,due:0};r.seen=1;const now=Date.now();
+  if(isOnce){r.g=1;saveStore();return;}
+  if(ok===true){let w;
+    if(r.rl){w=LAD_MIN[ladStep(Math.max(1,r.rl.half))];r.k=ladStep(w)+1;delete r.rl;}
+    else{w=LAD_MIN[Math.min(r.k,LAD_MIN.length-1)];r.k=Math.min(r.k+1,LAD_MIN.length);}
+    r.w=w;r.due=now+w*60000;if(w>=LAD_GRAD)r.g=1;}
+  else if(ok===false){const was=r.w||0;if(r.rl)r.rl.wk++;else r.rl={half:was/2,wk:0};r.due=now+LAD_MIN[Math.min(r.rl.wk,LAD_MIN.length-1)]*60000;}
+  saveStore();}
+function ladCtrl(id){
+  const list=[];const seen=new Set();ladSpecs(id).forEach(x=>{if(x&&!seen.has(x.id)){seen.add(x.id);list.push(x);}});
+  ST.lad=ST.lad||{};const rec=sid=>(ST.lad||{})[sid];
+  const gradAll=()=>list.every(x=>{const r=rec(x.id);return r&&(r.g||(ladOnce(x)&&r.seen));});
+  const needDef=x=>/median/i.test(x.id)?'Def: median':/bis/i.test(x.id)?'Def: angle bisector':'Def: height';
+  const ready=x=>id!=='tri3'||ladOnce(x)||!!(rec(needDef(x))&&rec(needDef(x)).seen);
+  let lastId=null;
+  return {
+    next(){const now=Date.now();
+      const due=list.filter(x=>{const r=rec(x.id);return r&&!ladOnce(x)&&r.due<=now&&(!r.g||r.rl);}).sort((a,b)=>rec(a.id).due-rec(b.id).due);
+      let px=due.find(x=>x.id!==lastId)||due[0];
+      if(!px){const fresh=list.filter(x=>!rec(x.id)&&ready(x));const f1=fresh.filter(ladOnce);px=id==='tri3'?(fresh[0]||null):(f1[0]||(fresh.length?pick(fresh):null));}/* special segments: in order, each definition right before its questions */
+      if(!px){if(gradAll())return null;const nx=Math.min(...list.map(x=>{const r=rec(x.id);return r&&!ladOnce(x)&&(!r.g||r.rl)?r.due:Infinity;}));LADPAUSE={id,at:isFinite(nx)?nx:Date.now()+60000};return null;}
+      lastId=px.id;return px;},
+    result(sp,ok,inst){if(REPLAYING)return;const x=list.find(y=>y.id===sp.id);if(!x)return;ladApply(sp.id,ok,ladOnce(x));
+      if(ok===false&&sp.remedial&&!(inst&&inst.aOk===true))this.__rem=sp.remedial();},
+    status(){const n=list.filter(x=>!ladOnce(x)).length,g=list.filter(x=>!ladOnce(x)&&rec(x.id)&&rec(x.id).g).length;return `Graduated: ${g} of ${n} (a card graduates when it reaches the 30-minute wait)`;}};}
+/* review: graduated cards of finished ladder levels come back when due, mixed into any practice */
+const LADREV={result(sp,ok){if(!REPLAYING)ladApply(sp.id,ok,false);}};let LADREVN=0;
+function ladReview(){if(GRP!=='A'||TEACHER)return null;if(LADREVN<2)return null;const now=Date.now();
+  for(const id of LAD_LV){if(!isDone(id)||(step&&step.id===id))continue;for(const x of ladSpecs(id)){if(!x||ladOnce(x))continue;const r=(ST.lad||{})[x.id];if(r&&r.due<=now)return x;}}return null;}
+/* remedial word cards after a miss (Angles 4/5 cards that have them) jump the line, as before */
+function ladWithRem(c){const q=[],shown=new Set();return {...c,next(){if(c.__rem){q.push(...c.__rem);c.__rem=null;}if(q.length){const r=q.shift();shown.add(r);return r;}return c.next();},result(s,ok,inst){if(shown.has(s)){shown.delete(s);return;}return c.result(s,ok,inst);},status(){return c.status();}};}
+LAD_LV.forEach(id=>{const st=id==='tri3'?TRI3_STEP:STEPS.find(x=>x.id===id);if(!st||st.__lad)return;const g=st.groups;st.groups=()=>ladOn(id)&&!MASTRUN()?[ladWithRem(ladCtrl(id))]:g();st.__lad=1;});
+/* the level is not finished while cards are still climbing: back to the map with a note */
+{const _sd=stepDone;stepDone=function(){if(LADPAUSE&&step&&LADPAUSE.id===step.id){const P=LADPAUSE;LADPAUSE=null;const st=step;
+    LADMSG=`<b>${lvName(st)}</b>: all caught up for now! The next card is ready at <b>${new Date(P.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</b>.`;
+    step=null;slots=[];saveStore();showMap(true);paint();return;}LADPAUSE=null;return _sd.apply(this,arguments);};}
+let LADMSG='';
+
+/* ---------- Angles 3–5 and special segments: after 3 misses in a row on the same card, show its definition card(s) again (everyone) ---------- */
+const REMIND_REF=(id,title,ref)=>S_(id,()=>{const h=ref.gen().html;return {kind:'flip',front:`<div class="remindt">Let's look at this again</div>`+h,back:DEF('Now try the card again.')};},{self:true});
+const REMIND_PROP=REMIND_REF('Remember: if the lines are parallel','',REF_L3[0]),REMIND_MEAS=REMIND_REF('Remember: only 2 different measures','',REF_L3[1]);
+function remindFor(sid,spec){
+  if(spec&&spec.remedial)return [];                        /* those cards already bring their word cards after every miss */
+  const W=LINES[1][0],word=w=>W.find(x=>x.id==='What does "'+w+'" mean?');
+  if(['Which picture has a transversal?','Transversal color','Click all transversals'].includes(sid))return [LINES[0][0][0]];
+  const side={'Click: same side':'same side','Click: other side':'alternate','Click: interior':'interior','Click: exterior':'exterior'}[sid];if(side)return [word(side)].filter(Boolean);
+  if(step&&step.id==='tri3'&&!/^Def: /.test(sid)){const k=sid.toLowerCase();
+    if(/median/.test(k))return [tDefSeg('median','median')];
+    if(/bis/.test(k))return [tDefSeg('bis','angle bisector')];
+    if(/alt|height|outside|ob/.test(k))return [tDefSeg('alt','height'),tDefSeg('alt','altitude')];}
+  return [];}
+function remindWrap(c){const run={},pend=[],issued=new Set();
+  return {...c,next(){if(pend.length){const r=pend.shift();issued.add(r.id);return r;}return c.next();},
+    result(s,ok,inst){if(issued.has(s.id)){issued.delete(s.id);return;}if(c.result)c.result(s,ok,inst);
+      if(ok===false){run[s.id]=(run[s.id]||0)+1;if(run[s.id]%3===0)remindFor(s.id,s).forEach(r=>{if(r&&!pend.some(x=>x.id===r.id))pend.push(r);});}else if(ok===true)run[s.id]=0;},
+    status(){return c.status?c.status():'';}};}
+['l1','l2','l3'].forEach(id=>{const st=STEPS.find(x=>x.id===id);if(st&&!st.__rw){const g=st.groups;st.groups=()=>g().map(remindWrap);st.__rw=1;}});
+{const g3=TRI3_STEP.groups;TRI3_STEP.groups=()=>g3().map(remindWrap);}
+
 TRI6_STEP.name='Level 4: Construct special segments (easy)';TRI6_STEP.req=['tri3'];
 TRI7_STEP.name='Level 5: Construct special segments (medium)';
 /* the typing level is now part of Levels 2 and 3 */
@@ -4532,6 +4618,16 @@ function cloudMerge(R){if(!R||typeof R!=='object')return false;const L=ST;let ch
   L.lv=L.lv||{};Object.entries(R.lv||{}).forEach(([k,v])=>{if(!L.lv[k]||(L.lv[k].total||0)<(v.total||0)){L.lv[k]=v;ch=true;}});
   L.res=L.res||{};Object.entries(R.res||{}).forEach(([k,v])=>{const l=L.res[k];if(!l||((l.log||[]).length<(v.log||[]).length&&!(L.done||[]).includes(k))){L.res[k]=v;ch=true;}});
   L.cards=L.cards||{};Object.entries(R.cards||{}).forEach(([k,v])=>{if(!L.cards[k]){L.cards[k]=v;ch=true;}});
+  ch=mergeExtra(L,R)||ch;
+  return ch;}
+/* the other saved parts (seen messages, ladder, mastery records, leftovers, review progress…): nothing one device knows may be lost
+   when another device saves. Used by the app on load and (same rules) by the save script. */
+function mergeExtra(L,R){let ch=false;const skip={sessions:1,hi:1,lvBak:1,wipe:1,pend:1};
+  ['msgSeen','refSeen'].forEach(f=>{L[f]=L[f]||{};Object.keys(R[f]||{}).forEach(k=>{if(!L[f][k]){L[f][k]=R[f][k];ch=true;}});});
+  L.lad=L.lad||{};Object.entries(R.lad||{}).forEach(([k,v])=>{const l=L.lad[k];if(!l||(v.due||0)>(l.due||0)){L.lad[k]=v;ch=true;}});
+  L.ms=L.ms||{};Object.entries(R.ms||{}).forEach(([k,v])=>{const l=L.ms[k];if(!l){L.ms[k]=v;ch=true;return;}if((v.r||0)>(l.r||0)){l.r=v.r;ch=true;}if(v.f&&!l.f){l.f=v.f;ch=true;}if(v.g&&!l.g){l.g=v.g;ch=true;}});
+  /* leftovers and review lists are not combined key by key: a level cleared on one device must stay cleared */
+  Object.keys(R).forEach(k=>{if(skip[k]||L[k]!==undefined)return;L[k]=R[k];ch=true;});
   return ch;}
 function cloudLoad(){if(!cloudOn()){CLOUD_READY=true;return;}const ctl=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>{try{ctl&&ctl.abort();}catch(_){}CLOUD_READY=true;if(!step){showMap(true);paint();}},12000);
   fetch(SAVE_URL+'?code='+encodeURIComponent(PID),ctl?{signal:ctl.signal}:{}).then(r=>r.json()).then(j=>{clearTimeout(tm);
@@ -4595,8 +4691,16 @@ function lvLearned(id,ids){const c={};((ST.res&&ST.res[id]&&ST.res[id].log)||[])
   return Object.values(c).filter(x=>x.miss?x.run>=2:x.run>=1).length;}
 function lvProgTxt(st){const t=lvTotal(st),l=Math.min(lvLearned(st.id),t||Infinity);return `learned ${l} of the ${t} cards in ${lvName(st)}`;}
 
+/* students whose progress already lives on the new site: the old link is closed for them (no second move, no practising here) */
+const MOVED_H=new Set(["zf22f1.7tphcw","1x4o9pi.zzh27x","eb15ed.1tgzvse","1dsq9z1.1e4d1as","sy8tvv.uuuqxx","17p681k.10orcza","182ifyo.15nvq1x","uryril.11a8vxk","bbgrlm.1x6kl3q","19h5kmv.vkoi6c","5ah6m1.7vlc8k","1v2i3sg.1fqtvff","mqmg7g.1oxus6w"]);
+function movedDone(code){try{if(localStorage.getItem('geo_moved_'+code))return true;}catch(_){}return !!code&&MOVED_H.has(hc(code));}
 function showMoved(force){if(!force&&(SAVE_URL||TEACHER)||document.getElementById('moved'))return;
   const code=(PID&&PID!=='guest'&&validCode(PID))?PID:'';
+  if(code&&movedDone(code)){const d=document.createElement('div');d.id='moved';
+    d.innerHTML=`<div class="movedbox"><div style="font-size:54px">📐</div><h1>This page is closed</h1><p class="movedtxt">Your flashcards and all your progress are on the new website:</p>
+      <p><a class="btn primary movedgo movedbig" href="${NEW_SITE}#${code}" target="_blank" rel="noopener">Open flashcards.tersaakov.com</a></p>
+      <p class="movedtxt sm2">Please bookmark <b>flashcards.tersaakov.com</b> and use it from now on.</p></div>`;
+    document.body.appendChild(d);return;}
   /* bring finished and mastered levels along in the link (the new site cannot read this browser's storage) */
   const dn=(ST.done||[]).filter(x=>/^[a-z0-9]+$/.test(x)),ms=Object.keys(ST.mp||{}).filter(x=>ST.mp[x]>=100&&/^[a-z0-9]+$/.test(x));
   /* unfinished levels and how many cards in, so the new site can record what came along */
@@ -4607,7 +4711,7 @@ function showMoved(force){if(!force&&(SAVE_URL||TEACHER)||document.getElementByI
   const midMin=['1ymys6m.4dfij8','bbgrlm.1x6kl3q','10sz59o.1s2h4tr'].includes(hc(PID))?5:10;
   /* a level they started here but did not finish (its progress would not come along) */
   /* students already moved by hand (their progress is in the spreadsheet): no choice, just Open the app */
-  const movedAlready=['1x4o9pi.zzh27x'].includes(hc(PID));
+  const movedAlready=true;/* staying here is no longer offered */
   const midSts=movedAlready?[]:Object.keys(ST.res||{}).filter(id=>ST.res[id]&&ST.res[id].log&&ST.res[id].log.length>midMin&&!isDone(id)&&STEPS.some(x=>x.id===id)).map(id=>STEPS.find(x=>x.id===id)),midSt=midSts[0]||null,many=midSts.length>1;
   const midList=midSts.map(st=>`<b>${lvProgTxt(st)}</b>`);
   /* worth staying = they have already learned at least three quarters of an unfinished level; then 'Continue' is the big first button (staying is risky, so moving is the default) */
@@ -4615,6 +4719,7 @@ function showMoved(force){if(!force&&(SAVE_URL||TEACHER)||document.getElementByI
   const d=document.createElement('div');d.id='moved';
   d.innerHTML=`<div class="movedbox"><div style="font-size:54px">📐</div><h1>Good news!</h1><p class="movedtxt">The flashcards app has moved to its own website, and this fixes the lost-progress problem for real.</p><p class="movedtxt">Until now, your progress was kept only inside your browser, and browsers sometimes lose it on their own. Now it is saved to Ms. Alina\'s records <b>after every card</b>, so it can\'t get lost: open the app anywhere, type your code, and everything is there.</p>${midSt?`<p class="movedtxt movedmid">Every level you have finished will transfer. Depending on your browser, unfinished levels may or may not transfer. You've ${midTxt}. What do you want to do?</p>${worth?`<button class="btn primary movedgo" id="movedstay">${many?'Continue here':`Continue ${lvName(midSt)} here`}<span class="movedsub">and move to the new location when you are done with ${many?'the unfinished levels':'the unfinished level'}</span></button><p><a class="btn movedskipbtn" href="${NEW_SITE}${carry}" target="_blank" rel="noopener">Move to the new location now<br><span class="movedlose">You may have to start ${many?'these levels':lvName(midSt)} over</span></a></p>`:`<p style="margin:0"><a class="btn primary movedgo movedbig" href="${NEW_SITE}${carry}" target="_blank" rel="noopener">Move to the new location now<br><span class="movedlose">You may have to start ${many?'these levels':lvName(midSt)} over</span></a></p><p><button class="btn movedskipbtn" id="movedstay">${many?'Continue here':`Continue ${lvName(midSt)} here`}<span class="movedsub">and move to the new location when you are done with ${many?'the unfinished levels':'the unfinished level'}</span></button></p>`}`:`<a class="btn primary movedgo" href="${NEW_SITE}${carry}" target="_blank" rel="noopener">Open the app</a>`}<p class="movedwho">Code: ${PID} · <button class="link" id="movedchg">Not you? Change code</button></p></div>`;
   document.body.appendChild(d);
+  d.querySelectorAll('a.movedgo,a.movedskipbtn').forEach(a=>a.addEventListener('click',()=>{try{code&&localStorage.setItem('geo_moved_'+code,'1');}catch(_){}}));
   $('movedchg').onclick=()=>{d.remove();$('chgcode')&&$('chgcode').click();};
   if(midSt)$('movedstay').onclick=()=>{d.remove();MOVED_STAY=true;if(many){step=null;showMap(true);paint();}else startStep(midSt.id);};
   /* better: pack ALL progress (also half-finished levels) into the link, so nothing is lost */
