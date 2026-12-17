@@ -1806,6 +1806,12 @@ let WAIT_T=null,AUTO=false;
 function lvlInfo(L,now){const cs_=MYC().filter(c=>L.sets.includes(c.set));let due=0,nw=0;
   const dots=cs_.map(c=>{const s=ST.cards[c.id];if(isDue(s,now)||!s||s.mode==='new'){due++;return 'd';}
     return s.mode==='grow'||s.mode==='done'?'l':'g';});return {due,nw,dots,n:cs_.length};}
+/* messages from Ms. Alina (msgs.json, by student code): shown once as a card before practice */
+function showMsgs(done){fetch('msgs.json?'+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const seen=(ST.msgSeen=ST.msgSeen||{});
+  const list=((all||{})[PID]||[]).filter(m=>!seen[m.id]);const next=()=>{const m=list.shift();if(!m){done();return;}
+    $('card').innerHTML=`<div class="tag">Message from Ms. Alina</div><div style="margin:10px 0 6px;font:700 15px Nunito,sans-serif;color:var(--muted)">You asked:</div><div style="font-size:18px;font-style:italic">"${esc(m.q)}"</div>
+      <div style="margin:14px 0;font-size:20px;line-height:1.45">${m.a}</div><div class="ftr"><button class="btn primary" id="mok" style="flex:1">OK</button></div>`;
+    $('mok').onclick=()=>{seen[m.id]=Date.now();try{saveStore();}catch(e){}next();};};next();});}
 /* one open window per student: the newest window wins, the others pause (no reference card in one tab and questions in another) */
 function oneWindow(){if(TEACHER||!('BroadcastChannel' in window))return;const ch=new BroadcastChannel('fc1_'+PID),me=Math.random().toString(36).slice(2);
   const lock=()=>{if($('owin'))return;const d=document.createElement('div');d.id='owin';d.style.cssText='position:fixed;inset:0;z-index:999;background:rgba(20,22,30,.92);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;font:700 20px Nunito,sans-serif';
@@ -1911,7 +1917,7 @@ function askInline(btn,label,yes){const w=document.createElement('span');w.class
 const CODEKEY='trig_code';
 function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(code)]||'A');CLS=TEACHER?'TP':(CODE_C[hc(code)]||'T');PGRP=TEACHER?'A':(CODE_PG[hc(code)]||'');
   {const t=CLS==='X'?'Exponent Rules Flashcards':CLS==='P'?'Pre-Calc Flashcards':CLS==='TP'?'Trig & Pre-Calc Flashcards':'Trig Flashcards';document.querySelector('h1').textContent=t;document.title=t;}$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
-  loadStore();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showHome();});oneWindow();
+  loadStore();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showMsgs(()=>{if(!CUR)showHome();});});oneWindow();
 }
 /* canCancel: opened by "Change code" — the current code stays until a new valid one is entered */
 function askCode(msg,canCancel){$('codebox').style.display='flex';$('codemsg').textContent=msg||'';const i=$('codein');i.value='';i.focus();
