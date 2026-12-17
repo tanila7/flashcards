@@ -1744,7 +1744,7 @@ CARDS.push({id:'SG-ASTC',set:35,R:R_ASTC});
 ['sin','cos','tan','cot'].forEach(f=>[0,1,2,3].forEach(q=>CARDS.push({id:`SG-${f.toUpperCase()}${q+1}`,set:35,f,qd:q,req:'SG-ASTC',R:R_SGN})));
 /* versions: raised when a card changes, so the teacher sees it tagged "new" (Dec 16: answer boxes, SP, segments, periods, signs) */
 CARDS.filter(c=>c.set>=30&&c.set<=35).forEach(c=>{c.tonly=c.tonly||TRIG2_ONLY;CARD_V[c.id]=2;});
-CARD_V['ANG-D']=CARD_V['ANG-R']=3;CARDS.filter(c=>/^SP-/.test(c.id)).forEach(c=>CARD_V[c.id]=3);/* Dec 16: answer first on the back */
+CARD_V['ANG-D']=CARD_V['ANG-R']=3;CARDS.filter(c=>/^SP-/.test(c.id)).forEach(c=>CARD_V[c.id]=4);/* Dec 16: answer first on the back */
 /* the angle cards: the full ladder first, then the regular schedule; any miss starts the full ladder again */
 function ladSched(c,ok,now,card){if(!ok||c.mode==='new'){c.n=(c.n||0)+1;c.last=now;if(!ok)c.w=(c.w||0)+1;c.mode='lad';c.li=0;c.due=now+LADDER[0];return;}schedule(c,ok,now,card);}
 /* special angles: reminders on the back */
@@ -1754,8 +1754,8 @@ function spBack(card){const I=CUR.inst,[a,b]=SPR[I.f],S=SP[I.d];
   const why=I.d===45?`The hypotenuse is 1 and the legs are congruent: <i>x</i><sup>2</sup> + <i>x</i><sup>2</sup> = 1, so each leg is ${M(fr('1',RT('','2'))+' = '+fr(RT('','2'),'2'))}.`:
     `The hypotenuse is 1. The leg opposite the ${I.unit==='deg'?'30°':M(fr('π','6'))} angle is half of the hypotenuse: ${M(fr('1','2'))}. By the Pythagorean theorem, the other leg is ${M(RT('','1<sup>2</sup> − ('+fr('1','2')+')<sup>2</sup>')+' = '+fr(RT('','3'),'2'))}.`;
   /* the answer first (big), then the triangle and where it comes from */
-  return `<div class="eqrow bl" style="font-size:30px">${M(`${I.f} ${angH(I.d,I.unit)} = `+I.R)}</div><div style="text-align:center">${spTriH(I.d,I.unit,S)}</div><div class="msg">${why}</div>
-    <div class="eqrow ctr" style="font-size:14px;white-space:nowrap;flex-wrap:nowrap">${M(`${I.f} ${angH(I.d,I.unit)} = `+fr(SPW[a],SPW[b])+' = '+(b==='h'?S[a]:fr(S[a],S[b])+' = '+I.R))}</div>`;}
+  return `<div class="eqrow bl" style="font-size:30px">${M(`${I.f} ${angH(I.d,I.unit)} = `+I.R)}</div><div style="text-align:center"><button class="chip" onclick="this.parentNode.nextElementSibling.hidden=false;this.parentNode.remove()" style="font-size:16px;padding:6px 16px">Why?</button></div><div hidden><div style="text-align:center">${spTriH(I.d,I.unit,S)}</div><div class="msg">${why}</div>
+    <div class="eqrow ctr" style="font-size:14px;white-space:nowrap;flex-wrap:nowrap">${M(`${I.f} ${angH(I.d,I.unit)} = `+fr(SPW[a],SPW[b])+' = '+(b==='h'?S[a]:fr(S[a],S[b])+' = '+I.R))}</div></div>`;}
 /* reference pages */
 const T2REF=[
   ()=>`<div class="msg">The <b>reference angle</b> is the acute angle between the terminal side and the <b>x-axis</b>. An angle whose terminal side lies on an axis has no reference angle.</div><div style="text-align:center">${angSVG(150,'',  '30°')}</div>`,
