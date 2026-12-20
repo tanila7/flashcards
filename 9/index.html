@@ -1430,8 +1430,8 @@ const t2Ftr=`<div class="ftr"><button class="btn" id="idk">I don't know</button>
 
 /* ---- 1. measure and reference angle ---- */
 /* reference angles (as p/q of π) whose label in the picture also has a denominator of 10 at most */
-/* only denominators 3, 4, 5, 6, 8 (in the angle and in its label) */
-const REFR=[[1,3],[1,4],[1,5],[1,6],[1,8],[3,8]];
+/* only denominators 2, 3, 4, 6 (in the angle and in its label); Dec 20: Alina dropped 5 and 8 */
+const REFR=[[1,3],[1,4],[1,6]];
 /* angles from −720° to 720°; angles between −90° and 90° are rare: 0°…90° one card in 20, −90°…0° one in 10; an angle on an axis one in 10 */
 function angGen(unit){ST.angN=(ST.angN||0)+1;const n=ST.angN;const big=th=>Math.abs(th)<=720&&!(th>-90&&th<90);
   if(unit==='deg'){/* reference angles 20°–70°: smaller (or closer to 90°) arcs get too squished to read */
