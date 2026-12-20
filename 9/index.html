@@ -484,6 +484,7 @@ function triSVG(T,hi,tap){hi=hi||{};
     const mid=[(Q[u][0]+Q[v][0])/2,(Q[u][1]+Q[v][1])/2];let nx=mid[0]-cen[0],ny=mid[1]-cen[1];const l=Math.hypot(nx,ny);nx/=l;ny/=l;
     if(tap)out+=`<line class="hit" data-side="${nm}" x1="${Q[u][0]}" y1="${Q[u][1]}" x2="${Q[v][0]}" y2="${Q[v][1]}" stroke="transparent" stroke-width="34" stroke-linecap="round" style="cursor:pointer"/><circle class="hit" data-side="${nm}" cx="${mid[0]+nx*20}" cy="${mid[1]+ny*20}" r="22" fill="transparent" style="cursor:pointer"/>`;
     if(tap&&!T.noAng)out+=`<rect pointer-events="none" x="${mid[0]+nx*20-17}" y="${mid[1]+ny*20-17}" width="34" height="34" rx="9" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"/>`;
+    if(T.noAng&&!tap){const wd=nm==='AB'?'hypotenuse':'leg',hw=wd.length*5.6,anc=nx>.2?'start':nx<-.2?'end':'middle',dd=13+10*Math.abs(ny)+(anc==='middle'?hw*Math.abs(nx):0);out+=`<text pointer-events="none" x="${mid[0]+nx*dd}" y="${mid[1]+ny*dd}" font-family="Nunito,sans-serif" font-size="18" font-weight="bold" fill="${hi[nm]||'var(--muted)'}" text-anchor="${anc}" dominant-baseline="central">${wd}</text>`;}
     if(!T.noAng)out+=`<text pointer-events="none" x="${mid[0]+nx*20}" y="${mid[1]+ny*20}" font-family="Times New Roman,serif" font-style="italic" font-size="28" font-weight="${hi[nm]?'bold':'normal'}" fill="${hi[nm]||'var(--ink)'}" text-anchor="middle" dominant-baseline="central">${T.side[nm]}</text>`;});
   // right angle box
   const a=unit(Q.C,Q.A),b=unit(Q.C,Q.B),r=14;
@@ -496,7 +497,7 @@ function triSVG(T,hi,tap){hi=hi||{};
   out+=`<text x="${V[0]+bx*50}" y="${V[1]+by*50}" font-family="Times New Roman,serif" font-style="italic" font-size="26" fill="var(--accent)" text-anchor="middle" dominant-baseline="central">${T.g}</text>`;}
   /* hit areas last so they are on top */
   if(tap){const hits=out.match(/<(line|circle) class="hit"[^>]*\/>/g)||[];out=out.replace(/<(line|circle) class="hit"[^>]*\/>/g,'')+hits.join('');}
-  return `<svg class="tri" viewBox="0 0 ${W} ${H}">${out}</svg>`;}
+  return `<svg class="tri" viewBox="0 0 ${W} ${H}"${T.noAng?' style="overflow:visible"':''}>${out}</svg>`;}
 const RATIO={sin:['opp','hyp'],cos:['adj','hyp'],tan:['opp','adj'],cot:['adj','opp'],sec:['hyp','adj'],csc:['hyp','opp']};
 
 /* ===== expression editor (sets 2-4) =====
