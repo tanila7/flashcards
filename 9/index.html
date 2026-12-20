@@ -585,7 +585,7 @@ function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();retu
   if(card.set===1){const T=RU('T',makeTri);CUR.T=T;const ls=[T.side.CA,T.side.CB,T.side.AB].sort();
     el.innerHTML=header(card)+`<div class="q">What is ${M(fnH(card.f,'',T.g))} in this right triangle?</div>${triSVG(T,{},true)}
       <div class="eqrow">${M(fnH(card.f,'',T.g))} = ${fr('<input class="lbox" id="ln" maxlength="1" autocomplete="off" autocapitalize="off">','<input class="lbox" id="ld" maxlength="1" autocomplete="off" autocapitalize="off">')}</div>
-      <div class="spnote" style="margin:2px 0 6px">Tap or type the letters.</div>
+      <div class="spnote" style="margin:2px 0 6px">Tap or type</div>
       <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
     let focus=$('ln');const ln=$('ln'),ld=$('ld');const hover=matchMedia('(hover:hover)').matches;
     /* the box being filled; on phones it is only highlighted (no keyboard pops up) until the student taps it */
