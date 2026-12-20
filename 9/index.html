@@ -910,10 +910,10 @@ const R_DOM={
       ${vals.length?`<div class="cylab">Yours:</div><div class="drows" style="align-items:center">${marks}</div>`:''}`;},
   yours(){return '';}};
 for(let k=1;k<=3;k++)addP({id:'D-MIX-'+k,set:23,R:R_DOM,spec:{}});
-function domRefHTML(){const L=vi('L');return `<div class="eqs dref">
-  <div class="bl">${M(RT('',L))}<div class="xcond"><i>L</i> ≥ 0</div></div><div class="bl">${M(fr('1',L))}<div class="xcond"><i>L</i> ≠ 0</div></div>
-  <div class="bl">${M(LG(vi('b'),L))}<div class="xcond"><i>L</i> > 0</div></div><div class="bl">${M(LG(L,vi('c')))}<div class="xcond"><i>L</i> > 0, <i>L</i> ≠ 1</div></div>
-  <div class="bl">${M(fr('1',RT('',L)))}<div class="xcond"><i>L</i> > 0</div></div></div>`;}
+function domRefHTML(){const L=vi('x');return `<div class="eqs dref">
+  <div class="bl">${M(RT('',L))}<div class="xcond"><i>x</i> ≥ 0</div></div><div class="bl">${M(fr('1',L))}<div class="xcond"><i>x</i> ≠ 0</div></div>
+  <div class="bl">${M(LG(vi('b'),L))}<div class="xcond"><i>x</i> > 0</div></div><div class="bl">${M(LG(L,vi('c')))}<div class="xcond"><i>x</i> > 0, <i>x</i> ≠ 1</div></div>
+  <div class="bl">${M(fr('1',RT('',L)))}<div class="xcond"><i>x</i> > 0</div></div></div>`;}
 /* ===== Tricky from Algebra II (set 24) ===== */
 const sgnN=n=>n<0?`− ${-n}`:`+ ${n}`,xlin=k=>k===0?'x':k>0?`x-${k}`:`x+${-k}`,xlinH=k=>k===0?X_:k>0?`${X_} − ${k}`:`${X_} + ${-k}`;
 /* factoring quadratic trinomials */
