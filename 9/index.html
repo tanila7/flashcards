@@ -30,6 +30,12 @@ h1{font-size:26px;font-weight:700;margin:0 0 8px}
 .card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 6px 24px rgba(0,0,0,.06);
   padding:32px 22px 20px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px}
 .card.plain{padding-top:16px}
+/* Dec 20: the back of a card: green or red border, a faint tint and a ✓ / ✗ flash */
+.card.bk-ok{border:3px solid var(--good);background:color-mix(in srgb,var(--good) 7%,var(--card))}
+.card.bk-no{border:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--card))}
+.bkflash{position:absolute;left:50%;top:38%;font:900 130px Nunito,sans-serif;line-height:1;pointer-events:none;z-index:5;opacity:0;animation:bkf .9s ease-out forwards}
+@keyframes bkf{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}25%{opacity:.85;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.bkflash{display:none}}
 .tag{position:absolute;top:14px;left:18px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.3px}
 .cid{position:absolute;top:14px;right:18px;font-size:12px;color:var(--muted)}
 .q{font-size:21px;font-weight:700;text-align:justify;text-align-last:center;max-width:560px}
@@ -553,7 +559,7 @@ const SHORTK={'X-PROD':'P','X-QUOT':'Q','X-POW':'PW','X-ZERO':'Z','X-PRODP':'PP'
   'L-BB':'LB','L-B1':'L1','L-BM':'LM','L-CB':'LC','L-PR':'LP','L-QU':'LQ','L-ONE':'LO','L-INV':'LI','L-EXP':'LE','L-DOM-X':'DX','L-DOM-B':'DB','L-EQ-F':'EQF','L-EQ-B':'EQB','N-S2':'N2','N-P2':'NP2','N-S3':'N3','N-P3':'NP3','N-S0':'N0','N-P0':'NP0'};
 function shortId(id){if(SHORTK[id])return SHORTK[id];const m=id.match(/^(.+)-([FB])$/);return m&&SHORTK[m[1]]?SHORTK[m[1]]+m[2]:id;}
 function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${shortId(card.id)}</div>`;}
-function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();return;}REFK=-1;if(!preview&&FORCE){if(card.id===FORCE.id)FORCE=null;else FORCE.n--;}if(REUSE&&REUSE.id!==card.id)REUSE=null;$('card').classList.remove('plain','ang');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);CUR={card,T:null,typed:'',t0:Date.now()};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;
+function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();return;}REFK=-1;if(!preview&&FORCE){if(card.id===FORCE.id)FORCE=null;else FORCE.n--;}if(REUSE&&REUSE.id!==card.id)REUSE=null;$('card').classList.remove('plain','ang','bk-ok','bk-no');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);CUR={card,T:null,typed:'',t0:Date.now()};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;
   const el=$('card');
   if(card.R){CUR.noSched=false;card.R.show(card);return;}
   if(card.cls==='P'||card.xe){xShow(card);return;}
@@ -687,6 +693,7 @@ function finish(ok,typed){const card=CUR.card,el=$('card');CUR.fin=true;REUSE=nu
   ED=null;XE=null;
   el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${card.R&&card.R.verdict?card.R.verdict(card,ok):ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div class="t2remind" style="margin:4px 0 10px">Tangent and cotangent are reciprocals.</div>':''}${dotNote}${yours}${streak}${body}
     <div class="ftr"><button class="btn primary" id="nx">${PREVIEW==='list'?'Close preview':'Next'}</button></div>`;
+  el.classList.add(ok?'bk-ok':'bk-no');el.insertAdjacentHTML('beforeend',`<div class="bkflash" style="color:var(--${ok?'good':'bad'})">${ok?'✓':'✗'}</div>`);
   if(PREVIEW==='list'&&RANDQ&&RANDQ.length)$('nx').textContent=`Next random card (${RANDQ.length} left)`;
   $('nx').onclick=()=>{const wasP=PREVIEW==='list';if(wasP&&RANDQ&&RANDQ.length){showCard(RANDQ.shift(),'list');return;}RANDQ=null;PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
 
@@ -1913,6 +1920,8 @@ function lvlInfo(L,now){const cs_=MYC().filter(c=>L.sets.includes(c.set));let du
 /* new version published while the app is open: the next card is "tap to refresh" (checked every 3 minutes) */
 let UPDATE=false,APPH=null;const hsh=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;};
 function verCheck(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{if(!t)return;const h=hsh(t);if(APPH==null)APPH=h;else if(h!==APPH)UPDATE=true;}).catch(()=>{});}
+/* the green/red back styling goes away whenever the card shows something that isn't a back (home, messages, update notice) */
+new MutationObserver(()=>{const c=$('card');if(c&&!c.querySelector('.verdict'))c.classList.remove('bk-ok','bk-no');}).observe($('card'),{childList:true});
 function showUpdate(){$('card').innerHTML=`<div class="tag">Update</div><div style="font:700 20px Nunito,sans-serif;margin:18px 0 8px;text-align:center">There's a new version of the app.</div><div class="msg">Your progress is saved.</div><div class="ftr"><button class="btn primary" id="upd" style="flex:1">Tap to refresh</button></div>`;
   $('upd').onclick=()=>{try{saveStore();}catch(e){}setTimeout(()=>location.reload(),300);};}
 verCheck();setInterval(verCheck,180000);
