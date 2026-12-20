@@ -565,13 +565,13 @@ function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();retu
     setTimeout(()=>{if(matchMedia('(hover:hover)').matches)inp.focus();},50);return;}
   if(card.set===5){const T=RU('T',makeTri);CUR.T=T;T.noAng=!!card.noAng;
     const what=card.side==='leg'?'both <b>legs</b>':card.side==='hyp'?'the <b>hypotenuse</b>':`the leg <b>${card.side==='opp'?'opposite':'adjacent to'}</b> ${M('<i>'+T.g+'</i>')}`;
-    el.innerHTML=header(card)+`<div class="q">Tap ${what}.</div>${triSVG(T,{},true)}<div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
-    /* "Tap both legs": the first leg stays marked until the second one is tapped; the hypotenuse is wrong right away */
-    const got=new Set();el.querySelectorAll('.hit').forEach(h=>h.onclick=()=>{const nm=h.dataset.side;CUR.tapped=nm;
-      if(card.side!=='leg'){finish(nm===T[card.side],T.side[nm]);return;}
-      if(nm==='AB'){finish(false,T.side[nm]);return;}
-      got.add(nm);if(got.size<2){const ln=[...el.querySelectorAll('svg.tri line:not(.hit)')].find(l=>l.dataset.mark===nm);if(ln){ln.setAttribute('stroke','var(--accent)');ln.setAttribute('stroke-width','5');}return;}
-      finish(true,T.side.CA+', '+T.side.CB);});
+    el.innerHTML=header(card)+`<div class="q">Tap ${what}.</div>${triSVG(T,{},true)}<div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
+    /* Dec 20: tap to choose (blue), tap again to unchoose, then Check, like the other cards. "Tap both legs" takes two sides. */
+    const sel=new Set(),paint=()=>el.querySelectorAll('svg.tri line[data-mark]').forEach(l=>{const on=sel.has(l.dataset.mark);l.setAttribute('stroke',on?'var(--accent)':'var(--ink)');l.setAttribute('stroke-width',on?'5':'2.5');});
+    el.querySelectorAll('.hit').forEach(h=>h.onclick=()=>{const nm=h.dataset.side;if(sel.has(nm))sel.delete(nm);else{if(card.side!=='leg')sel.clear();sel.add(nm);}paint();});
+    $('chk').onclick=()=>{if(!sel.size)return;const L=[...sel];
+      if(card.side==='leg'){CUR.tapped=sel.has('AB')?'AB':L[0];finish(sel.size===2&&sel.has('CA')&&sel.has('CB'),L.map(k=>T.side[k]).join(', '));return;}
+      CUR.tapped=L[0];finish(L[0]===T[card.side],T.side[L[0]]);};
     $('idk').onclick=()=>finish(false,"(I don't know)");return;}
   if(card.set===1){const T=RU('T',makeTri);CUR.T=T;const ls=[T.side.CA,T.side.CB,T.side.AB].sort();
     el.innerHTML=header(card)+`<div class="q">What is ${M(fnH(card.f,'',T.g))} in this right triangle?</div>${triSVG(T,{},true)}
