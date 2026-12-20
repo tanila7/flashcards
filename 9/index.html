@@ -285,7 +285,7 @@ const byId=id=>CARDS.find(c=>c.id===id);
 /* cards this student gets (teacher: all) */
 /* Pre-Calc groups, by code: A = Rishi, Arnav (and the test code) */
 const CODE_PG={'ffl8di.fruvxm':'A','17aedcd.18guujn':'A','1bk9hya.1kc0sbv':'A'};let PGRP='';
-const MYC=()=>CARDS.filter(c=>!c.hidden&&(!c.tonly||canReset())&&(TEACHER||((CLS==='X'?(c.cls==='P'&&c.set===20):CLS.includes(c.cls||'T'))&&(!c.groups||c.groups.includes(GRP))&&(!c.pgroups||(PGRP&&c.pgroups.includes(PGRP))))));
+const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||!c.lock||!c.lock())&&(!c.tonly||canReset())&&(TEACHER||((CLS==='X'?(c.cls==='P'&&c.set===20):CLS.includes(c.cls||'T'))&&(!c.groups||c.groups.includes(GRP))&&(!c.pgroups||(PGRP&&c.pgroups.includes(PGRP))))));
 const LEVELS=[{name:'Definitions',sets:[0,5,1],map:'Trig'},{name:'Basic identities',sets:[2,7],map:'Trig'},{name:'Main trig identity',sets:[3,6,4],map:'Trig'},{name:'Exponent rules',sets:[20],map:'Pre-Calc'},{name:'Radicals',sets:[21],map:'Pre-Calc'},{name:'Logarithms',sets:[22],map:'Pre-Calc'},
   {name:'General and reference angles',sets:[30],map:'Trig'},{name:'Radians and degrees',sets:[31],map:'Trig'},{name:'Special angles',sets:[32],map:'Trig'},{name:'Unit circle',sets:[33],map:'Trig'},{name:'Periods',sets:[34],map:'Trig'},{name:'Signs of trig functions',sets:[35],map:'Trig'},{name:'Reduction formulas',sets:[],map:'Trig',soon:true},{name:'Domain',sets:[23],map:'Pre-Calc'},{name:'Tricky from Algebra II',sets:[24],map:'Pre-Calc'}];
 const levelOf=card=>LEVELS.find(l=>l.sets.includes(card.set));
@@ -310,7 +310,7 @@ function schedule(c,ok,now,card){
   /* gate cards (Dec 20): passed on a right answer that makes 3+ in a row and comes 7+ days after the previous right answer;
      then the card retires and the cards waiting for it open up. A miss starts the count over. */
   if(card&&card.gate){c.st=ok?(c.st||0)+1:0;const prev=c.prevOk;if(ok)c.prevOk=now;
-    if(ok&&c.st>=3&&prev&&now-prev>=7*DAY){c.pass=now;c.mode='done';c.due=null;return;}}
+    if(ok&&c.st>=3&&prev&&now-prev>=7*DAY){c.pass=now;c.mode='done';c.due=null;(card.unlocks||[]).forEach(id=>{ST.cards[id]={mode:'new',last:now};});return;}}
   if(!ok){c.w=(c.w||0)+1;
     if(c.mode==='grow'&&c.iv>=2){c.mode='lapse';c.base=c.iv;c.k=2;c.li=0;c.due=now+LADDER[0];return;}
     if(c.mode==='lapse'){c.k=Math.min((c.k||2)+1,LADDER.length);c.li=0;c.due=now+LADDER[0];return;}
@@ -1803,7 +1803,8 @@ const passed=id=>!!(ST&&ST.cards[id]&&ST.cards[id].pass);
 CARDS.push({id:'SP-L45',set:32,xe:true,gate:true,groups:'AB',spec:{gen:triGen('L45')}},
   {id:'SP-S30',set:32,xe:true,gate:true,groups:'AB',spec:{gen:triGen('S30')}},
   {id:'SP-A30',set:32,R:R_TRI3,gate:true,groups:'AB',req:()=>TEACHER||passed('SP-S30')});
-CARDS.filter(c=>/^SP-(SIN|COS|TAN|COT)\d+$/.test(c.id)).forEach(c=>{const g=/45$/.test(c.id)?'SP-L45':'SP-A30';c.req=()=>GRP==='C'||TEACHER||passed(g);});
+/* groups A and B: the ratio cards are hidden until their gate is passed, even for students who already started them (Alina: they start over) */
+CARDS.filter(c=>/^SP-(SIN|COS|TAN|COT)\d+$/.test(c.id)).forEach(c=>{const g=/45$/.test(c.id)?'SP-L45':'SP-A30';c.lock=()=>GRP!=='C'&&!passed(g);(byId(g).unlocks=byId(g).unlocks||[]).push(c.id);});
 ['sin','cos','tan','cot'].forEach(f=>CARDS.push({id:'SEG-'+f.toUpperCase(),set:33,f,R:R_SEG}));
 ['sin','cos','tan','cot'].forEach(f=>CARDS.push({id:'PER-'+f.toUpperCase(),set:34,f,R:R_PER}));
 /* All Students Take Calculus: tap what is positive in each quadrant */
