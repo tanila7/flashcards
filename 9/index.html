@@ -30,12 +30,14 @@ h1{font-size:26px;font-weight:700;margin:0 0 8px}
 .card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 6px 24px rgba(0,0,0,.06);
   padding:32px 22px 20px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px}
 .card.plain{padding-top:16px}
-/* Dec 20: the back of a card: green or red border, a faint tint and a ✓ / ✗ flash */
-.card.bk-ok{border:3px solid var(--good);background:color-mix(in srgb,var(--good) 7%,var(--card))}
-.card.bk-no{border:3px solid var(--bad);background:color-mix(in srgb,var(--bad) 7%,var(--card))}
-.bkflash{position:absolute;left:50%;top:38%;font:900 130px Nunito,sans-serif;line-height:1;pointer-events:none;z-index:5;opacity:0;animation:bkf .9s ease-out forwards}
+/* Dec 20: the back of a card: green or red border (stays), a faint tint that fades in .9s, and a quick ✓ / ✗ flash (.45s) */
+.card.bk-ok{border:3px solid var(--good);animation:bkt-ok .9s ease-out forwards}
+@keyframes bkt-ok{from{background:color-mix(in srgb,var(--good) 7%,var(--card))}to{background:var(--card)}}
+.card.bk-no{border:3px solid var(--bad);animation:bkt-no .9s ease-out forwards}
+@keyframes bkt-no{from{background:color-mix(in srgb,var(--bad) 7%,var(--card))}to{background:var(--card)}}
+.bkflash{position:absolute;left:50%;top:38%;font:900 130px Nunito,sans-serif;line-height:1;pointer-events:none;z-index:5;opacity:0;animation:bkf .45s ease-out forwards}
 @keyframes bkf{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}25%{opacity:.85;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
-@media (prefers-reduced-motion:reduce){.bkflash{display:none}}
+@media (prefers-reduced-motion:reduce){.bkflash{display:none}.card.bk-ok,.card.bk-no{animation:none}}
 .tag{position:absolute;top:14px;left:18px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.3px}
 .cid{position:absolute;top:14px;right:18px;font-size:12px;color:var(--muted)}
 .q{font-size:21px;font-weight:700;text-align:justify;text-align-last:center;max-width:560px}
