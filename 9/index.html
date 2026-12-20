@@ -273,6 +273,8 @@ let PID='',TEACHER=false,GRP='A',CLS='T';
 const SETS={30:'Angles',31:'Radians and degrees',32:'Special angles',33:'Unit circle segments',34:'Periods',35:'Signs',20:'Exponent rules',21:'Radicals',22:'Logarithms',23:'Domain',24:'Tricky from Algebra II',0:'Memorize',5:'Sides of a right triangle',1:'Ratios in a right triangle',2:'In terms of sin and cos',3:'Main identity',7:'tan and cot',6:'sin² and cos²',4:'tan² + 1 and 1 + cot²'};
 const CARDS=[
   {id:'SOH',set:0,streak:5},
+  /* Dec 20: group A only: tap a leg / the hypotenuse, no angle marked */
+  {id:'T-LEG',set:5,side:'leg',noAng:true,streak:5,groups:'A'},{id:'T-HYP0',set:5,side:'hyp',noAng:true,streak:5,groups:'A'},
   {id:'T-OPP',set:5,side:'opp',streak:5,groups:'AB'},{id:'T-ADJ',set:5,side:'adj',streak:5,groups:'AB'},{id:'T-HYP',set:5,side:'hyp',streak:5,groups:'AB'},
   {id:'R-SIN',set:1,f:'sin'},{id:'R-COS',set:1,f:'cos'},{id:'R-TAN',set:1,f:'tan'},
   {id:'R-COT',set:1,f:'cot'},{id:'R-SEC',set:1,f:'sec',hidden:true},{id:'R-CSC',set:1,f:'csc',hidden:true},
@@ -487,11 +489,11 @@ function triSVG(T,hi,tap){hi=hi||{};
   const a=unit(Q.C,Q.A),b=unit(Q.C,Q.B),r=14;
   out+=`<path d="M${Q.C[0]+a[0]*r} ${Q.C[1]+a[1]*r} L${Q.C[0]+(a[0]+b[0])*r} ${Q.C[1]+(a[1]+b[1])*r} L${Q.C[0]+b[0]*r} ${Q.C[1]+b[1]*r}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
   // marked angle
-  const V=Q[T.mark],u1=unit(V,Q.C),u2=unit(V,Q[T.other]),R=30;
+  if(!T.noAng){const V=Q[T.mark],u1=unit(V,Q.C),u2=unit(V,Q[T.other]),R=30;
   const cross=u1[0]*u2[1]-u1[1]*u2[0];
   out+=`<path d="M${V[0]+u1[0]*R} ${V[1]+u1[1]*R} A${R} ${R} 0 0 ${cross>0?1:0} ${V[0]+u2[0]*R} ${V[1]+u2[1]*R}" fill="none" stroke="var(--accent)" stroke-width="2.2"/>`;
   let bx=u1[0]+u2[0],by=u1[1]+u2[1];const bl=Math.hypot(bx,by);bx/=bl;by/=bl;
-  out+=`<text x="${V[0]+bx*50}" y="${V[1]+by*50}" font-family="Times New Roman,serif" font-style="italic" font-size="26" fill="var(--accent)" text-anchor="middle" dominant-baseline="central">${T.g}</text>`;
+  out+=`<text x="${V[0]+bx*50}" y="${V[1]+by*50}" font-family="Times New Roman,serif" font-style="italic" font-size="26" fill="var(--accent)" text-anchor="middle" dominant-baseline="central">${T.g}</text>`;}
   /* hit areas last so they are on top */
   if(tap){const hits=out.match(/<(line|circle) class="hit"[^>]*\/>/g)||[];out=out.replace(/<(line|circle) class="hit"[^>]*\/>/g,'')+hits.join('');}
   return `<svg class="tri" viewBox="0 0 ${W} ${H}">${out}</svg>`;}
@@ -561,10 +563,10 @@ function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();retu
     const inp=$('soh');const check=()=>{const v=inp.value.trim();if(!v){inp.focus();return;}finish(v.toUpperCase().replace(/[^A-Z]/g,'')==='SOHCAHTOA',v);};
     inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check();}};$('chk').onclick=check;$('idk').onclick=()=>finish(false,"(I don't know)");
     setTimeout(()=>{if(matchMedia('(hover:hover)').matches)inp.focus();},50);return;}
-  if(card.set===5){const T=RU('T',makeTri);CUR.T=T;
-    const what=card.side==='hyp'?'the <b>hypotenuse</b>':`the leg <b>${card.side==='opp'?'opposite':'adjacent to'}</b> ${M('<i>'+T.g+'</i>')}`;
+  if(card.set===5){const T=RU('T',makeTri);CUR.T=T;T.noAng=!!card.noAng;
+    const what=card.side==='leg'?'a <b>leg</b>':card.side==='hyp'?'the <b>hypotenuse</b>':`the leg <b>${card.side==='opp'?'opposite':'adjacent to'}</b> ${M('<i>'+T.g+'</i>')}`;
     el.innerHTML=header(card)+`<div class="q">Tap ${what}.</div>${triSVG(T,{},true)}<div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
-    el.querySelectorAll('.hit').forEach(h=>h.onclick=()=>{const nm=h.dataset.side;CUR.tapped=nm;finish(nm===T[card.side],T.side[nm]);});
+    el.querySelectorAll('.hit').forEach(h=>h.onclick=()=>{const nm=h.dataset.side;CUR.tapped=nm;finish(card.side==='leg'?nm!=='AB':nm===T[card.side],T.side[nm]);});
     $('idk').onclick=()=>finish(false,"(I don't know)");return;}
   if(card.set===1){const T=RU('T',makeTri);CUR.T=T;const ls=[T.side.CA,T.side.CB,T.side.AB].sort();
     el.innerHTML=header(card)+`<div class="q">What is ${M(fnH(card.f,'',T.g))} in this right triangle?</div>${triSVG(T,{},true)}
@@ -655,6 +657,8 @@ function finish(ok,typed){const card=CUR.card,el=$('card');CUR.fin=true;REUSE=nu
   if(card.set===0)body=ok||!sohYours()?`<b style="font:900 30px Nunito,sans-serif;color:var(--accent)">SOH CAH TOA</b>`:`<div class="sohl"><span class="sohk">Correct:</span><b style="color:var(--accent)">SOH CAH TOA</b></div>${sohYours()}`;
   if(card.set===0)body+=`
     <div class="eqrow" style="font-size:22px">${M(fnH('sin'))} = ${fr('opposite','hypotenuse')}</div><div class="eqrow" style="font-size:22px;margin-top:-4px">${M(fnH('cos'))} = ${fr('adjacent','hypotenuse')}</div><div class="eqrow" style="font-size:22px;margin-top:-4px">${M(fnH('tan'))} = ${fr('opposite','adjacent')}</div>`;
+  else if(card.set===5&&card.side==='leg'){const T=CUR.T;const hi={CA:'var(--good)',CB:'var(--good)'};if(CUR.tapped==='AB')hi.AB='var(--bad)';
+    body=triSVG(T,hi)+`<div class="msg">The legs are <b class="v">${T.side.CA}</b> and <b class="v">${T.side.CB}</b>: the two sides that form the right angle. The side across from the right angle is the hypotenuse.</div>`;}
   else if(card.set===5){const T=CUR.T;const hi={};if(CUR.tapped&&CUR.tapped!==T[card.side])hi[CUR.tapped]='var(--bad)';hi[T[card.side]]='var(--good)';
     body=triSVG(T,hi)+`<div class="msg">${card.side==='hyp'?`The hypotenuse is <b class="v">${T.side.AB}</b>: the side across from the right angle.`:
       `The leg ${card.side==='opp'?'opposite':'adjacent to'} ${M('<i>'+T.g+'</i>')} is <b class="v">${T.side[T[card.side]]}</b>.`}</div>`;}
