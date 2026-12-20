@@ -1852,6 +1852,10 @@ CARDS.push({id:'SG-ASTC',set:35,R:R_ASTC});
 /* versions: raised when a card changes, so the teacher sees it tagged "new" (Dec 16: answer boxes, SP, segments, periods, signs) */
 CARDS.filter(c=>c.set>=30&&c.set<=35).forEach(c=>{c.tonly=c.tonly||TRIG2_ONLY;CARD_V[c.id]=2;});
 CARD_V['ANG-D']=CARD_V['ANG-R']=3;CARDS.filter(c=>/^SP-/.test(c.id)).forEach(c=>CARD_V[c.id]=4);/* Dec 16: answer first on the back */
+/* Dec 20 batch: raise the version of every card that changed, so the teacher sees "new" on its section and can open just those cards.
+   RULE: every update must raise CARD_V for each card it changes (or adds). */
+CARD_V['ANG-R']=4;CARDS.filter(c=>/^SP-/.test(c.id)).forEach(c=>CARD_V[c.id]=5);
+['T-LEG','T-HYP0','T-OPP','T-ADJ','T-HYP'].forEach(id=>CARD_V[id]=1);CARD_V['ID-TC']=3;CARD_V['SG-ASTC']=3;
 /* the angle cards: the full ladder first, then the regular schedule; any miss starts the full ladder again */
 function ladSched(c,ok,now,card){if(!ok||c.mode==='new'){c.n=(c.n||0)+1;c.last=now;if(!ok)c.w=(c.w||0)+1;c.mode='lad';c.li=0;c.due=now+LADDER[0];return;}schedule(c,ok,now,card);}
 /* special angles: reminders on the back */
