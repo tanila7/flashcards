@@ -4602,10 +4602,17 @@ function cqFlush(){if(!SAVE_URL||CQ_BUSY||!PID)return;const q=cqGet();if(!q.leng
   const body=JSON.stringify({code:PID,...it});
   fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true}).then(()=>{const q2=cqGet();q2.shift();cqSet(q2);CQ_BUSY=false;cqFlush();},()=>{CQ_BUSY=false;});}
 function cloudReport(question,message){if(!SAVE_URL||TEACHER||!PID)return;const q=cqGet();q.push({type:'report',question,message});cqSet(q);cqFlush();}
-/* answers log, sent in small batches */
-let CLOG=[],CLOG_T=null;
-function clogFlush(){if(!CLOG.length)return;const rows=CLOG;CLOG=[];cloudPost({type:'log',rows},()=>{CLOG=rows.concat(CLOG);});}
-function clogAdd(r){if(!cloudOn()||TEACHER)return;CLOG.push(r);clearTimeout(CLOG_T);CLOG_T=setTimeout(clogFlush,4000);}
+/* answers log: kept in this browser until the spreadsheet script takes it, so rows from a device that is
+   offline (or on a network that blocks script.google.com) are sent later instead of being lost when the tab closes */
+const CLK=()=>'geo4log_'+PID;let CLOG_MEM=[],CLOG_T=null,CLOG_BUSY=false;
+function clGet(){try{const v=localStorage.getItem(CLK());if(v!==null)return JSON.parse(v);}catch(_){}return CLOG_MEM.slice();}
+function clSet(q){q=q.slice(-1500);CLOG_MEM=q;try{localStorage.setItem(CLK(),JSON.stringify(q));}catch(_){}}
+function clogFlush(){if(!SAVE_URL||CLOG_BUSY||!PID||TEACHER)return;clearTimeout(CLOG_T);const q=clGet();if(!q.length)return;
+  const rows=q.slice(0,100);const body=JSON.stringify({code:PID,type:'log',rows});CLOG_BUSY=true;
+  const fail=()=>{CLOG_BUSY=false;};
+  try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<60000})
+    .then(()=>{const q2=clGet();q2.splice(0,rows.length);clSet(q2);CLOG_BUSY=false;if(q2.length)clogFlush();},fail);}catch(_){fail();}}
+function clogAdd(r){if(!cloudOn()||TEACHER)return;const q=clGet();q.push(r);clSet(q);clearTimeout(CLOG_T);CLOG_T=setTimeout(clogFlush,4000);}
 /* keep the best of both copies: a level done in either counts; higher streaks/mastery win */
 function cloudMerge(R){if(!R||typeof R!=='object')return false;const L=ST;let ch=false;
   const localEmpty=!(L.done||[]).length&&!Object.keys(L.gm||{}).length&&!Object.keys(L.res||{}).length;
@@ -4657,7 +4664,7 @@ function cloudLoad(){if(!cloudOn()){CLOUD_READY=true;return;}const ctl=typeof Ab
   /* every card is saved automatically, so the 'Save my progress mid-level' button is not needed here */
   {const sh=document.getElementById('share');if(sh)sh.style.display='none';}
   window.addEventListener('online',()=>{cqFlush();cloudSave(true);clogFlush();});
-  setInterval(()=>{cqFlush();},30000);
+  setInterval(()=>{cqFlush();clogFlush();},30000);
  }
  const _sa=startApp;startApp=function(){_sa();cloudLoad();};
  const _sd=stepDone;stepDone=function(){_sd.apply(this,arguments);cloudSave(true);};

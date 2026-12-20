@@ -350,8 +350,19 @@ function cloudPost(o,fail){if(!SAVE_URL)return;const body=JSON.stringify({code:P
 function cloudSave(now){if(!SAVE_URL||!CLOUD_READY)return;if(!TEACHER)try{rptSnap();}catch(e){}clearTimeout(CLOUD_T);
   const go=()=>{const s=JSON.stringify(ST);if(s===CLOUD_LAST)return;CLOUD_LAST=s;cloudPost({type:'save',done:learnedCount(),data:s,mid:summary()},()=>{CLOUD_LAST='';});};
   if(now)go();else CLOUD_T=setTimeout(go,3000);}
-let CLOG=[],CLOG_T=null;
-function clogAdd(r){if(!SAVE_URL||TEACHER)return;CLOG.push(r);clearTimeout(CLOG_T);CLOG_T=setTimeout(()=>{const rows=CLOG;CLOG=[];cloudPost({type:'log',rows},()=>{CLOG=rows.concat(CLOG);});},4000);}
+/* answers log: kept in this browser until the spreadsheet script takes it, so rows from a device that is
+   offline (or on a network that blocks script.google.com) are sent later instead of being lost when the tab closes */
+const CLK=()=>'trig4log_'+PID;let CLOG_MEM=[],CLOG_T=null,CLOG_BUSY=false;
+function clGet(){try{const v=localStorage.getItem(CLK());if(v!==null)return JSON.parse(v);}catch(_){}return CLOG_MEM.slice();}
+function clSet(q){q=q.slice(-1500);CLOG_MEM=q;try{localStorage.setItem(CLK(),JSON.stringify(q));}catch(_){}}
+function clogFlush(){if(!SAVE_URL||CLOG_BUSY||!PID||TEACHER)return;clearTimeout(CLOG_T);const q=clGet();if(!q.length)return;
+  const rows=q.slice(0,100);const body=JSON.stringify({code:PID,type:'log',rows});CLOG_BUSY=true;
+  const fail=()=>{CLOG_BUSY=false;};
+  try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<60000})
+    .then(()=>{const q2=clGet();q2.splice(0,rows.length);clSet(q2);CLOG_BUSY=false;if(q2.length)clogFlush();},fail);}catch(_){fail();}}
+function clogAdd(r){if(!SAVE_URL||TEACHER)return;const q=clGet();q.push(r);clSet(q);clearTimeout(CLOG_T);CLOG_T=setTimeout(clogFlush,4000);}
+if(typeof window!=='undefined'){window.addEventListener('online',()=>clogFlush());setInterval(()=>clogFlush(),30000);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')clogFlush();});}
 /* keep, for each card, the copy that was answered last */
 function cloudMerge(R){if(!R||!R.cards)return false;let ch=false;
   Object.entries(R.cards).forEach(([k,v])=>{const l=ST.cards[k];if(!l||(v.last||0)>(l.last||0)){ST.cards[k]=v;ch=true;}});
