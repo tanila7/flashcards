@@ -1837,8 +1837,8 @@ const R_ASTC={
     draw();},
   answer(card){const sel=CUR.sel||[[],[],[],[]],ok=sel.every((a,q)=>astcKey(a)===astcKey(ASTC_OK[q]));const III=sel[2];
     const recip=III.includes('tan')!==III.includes('cot');
-    return `${astcGrid(sel,true)}<div class="msg">${ok?'Good job getting the cotangent right in quadrant III!':
-      (recip?'<b>Tangent and cotangent are reciprocals, so they always have the same sign.</b><br>':'')+'<b>A</b>ll, <b>S</b>ine, <b>T</b>angent, <b>C</b>osine are positive in quadrants I, II, III, IV.'}</div>`;},
+    return `${astcGrid(sel,true)}${!ok&&recip?'<div class="t2remind">Tangent and cotangent are reciprocals, so they always have the same sign.</div>':''}<div class="msg">${ok?'Good job getting the cotangent right in quadrant III!':
+      '<b>A</b>ll, <b>S</b>ine, <b>T</b>angent, <b>C</b>osine are positive in quadrants I, II, III, IV.'}</div>`;},
   yours(){return '';}};
 CARDS.push({id:'SG-ASTC',set:35,R:R_ASTC});
 ['sin','cos','tan','cot'].forEach(f=>[0,1,2,3].forEach(q=>CARDS.push({id:`SG-${f.toUpperCase()}${q+1}`,set:35,f,qd:q,req:'SG-ASTC',R:R_SGN})));
