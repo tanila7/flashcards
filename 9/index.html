@@ -685,7 +685,7 @@ function finish(ok,typed){const card=CUR.card,el=$('card');CUR.fin=true;REUSE=nu
   const dotNote=((card.cls==='P'||card.xe)&&ok?xNote():'')+(card.xe?spNote(card):'');
   const sc=!PREVIEW&&card.streak?ST.cards[card.id]:null;const streak=sc?(sc.mode==='done'?`<div class="yours">🏁 ${card.streak} in a row — you won't see this card again!</div>`:ok?`<div class="yours">${sc.st} of ${card.streak} in a row</div>`:''):'';
   ED=null;XE=null;
-  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${card.R&&card.R.verdict?card.R.verdict(card,ok):ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div style="background:var(--accent-soft);color:var(--accent);border:2px solid var(--accent);border-radius:12px;padding:10px 14px;margin:4px 0 10px;font:800 20px Nunito,sans-serif;text-align:center">Tangent and cotangent are reciprocals.</div>':''}${dotNote}${yours}${streak}${body}
+  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${card.R&&card.R.verdict?card.R.verdict(card,ok):ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div class="t2remind" style="margin:4px 0 10px">Tangent and cotangent are reciprocals.</div>':''}${dotNote}${yours}${streak}${body}
     <div class="ftr"><button class="btn primary" id="nx">${PREVIEW==='list'?'Close preview':'Next'}</button></div>`;
   if(PREVIEW==='list'&&RANDQ&&RANDQ.length)$('nx').textContent=`Next random card (${RANDQ.length} left)`;
   $('nx').onclick=()=>{const wasP=PREVIEW==='list';if(wasP&&RANDQ&&RANDQ.length){showCard(RANDQ.shift(),'list');return;}RANDQ=null;PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
