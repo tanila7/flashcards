@@ -307,6 +307,10 @@ function grow(c,iv,now){c.mode='grow';c.iv=iv;c.due=dayDue(iv,now);}
 function schedule(c,ok,now,card){
   c.n=(c.n||0)+1;c.last=now;
   if(card&&card.streak){c.st=ok?(c.st||0)+1:0;if(ok&&c.st>=card.streak){c.mode='done';c.due=null;return;}}
+  /* gate cards (Dec 20): passed on a right answer that makes 3+ in a row and comes 7+ days after the previous right answer;
+     then the card retires and the cards waiting for it open up. A miss starts the count over. */
+  if(card&&card.gate){c.st=ok?(c.st||0)+1:0;const prev=c.prevOk;if(ok)c.prevOk=now;
+    if(ok&&c.st>=3&&prev&&now-prev>=7*DAY){c.pass=now;c.mode='done';c.due=null;return;}}
   if(!ok){c.w=(c.w||0)+1;
     if(c.mode==='grow'&&c.iv>=2){c.mode='lapse';c.base=c.iv;c.k=2;c.li=0;c.due=now+LADDER[0];return;}
     if(c.mode==='lapse'){c.k=Math.min((c.k||2)+1,LADDER.length);c.li=0;c.due=now+LADDER[0];return;}
@@ -1534,6 +1538,56 @@ function spScratch(d,unit){const leg={30:[1,Math.sqrt(3)],45:[1,1],60:[Math.sqrt
   const box=(x,y,tr,id,v)=>`<input id="${id}" class="lbox spx" value="${v||''}" style="left:${x+P}px;top:${y-spY0(d)}px;transform:${tr}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="side length (scratch)">`;
   const L=Math.hypot(B[0]-A[0],B[1]-A[1]),nx=(A[1]-B[1])/L*-1,ny=(B[0]-A[0])/L*-1,mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;/* outward normal (up-right) */
   return `<div class="spnote">Feel free to write the side lengths here to help you. They aren't graded.</div><div class="spwrap" style="padding-left:${P}px;padding-right:24px">${spTri(d,unit,null)}${box(C[0]-7,(C[1]+A[1])/2,'translate(-100%,-50%)','spo')}${box((C[0]+B[0])/2,C[1]+5,'translate(-50%,0)','spa')}${box(mx+nx*7,my+ny*7,'translate(0,-100%)','sph','1')}</div>`;}
+/* special right triangles (hypotenuse 1): find a leg */
+const TRI={L45:{d:45,q:'The hypotenuse is 1. Find the length of each leg.',S:{o:'<i>x</i>',a:'<i>x</i>',h:'1'},v:'(r{}[2])/(2)'},
+  S30:{d:30,q:'The hypotenuse is 1. Find the length of the leg opposite the {A} angle.',S:{o:'<i>x</i>',a:'',h:'1'},v:'(1)/(2)'}};
+function triGen(k){return ()=>{const T=TRI[k],unit=Math.random()<.5?'deg':'rad',v=T.v;
+  return {q:T.q.replace('{A}',angH(T.d,unit)),tri:k,unit,d:T.d,L:'<i>x</i>',R:SPH[v],A:[v,...(SPALT[v]||[])],alt:SPALT[v]||[],rad1:true,flat:true,back:triBack,
+    pic:spTriH(T.d,unit,T.S)};};}
+/* the 30-60 triangle and its mirror image across the longer leg make an equilateral triangle with sides 1 */
+function eqSVG(unit){const s=190,h=s*Math.sqrt(3)/2,X=30,Y=20,A=[X,Y],A2=[X,Y+s],B=[X+h,Y+s/2],C=[X,Y+s/2];
+  const t=(x,y,v,c,a)=>`<text x="${x}" y="${y}" font-size="16" fill="${c||'var(--ink)'}" font-weight="bold" font-family="Times New Roman,serif" text-anchor="${a||'middle'}">${v}</text>`;
+  const L=unit==='deg';return `<svg width="${h+90}" height="${s+40}" viewBox="0 0 ${h+90} ${s+40}" style="max-width:100%">
+  <path d="M${A[0]} ${A[1]} L${B[0]} ${B[1]} L${C[0]} ${C[1]} Z" fill="var(--accent)" fill-opacity=".12" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M${A2[0]} ${A2[1]} L${B[0]} ${B[1]} L${C[0]} ${C[1]}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>
+  <line x1="${A[0]}" y1="${A[1]}" x2="${A2[0]}" y2="${A2[1]}" stroke="var(--ink)" stroke-width="2"/>
+  <path d="M${C[0]+11} ${C[1]} v-11 h-11" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+  ${t((A[0]+B[0])/2+10,(A[1]+B[1])/2-4,'1','var(--warn)','start')}${t((A2[0]+B[0])/2+10,(A2[1]+B[1])/2+16,'1','var(--warn)','start')}
+  ${t(X-8,(A[1]+C[1])/2+5,'½','var(--warn)','end')}${t(X-8,(C[1]+A2[1])/2+5,'½','var(--warn)','end')}
+  ${t(B[0]-58,B[1]-7,L?'30°':'π/6','var(--accent)')}${t(A[0]+16,A[1]+32,L?'60°':'π/3','var(--accent)','start')}</svg>`;}
+function triBack(card){const I=CUR.inst,a30=angH(30,I.unit),a60=angH(60,I.unit),a45=angH(45,I.unit);
+  const S=SP[I.d],head=`<div class="eqrow bl" style="font-size:30px">${M('<i>x</i> = '+I.R)}</div>`;
+  const eq=(h)=>`<div class="eqrow ctr" style="font-size:18px">${M(h)}</div>`;
+  if(I.tri==='L45')return head+`<div style="text-align:center">${spTriH(45,I.unit,{o:'<i>x</i>',a:'<i>x</i>',h:'1'})}</div>
+    <div class="msg">Both acute angles are ${M(a45)}, so the two legs are congruent. Call each leg <i>x</i> and use the Pythagorean theorem: leg² + leg² = hypotenuse².</div>
+    ${eq('<i>x</i><sup>2</sup> + <i>x</i><sup>2</sup> = 1<sup>2</sup>')}${eq('2<i>x</i><sup>2</sup> = 1')}${eq('<i>x</i><sup>2</sup> = '+fr('1','2'))}${eq('<i>x</i> = '+fr('1',RT('','2'))+' = '+fr(RT('','2'),'2'))}
+    <div class="msg">Multiply the top and bottom by ${M(RT('','2'))} so there is no root in the denominator.</div>`;
+  return head+`<div style="text-align:center">${eqSVG(I.unit)}</div>
+    <div class="msg">Flip the triangle over its longer leg and put the two copies together. All three angles of the big triangle are ${M(a60)}, so it is <b>equilateral</b>: every side is 1. The leg opposite ${M(a30)} is half of one side, so <i>x</i> = ${M(fr('1','2'))}.</div>
+    <div class="msg"><b>The other leg</b> (call it <i>y</i>): use the Pythagorean theorem.</div>
+    ${eq('('+fr('1','2')+')<sup>2</sup> + <i>y</i><sup>2</sup> = 1<sup>2</sup>')}${eq('<i>y</i><sup>2</sup> = 1 − '+fr('1','4')+' = '+fr('3','4'))}${eq('<i>y</i> = '+fr(RT('','3'),'2'))}`;}
+/* 30-60 triangle, hypotenuse 1: both legs typed into boxes on the triangle (graded) */
+function tri3Pic(unit,vals){const d=30,leg=[1,Math.sqrt(3)],sc=Math.min(150/leg[0],210/leg[1]);
+  const C=[30,175],B=[30+leg[1]*sc,175],A=[30,175-leg[0]*sc],P=44;
+  const box=(x,y,tr,id)=>`<input id="${id}" class="lbox spx tri3" value="${vals&&vals[id]||''}" style="left:${x+P}px;top:${y-spY0(d)}px;transform:${tr}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="leg length">`;
+  const L=Math.hypot(B[0]-A[0],B[1]-A[1]),nx=(A[1]-B[1])/L*-1,ny=(B[0]-A[0])/L*-1,mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;
+  return `<div class="spwrap" style="padding-left:${P}px;padding-right:24px">${spTri(d,unit,null)}${box(C[0]-7,(C[1]+A[1])/2,'translate(-100%,-50%)','t3o')}${box((C[0]+B[0])/2,C[1]+5,'translate(-50%,0)','t3a')}<span class="spl m" style="left:${mx+nx*16+P}px;top:${my+ny*16-spY0(d)}px;color:var(--warn)">1</span></div>`;}
+const T3N=v=>String(v||'').replace(/[\s*]/g,'').replace(/sqrt|r/gi,'√').replace(/^\((\d+)\)\/\((\d+)\)$/,'$1/$2');
+const T3OK={o:['1/2','0.5','.5'],a:['√3/2','(√3)/2','√(3)/2','√(3)/(2)','(√3)/(2)','√(3/4)','√3/√4','√0.75','√.75']};
+const R_TRI3={
+  show(card){const I=CUR.inst=RU('inst',()=>({unit:Math.random()<.5?'deg':'rad'}));saveStore();
+    $('card').innerHTML=header(card)+`<div class="q">The hypotenuse is 1. Find the lengths of both legs.</div>
+      <div style="text-align:center">${tri3Pic(I.unit)}</div><div class="spnote">Type the lengths in the boxes on the legs. Type r for √: r3/2 means ${M(fr(RT('','3'),'2'))}.</div>${t2Ftr}`;
+    spxWire();const chk=()=>{const o=$('t3o').value.trim(),a=$('t3a').value.trim();if(!o||!a){(!o?$('t3o'):$('t3a')).focus();return;}
+      CUR.typed='short leg '+o+' ; long leg '+a;finish(T3OK.o.includes(T3N(o))&&T3OK.a.includes(T3N(a)),CUR.typed);};
+    document.querySelectorAll('.tri3').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();chk();}},true));
+    $('chk').onclick=chk;$('idk').onclick=()=>finish(false,"(I don't know)");
+    if(matchMedia('(hover:hover)').matches)setTimeout(()=>$('t3o').focus(),30);},
+  answer(card){const I=CUR.inst,a30=angH(30,I.unit);const eq=h=>`<div class="eqrow ctr" style="font-size:18px">${M(h)}</div>`;
+    return `<div style="text-align:center">${spTriH(30,I.unit,SP[30])}</div>
+      <div class="msg">The leg opposite ${M(a30)} is half of the hypotenuse: ${M(fr('1','2'))}. The other leg comes from the Pythagorean theorem:</div>
+      ${eq('('+fr('1','2')+')<sup>2</sup> + <i>y</i><sup>2</sup> = 1<sup>2</sup>')}${eq('<i>y</i><sup>2</sup> = '+fr('3','4'))}${eq('<i>y</i> = '+fr(RT('','3'),'2'))}`;},
+  yours(){return esc(CUR.typed||'');}};
 function spGen(f,d){return ()=>{const unit=Math.random()<.5?'deg':'rad';const v=SPV[f][d];
   return {q:`What is ${M(f+' '+angH(d,unit))}?`,picLast:true,unit,f,d,L:`${f} ${angH(d,unit)}`,R:SPH[v],A:[v,...(SPALT[v]||[])],alt:SPALT[v]||[],rad1:true,flat:true,back:spBack,
     pic:spScratch(d,unit)};};}
@@ -1740,6 +1794,14 @@ CARDS.push({id:'ANG-D',set:30,unit:'deg',R:R_ANG,sched:'ladder'},{id:'ANG-R',set
 CARDS.push({id:'ANG-I',set:30,sd:'init',R:R_SIDE},{id:'ANG-T',set:30,sd:'term',R:R_SIDE});
 CARDS.push({id:'CONV-R',set:31,dir:'r',R:R_CONV},{id:'CONV-D',set:31,dir:'d',R:R_CONV});
 ['sin','cos','tan','cot'].forEach(f=>[30,45,60].forEach(d=>CARDS.push({id:`SP-${f.toUpperCase()}${d}`,set:32,xe:true,spec:{gen:spGen(f,d)}})));
+/* Dec 20: special right triangles first (groups A and B only). The ratio cards wait for them; group C keeps the ratio cards as before.
+   45-45: hypotenuse 1, find the legs -> then the π/4 ratio cards.
+   30-60: hypotenuse 1, find the leg opposite 30° -> then all three sides (SP-A30) -> then the π/6 and π/3 ratio cards. */
+const passed=id=>!!(ST&&ST.cards[id]&&ST.cards[id].pass);
+CARDS.push({id:'SP-L45',set:32,xe:true,gate:true,groups:'AB',spec:{gen:triGen('L45')}},
+  {id:'SP-S30',set:32,xe:true,gate:true,groups:'AB',spec:{gen:triGen('S30')}},
+  {id:'SP-A30',set:32,R:R_TRI3,gate:true,groups:'AB',req:()=>TEACHER||passed('SP-S30')});
+CARDS.filter(c=>/^SP-(SIN|COS|TAN|COT)\d+$/.test(c.id)).forEach(c=>{const g=/45$/.test(c.id)?'SP-L45':'SP-A30';c.req=()=>GRP==='C'||TEACHER||passed(g);});
 ['sin','cos','tan','cot'].forEach(f=>CARDS.push({id:'SEG-'+f.toUpperCase(),set:33,f,R:R_SEG}));
 ['sin','cos','tan','cot'].forEach(f=>CARDS.push({id:'PER-'+f.toUpperCase(),set:34,f,R:R_PER}));
 /* All Students Take Calculus: tap what is positive in each quadrant */
