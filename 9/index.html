@@ -326,16 +326,27 @@ function loadStore(){try{ST=JSON.parse(localStorage.getItem(SKEY()))||blank();}c
 function saveStore(){if(!TEACHER)rptSnap();try{localStorage.setItem(SKEY(),JSON.stringify(ST));}catch(e){}cloudSave();}
 const cs=id=>ST.cards[id]||(ST.cards[id]={mode:'new'});
 /* ===== for the parents' daily report (read by the spreadsheet script) =====
-   ST.sess: practice sessions (a gap of more than 30 minutes starts a new one); per subject P / T:
-   answers, right answers, time spent (gaps between answers, at most 5 minutes each), the cards answered;
+   ST.sess: practice sessions (a break of more than 10 minutes starts a new one); per subject P / T:
+   answers, right answers, time spent (gaps between answers, at most 5 minutes each), the cards answered,
+   s / e = when the student started / last answered in that subject (the report should show these, not the session's start/end);
+   a card left on screen while the student is away does not count: work starts when the student came back (RESUME);
    todo = due + not started in each subject after the last answer.
    ST.rpt: per subject, the due time of every started card and the not-started counts per section,
    so the script can count what is due at 8 pm without the app open. */
 const subjOf=c=>(c.cls||'T')==='P'?'P':'T';
 function todoNow(now){const o={P:0,T:0};MYC().forEach(c=>{if(isDue(ST.cards[c.id],now)||unseen(c))o[subjOf(c)]++;});return o;}
-function sessRec(card,ok,now,t0){const k=subjOf(card);ST.sess=ST.sess||[];let s=ST.sess[ST.sess.length-1];t0=Math.min(t0||now,now);
-  if(!s||now-s.end>30*MIN){s={id:t0,start:t0,end:t0};ST.sess.push(s);if(ST.sess.length>60)ST.sess.splice(0,ST.sess.length-60);}
-  const x=s[k]||(s[k]={n:0,ok:0,ms:0,u:[]});x.n++;if(ok)x.ok++;x.ms+=Math.min(5*MIN,Math.max(0,now-s.end));if(!x.u.includes(card.id))x.u.push(card.id);
+/* RESUME: when the student came back after more than 5 minutes without touching the page (or opened / returned to it) */
+let LASTACT=Date.now(),RESUME=LASTACT;
+function markAct(){const n=Date.now();if(n-LASTACT>5*MIN||document.visibilityState==='hidden')RESUME=n;LASTACT=n;}
+['pointerdown','keydown','touchstart','wheel'].forEach(ev=>document.addEventListener(ev,markAct,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{const n=Date.now();if(document.visibilityState==='visible'){RESUME=n;LASTACT=n;}else LASTACT=0;});
+window.addEventListener('focus',()=>{if(Date.now()-LASTACT>5*MIN)markAct();});
+function sessRec(card,ok,now,t0){const k=subjOf(card);ST.sess=ST.sess||[];let s=ST.sess[ST.sess.length-1];
+  /* when work on this card really started: not before the card appeared, not before the student came back */
+  const st=Math.min(now,Math.max(t0||now,RESUME||0));
+  if(!s||st-s.end>10*MIN){s={id:st,start:st,end:st};ST.sess.push(s);if(ST.sess.length>60)ST.sess.splice(0,ST.sess.length-60);}
+  const from=Math.max(s.end,st);
+  const x=s[k]||(s[k]={n:0,ok:0,ms:0,u:[],s:from});if(x.s==null)x.s=from;x.n++;if(ok)x.ok++;x.ms+=Math.min(5*MIN,Math.max(0,now-from));x.e=now;if(!x.u.includes(card.id))x.u.push(card.id);
   s.end=now;s.todo=todoNow(now);}
 function rptSnap(){const r={};MYC().forEach(c=>{const k=subjOf(c),o=r[k]||(r[k]={d:[],nw:0,sec:{}}),x=ST.cards[c.id];
     if(unseen(c)){o.nw++;const n=SETS[c.set]||'';o.sec[n]=(o.sec[n]||0)+1;}else{const t=effDue(x);if(t<Infinity)o.d.push(t);}});
