@@ -349,7 +349,7 @@ function sessRec(card,ok,now,t0){const k=subjOf(card);ST.sess=ST.sess||[];let s=
   const x=s[k]||(s[k]={n:0,ok:0,ms:0,u:[],s:from});if(x.s==null)x.s=from;x.n++;if(ok)x.ok++;x.ms+=Math.min(5*MIN,Math.max(0,now-from));x.e=now;if(!x.u.includes(card.id))x.u.push(card.id);
   s.end=now;s.todo=todoNow(now);}
 function rptSnap(){const r={};MYC().forEach(c=>{const k=subjOf(c),o=r[k]||(r[k]={d:[],nw:0,sec:{}}),x=ST.cards[c.id];
-    if(unseen(c)){o.nw++;const n=SETS[c.set]||'';o.sec[n]=(o.sec[n]||0)+1;}else{const t=effDue(x);if(t<Infinity)o.d.push(t);}});
+    if(unseen(c)){o.nw++;const n=levelOf(c).name+' –';/* section names as on the map; the dash is for the report */o.sec[n]=(o.sec[n]||0)+1;}else{const t=effDue(x);if(t<Infinity)o.d.push(t);}});
   ST.rpt=r;}
 const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
 
