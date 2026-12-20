@@ -1563,7 +1563,7 @@ function triBack(card){const I=CUR.inst,a30=angH(30,I.unit),a60=angH(60,I.unit),
     ${eq('<i>x</i><sup>2</sup> + <i>x</i><sup>2</sup> = 1<sup>2</sup>')}${eq('2<i>x</i><sup>2</sup> = 1')}${eq('<i>x</i><sup>2</sup> = '+fr('1','2'))}${eq('<i>x</i> = '+fr('1',RT('','2'))+' = '+fr(RT('','2'),'2'))}
     <div class="msg">Multiply the top and bottom by ${M(RT('','2'))} so there is no root in the denominator.</div>`;
   return head+`<div style="text-align:center">${eqSVG(I.unit)}</div>
-    <div class="msg">Flip the triangle over its longer leg and put the two copies together. All three angles of the big triangle are ${M(a60)}, so it is <b>equilateral</b>: every side is 1. The leg opposite ${M(a30)} is half of one side, so <i>x</i> = ${M(fr('1','2'))}.</div>
+    <div class="msg">This triangle is half of an equilateral triangle with sides 1. The leg opposite ${M(a30)} is half of a side, so <i>x</i> = ${M(fr('1','2'))}.</div>
     <div class="msg"><b>The other leg</b> (call it <i>y</i>): use the Pythagorean theorem.</div>
     ${eq('('+fr('1','2')+')<sup>2</sup> + <i>y</i><sup>2</sup> = 1<sup>2</sup>')}${eq('<i>y</i><sup>2</sup> = 1 − '+fr('1','4')+' = '+fr('3','4'))}${eq('<i>y</i> = '+fr(RT('','3'),'2'))}`;}
 /* 30-60 triangle, hypotenuse 1: both legs typed into boxes on the triangle (graded) */
