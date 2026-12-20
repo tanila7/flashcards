@@ -1577,8 +1577,10 @@ const T3OK={o:['1/2','0.5','.5'],a:['√3/2','(√3)/2','√(3)/2','√(3)/(2)',
 const R_TRI3={
   show(card){const I=CUR.inst=RU('inst',()=>({unit:Math.random()<.5?'deg':'rad'}));saveStore();
     $('card').innerHTML=header(card)+`<div class="q">The hypotenuse is 1. Find the lengths of both legs.</div>
-      <div style="text-align:center">${tri3Pic(I.unit)}</div><div class="spnote">Type the lengths in the boxes on the legs. Type r for √: r3/2 means ${M(fr(RT('','3'),'2'))}.</div>${t2Ftr}`;
-    spxWire();const chk=()=>{const o=$('t3o').value.trim(),a=$('t3a').value.trim();if(!o||!a){(!o?$('t3o'):$('t3a')).focus();return;}
+      <div style="text-align:center">${tri3Pic(I.unit)}</div><div class="spnote">Type the lengths in the boxes on the legs.</div>
+      <div style="display:flex;justify-content:center;margin:6px 0"><button class="key word" id="t3rad" title="Root"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><path d="M2 12 L5.5 10 L9.5 19 L14 3 H28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="7" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button></div>${t2Ftr}`;
+    spxWire();let t3last=$('t3o');document.querySelectorAll('.tri3').forEach(i=>i.addEventListener('focus',()=>t3last=i));
+    $('t3rad').onpointerdown=e=>e.preventDefault();$('t3rad').onclick=()=>{const i=t3last,p=i.selectionStart??i.value.length;i.focus();i.value=i.value.slice(0,p)+'√'+i.value.slice(p);fitW(i,34);i.setSelectionRange(p+1,p+1);};const chk=()=>{const o=$('t3o').value.trim(),a=$('t3a').value.trim();if(!o||!a){(!o?$('t3o'):$('t3a')).focus();return;}
       CUR.typed='short leg '+o+' ; long leg '+a;finish(T3OK.o.includes(T3N(o))&&T3OK.a.includes(T3N(a)),CUR.typed);};
     document.querySelectorAll('.tri3').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();chk();}},true));
     $('chk').onclick=chk;$('idk').onclick=()=>finish(false,"(I don't know)");
