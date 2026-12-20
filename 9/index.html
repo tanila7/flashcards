@@ -491,7 +491,7 @@ function triSVG(T,hi,tap){hi=hi||{};
     out+=`<line data-mark="${nm}" x1="${Q[u][0]}" y1="${Q[u][1]}" x2="${Q[v][0]}" y2="${Q[v][1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
     const mid=[(Q[u][0]+Q[v][0])/2,(Q[u][1]+Q[v][1])/2];let nx=mid[0]-cen[0],ny=mid[1]-cen[1];const l=Math.hypot(nx,ny);nx/=l;ny/=l;
     if(tap)out+=`<line class="hit" data-side="${nm}" x1="${Q[u][0]}" y1="${Q[u][1]}" x2="${Q[v][0]}" y2="${Q[v][1]}" stroke="transparent" stroke-width="34" stroke-linecap="round" style="cursor:pointer"/><circle class="hit" data-side="${nm}" cx="${mid[0]+nx*20}" cy="${mid[1]+ny*20}" r="22" fill="transparent" style="cursor:pointer"/>`;
-    if(tap&&!T.noAng)out+=`<rect pointer-events="none" x="${mid[0]+nx*20-17}" y="${mid[1]+ny*20-17}" width="34" height="34" rx="9" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"/>`;
+    /* Dec 20: no boxes around the side letters on the front; they look like the back */
     if(T.noAng&&!tap){const wd=nm==='AB'?'hypotenuse':'leg',hw=wd.length*5.6,anc=nx>.2?'start':nx<-.2?'end':'middle',dd=13+10*Math.abs(ny)+(anc==='middle'?hw*Math.abs(nx):0);out+=`<text pointer-events="none" x="${mid[0]+nx*dd}" y="${mid[1]+ny*dd}" font-family="Nunito,sans-serif" font-size="18" font-weight="bold" fill="${hi[nm]||'var(--muted)'}" text-anchor="${anc}" dominant-baseline="central">${wd}</text>`;}
     if(!T.noAng)out+=`<text pointer-events="none" x="${mid[0]+nx*20}" y="${mid[1]+ny*20}" font-family="Times New Roman,serif" font-style="italic" font-size="28" font-weight="${hi[nm]?'bold':'normal'}" fill="${hi[nm]||'var(--ink)'}" text-anchor="middle" dominant-baseline="central">${T.side[nm]}</text>`;});
   // right angle box
@@ -1858,6 +1858,8 @@ CARD_V['ANG-D']=CARD_V['ANG-R']=3;CARDS.filter(c=>/^SP-/.test(c.id)).forEach(c=>
    RULE: every update must raise CARD_V for each card it changes (or adds). */
 CARD_V['ANG-R']=4;CARDS.filter(c=>/^SP-/.test(c.id)).forEach(c=>CARD_V[c.id]=5);
 ['T-LEG','T-HYP0','T-OPP','T-ADJ','T-HYP'].forEach(id=>CARD_V[id]=1);CARD_V['ID-TC']=3;CARD_V['SG-ASTC']=3;
+/* next batch: no boxes around the side letters */
+['T-OPP','T-ADJ','T-HYP'].forEach(id=>CARD_V[id]=2);['R-SIN','R-COS','R-TAN','R-COT'].forEach(id=>CARD_V[id]=1);
 /* the angle cards: the full ladder first, then the regular schedule; any miss starts the full ladder again */
 function ladSched(c,ok,now,card){if(!ok||c.mode==='new'){c.n=(c.n||0)+1;c.last=now;if(!ok)c.w=(c.w||0)+1;c.mode='lad';c.li=0;c.due=now+LADDER[0];return;}schedule(c,ok,now,card);}
 /* special angles: reminders on the back */
