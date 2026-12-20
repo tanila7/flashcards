@@ -842,7 +842,7 @@ function baseArg(){const r=Math.random();const P=a=>a[Math.floor(Math.random()*a
   if(r<.7)return RT('',String(P([2,3,5,7,10])));
   if(r<.9)return P(['2.5','0.5','1.5',fr('1','2'),fr('3','4'),fr('2','3')]);
   return String(rnd(2,29));}
-['log','ln'].forEach(nm=>addP({id:'L-WB-'+nm.toUpperCase(),set:22,pgroups:'A',spec:{v:2,gen:()=>{const b=nm==='log'?'10':'e';
+['log','ln'].forEach(nm=>addP({id:'L-WB-'+nm.toUpperCase(),set:22,pgroups:'A',spec:{v:3,gen:()=>{const b=nm==='log'?'10':'e';
   const L=LGB(baseArg(),nm),R=nm==='log'?'10':vi('e');
   return {q:'What is the <b>base</b> of this logarithm?',ask:'Base',L,R,A:[b],back:()=>`<div class="eqrow bl" style="font-size:24px">The base of ${M(L)} is ${M(R)}.</div><div class="msg">${nm==='log'?'"log" with no base means base 10.':'"ln" means base <i>e</i>.'} The question is the base, not the value of the logarithm.</div>`,note:`${nm==='log'?'"log" with no base means base 10.':'"ln" means base <i>e</i>.'} The question is the base, not the value of the logarithm.`};}}}));
 /* √(something squared): the answer must be simplified (no absolute value left). π versions 4 times rarer. */
@@ -917,7 +917,7 @@ function domRefHTML(){const L=vi('x');return `<div class="eqs dref">
 /* ===== Tricky from Algebra II (set 24) ===== */
 const sgnN=n=>n<0?`− ${-n}`:`+ ${n}`,xlin=k=>k===0?'x':k>0?`x-${k}`:`x+${-k}`,xlinH=k=>k===0?X_:k>0?`${X_} − ${k}`:`${X_} + ${-k}`;
 /* factoring quadratic trinomials */
-addP({id:'T-FQ',set:24,pgroups:'A',spec:{gen:()=>{let r1,r2;do{r1=rnd(-7,7);r2=rnd(-7,7);}while(!r1||!r2||r1===-r2||r1===r2);const B=-(r1+r2),C=r1*r2;
+addP({id:'T-FQ',set:24,pgroups:'A',spec:{v:2,gen:()=>{let r1,r2;do{r1=rnd(-7,7);r2=rnd(-7,7);}while(!r1||!r2||r1===-r2||r1===r2);const B=-(r1+r2),C=r1*r2;
   const L=`${XP('x','2')} ${B?sgnN(B).replace(/ 1$/,' ')+(B===1||B===-1?'':'')+X_:''} ${sgnN(C)}`.replace(/\s+/g,' ').replace(/([+−]) 1(<i>)/,'$1 $2');
   const f1=xlin(r1),f2=xlin(r2);return {q:'Factor.',L,R:`(${xlinH(r1)})(${xlinH(r2)})`,A:[`[${f1}][${f2}]`,`[${f2}][${f1}]`],note:`Find two numbers with product ${C} and sum ${B}: ${-r1} and ${-r2}.`};}}});
 /* formulas, factoring one way */
@@ -928,7 +928,7 @@ addP({id:'T-FC',set:24,spec:{pow:true,gen:()=>{const k=rnd(1,4),pl=Math.random()
   return pl?{q:'Factor.',L:`${XP('x','3')} + ${K}`,R:`(${X_} + ${k})(${XP('x','2')} − ${k===1?'':k}${X_} + ${k*k})`,A:[`[x+${k}][x^{2}-${k===1?'':k}x+${k*k}]`,`[x^{2}-${k===1?'':k}x+${k*k}][x+${k}]`],note:'Sum of cubes: <i>a</i><sup>3</sup> + <i>b</i><sup>3</sup> = (<i>a</i> + <i>b</i>)(<i>a</i><sup>2</sup> − <i>ab</i> + <i>b</i><sup>2</sup>).'}
     :{q:'Factor.',L:`${XP('x','3')} − ${K}`,R:`(${X_} − ${k})(${XP('x','2')} + ${k===1?'':k}${X_} + ${k*k})`,A:[`[x-${k}][x^{2}+${k===1?'':k}x+${k*k}]`,`[x^{2}+${k===1?'':k}x+${k*k}][x-${k}]`],note:'Difference of cubes: <i>a</i><sup>3</sup> − <i>b</i><sup>3</sup> = (<i>a</i> − <i>b</i>)(<i>a</i><sup>2</sup> + <i>ab</i> + <i>b</i><sup>2</sup>).'};}}});
 /* multiplying: (a ± b)², (a + b)(a − b) */
-addP({id:'T-MSQ',set:24,pgroups:'A',spec:{pow:true,gen:()=>{const k=rnd(1,9),pl=Math.random()<.5;const kk=2*k;
+addP({id:'T-MSQ',set:24,pgroups:'A',spec:{v:2,pow:true,gen:()=>{const k=rnd(1,9),pl=Math.random()<.5;const kk=2*k;
   return {q:'Multiply.',L:`(${X_} ${pl?'+':'−'} ${k})<sup>2</sup>`,R:`${XP('x','2')} ${pl?'+':'−'} ${kk}${X_} + ${k*k}`,A:[`x^{2}${pl?'+':'-'}${kk}x+${k*k}`],note:`(<i>a</i> ${pl?'+':'−'} <i>b</i>)<sup>2</sup> = <i>a</i><sup>2</sup> ${pl?'+':'−'} 2<i>ab</i> + <i>b</i><sup>2</sup>`};}}});
 addP({id:'T-MDS',set:24,spec:{pow:true,gen:()=>{const k=rnd(1,9);return {q:'Multiply.',L:`(${X_} + ${k})(${X_} − ${k})`,R:`${XP('x','2')} − ${k*k}`,A:[`x^{2}-${k*k}`],note:'(<i>a</i> + <i>b</i>)(<i>a</i> − <i>b</i>) = <i>a</i><sup>2</sup> − <i>b</i><sup>2</sup>'};}}});
 /* nested roots */
