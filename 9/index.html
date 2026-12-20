@@ -483,8 +483,8 @@ function triSVG(T,hi,tap){hi=hi||{};
     out+=`<line data-mark="${nm}" x1="${Q[u][0]}" y1="${Q[u][1]}" x2="${Q[v][0]}" y2="${Q[v][1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
     const mid=[(Q[u][0]+Q[v][0])/2,(Q[u][1]+Q[v][1])/2];let nx=mid[0]-cen[0],ny=mid[1]-cen[1];const l=Math.hypot(nx,ny);nx/=l;ny/=l;
     if(tap)out+=`<line class="hit" data-side="${nm}" x1="${Q[u][0]}" y1="${Q[u][1]}" x2="${Q[v][0]}" y2="${Q[v][1]}" stroke="transparent" stroke-width="34" stroke-linecap="round" style="cursor:pointer"/><circle class="hit" data-side="${nm}" cx="${mid[0]+nx*20}" cy="${mid[1]+ny*20}" r="22" fill="transparent" style="cursor:pointer"/>`;
-    if(tap)out+=`<rect pointer-events="none" x="${mid[0]+nx*20-17}" y="${mid[1]+ny*20-17}" width="34" height="34" rx="9" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"/>`;
-    out+=`<text pointer-events="none" x="${mid[0]+nx*20}" y="${mid[1]+ny*20}" font-family="Times New Roman,serif" font-style="italic" font-size="28" font-weight="${hi[nm]?'bold':'normal'}" fill="${hi[nm]||'var(--ink)'}" text-anchor="middle" dominant-baseline="central">${T.side[nm]}</text>`;});
+    if(tap&&!T.noAng)out+=`<rect pointer-events="none" x="${mid[0]+nx*20-17}" y="${mid[1]+ny*20-17}" width="34" height="34" rx="9" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"/>`;
+    if(!T.noAng)out+=`<text pointer-events="none" x="${mid[0]+nx*20}" y="${mid[1]+ny*20}" font-family="Times New Roman,serif" font-style="italic" font-size="28" font-weight="${hi[nm]?'bold':'normal'}" fill="${hi[nm]||'var(--ink)'}" text-anchor="middle" dominant-baseline="central">${T.side[nm]}</text>`;});
   // right angle box
   const a=unit(Q.C,Q.A),b=unit(Q.C,Q.B),r=14;
   out+=`<path d="M${Q.C[0]+a[0]*r} ${Q.C[1]+a[1]*r} L${Q.C[0]+(a[0]+b[0])*r} ${Q.C[1]+(a[1]+b[1])*r} L${Q.C[0]+b[0]*r} ${Q.C[1]+b[1]*r}" fill="none" stroke="var(--ink)" stroke-width="1.8"/>`;
@@ -663,9 +663,9 @@ function finish(ok,typed){const card=CUR.card,el=$('card');CUR.fin=true;REUSE=nu
   if(card.set===0)body+=`
     <div class="eqrow" style="font-size:22px">${M(fnH('sin'))} = ${fr('opposite','hypotenuse')}</div><div class="eqrow" style="font-size:22px;margin-top:-4px">${M(fnH('cos'))} = ${fr('adjacent','hypotenuse')}</div><div class="eqrow" style="font-size:22px;margin-top:-4px">${M(fnH('tan'))} = ${fr('opposite','adjacent')}</div>`;
   else if(card.set===5&&card.side==='leg'){const T=CUR.T;const hi={CA:'var(--good)',CB:'var(--good)'};if(CUR.tapped==='AB')hi.AB='var(--bad)';
-    body=triSVG(T,hi)+`<div class="msg">The legs are <b class="v">${T.side.CA}</b> and <b class="v">${T.side.CB}</b>: the two sides that form the right angle. The side across from the right angle is the hypotenuse.</div>`;}
+    body=triSVG(T,hi)+`<div class="msg">The <b>legs</b> are the two sides that form the right angle. The side across from the right angle is the hypotenuse.</div>`;}
   else if(card.set===5){const T=CUR.T;const hi={};if(CUR.tapped&&CUR.tapped!==T[card.side])hi[CUR.tapped]='var(--bad)';hi[T[card.side]]='var(--good)';
-    body=triSVG(T,hi)+`<div class="msg">${card.side==='hyp'?`The hypotenuse is <b class="v">${T.side.AB}</b>: the side across from the right angle.`:
+    body=triSVG(T,hi)+`<div class="msg">${card.side==='hyp'&&T.noAng?'The <b>hypotenuse</b> is the side across from the right angle.':card.side==='hyp'?`The hypotenuse is <b class="v">${T.side.AB}</b>: the side across from the right angle.`:
       `The leg ${card.side==='opp'?'opposite':'adjacent to'} ${M('<i>'+T.g+'</i>')} is <b class="v">${T.side[T[card.side]]}</b>.`}</div>`;}
   else if(card.set===1){const T=CUR.T,[a,b]=RATIO[card.f];const hi={};hi[T[a]]='var(--accent)';hi[T[b]]='var(--warn)';
     body=triSVG(T,hi)+`<div class="eqrow">${M(fnH(card.f,'',T.g))} = <span class="frac" style="font-size:1.15em"><span class="fn v" style="color:var(--accent);font-weight:bold">${T.side[T[a]]}</span><span class="fd v" style="color:var(--warn);font-weight:bold">${T.side[T[b]]}</span></span></div>
