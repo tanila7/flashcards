@@ -2201,7 +2201,7 @@ function avExpGen(){const neg=Math.random()<.6;let E,v,A;const r=n=>`r{}[${n}]`;
     if(Math.abs(v)>.05&&(v<0)===neg)break;}
   const flip=E[0].split(' − ');const R=v<0?`${flip[1]} − ${flip[0]}`:E[0];
   const I={q:'Write without the absolute value.',L:`|${E[0]}|`,R,rad1:true,flat:true,A:[],want:`|${E[1]}|`,form:/^[^|]*$/,
-    note:`${M(E[0])} is ${v<0?'<b>negative</b>, so the absolute value changes its sign':'<b>positive</b>, so the absolute value doesn\'t change it'}.`};I.check=vcheck(I);return I;}
+    note:`${M(E[0])} is ${v<0?`<b>negative</b>, so the absolute value is the opposite of the expression inside: ${M('−('+E[0]+') = '+R)}`:'<b>positive</b>, so the absolute value doesn\'t change it'}.`};I.check=vcheck(I);return I;}
 add7({id:'AV-EXP',set:25,only73:true,spec:{gen:avExpGen,rad:true}});
 /* when is |x − a| = x − a (or a − x)? (7_3) */
 const avIneq=up=>()=>{const a=rnd(1,10);const L=up?`|${xm(a)}| = ${xm(a)}`:`|${xm(a)}| = ${mx(a)}`;
