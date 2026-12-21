@@ -2203,10 +2203,11 @@ function mono7(plain){
   order.forEach((f,k)=>{if(f.n&&f.n.q===1&&f.n.p>0&&!(g&&k>=g.s&&k<g.s+g.len)&&Math.random()<.4)f.x=f.n.p===4?2:rnd(2,3);});
   return {order,g,dot:Math.random()<.5};}
 const mInG=(m,i)=>m.g&&i>=m.g.s&&i<m.g.s+m.g.len;
+const MDOT='<span style="margin:0 .06em">·</span>'; /* tight multiplication dot (Alina) */
 function monoHTML(m){const {order,g}=m;let out='',dotUsed=!m.dot;let grp='';
   const numH=(n,wrap)=>{const ab=Math.abs(n.p),body=n.q===1?String(ab):fr(String(ab),String(n.q));const h=(n.p<0?'<span class="op">−</span>':'')+body;return wrap?XPG(h,''):h;};
   for(let i=0;i<order.length;i++){const f=order[i];let sep='';
-    if(i){const pv=order[i-1];if(f.n)sep=' · ';else if(!pv.n&&!f.n&&!dotUsed&&!(g&&i===g.s)&&!(g&&i===g.s+g.len)&&Math.random()<.6){sep=' · ';dotUsed=true;}}
+    if(i){const pv=order[i-1];if(f.n)sep=MDOT;else if(!pv.n&&!f.n&&!dotUsed&&!(g&&i===g.s)&&!(g&&i===g.s+g.len)&&Math.random()<.6){sep=MDOT;dotUsed=true;}}
     const solo=g&&g.s===i&&g.len===1&&(f.n?f.n.q===1:f.e===1);const first=!out&&!grp;
     let t=f.n?numH(f.n,(f.n.q>1||f.n.p<0)&&!(m.only&&!solo)&&!(g&&g.s===i&&g.len>1)&&!(f.n.p<0&&f.n.q===1&&first&&!solo))+(f.x?`<sup>${f.x}</sup>`:''):(f.e===1?vi(f.v):XP(f.v,String(f.e)));
     if(solo){out+=sep+(f.n&&(f.n.q>1||f.n.p<0)?XPG(numH(f.n,false),`<sup>${g.pw}</sup>`):t+`<sup>${g.pw}</sup>`);continue;}
