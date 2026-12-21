@@ -2184,7 +2184,7 @@ const R_AVEQ={
   show(card){const I=CUR.inst=RU('inst',()=>{const A=R7([1,2,-1,-2]),B=card.negB?-rnd(1,10):rnd(1,10);return {A,B};});
     const L=`|${xm(-I.A)}| = ${I.B<0?'−'+(-I.B):I.B}`;CUR.L=L;
     $('card').innerHTML=header(card)+`<div class="q">Solve for ${X_}.</div><div class="eqrow bl" style="font-size:26px">${M(L)}</div>
-      <div class="t2row" style="justify-content:center"><input id="av1" class="lbox t2in" style="min-width:12em" autocomplete="off" inputmode="text"></div>
+      <div class="t2row" style="justify-content:center;gap:8px;align-items:center"><span class="m" style="font-size:30px">${X_} =</span><input id="av1" class="lbox t2in" style="min-width:12em" autocomplete="off" inputmode="text"></div>
       <div style="display:flex;justify-content:center;margin-top:8px"><button class="key word" id="avno">no solution</button></div>
       <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
     setTimeout(()=>$('av1')&&$('av1').focus(),30);
@@ -2367,7 +2367,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 21, 12:05 PM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 21, 12:10 PM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="lbox" placeholder="🔍 Find a card" autocomplete="off" style="width:150px;font:14px Nunito,sans-serif;padding:4px 8px"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).map(c=>`<button class="chip" data-p="${c.id}">${c.cls==='P'?shortId(c.id):c.id}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
