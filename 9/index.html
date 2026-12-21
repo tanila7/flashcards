@@ -907,18 +907,20 @@ function domParse(t){t=t.replace(/\s/g,'').replace(/[−–]/g,'-').replace(/>=|
   const L=ex(m[1]),R=ex(m[3]);if(!L||!R)return null;return {f:x=>L(x)-R(x),op:m[2]};}
 const domIn=(C,x)=>C.every(c=>domHold(c.f,c.op,x));
 function domPts(C){const pts=[];for(let x=-60;x<=60;x+=.37)pts.push(x);C.forEach(c=>{const g0=c.f(0),g1=c.f(1);if(g1!==g0){const r=-g0/(g1-g0);[0,1e-4,-1e-4,.3,-.3].forEach(d=>pts.push(r+d));}});return pts;}
+/* simple domain cards: one statement, any number of working lines, only the last one graded */
+const domPlain=card=>card.plainDom===true||!!(card.plainDomG&&PGRP&&card.plainDomG.includes(PGRP));
 const R_DOM={
   show(card){const I=CUR.inst=RU('inst',card.dgen||domGen);CUR.rows=[''];const draw=()=>{
       $('card').innerHTML=header(card)+(I.q?`<div class="q">${I.q}</div>`:`<div class="q">Write all applicable restrictions for ${M(I.L)}.</div><div class="sm" style="text-align:center">You don't have to solve them or find the final domain: correct statements are enough. </div>`)+`
-      ${card.plainDom?`<div style="display:flex;justify-content:center"><input class="drow" data-k="0" value="${esc(CUR.rows[0]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false"></div>`:`<div class="dbr">${BRACE}<div class="drows">${CUR.rows.map((v,k)=>`<input class="drow" data-k="${k}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false">`).join('')}<button class="chip" id="dadd">+ another</button></div></div>`}
+      ${domPlain(card)?`<div style="display:flex;flex-direction:column;align-items:center;gap:6px">${CUR.rows.map((v,k)=>`<input class="drow" data-k="${k}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false">`).join('')}</div><div class="sm" style="text-align:center">Use as many lines as you need (Enter starts a new line). Press Check when you're ready: only the last line is graded.</div>`:`<div class="dbr">${BRACE}<div class="drows">${CUR.rows.map((v,k)=>`<input class="drow" data-k="${k}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false">`).join('')}<button class="chip" id="dadd">+ another</button></div></div>`}
       <div class="chs" style="flex-direction:row;justify-content:center;gap:6px">${['≠','≤','≥','>','<','='].map(o=>`<button class="key word dop" data-o="${o}" style="min-width:42px;font:22px 'Times New Roman',serif">${o}</button>`).join('')}</div>
       <div class="msg" id="dmsg" style="min-height:0"></div><div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;wire();};
     const wire=()=>{const rows=[...document.querySelectorAll('.drow')];const last=rows[rows.length-1];let foc=last;setTimeout(()=>last&&last.focus(),20);
       rows.forEach(i=>{i.addEventListener('focus',()=>foc=i);const g=()=>{i.style.width=Math.max(90,i.value.length*12+30)+'px';};g();i.addEventListener('input',()=>{const p=i.selectionStart,v=i.value.replace(/>=/g,'≥').replace(/<=/g,'≤').replace(/!=/g,'≠');if(v!==i.value){const d=i.value.length-v.length;i.value=v;i.setSelectionRange(p-d,p-d);}g();});});
       document.querySelectorAll('.dop').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{const i=foc||last,p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+' '+b.dataset.o+' '+i.value.slice(p);i.focus();const q=p+3;i.setSelectionRange(q,q);i.dispatchEvent(new Event('input'));};});
-      rows.forEach(i=>i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!card.plainDom&&i===rows[rows.length-1]&&i.value.trim()){CUR.rows=[...rows.map(r=>r.value),''];draw();}else $('chk').click();}});
+      rows.forEach(i=>i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(i===rows[rows.length-1]&&i.value.trim()){CUR.rows=[...rows.map(r=>r.value),''];draw();}else $('chk').click();}});
       if($('dadd'))$('dadd').onclick=()=>{CUR.rows=[...rows.map(r=>r.value),''];draw();};
-      $('chk').onclick=()=>{const vals=[...document.querySelectorAll('.drow')].map(i=>i.value.trim()).filter(Boolean);if(!vals.length){last.focus();return;}
+      $('chk').onclick=()=>{let vals=[...document.querySelectorAll('.drow')].map(i=>i.value.trim()).filter(Boolean);if(!vals.length){last.focus();return;}if(domPlain(card))vals=vals.slice(-1);
         const P=vals.map(domParse);const bad=vals.filter((v,k)=>!P[k]);if(bad.length){$('dmsg').innerHTML=`<b style="color:var(--warn)">I can't read: ${esc(bad[0])}</b>`;return;}
         CUR.dvals=vals;CUR.dP=P;const pts=domPts([...I.C,...P]);const ok=pts.every(x=>domIn(I.C,x)===domIn(P,x));finish(ok,vals.join('; '));};
       $('idk').onclick=()=>{CUR.dvals=[];CUR.dP=[];finish(false,"(I don't know)");};};
@@ -926,7 +928,7 @@ const R_DOM={
   answer(card){const I=CUR.inst,vals=CUR.dvals||[],P=CUR.dP||[];const pts=domPts([...I.C,...P]);
     const marks=vals.map((v,k)=>{const good=pts.every(x=>!domIn(I.C,x)||domHold(P[k].f,P[k].op,x));return `<div class="${good?'dok':'dbad'}">${esc(v)} ${good?'✓':'✗'}</div>`;}).join('');
     const cs=I.C.map(c=>`<div><span style="font:20px 'Times New Roman',serif">${c.txt}</span> <span class="sm" style="color:var(--muted)">${c.why}</span></div>`).join('');
-    return `<div class="eqrow bl" style="font-size:22px">${M(I.L)}</div>${card.plainDom?`<div style="text-align:center">${cs}</div>`:`<div class="dbr">${BRACE}<div class="drows">${cs}</div></div>`}
+    return `<div class="eqrow bl" style="font-size:22px">${M(I.L)}</div>${domPlain(card)?`<div style="text-align:center">${cs}</div>`:`<div class="dbr">${BRACE}<div class="drows">${cs}</div></div>`}
       ${vals.length?`<div class="cylab">Yours:</div><div class="drows" style="align-items:center">${marks}</div>`:''}`;},
   yours(){return '';}};
 for(let k=1;k<=3;k++)addP({id:'D-MIX-'+k,set:23,R:R_DOM,spec:{}});
@@ -2139,11 +2141,12 @@ function rootDomGen(den){const A=den?1:rnd(1,9);const t=R7([0,1,2,3]);let B=rnd(
   const f=neg?x=>B-A*x:x=>A*x+B,inner=lin(A,B,neg),op=den?'>':'≥';
   return {L:den?fr('1',RT('',inner)):RT('',inner),C:[DC(f,op,`${inner} ${op} 0`,den?'square root, and we don\'t divide by zero':'square root')]};}
 /* Algebra I: a simple prompt, one answer line, no brace (Alina, Dec 21) */
-const simpleDom=den=>()=>{const I=rootDomGen(den);I.q=`What is the domain of ${M(I.L)}? In other words: for which values of ${X_} does it make sense?`;return I;};
+const simpleDom=den=>()=>{const I=rootDomGen(den);I.q=R7([`What is the domain of ${M(I.L)}?`,`For which values of ${X_} is ${M(I.L)} defined?`,`For which values of ${X_} does ${M(I.L)} make sense?`]);return I;};
 add7({id:'SQD-1',set:21,R:R_DOM,plainDom:true,dgen:simpleDom(false),spec:{}});
 add7({id:'SQD-2',set:21,R:R_DOM,plainDom:true,dgen:simpleDom(true),spec:{}});
-addP({id:'D-RT1',set:23,R:R_DOM,dgen:()=>rootDomGen(false),spec:{}});
-addP({id:'D-RT2',set:23,R:R_DOM,dgen:()=>rootDomGen(true),spec:{}});
+/* /9: simple version for Pre-Calc groups A and B (Alina, Dec 21) */
+addP({id:'D-RT1',set:23,R:R_DOM,plainDomG:'AB',dgen:()=>{const I=simpleDom(false)();if(!domPlain(byId('D-RT1')))delete I.q;return I;},spec:{}});
+addP({id:'D-RT2',set:23,R:R_DOM,plainDomG:'AB',dgen:()=>{const I=simpleDom(true)();if(!domPlain(byId('D-RT2')))delete I.q;return I;},spec:{}});
 /* ½ powers aren't taught in 7_2; √(a²) = |a| comes to 7_2 on Jan 15 */
 ['R-HALF-F','R-HALF-B'].forEach(id=>{const c=byId(id);if(c)c.no72=true;});
 ['R-SQA-F','R-SQA-B'].forEach(id=>{const c=byId(id);if(c)c.from72=new Date(2027,0,15).getTime();});
