@@ -1125,7 +1125,7 @@ function xType(ch){
   /* ^ opens the power of the letter before the cursor (cards that allow powers of any letter) */
   if(ch==='^'){if(XE.pw)return;const it=XE.cur[XE.pos-1];if(it&&(it.t==='b'||(XE.numPow&&it.t==='num'))){if(it.p==null)it.p='';xPwIn(it);}return;}
   if(ch==='a'||ch==='b'||(XE.anyPow&&/^[a-z]$/.test(ch))){xLeave();if(XE.flat){xIns({t:'v',v:ch});return;}const it=xIns({t:'b',v:ch,p:''});xPwIn(it,0);return;}
-  if(/^[0-9]$/.test(ch)||(XE.dec&&ch==='.'&&!XE.pw)){if(XE.pw){xPwType(ch);return;}const l=L[XE.pos-1];const it=l&&l.t==='num'?l:xIns({t:'num',v:''});if(it===l)l.v+=ch;else it.v=ch;/* number-base cards: once the base has its digits, its power box opens */if(XE.autoPow&&it.v.length>=XE.autoPow&&it.p==null&&!(XE.cur.up&&XE.cur.up.t==='par')){it.p='';xPwIn(it);}return;}
+  if(/^[0-9]$/.test(ch)||(XE.dec&&ch==='.'&&!XE.pw)){if(XE.pw){xPwType(ch);return;}const l=L[XE.pos-1];const it=l&&l.t==='num'?l:xIns({t:'num',v:''});if(it===l)l.v+=ch;else it.v=ch;/* number-base cards: once the base has its digits, its power box opens */if(XE.autoPow&&it.v.length>=XE.autoPow&&it.p==null&&!XE.cur.up){it.p='';it.auto=1;xPwIn(it);}return;}
   if(ch==='m'||ch==='n'){if(XE.pw)xPwType(ch);else xIns({t:'v',v:ch});return;}
   if(/^[a-zπ]$/.test(ch)){xLeave();xIns({t:'v',v:ch});return;}
   /* a root over one number: an operation sign ends the root */
@@ -1135,7 +1135,7 @@ function xType(ch){
   if(ch==='+'||ch==='-'||ch==='−'){const c=ch==='+'?'+':'-';if(XE.pw){xPwType(c);return;}if(isArgList(XE.cur)&&XE.cur.length)xOut(['log','rad']);xIns({t:'op',v:c});return;}
   if(ch==='*'||ch==='·'||ch==='×'){xLeave();if(isArgList(XE.cur)&&XE.cur.length)xOut(['log']);xIns({t:'op',v:'·'});return;}
   if(ch==='|'){xLeave();xIns({t:'op',v:'|'});return;}
-  if(ch==='/'||ch==='÷'){xLeave();
+  if(ch==='/'||ch==='÷'){if(XE.autoPow&&XE.pw&&XE.pw.auto&&/^\d*$/.test(XE.pw.p)){XE.pw.v+=XE.pw.p;XE.pw.p=null;}/* 8 then / (or 12 then /): the digits in the automatic power box were the numerator, the box goes away */xLeave();
     /* RQF: a slash right after a root closes the root, so r a / r b gives √a/√b */
     if(XE.slashOut&&XE.cur.up&&XE.cur.up.t==='rad'&&XE.pos===XE.cur.length){const rd=XE.cur.up;XE.cur=rd.up;XE.pos=rd.up.indexOf(rd)+1;}
     const C=XE.cur;if(C.up&&C.up.t==='frac')return;
@@ -1164,7 +1164,11 @@ function xDown(){if(!XE||XE.expOnly)return;if(XE.sel){const S=XE.sel;XE.sel=null
   if(o.t==='rad')xAfter(o);}
 function xLeft(){if(!XE)return;if(XE.selP){XE.selP=false;XE.pp=0;return;}if(XE.sel){const S=XE.sel;XE.sel=null;XE.cur=S.L;XE.pos=S.a;XE.pw=null;XE.ri=null;return;}XE.buf='';
   if(XE.pw){if(XE.pp>0){XE.pp--;return;}if(XE.expOnly)return;const it=XE.pw;XE.pw=null;XE.cur=it.up;XE.pos=it.up.indexOf(it);return;}
-  if(XE.ri)return;if(XE.pos>0)XE.pos--;}
+  if(XE.ri)return;if(XE.pos>0){XE.pos--;return;}
+  /* at the very start of a fraction, parentheses or root: ← goes out in front of it, so ( can be typed there */
+  const o=XE.cur.up;if(!o||o.lock||o.t==='log'||!o.up||!xInHome(o.up))return;
+  if(o.t==='frac'&&XE.cur===o.d){XE.cur=o.n;XE.pos=o.n.length;return;}
+  XE.cur=o.up;XE.pos=o.up.indexOf(o);}
 function xRight(){if(!XE)return;if(XE.selP){XE.selP=false;return;}if(XE.sel){const S=XE.sel;XE.sel=null;XE.cur=S.L;XE.pos=S.b;XE.pw=null;XE.ri=null;return;}if(XE.pw&&XE.pp<XE.pw.p.length){XE.pp++;return;}if(XE.pos<XE.cur.length&&!XE.pw&&!XE.ri){XE.pos++;return;}xDown();}
 function xBack(){if(!XE)return;if(xDelSel())return;if(XE.buf){XE.buf=XE.buf.slice(0,-1);return;}
   if(XE.ri){const r=XE.ri;if(r.idx){r.idx='';return;}XE.ri=null;const P=r.up,i=P.indexOf(r);P.splice(i,1);XE.cur=P;XE.pos=i;return;}
