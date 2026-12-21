@@ -1125,7 +1125,7 @@ function xType(ch){
   /* ^ opens the power of the letter before the cursor (cards that allow powers of any letter) */
   if(ch==='^'){if(XE.pw)return;const it=XE.cur[XE.pos-1];if(it&&(it.t==='b'||(XE.numPow&&it.t==='num'))){if(it.p==null)it.p='';xPwIn(it);}return;}
   if(ch==='a'||ch==='b'||(XE.anyPow&&/^[a-z]$/.test(ch))){xLeave();if(XE.flat){xIns({t:'v',v:ch});return;}const it=xIns({t:'b',v:ch,p:''});xPwIn(it,0);return;}
-  if(/^[0-9]$/.test(ch)||(XE.dec&&ch==='.'&&!XE.pw)){if(XE.pw){xPwType(ch);return;}const l=L[XE.pos-1];if(l&&l.t==='num')l.v+=ch;else{const it=xIns({t:'num',v:ch});/* one-digit base: its power box opens right away */if(XE.autoPow&&it&&!(XE.cur.up&&XE.cur.up.t==='par')){it.p='';xPwIn(it);}}return;}
+  if(/^[0-9]$/.test(ch)||(XE.dec&&ch==='.'&&!XE.pw)){if(XE.pw){xPwType(ch);return;}const l=L[XE.pos-1];const it=l&&l.t==='num'?l:xIns({t:'num',v:''});if(it===l)l.v+=ch;else it.v=ch;/* number-base cards: once the base has its digits, its power box opens */if(XE.autoPow&&it.v.length>=XE.autoPow&&it.p==null&&!(XE.cur.up&&XE.cur.up.t==='par')){it.p='';xPwIn(it);}return;}
   if(ch==='m'||ch==='n'){if(XE.pw)xPwType(ch);else xIns({t:'v',v:ch});return;}
   if(/^[a-zπ]$/.test(ch)){xLeave();xIns({t:'v',v:ch});return;}
   /* a root over one number: an operation sign ends the root */
@@ -1311,7 +1311,7 @@ function spxWire(){LASTSPX=null;document.querySelectorAll('.spx').forEach(i=>{fi
   i.addEventListener('input',()=>{const p=i.selectionStart,v=i.value.replace(/sqrt|r/gi,'√').replace(/sq√t/gi,'√');if(v!==i.value){const d=i.value.length-v.length;i.value=v;i.setSelectionRange(p-d,p-d);}});
   i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('xin')&&$('xin').focus();}});});
   $('xed')&&$('xed').parentNode.addEventListener('pointerdown',()=>LASTSPX=null);}
-function xShow(card){if(card.spec.gen)CUR.inst=RU('inst',()=>card.spec.gen());const S=xside(card);if(S.dom){xDomShow(card);return;}xNew(S.tmpl,S.flat,S.expL,S.rad1);XE.slashOut=!!S.slashOut;XE.anyPow=!!(S.pow||card.spec.pow);XE.numPow=!!(S.numPow||card.spec.numPow);XE.dec=!!(S.dec||card.spec.dec);XE.autoPow=!!S.autoPow;$('card').innerHTML=xCardHTML(card);xPaint();xBind();spxWire();
+function xShow(card){if(card.spec.gen)CUR.inst=RU('inst',()=>card.spec.gen());const S=xside(card);if(S.dom){xDomShow(card);return;}xNew(S.tmpl,S.flat,S.expL,S.rad1);XE.slashOut=!!S.slashOut;XE.anyPow=!!(S.pow||card.spec.pow);XE.numPow=!!(S.numPow||card.spec.numPow);XE.dec=!!(S.dec||card.spec.dec);XE.autoPow=+S.autoPow||0;$('card').innerHTML=xCardHTML(card);xPaint();xBind();spxWire();
   $('chk').onclick=()=>{const emptyAns=S.tmpl?xStr(XE.root)===XE.init:!XE.root.length;if(emptyAns){$('xin').focus();return;}
     const r=xCheck(card);CUR.dot=r.dot;CUR.lastS=r.s;CUR.flag=r.ok&&(r.idx2||r.one)?(r.idx2?'idx2':'one'):'';finish(r.ok,r.s);};
   document.querySelectorAll('[data-xw]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{const w=b.dataset.xw;CUR.word=b.textContent;CUR.lastS=w;finish((S.A||[]).includes(w),b.textContent);};});
@@ -2070,10 +2070,10 @@ function xnGen(rule,kind){
   if(kind===2){const b=rnd(2,7),v=R7(XNE);let c1,c2;do{c1=rnd(1,4);c2=rnd(1,4);if(NEG7()){if(Math.random()<.5)c1=-c1;else c2=-c2;}}while([0,1].includes(comb(c1,c2))||(rule==='POW'&&c1===1&&c2===1));
     const r=comb(c1,c2);
     const L=rule==='POW'?XPAR(b+supH(eS(c1,v)),String(c2)):op(b+supH(eS(c1,v)),b+supH(eS(c2,v)));
-    return {q:Q,L,R:b+supH(eS(r,v)),numPow:true,expL:v==='x'||v==='k'?v:'',A:[],want:`${b}^{${eS(r,v)}}`,form:fPow(String(b)),note:''};}
+    return {q:Q,L,R:b+supH(eS(r,v)),numPow:true,autoPow:1,expL:v==='x'||v==='k'?v:'',A:[],want:`${b}^{${eS(r,v)}}`,form:fPow(String(b)),note:''};}
   const b=NEG7()?-rnd(2,5):rnd(2,9);let m,n;do{m=rnd(2,9);n=rnd(2,9);if(b>0&&NEG7()){if(Math.random()<.5)m=-m;else n=-n;}}while([0,1].includes(comb(m,n)));const r=comb(m,n);
   const L=rule==='POW'?XPG(nbH(b)+supH(m),supH(n)):op(nbH(b)+supH(m),nbH(b)+supH(n));
-  return {q:Q,L,R:nbH(b)+supH(r),numPow:true,A:[],want:`${nbS(b)}^{${r}}`,form:fPow(nbS(b)),note:'Leave it as a power: no need to multiply it out.'};}
+  return {q:Q,L,R:nbH(b)+supH(r),numPow:true,autoPow:1,A:[],want:`${nbS(b)}^{${r}}`,form:fPow(nbS(b)),note:'Leave it as a power: no need to multiply it out.'};}
 /* a card whose answer is checked by value + form */
 function vcheck(I){return (s2,s)=>{const ok=I.form.test(s2)&&xEqv(s,I.want)&&(!I.extra||I.extra(s2));if(CUR)CUR.myOk=ok;return ok;};}
 const xnCard=(id,set,gen,opts)=>{const c=(opts&&opts.only7?add7:addX)({id,set,spec:{gen:()=>{const I=gen();I.check=vcheck(I);return I;}}});return c;};
@@ -2085,21 +2085,21 @@ xnCard('XN-PRODP-1B',20,()=>{const [a,b]=R7([['a','b'],['x','y']]);let n=rnd(2,9
   return {q:'Write as one power.',L:XP(a,String(n))+XP(b,String(n)),R:XPAR(vi(a)+vi(b),String(n)),pow:true,A:[],want:`[${a}${b}]^{${n}}`,form:/^\[[a-z]{2}\]\^\{-?\d+\}$/};});
 const fOnePow=/^(\d+|\[[\d·*]+\])\^\{-?\d*[a-z]?\}$/;
 xnCard('XN-PRODP-2B',20,()=>{let a,b;do{a=rnd(2,9);b=rnd(2,9);}while(a===b||a*b>60);const v=R7(XNE);const c=NEG7()?-rnd(1,3):rnd(1,3);const e=eS(c,v);
-  return {q:'Write as one power.',L:a+supH(e)+' · '+b+supH(e),R:(a*b)+supH(e),numPow:true,expL:v==='x'||v==='k'?v:'',A:[],want:`${a*b}^{${e}}`,form:fOnePow};});
+  return {q:'Write as one power.',L:a+supH(e)+' · '+b+supH(e),R:(a*b)+supH(e),numPow:true,autoPow:String(a*b).length,expL:v==='x'||v==='k'?v:'',A:[],want:`${a*b}^{${e}}`,form:fOnePow};});
 xnCard('XN-PRODP-3B',20,()=>{const [a,b]=R7([[2,5],[4,5],[2,10],[3,10],[5,6],[4,25],[5,20],[2,50],[25,4],[8,125]]);let n=rnd(6,9);if(NEG7())n=-n;
-  return {q:'Write as one power.',L:a+supH(n)+' · '+b+supH(n),R:(a*b)+supH(n),numPow:true,A:[],want:`${a*b}^{${n}}`,form:fOnePow,note:'Multiply the bases, keep the power. No need to multiply it out.'};});
+  return {q:'Write as one power.',L:a+supH(n)+' · '+b+supH(n),R:(a*b)+supH(n),numPow:true,autoPow:String(a*b).length,A:[],want:`${a*b}^{${n}}`,form:fOnePow,note:'Multiply the bases, keep the power. No need to multiply it out.'};});
 /* (a/b)ⁿ, backward only */
 xnCard('XN-QUOTP-1B',20,()=>{const [a,b]=R7([['a','b'],['x','y']]);let n=rnd(2,9);if(NEG7())n=-n;
   return {q:'Write as one power.',L:fr(XP(a,String(n)),XP(b,String(n))),R:XPAR(fr(vi(a),vi(b)),String(n)),pow:true,A:[],want:`[(${a})/(${b})]^{${n}}`,form:/^\[\([a-z]\)\/\([a-z]\)\]\^\{-?\d+\}$/};});
 xnCard('XN-QUOTP-2B',20,()=>{let a,b;do{a=rnd(2,9);b=rnd(2,9);}while(a===b||gcd(a,b)!==1);const v=R7(XNE);const c=NEG7()?-rnd(1,3):rnd(1,3);const e=eS(c,v);
   return {q:'Write as one power.',L:fr(a+supH(e),b+supH(e)),R:XPAR(fr(String(a),String(b)),e),numPow:true,expL:v==='x'||v==='k'?v:'',A:[],want:`[(${a})/(${b})]^{${e}}`,form:/^\[\(\d+\)\/\(\d+\)\]\^\{-?\d*[a-z]\}$/};});
 xnCard('XN-QUOTP-3B',20,()=>{const b=rnd(2,6),q=rnd(2,5),a=b*q;let n=rnd(6,9);if(NEG7())n=-n;
-  return {q:'Write as one power.',L:fr(a+supH(n),b+supH(n)),R:q+supH(n),numPow:true,A:[],want:`${q}^{${n}}`,form:/^(\d+|\[\(\d+\)\/\(\d+\)\])\^\{-?\d+\}$/,note:'Divide the bases, keep the power. No need to multiply it out.'};});
+  return {q:'Write as one power.',L:fr(a+supH(n),b+supH(n)),R:q+supH(n),numPow:true,autoPow:1,A:[],want:`${q}^{${n}}`,form:/^(\d+|\[\(\d+\)\/\(\d+\)\])\^\{-?\d+\}$/,note:'Divide the bases, keep the power. No need to multiply it out.'};});
 /* negative power */
 xnCard('XN-NEG-1F',20,()=>{const b=R7(XNB),n=rnd(2,9);return {q:'Write with a positive power.',L:XP(b,String(-n)),R:fr('1',XP(b,String(n))),pow:true,A:[],want:`(1)/(${b}^{${n}})`,form:/^\(1\)\/\([a-z]\^\{\d+\}\)$/};});
 xnCard('XN-NEG-1B',20,()=>{const b=R7(XNB),n=rnd(2,9);return {q:'Write with a negative power.',L:fr('1',XP(b,String(n))),R:XP(b,String(-n)),pow:true,A:[],want:`${b}^{${-n}}`,form:/^[a-z]\^\{-\d+\}$/};});
 xnCard('XN-NEG-3F',20,()=>{const b=NEG7()?-rnd(2,5):rnd(2,7),n=rnd(8,12);return {q:'Write with a positive power.',L:nbH(b)+supH(-n),R:fr('1',nbH(b)+supH(n)),numPow:true,A:[],want:`(1)/(${nbS(b)}^{${n}})`,form:/^\(1\)\/\((\d+|\[-\d+\])\^\{\d+\}\)$/,note:'Leave it as a power: no need to multiply it out.'};});
-xnCard('XN-NEG-3B',20,()=>{const b=NEG7()?-rnd(2,5):rnd(2,7),n=rnd(8,12);return {q:'Write with a negative power.',L:fr('1',nbH(b)+supH(n)),R:nbH(b)+supH(-n),numPow:true,autoPow:true,A:[],want:`${nbS(b)}^{${-n}}`,form:/^(\d+|\[-\d+\])\^\{-\d+\}$/};});
+xnCard('XN-NEG-3B',20,()=>{const b=NEG7()?-rnd(2,5):rnd(2,7),n=rnd(8,12);return {q:'Write with a negative power.',L:fr('1',nbH(b)+supH(n)),R:nbH(b)+supH(-n),numPow:true,autoPow:1,A:[],want:`${nbS(b)}^{${-n}}`,form:/^(\d+|\[-\d+\])\^\{-\d+\}$/};});
 /* (a/b)⁻¹ with numbers; decimals accepted */
 xnCard('XN-INV-3',20,()=>{let a,b;do{a=rnd(1,9);b=rnd(2,9);}while(a===b||gcd(a,b)!==1);const ng=NEG7();const sg=ng?'−':'';
   return {q:'Write without an exponent.',L:XPAR((ng?'<span class="op">−</span>':'')+fr(String(a),String(b)),'-1'),R:sg+(a===1?String(b):fr(String(b),String(a))),dec:true,A:[],want:`${ng?'-':''}(${b})/(${a})`,form:/^-?(\(\d+\)\/\(\d+\)|\d+(\.\d+)?|\[-?\(\d+\)\/\(\d+\)\])$/};});
