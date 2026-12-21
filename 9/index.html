@@ -2310,13 +2310,13 @@ const R_MIS={
     const paint=()=>{document.querySelectorAll('.mpart').forEach(e=>e.classList.toggle('on',CUR.sel===+e.dataset.k));$('misyes').classList.toggle('on',CUR.sel==='yes');};
     document.querySelectorAll('.mpart').forEach(e=>e.onclick=()=>{CUR.sel=+e.dataset.k;paint();});
     $('misyes').onclick=()=>{CUR.sel='yes';paint();};
-    $('chk').onclick=()=>{if(CUR.sel==null)return;const parts=misParts(I);const ok=CUR.sel==='yes'?!I.no:(I.no&&parts[CUR.sel]&&parts[CUR.sel].bad);misLearn(I.kind,!!ok);
+    $('chk').onclick=()=>{if(CUR.sel==null)return;const parts=misParts(I);const ok=CUR.sel==='yes'?!I.no:(I.no&&parts[CUR.sel]&&parts[CUR.sel].bad);misLearn(I.kind,!!ok);CUR.misOk=!!ok;
       CUR.mis=CUR.sel==='yes'?'yes':'tapped a part';finish(!!ok,CUR.mis+' ['+I.kind+']');};
-    $('idk').onclick=()=>{misLearn(I.kind,false);CUR.mis='';finish(false,"(I don't know)");};},
+    $('idk').onclick=()=>{misLearn(I.kind,false);CUR.misOk=false;CUR.mis='';finish(false,"(I don't know)");};},
   answer(card){const I=CUR.inst;const bad=misParts(I).findIndex(p=>p.bad);
     let k=0;const mark=p=>{if(p.dot)return p.h;const i=k++;return (i===bad?`<span class="mbad">${p.h}</span>`:p.h);};
     const ex=I.top?fr(I.top.map(mark).join(''),mark(I.den)):I.P.map(p=>p.op?`<span class="mopw">${mark(p)}</span>`:mark(p)).join('');
-    return `<div class="eqrow bl" style="font-size:28px"><span class="m mis">${ex}</span></div><div class="msg"><b>${I.no?'Not a monomial.':'Yes, a monomial.'}</b> ${I.why}</div><div class="msg">${MDEF}</div>`;},
+    return `<div class="eqrow bl" style="font-size:28px"><span class="m mis">${ex}</span></div>${CUR.misOk?'':/* right answer: no explanation (Alina) */`<div class="msg"><b>${I.no?'Not a monomial.':'Yes, a monomial.'}</b> ${I.why}</div><div class="msg">${MDEF}</div>`}`;},
   yours(){return '';}};
 add7({id:'MON-IS',set:26,R:R_MIS,g7:['2A','3A'],spec:{}});
 function monoRefHTML(){return `<div class="eqs"><div class="msg" style="margin:0">${MDEF}</div>
