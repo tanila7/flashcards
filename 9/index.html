@@ -298,8 +298,8 @@ const byId=id=>CARDS.find(c=>c.id===id);
 /* cards this student gets (teacher: all) */
 /* Pre-Calc groups, by code: A = Rishi, Arnav (and the test code) */
 const CODE_PG={'ffl8di.fruvxm':'A','17aedcd.18guujn':'A','1bk9hya.1kc0sbv':'A'};let PGRP='';
-/* Algebra I (7th grade, Dec 20): exponent rules, negative bases (−3², (−3)², ...), √(ab) and √(a/b) */
-const ALG1=/^(X-|N-|R-SQP-|R-SQQ-)/;
+/* Algebra I (7th grade, Dec 20): exponent rules, negative bases (−3², (−3)², ...), √(ab), √(a/b); Dec 21: √(a²) = |a| and a^½ */
+const ALG1=/^(X-|N-|R-SQP-|R-SQQ-|R-SQA-|R-HALF-)/;
 const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||!c.lock||!c.lock())&&(!c.tonly||canReset())&&(TEACHER||(CLS==='X'?(c.cls==='P'&&ALG1.test(c.id)):(CLS.includes(c.cls||'T')&&(!c.groups||c.groups.includes(GRP))&&(!c.pgroups||(PGRP&&c.pgroups.includes(PGRP)))))));
 const LEVELS=[{name:'Definitions',sets:[0,5,1],map:'Trig'},{name:'Basic identities',sets:[2,7],map:'Trig'},{name:'Main trig identity',sets:[3,6,4],map:'Trig'},{name:'Exponent rules',sets:[20],map:'Pre-Calc'},{name:'Radicals',sets:[21],map:'Pre-Calc'},{name:'Logarithms',sets:[22],map:'Pre-Calc'},
   {name:'General and reference angles',sets:[30],map:'Trig'},{name:'Radians and degrees',sets:[31],map:'Trig'},{name:'Special angles',sets:[32],map:'Trig'},{name:'Unit circle',sets:[33],map:'Trig'},{name:'Periods',sets:[34],map:'Trig'},{name:'Signs of trig functions',sets:[35],map:'Trig'},{name:'Reduction formulas',sets:[],map:'Trig',soon:true},{name:'Domain',sets:[23],map:'Pre-Calc'},{name:'Tricky from Algebra II',sets:[24],map:'Pre-Calc'}];
@@ -761,16 +761,16 @@ const C_SQ='<i>a</i> ≥ 0, <i>b</i> ≥ 0',C_SQQ='<i>a</i> ≥ 0, <i>b</i> > 0'
 const RAD=[
   {k:'RAT',f:{q:'Write as a root.',L:XP('a','m/n'),R:RT('<i>n</i>',XP('a','m')),A:['r{n}[a^{m}]']},
            b:{q:`Write as a power of ${XA}.`,L:RT('<i>n</i>',XP('a','m')),R:XP('a','m/n'),A:['a^{m/n}'],tmpl:TPOW}},
-  {k:'HALF',f:{q:'Write as a root.',L:XP('a','1/2'),R:RT('','<i>a</i>'),A:['r{}[a]']},
-           b:{q:`Write as a power of ${XA}.`,L:RT('','<i>a</i>'),R:XP('a','1/2'),A:['a^{1/2}'],tmpl:TPOW}},
+  {k:'HALF',f:{q:'Write as a root.',v:2,L:XP('a','1/2'),R:RT('','<i>a</i>'),A:['r{}[a]']},
+           b:{q:`Write as a power of ${XA}.`,v:2,L:RT('','<i>a</i>'),R:XP('a','1/2'),A:['a^{1/2}'],tmpl:TPOW}},
   {k:'THIRD',f:{q:'Write as a root.',L:XP('a','1/3'),R:RT('3','<i>a</i>'),A:['r{3}[a]']},
            b:{q:`Write as a power of ${XA}.`,L:RT('3','<i>a</i>'),R:XP('a','1/3'),A:['a^{1/3}'],tmpl:TPOW}},
   {k:'SQP',f:{q:'',v:3,flat:true,L:RT('','<i>ab</i>'),R:RT('','<i>a</i>')+RT('','<i>b</i>'),A:['r{}[a]r{}[b]','r{}[b]r{}[a]'],cond:C_SQ},
            b:{q:'Write as one square root.',v:3,flat:true,L:RT('','<i>a</i>')+RT('','<i>b</i>'),R:RT('','<i>ab</i>'),A:['r{}[ab]','r{}[ba]'],cond:C_SQ}},
   {k:'SQQ',f:{q:'',v:4,flat:true,slashOut:true,L:RT('',fr('<i>a</i>','<i>b</i>')),R:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),A:['(r{}[a])/(r{}[b])'],cond:C_SQQ},
            b:{q:'Write as one square root.',v:3,flat:true,L:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),R:RT('',fr('<i>a</i>','<i>b</i>')),A:['r{}[(a)/(b)]'],cond:C_SQQ}},
-  {k:'SQA',f:{q:'',v:2,L:RT('',XP('a','2')),R:'|<i>a</i>|',A:['|a|']},
-           b:{q:'Write as a square root.',L:'<i>a</i>',R:RT('',XP('a','2')),A:['r{}[a^{2}]'],tmpl:TROOT,cond:C_A}}];
+  {k:'SQA',f:{q:'',v:3,L:RT('',XP('a','2')),R:'|<i>a</i>|',A:['|a|']},
+           b:{q:'Write as a square root.',v:2,L:'<i>a</i>',R:RT('',XP('a','2')),A:['r{}[a^{2}]'],tmpl:TROOT,cond:C_A}}];
 RAD.forEach(r=>['f','b'].forEach(d=>CARDS.push({id:'R-'+r.k+'-'+d.toUpperCase(),set:21,cls:'P',spec:{...r[d],rule:d==='b'?r.f.L+' = '+r.f.R:''}})));
 const LOGS=[
   {k:'BB',f:{q:'',v:2,L:LG('<i>b</i>','<i>b</i>'),R:'1',A:['1']},
@@ -1325,7 +1325,7 @@ function xNote(){const n=[];if(CUR.dot)n.push("next time you don't need the mult
 /* reference pages */
 function xRefHTML(set){if(set===22)return logRefHTML();
   if(set===21){const one=(id,fr_)=>{const c=byId(id);return `<div class="bl${fr_?' ldef':''}">${M(c.spec.L+XEQ+c.spec.R)}${c.spec.cond?`<div class="xcond">${c.spec.cond}</div>`:''}</div>`;};
-    if(CLS==='X')return `<div class="eqs">${one('R-SQP-F')}${one('R-SQQ-F')}</div>`;
+    if(CLS==='X')return `<div class="eqs">${one('R-HALF-F')}${one('R-SQA-F')}${one('R-SQP-F')}${one('R-SQQ-F')}</div>`;
     return `<div class="eqs"><div class="rref2"><div>${one('R-RAT-F',1)}${one('R-HALF-F')}${one('R-THIRD-F')}</div><div>${one('R-SQA-F',1)}${one('R-SQP-F')}${one('R-SQQ-F')}</div></div><div class="msg" style="margin:0">All exponent rules apply to radicals written as powers.</div></div>`;}
   if(set===20){const G=[['Same base',['X-PROD-F','X-QUOT-F','X-POW-F']],['Same exponent',['X-PRODP-F','X-QUOTP-F']],['Negative exponent',['X-NEG-F','X-INV-F','X-NEGQ-F']],['',['X-ZERO-F']]];
     return `<div class="eqs">${G.map(([h,ids])=>(h?`<div class="refsec">${h}</div>`:'<div class="refsec"></div>')+ids.map(id=>{const c=byId(id);return `<div class="bl">${M(c.spec.L+XEQ+c.spec.R)}</div>`;}).join('')).join('')}</div>`;}const C=CARDS.filter(c=>c.set===set&&!c.spec.dom&&!c.spec.gen&&!c.spec.eq&&!/-B$/.test(c.id)&&!(c.spec.A&&['undefined','cant'].includes(c.spec.A[0])));
