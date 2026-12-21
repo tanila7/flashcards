@@ -241,7 +241,8 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .mapbox.mP{--mc:#7b4fd6;--ms:#f1ebfc}
 @media (prefers-color-scheme:dark){.mapbox.mP{--mc:#b18cff;--ms:#2d2540}.maphd{color:#12151c!important}}
 .maphd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;background:var(--mc);color:#fff;margin:0 -12px;padding:10px 18px;border-radius:17px 17px 0 0;font:900 22px Nunito,sans-serif}
-.rhint{align-self:center;font:600 14px Nunito,sans-serif;color:var(--muted);margin:0 4px;white-space:nowrap}
+.rcol{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.rhint{font:600 12px Nunito,sans-serif;color:var(--muted);white-space:nowrap}
 .maphd .mlrn{font-size:14px;font-weight:700;opacity:.9}
 </style>
 </head>
@@ -1288,7 +1289,7 @@ function xBind(){const inp=$('xin'),box=$('xed'),wrap=box.parentNode;
   if(matchMedia('(hover:hover)').matches)setTimeout(foc,50);}
 function xTip(card){return '';}
 function xCardHTML(card){const S=xside(card);
-  const btns=`${(card.set===21||card.set===32||card.spec.rad)&&(!S.tmpl||S.tmpl===TFRAC)?'<button class="key word" data-xk="rad" title="Root"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><path d="M2 12 L5.5 10 L9.5 19 L14 3 H28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="7" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button><span class="rhint">type r for √</span>':''}${(card.set===22||S.log)&&!S.tmpl?'<button class="key word" data-xk="log">log</button>':''}`;
+  const btns=`${(card.set===21||card.set===32||card.spec.rad)&&(!S.tmpl||S.tmpl===TFRAC)?'<span class="rcol"><button class="key word" data-xk="rad" title="Root"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><path d="M2 12 L5.5 10 L9.5 19 L14 3 H28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="7" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button><span class="rhint">type r for √</span></span>':''}${(card.set===22||S.log)&&!S.tmpl?'<button class="key word" data-xk="log">log</button>':''}`;
   return header(card)+`${S.q?`<div class="q">${S.q}</div>`:''}${S.sub?`<div class="sm" style="text-align:center">${S.sub}</div>`:''}${S.pic&&!S.picLast?`<div style="text-align:center">${S.pic}</div>`:''}
     ${S.askEq?`<div class="eqrow bl">${M(S.L)}</div><div class="eqrow bl">${M(S.askEq)} <span class="m eqd">=</span>`:S.ask?`<div class="eqrow bl">${M(S.L)}</div><div class="eqrow bl"><span style="font:700 20px Nunito,sans-serif">${S.ask}:</span>`:S.eq?`<div class="eqrow bl">${M(S.L)}</div><div class="eqrow bl">`:`<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M(S.L)} <span class="m${/class="frac"/.test(S.L+S.R)?'':' eqd'}">=</span>`}
       <div class="xwrap"><div class="ed xed ${S.tmpl===TPOW?'bare':'slim'}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
@@ -1618,7 +1619,7 @@ const R_TRI3={
   show(card){const I=CUR.inst=RU('inst',()=>({unit:Math.random()<.5?'deg':'rad'}));saveStore();
     $('card').innerHTML=header(card)+`<div class="q">The hypotenuse is 1. Find the lengths of both legs.</div>
       <div style="text-align:center">${tri3Pic(I.unit)}</div><div class="spnote">Type the lengths in the boxes on the legs.</div>
-      <div style="display:flex;justify-content:center;margin:6px 0"><button class="key word" id="t3rad" title="Root"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><path d="M2 12 L5.5 10 L9.5 19 L14 3 H28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="7" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button><span class="rhint">type r for √</span></div>${t2Ftr}`;
+      <div style="display:flex;justify-content:center;margin:6px 0"><span class="rcol"><button class="key word" id="t3rad" title="Root"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><path d="M2 12 L5.5 10 L9.5 19 L14 3 H28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="7" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button><span class="rhint">type r for √</span></span></div>${t2Ftr}`;
     spxWire();let t3last=$('t3o');document.querySelectorAll('.tri3').forEach(i=>i.addEventListener('focus',()=>t3last=i));
     $('t3rad').onpointerdown=e=>e.preventDefault();$('t3rad').onclick=()=>{const i=t3last,p=i.selectionStart??i.value.length;i.focus();i.value=i.value.slice(0,p)+'√'+i.value.slice(p);fitW(i,34);i.setSelectionRange(p+1,p+1);};const chk=()=>{const o=$('t3o').value.trim(),a=$('t3a').value.trim();if(!o||!a){(!o?$('t3o'):$('t3a')).focus();return;}
       CUR.typed='short leg '+o+' ; long leg '+a;finish(T3OK.o.includes(T3N(o))&&T3OK.a.includes(T3N(a)),CUR.typed);};
