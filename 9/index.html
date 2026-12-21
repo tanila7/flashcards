@@ -426,7 +426,7 @@ function summary(){const now=Date.now();const seen=MYC().filter(c=>ST.cards[c.id
 /* ===== picking the next card ===== */
 let lastShown='';
 /* a rule's forward and backward cards count as the same rule */
-const ruleOf=id=>id.replace(/-[FB]$/,'');
+const ruleOf=id=>/^N-/.test(id)?'N':id.replace(/-[FB]$/,''); /* the negative-base cards count as one topic, so they don't come one after another */
 /* random card, not the one just shown and not from the same rule, unless nothing else is left */
 function pickApart(list){const lr=ruleOf(lastShown||'');const a=list.filter(c=>ruleOf(c.id)!==lr);const b=list.filter(c=>c.id!==lastShown);
   const L=a.length?a:b.length?b:list;return L[Math.floor(Math.random()*L.length)];}
@@ -443,7 +443,7 @@ const reqOK=c=>!c.req||(typeof c.req==='function'?c.req():!!(ST.cards[c.req]&&ST
 function nextCard(){if(FORCE){const c=byId(FORCE.id);if(!c||TSKIP.has(c.id)||!MYC().includes(c))FORCE=null;else if(FORCE.n<=0)return c;}
   const r=nextCard0();if(r)return r;return FORCE?byId(FORCE.id):null;}
 function nextCard0(){const now=Date.now();const PL=()=>POOL().filter(c=>!TSKIP.has(c.id)&&!(FORCE&&c.id===FORCE.id));
-  CHG=CHG.filter(id=>{const c=byId(id);return c&&!TSKIP.has(id)&&changed(c)&&MYC().includes(c);});if(CHG.length)return byId(CHG[0]);
+  CHG=CHG.filter(id=>{const c=byId(id);return c&&!TSKIP.has(id)&&changed(c)&&MYC().includes(c);});if(CHG.length)return pickApart(CHG.map(byId)); /* changed cards in random order too */
   const due=PL().filter(c=>isDue(ST.cards[c.id],now)).sort((a,b)=>effDue(ST.cards[a.id])-effDue(ST.cards[b.id]));
   /* a tapped topic: its due cards, then the same subject's other topics, then the other subject */
   if(FOCUS){const f=due.filter(c=>FOCUS.includes(c.set));if(f.length)return pickApart(f);
