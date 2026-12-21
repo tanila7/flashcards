@@ -1308,8 +1308,7 @@ function xBind(){const inp=$('xin'),box=$('xed'),wrap=box.parentNode;
     if(k==='rad'&&LASTSPX){const i=LASTSPX,p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+'√'+i.value.slice(p);fitW(i,34);i.focus();i.setSelectionRange(p+1,p+1);return;}
     if(k==='rad')xRad();else if(k==='log')xLog();else if(k.startsWith('fn:')){const [,f,p]=k.split(':');xFn(f,p);}xPaint();inp.focus({preventScroll:true});};});
   if(matchMedia('(hover:hover)').matches)setTimeout(foc,50);}
-const FRTIP='To put a fraction in ( ): press ← until the cursor is in front of it, then type (.';
-function xTip(card){const S=xside(card);if(S&&S.tip)return S.tip;if(S&&(card.alg1||card.only7)&&card.tonly&&/\[\(/.test(S.want||'')){return FRTIP+(isSteps(card)&&!S.sub?' Type = for a new box. Only the last box is checked.':'');}return isSteps(card)&&(card.alg1||card.only7)&&!S.sub?'Type = for a new box. Only the last box is checked.':'';}
+function xTip(card){const S=xside(card);if(S&&S.tip)return S.tip;return isSteps(card)&&(card.alg1||card.only7)&&!S.sub?'Type = for a new box. Only the last box is checked.':'';}
 function xCardHTML(card){const S=xside(card);
   const btns=`${(card.set===21||card.set===32||card.spec.rad)&&(!S.tmpl||S.tmpl===TFRAC)?'<span class="rcol"><button class="key word" data-xk="rad" title="Root"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><path d="M2 12 L5.5 10 L9.5 19 L14 3 H28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="7" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button><span class="rhint">type r for √</span></span>':''}${(card.set===22||S.log)&&!S.tmpl?'<button class="key word" data-xk="log">log</button>':''}`;
   return header(card)+`${S.q?`<div class="q">${S.q}</div>`:''}${S.sub?`<div class="sm" style="text-align:center">${S.sub}</div>`:''}${S.pic&&!S.picLast?`<div style="text-align:center">${S.pic}</div>`:''}
@@ -2125,7 +2124,7 @@ xnCard('XN-QUOTP-1B',20,()=>{const [a,b]=R7([['a','b'],['x','y']]);let n=rnd(2,9
 xnCard('XN-QUOTP-2B',20,()=>{let a,b;do{a=rnd(2,9);b=rnd(2,9);}while(a===b||gcd(a,b)!==1);const v=R7(XNE);const c=NEG7()?-rnd(1,3):rnd(1,3);const e=eS(c,v);
   return {q:'Write as one power.',L:fr(a+supH(e),b+supH(e)),R:XPAR(fr(String(a),String(b)),e),numPow:true,expL:v==='x'||v==='k'?v:'',A:[],want:`[(${a})/(${b})]^{${e}}`,form:/^\[\(\d+\)\/\(\d+\)\]\^\{-?\d*[a-z]\}$/};});
 xnCard('XN-QUOTP-3B',20,()=>{const b=rnd(2,6),q=rnd(2,5),a=b*q;let n=rnd(6,9);if(NEG7())n=-n;
-  return {q:'Write as one power.',L:fr(a+supH(n),b+supH(n)),R:q+supH(n),numPow:true,autoPow:1,A:[],want:`${q}^{${n}}`,form:/^(\d+|\[\(\d+\)\/\(\d+\)\])\^\{-?\d+\}$/,tip:FRTIP+' Type = for a new box. Only the last box is checked.',note:'Divide the bases, keep the power. No need to multiply it out.'};});
+  return {q:'Write as one power.',L:fr(a+supH(n),b+supH(n)),R:q+supH(n),numPow:true,autoPow:1,A:[],want:`${q}^{${n}}`,form:/^(\d+|\[\(\d+\)\/\(\d+\)\])\^\{-?\d+\}$/,note:'Divide the bases, keep the power. No need to multiply it out.'};});
 /* negative power */
 xnCard('XN-NEG-1F',20,()=>{const b=R7(XNB),n=rnd(2,9);return {q:'Write with a positive power.',L:XP(b,String(-n)),R:fr('1',XP(b,String(n))),pow:true,A:[],want:`(1)/(${b}^{${n}})`,form:/^\(1\)\/\([a-z]\^\{\d+\}\)$/};});
 xnCard('XN-NEG-1B',20,()=>{const b=R7(XNB),n=rnd(2,9);return {q:'Write with a negative power.',L:fr('1',XP(b,String(n))),R:XP(b,String(-n)),pow:true,A:[],want:`${b}^{${-n}}`,form:/^[a-z]\^\{-\d+\}$/};});
@@ -2266,13 +2265,13 @@ const monoBad=m=>!m.only&&((()=>{const L=m.order.length-1;return m.order[L].n&&!
 function monoMake(plain){let m,s;do{m=mono7(plain);s=monoSimp(m);}while(monoBad(m)||s.p>64||s.q>64);return {m,s};}
 const STEPQ='You can go in steps: type = for a new box. Only the last box is checked.';
 const MSTD=/^-?(\d+|\(-?\d+\)\/\(\d+\)|\[\(-?\d+\)\/\(\d+\)\])?([a-z](\^\{\d+\})?)*$|^-?\(-?\d*([a-z](\^\{\d+\})?)+\)\/\(\d+\)$/;
-const stdOK=s2=>{if(!MSTD.test(s2))return false;const L=s2.match(/[a-z]/g)||[];if(new Set(L).size!==L.length)return false;if(L.join('')!==[...L].sort().join(''))return false;/* standard form: variables in abc order (Alina) */if(/\^\{0\}/.test(s2))return false;if(/^-?1[a-z]/.test(s2))return false;return true;};
+const stdOK=s2=>{if(!MSTD.test(s2))return false;const L=s2.match(/[a-z]/g)||[];if(new Set(L).size!==L.length)return false;if(L.join('')!==[...L].sort().join(''))return false;/* standard form: variables in ABC order (Alina) */if(/\^\{0\}/.test(s2))return false;if(/^-?1[a-z]/.test(s2))return false;return true;};
 /* a zero power in the monomial: remind that b⁰ = 1 (Alina) */
 const Z0=m=>/\^\{0\}/.test(monoStr(m))?'<br>Remember: '+M(XP('b','0')+' = 1')+' (any base except 0).':'';
 add7({id:'MON-DEG',set:26,spec:{gen:()=>{const {m,s}=monoMake(Math.random()<1/8);
   return {q:'What is the degree of this monomial?',ask:'Degree',L:monoHTML(m),R:String(s.deg),A:[String(s.deg)],note:'Add the powers of all the variables (after removing parentheses). A variable with no power written has power 1; numbers don\'t count.'+Z0(m)};}}});
 add7({id:'MON-STD',set:26,spec:{gen:()=>{const {m,s}=monoMake(false);
-  const I={q:'Write in standard form.',sub:STEPQ,steps:true,L:monoHTML(m),R:s.H,pow:true,A:[],want:monoStr(m),form:/./,extra:stdOK,note:'Standard form: the number first, then each variable once with its power, variables in abc order.'+Z0(m)};I.check=vcheck(I);return I;}}});
+  const I={q:'Write in standard form.',sub:STEPQ,steps:true,L:monoHTML(m),R:s.H,pow:true,A:[],want:monoStr(m),form:/./,extra:stdOK,note:'Standard form: the number first, then each variable once with its power, variables in ABC order.'+Z0(m)};I.check=vcheck(I);return I;}}});
 /* write as a square of a monomial */
 add7({id:'MON-SQ',set:26,spec:{gen:()=>{let k,p=1,q=1;if(Math.random()<.8){k=rnd(1,13);p=k;}else{do{p=rnd(1,10);q=rnd(2,10);}while(gcd(p,q)!==1);}
   const vs=['x','y','z','a','b','c'].sort(()=>Math.random()-.5).slice(0,2).sort();const es=vs.map(()=>2*rnd(1,4));
@@ -2333,7 +2332,7 @@ function monoRefHTML(){return `<div class="eqs"><div class="msg" style="margin:0
   <div class="bl">${M('2'+vi('x')+' + '+vi('x'))}, ${M(fr('6'+XP('x','2'),vi('x')))}, ${M(RT('',vi('x')))}: not.</div>
   <div class="msg" style="margin:0"><b>Degree</b> of a monomial: add the powers of all its variables. Numbers don't count.</div>
   <div class="bl">${M('3'+XP('x','2')+vi('y')+XP('z','4'))} → degree 2 + 1 + 4 = 7</div>
-  <div class="msg" style="margin:0"><b>Standard form</b>: the number first, then each variable once with its power, variables in abc order.</div>
+  <div class="msg" style="margin:0"><b>Standard form</b>: the number first, then each variable once with its power, variables in ABC order.</div>
   <div class="bl">${M('3'+vi('y')+' · '+XPG('2'+XP('x','3'),'<sup>2</sup>')+' · '+vi('x'))} = ${M('12'+XP('x','7')+vi('y'))}</div></div>`;}
 
 CARDS.filter(c=>c.cls==='P').forEach(c=>{CARD_V[c.id]=c.spec.v||1;});
@@ -2371,7 +2370,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 21, 12:30 PM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 21, 12:35 PM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="lbox" placeholder="🔍 Find a card" autocomplete="off" style="width:150px;font:14px Nunito,sans-serif;padding:4px 8px"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).map(c=>`<button class="chip" data-p="${c.id}">${c.cls==='P'?shortId(c.id):c.id}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
