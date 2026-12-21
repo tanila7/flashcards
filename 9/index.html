@@ -148,6 +148,9 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .sm{font-size:13px;color:var(--muted)}
 .mapbox .sbtn{margin-top:2px}.mapbox.mP .sbtn{background:var(--mc);border-color:var(--mc)}
 .xpar{cursor:text}
+/* skinny small parentheses, like the big ones (teacher view until released) */
+body.skinny .pgs{position:relative}body.skinny .pgs>.xpar{color:transparent}
+.sbp{position:absolute;width:.26em;fill:none;stroke:currentColor;stroke-width:1.6px;overflow:visible;pointer-events:none}
 .t2row{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0}.t2row label{font:700 16px Nunito,sans-serif;min-width:130px;text-align:right}
 .t2in{width:170px;font:22px 'Times New Roman',serif}
 .spl{position:absolute;transform:translate(-50%,-50%);font-size:16px;color:var(--muted);font-weight:bold;white-space:nowrap}
@@ -730,7 +733,7 @@ const XE_=e=>{e=String(e);const i=e.indexOf('/');const f=s=>s.replace(/-/g,'−'
 const XP=(b,e)=>`<i>${b}</i>${e!==''&&e!=null?`<sup>${XE_(e)}</sup>`:''}`;
 const XBP=(inner,o)=>o; /* plain parentheses (tall ones around a fraction are drawn by XPG) */
 const PSVG=o=>`<svg class="bpar ${o==='('?'po':'pc2'}" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="${o==='('?'M8 1 Q-1 50 8 99':'M2 1 Q11 50 2 99'}" vector-effect="non-scaling-stroke"/></svg>`;
-const XPG=(inner,sup,pin)=>{const a=e=>pin!=null?` data-pin="${pin}" data-end="${e}"`:'';return /class="frac"/.test(inner)?`<span class="pg">${PSVG('(').replace('<svg','<svg'+a(0))}${inner}${PSVG(')').replace('<svg','<svg'+a(1))}</span>${sup.replace('<sup','<sup data-hi="1"')}`:`<span class="xpar"${a(0)}>(</span>${inner}<span class="xpar"${a(1)}>)</span>${sup}`;};
+const XPG=(inner,sup,pin)=>{const a=e=>pin!=null?` data-pin="${pin}" data-end="${e}"`:'';return /class="frac"/.test(inner)?`<span class="pg">${PSVG('(').replace('<svg','<svg'+a(0))}${inner}${PSVG(')').replace('<svg','<svg'+a(1))}</span>${sup.replace('<sup','<sup data-hi="1"')}`:`<span class="pgs"><span class="xpar"${a(0)}>(</span>${inner}<span class="xpar"${a(1)}>)</span></span>${sup}`;};
 const XPAR=(inner,e)=>XPG(inner,`<sup>${XE_(e)}</sup>`);
 const RT=(idx,body)=>`<span class="rad${idx?' hasidx':''}">${idx?`<span class="ridx">${idx}</span>`:''}${RSVG}<span class="rb">${body}</span></span>`;
 const LG=(base,arg)=>`<span class="lg">log<sub>${base}</sub></span><span class="lgarg">${arg}</span>`;
@@ -1934,6 +1937,11 @@ function fitMath(root){if(!root)return;
     const T=2,bw=parseFloat(getComputedStyle(d).borderTopWidth)||1;
     {const di=inkOf(di_),bar=d.getBoundingClientRect().top;if(isFinite(di.top)){const gap=di.top-(bar+bw);if(Math.abs(gap-T)>.5)di_.style.marginTop=(T-gap)+'px';}}
     {const ni=inkOf(ni_),bar=d.getBoundingClientRect().top;if(isFinite(ni.bot)){const gap=bar-ni.bot;if(Math.abs(gap-T)>.5)ni_.style.marginBottom=(T-gap)+'px';}}});
+  /* small parentheses drawn as thin curves, as tall as the letters inside (and at least as tall as a typed parenthesis) */
+  if(document.body.classList.contains('skinny'))[...root.querySelectorAll('.pgs')].reverse().forEach(g=>{g.querySelectorAll(':scope>.sbp').forEach(x=>x.remove());const ps=g.querySelectorAll(':scope>.xpar');if(ps.length!==2)return;
+    const ink=inkOf(g);if(!isFinite(ink.top))return;const gr=g.getBoundingClientRect(),pad=.5;
+    ps.forEach((p,k)=>{p.insertAdjacentHTML('afterend',PSVG(k?')':'(').replace(/class="[^"]*"/,'class="sbp"'));const sv=p.nextElementSibling;const r=p.getBoundingClientRect();
+      sv.style.top=(ink.top-gr.top-pad)+'px';sv.style.height=(ink.bot-ink.top+2*pad)+'px';sv.style.left=(r.left-gr.left+(r.width-sv.getBoundingClientRect().width)/2)+'px';});});
   root.querySelectorAll('.pg').forEach(g=>{const fr=g.querySelector('.frac');if(!fr)return;const ink=inkOf(fr);if(!isFinite(ink.top))return;
     const gr=g.getBoundingClientRect(),pad=1.5;const t=ink.top-gr.top-pad,h=ink.bot-ink.top+2*pad;
     g.querySelectorAll(':scope>.bpar').forEach(sv=>{sv.style.top=t+'px';sv.style.height=h+'px';});
@@ -2380,6 +2388,7 @@ function askInline(btn,label,yes){const w=document.createElement('span');w.class
 const CODEKEY='trig_code';
 function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(code)]||'A');CLS=TEACHER?(V7?'X':'TP'):(CODE_C[hc(code)]||'T');PGRP=TEACHER?'A':(CODE_PG[hc(code)]||'');G7=TEACHER?'':(CODE_7[hc(code)]||'');
   {const c=byId('R-HALF-F');if(c)c.spec.q=CLS==='X'?'':'Write as a root.';} /* SRF: no prompt for Algebra I (Alina) */
+  document.body.classList.toggle('skinny',!!TEACHER); /* skinny small parentheses: teacher only until Alina releases */
   if(CLS==='X')LEVELS[4].name='Square root'; /* Algebra I calls the Radicals section "Square root" */
   {const t=CLS==='X'?'Algebra I Flashcards':CLS==='P'?'Pre-Calc Flashcards':CLS==='TP'?'Trig & Pre-Calc Flashcards':'Trig Flashcards';document.querySelector('h1').textContent=t;document.title=t;}$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
   loadStore();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showMsgs(()=>{if(!CUR)showHome();});});oneWindow();
