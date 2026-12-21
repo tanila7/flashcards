@@ -79,6 +79,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .pw.empty{border:1.5px dashed var(--muted);opacity:.7}
 .pw.cur{outline:2px solid var(--accent);opacity:1}
 .op{padding:0 6px}
+.mpart{cursor:pointer;border-radius:6px;display:inline-block}.mpart:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}.mpart.on{background:color-mix(in srgb,var(--accent) 25%,transparent);outline:2px solid var(--accent)}.mopw{padding:0 .2em}.mbad{color:#c0392b;text-decoration:underline}#misyes.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,transparent)}
 .mneg{display:inline-block;transform:scaleX(.5);margin:0 -.14em 0 -.12em} /* monomials: short minus, tight (Alina) */
 .ftr{display:flex;gap:10px;width:100%;max-width:560px;margin-top:4px}
 .btn{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:13px;font:700 16px Nunito,sans-serif;cursor:pointer}
@@ -314,7 +315,7 @@ const CODE_PG={'ffl8di.fruvxm':'A','17aedcd.18guujn':'A','1bk9hya.1kc0sbv':'A'};
 const ALG1=/^(X-|N-|R-SQP-|R-SQQ-|R-SQA-|R-HALF-)/;
 /* Algebra I class limits: no72 = not for 7_2; from72 = 7_2 gets it from that date; only73 = 7_3 only */
 let G7='';
-const x7ok=c=>TEACHER||!((c.no72||c.only73)&&G7[0]!=='3'||(c.from72&&G7[0]==='2'&&Date.now()<c.from72));
+const x7ok=c=>TEACHER||!((c.g7&&!c.g7.includes(G7))||(c.no72||c.only73)&&G7[0]!=='3'||(c.from72&&G7[0]==='2'&&Date.now()<c.from72));
 const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||!c.lock||!c.lock())&&(!c.tonly||canReset())&&((TEACHER&&!V7&&!c.only7)||(CLS==='X'?(c.cls==='P'&&(ALG1.test(c.id)||c.alg1)&&x7ok(c)):(!c.only7&&CLS.includes(c.cls||'T')&&(!c.groups||c.groups.includes(GRP))&&(!c.pgroups||(PGRP&&c.pgroups.includes(PGRP)))))));
 const LEVELS=[{name:'Definitions',sets:[0,5,1],map:'Trig'},{name:'Basic identities',sets:[2,7],map:'Trig'},{name:'Main trig identity',sets:[3,6,4],map:'Trig'},{name:'Exponent rules',sets:[20],map:'Pre-Calc'},{name:'Radicals',sets:[21],map:'Pre-Calc'},{name:'Logarithms',sets:[22],map:'Pre-Calc'},
   {name:'General and reference angles',sets:[30],map:'Trig'},{name:'Radians and degrees',sets:[31],map:'Trig'},{name:'Special angles',sets:[32],map:'Trig'},{name:'Unit circle',sets:[33],map:'Trig'},{name:'Periods',sets:[34],map:'Trig'},{name:'Signs of trig functions',sets:[35],map:'Trig'},{name:'Reduction formulas',sets:[],map:'Trig',soon:true},{name:'Domain',sets:[23],map:'Pre-Calc'},{name:'Tricky from Algebra II',sets:[24],map:'Pre-Calc'},{name:'Absolute value',sets:[25],map:'Pre-Calc'},{name:'Monomials',sets:[26],map:'Pre-Calc'}];
@@ -416,6 +417,7 @@ function cloudMerge(R){if(!R||!R.cards)return false;let ch=false;
   /* messages from Ms. Alina already read on another device stay read here */
   ST.msgSeen=ST.msgSeen||{};Object.entries(R.msgSeen||{}).forEach(([k,v])=>{if(!ST.msgSeen[k]){ST.msgSeen[k]=v;ch=true;}});
   if(R.sess){const m={};(ST.sess||[]).forEach(x=>m[x.id]=x);R.sess.forEach(x=>{const l=m[x.id];if(!l||x.end>l.end){m[x.id]=x;ch=true;}});ST.sess=Object.values(m).sort((a,b)=>a.id-b.id).slice(-60);}
+  if(R.monw&&(!ST.monw||(R.monw.t||0)>(ST.monw.t||0))){ST.monw=R.monw;ch=true;} /* Is it a monomial? weights */
   if(fix24())ch=true;return ch;}
 function cloudLoad(done){if(!SAVE_URL){CLOUD_READY=true;done();return;}let fin=false;const end=()=>{if(fin)return;fin=true;CLOUD_READY=true;done();};
   const tm=setTimeout(end,10000);
@@ -2260,7 +2262,53 @@ add7({id:'MON-SQ',set:26,spec:{gen:()=>{let k,p=1,q=1;if(Math.random()<.8){k=rnd
 /* reference pages */
 function absRefHTML(){return `<div class="eqs"><div class="bl">${M('|'+X_+'| = ')}<span class="dbr" style="display:inline-flex;vertical-align:middle">${BRACE}<span class="drows" style="font:22px 'Times New Roman',serif"><span>${X_}, if ${X_} ≥ 0</span><span>−${X_}, if ${X_} < 0</span></span></span></div>
   <div class="msg" style="margin:0">An absolute value is never negative. |${X_}| = 5 means ${X_} = 5 or ${X_} = −5.</div></div>`;}
-function monoRefHTML(){return `<div class="eqs"><div class="msg" style="margin:0"><b>Degree</b> of a monomial: add the powers of all its variables. Numbers don't count.</div>
+/* "Is it a monomial?" (Alina, Dec 21): one card, random kind each time; kinds a student gets right come up less often (weights change after every answer) */
+const MDEF='A <b>monomial</b> is a number, a variable, or a product of numbers and/or variables.';
+const MIS_KINDS=['lone','fcoef','neg','rootc','divnum','divvar','sum','rootv'];
+const misW=()=>{ST.monw=ST.monw||{w:{},t:0};return ST.monw;};
+function misPick(){const W=misW().w;let tot=0;MIS_KINDS.forEach(k=>tot+=W[k]==null?1:W[k]);let r=Math.random()*tot;for(const k of MIS_KINDS){r-=W[k]==null?1:W[k];if(r<=0)return k;}return MIS_KINDS[0];}
+function misLearn(kind,ok){const M_=misW();const w=M_.w[kind]==null?1:M_.w[kind];M_.w[kind]=ok?Math.max(.15,w*.6):Math.min(3,w*2);M_.t=Date.now();try{saveStore();}catch(e){}}
+function misGen(kind){
+  const VS=R7([['x','y'],['a','b'],['m','n'],['x','y','z'],['a','b','c']]);
+  const vars=(n)=>{const v=VS.slice(0,n||rnd(1,VS.length));return v.map(x=>({h:XP(x,R7(['','2','3','4','5'])),bad:false}));};
+  const neg='<span class="mneg">−</span>';
+  const intC=(sg)=>{const c=rnd(2,12);return {h:(sg?neg:'')+c,bad:false};};
+  const frc=(sg)=>{let p,q;do{p=rnd(1,7);q=rnd(2,9);}while(p>=q||gcd(p,q)!==1);return {h:(sg?neg:'')+fr(String(p),String(q)),bad:false};};
+  let P=[],no=false,why='';
+  if(kind==='lone'){P=[frc(true)];why='A number is a monomial, a negative fraction too.';}
+  else if(kind==='fcoef'){P=[frc(Math.random()<.4),...vars()];why='A number times variables is a monomial, even when the number is a fraction.';}
+  else if(kind==='neg'){P=Math.random()<.3?[{h:neg,bad:false},...vars(1)]:[intC(true),...vars()];why='The minus belongs to the number: −7<i>x</i><sup>3</sup> = (−7)·<i>x</i><sup>3</sup>, a product.';}
+  else if(kind==='rootc'){P=[{h:(Math.random()<.3?neg:'')+RT('',String(R7([2,3,5,6,7,10]))),bad:false},{h:MDOT,bad:false,dot:1},...vars()];why='√2, √3, … are just numbers, so this is a number times variables.';}
+  else if(kind==='divnum'){const top=[...(Math.random()<.5?[intC(false)]:[]),...vars()];return {kind,no:false,top,den:{h:String(rnd(2,9)),bad:false},why:'Dividing by a number is multiplying by a fraction: <i>y</i><sup>5</sup>/3 = '+fr('1','3')+'<i>y</i><sup>5</sup>.'};}
+  else if(kind==='divvar'){const top=[intC(false),...vars()];const vs=top.slice(1).map(p=>p.h.match(/<i>(.)<\/i>/)[1]);const v=R7(vs);return {kind,no:true,top,den:{h:vi(v),bad:true},why:'Dividing by a variable makes it not a monomial as written (even though it simplifies).'};}
+  else if(kind==='sum'){const vv=vars();const c1=Math.random()<.3?frc(false):intC(false),c2=c1.h.includes('frac')?frc(false):(Math.random()<.4?{h:'',bad:false}:intC(false));P=[c1,...vv,{h:Math.random()<.5?'+':'−',bad:true,op:1},...(c2.h?[c2]:[]),...vv.map(x=>({h:x.h,bad:false}))];no=true;why='A sum or difference is not a product. It simplifies to a monomial, but as written it isn\'t one.';}
+  else if(kind==='rootv'){const vv=vars();const v=R7(['x','y','a','b']);P=[intC(Math.random()<.3),...vv,{h:MDOT,bad:false,dot:1},{h:RT('',vi(v)),bad:true}];no=true;why='A root of a variable is not allowed in a monomial: the power of a variable must be a whole number.';}
+  return {kind,no,P,why};}
+function misHTML(I,tap){let k=0;const sp=p=>{if(p.dot)return p.h;const i=k++;return (tap?`<span class="mpart" data-k="${i}">${p.h}</span>`:p.h);};
+  if(I.top){const t=I.top.map(sp).join('');return fr(t,sp(I.den));}
+  return I.P.map(p=>p.op?`<span class="mopw">${sp(p)}</span>`:sp(p)).join('');}
+const misParts=I=>I.top?[...I.top,I.den]:I.P.filter(p=>!p.dot);
+const R_MIS={
+  show(card){const I=CUR.inst=RU('inst',()=>misGen(misPick()));CUR.sel=null;
+    $('card').innerHTML=header(card)+`<div class="q">Is it a monomial?</div><div class="sm" style="text-align:center">If not, tap the part that makes it not a monomial.</div>
+      <div class="eqrow bl" style="font-size:30px"><span class="m mis">${misHTML(I,true)}</span></div>
+      <div style="display:flex;justify-content:center;margin-top:8px"><button class="key word" id="misyes">Yes, it's a monomial</button></div>
+      <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
+    const paint=()=>{document.querySelectorAll('.mpart').forEach(e=>e.classList.toggle('on',CUR.sel===+e.dataset.k));$('misyes').classList.toggle('on',CUR.sel==='yes');};
+    document.querySelectorAll('.mpart').forEach(e=>e.onclick=()=>{CUR.sel=+e.dataset.k;paint();});
+    $('misyes').onclick=()=>{CUR.sel='yes';paint();};
+    $('chk').onclick=()=>{if(CUR.sel==null)return;const parts=misParts(I);const ok=CUR.sel==='yes'?!I.no:(I.no&&parts[CUR.sel]&&parts[CUR.sel].bad);misLearn(I.kind,!!ok);
+      CUR.mis=CUR.sel==='yes'?'yes':'tapped a part';finish(!!ok,CUR.mis+' ['+I.kind+']');};
+    $('idk').onclick=()=>{misLearn(I.kind,false);CUR.mis='';finish(false,"(I don't know)");};},
+  answer(card){const I=CUR.inst;const bad=misParts(I).findIndex(p=>p.bad);
+    let k=0;const mark=p=>{if(p.dot)return p.h;const i=k++;return (i===bad?`<span class="mbad">${p.h}</span>`:p.h);};
+    const ex=I.top?fr(I.top.map(mark).join(''),mark(I.den)):I.P.map(p=>p.op?`<span class="mopw">${mark(p)}</span>`:mark(p)).join('');
+    return `<div class="eqrow bl" style="font-size:28px"><span class="m mis">${ex}</span></div><div class="msg"><b>${I.no?'Not a monomial.':'Yes, a monomial.'}</b> ${I.why}</div><div class="msg">${MDEF}</div>`;},
+  yours(){return '';}};
+add7({id:'MON-IS',set:26,R:R_MIS,g7:['2A','3A'],spec:{}});
+function monoRefHTML(){return `<div class="eqs"><div class="msg" style="margin:0">${MDEF}</div>
+  <div class="bl">${M('5')}, ${M(vi('x'))}, ${M('−3'+XP('a','2')+vi('b'))}, ${M(fr('2','3')+vi('x')+XP('y','4'))}, ${M(RT('','2')+MDOT+vi('x'))}: monomials. &nbsp;${M('2'+vi('x')+' + '+vi('x'))}, ${M(fr('6'+XP('x','2'),vi('x')))}, ${M(RT('',vi('x')))}: not.</div>
+  <div class="msg" style="margin:0"><b>Degree</b> of a monomial: add the powers of all its variables. Numbers don't count.</div>
   <div class="bl">${M('3'+XP('x','2')+vi('y')+XP('z','4'))} → degree 2 + 1 + 4 = 7</div>
   <div class="msg" style="margin:0"><b>Standard form</b>: the number first, then each variable once with its power, variables in abc order.</div>
   <div class="bl">${M('3'+vi('y')+' · '+XPG('2'+XP('x','3'),'<sup>2</sup>')+' · '+vi('x'))} = ${M('12'+XP('x','7')+vi('y'))}</div></div>`;}
