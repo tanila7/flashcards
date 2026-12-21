@@ -2206,8 +2206,8 @@ add7({id:'AV-EXP',set:25,only73:true,spec:{gen:avExpGen,rad:true}});
 /* when is |x − a| = x − a (or a − x)? (7_3) */
 const avIneq=up=>()=>{const a=rnd(1,10);const L=up?`|${xm(a)}| = ${xm(a)}`:`|${xm(a)}| = ${mx(a)}`;
   return {q:`When is ${M(L)} true? Write the condition for ${X_}.`,L,C:[DC(x=>x-a,up?'≥':'≤',`${xm(a)} ${up?'≥':'≤'} 0, so ${X_} ${up?'≥':'≤'} ${a}`,up?'the expression inside is not negative':'the expression inside is not positive')]};};
-add7({id:'AV-GE',set:25,only73:true,R:R_DOM,dgen:avIneq(true),spec:{}});
-add7({id:'AV-LE',set:25,only73:true,R:R_DOM,dgen:avIneq(false),spec:{}});
+add7({id:'AV-GE',set:25,only73:true,R:R_DOM,plainDom:true,dgen:avIneq(true),spec:{}});
+add7({id:'AV-LE',set:25,only73:true,R:R_DOM,plainDom:true,dgen:avIneq(false),spec:{}});
 
 /* -------- monomials (Algebra I; Alina's recipe, Dec 21) -------- */
 const W7=(vals,w)=>{let t=w.reduce((s,x)=>s+x,0)*Math.random();for(let i=0;i<vals.length;i++){t-=w[i];if(t<0)return vals[i];}return vals[vals.length-1];};
