@@ -759,12 +759,14 @@ const XRULES=[
    b:{q:`Write as a power of ${XAB}.`,L:XPAR(fr('<i>b</i>','<i>a</i>'),'n'),R:XPAR(fr('<i>a</i>','<i>b</i>'),'-n'),A:['[(a)/(b)]^{-n}']}}];
 XRULES.forEach(r=>['f','b'].forEach(d=>CARDS.push({id:'X-'+r.k+'-'+d.toUpperCase(),set:20,cls:'P',spec:{...r[d],rule:d==='b'?r.f.L+' = '+r.f.R:''}})));
 
+/* back of SRF and SRB (a^½ = √a, both ways): why a^½ = √a (Alina, Dec 21) */
+const HALFWHY=()=>{const red=h=>`<span style="color:var(--bad)">${h}</span>`;return `${M('<i>a</i> = '+XP('a','1')+' = '+XPAR(red(XP('a','1/2')),'2'))} by the power of a power rule. But by the definition of the square root, the ${red('red')} number must be ${M(RT('','<i>a</i>'))}, so <span style="white-space:nowrap">${M(XP('a','1/2')+' = '+RT('','<i>a</i>'))}.</span>`;};
 const C_SQ='<i>a</i> ≥ 0, <i>b</i> ≥ 0',C_SQQ='<i>a</i> ≥ 0, <i>b</i> > 0',C_A='<i>a</i> ≥ 0';
 const RAD=[
   {k:'RAT',f:{q:'Write as a root.',L:XP('a','m/n'),R:RT('<i>n</i>',XP('a','m')),A:['r{n}[a^{m}]']},
            b:{q:`Write as a power of ${XA}.`,L:RT('<i>n</i>',XP('a','m')),R:XP('a','m/n'),A:['a^{m/n}'],tmpl:TPOW}},
-  {k:'HALF',f:{q:'Write as a root.',v:2,L:XP('a','1/2'),R:RT('','<i>a</i>'),A:['r{}[a]']},
-           b:{q:`Write as a power of ${XA}.`,v:2,L:RT('','<i>a</i>'),R:XP('a','1/2'),A:['a^{1/2}'],tmpl:TPOW}},
+  {k:'HALF',f:{q:'Write as a root.',v:3,get note(){return HALFWHY();},L:XP('a','1/2'),R:RT('','<i>a</i>'),A:['r{}[a]']},
+           b:{q:`Write as a power of ${XA}.`,v:3,get note(){return HALFWHY();},L:RT('','<i>a</i>'),R:XP('a','1/2'),A:['a^{1/2}'],tmpl:TPOW}},
   {k:'THIRD',f:{q:'Write as a root.',L:XP('a','1/3'),R:RT('3','<i>a</i>'),A:['r{3}[a]']},
            b:{q:`Write as a power of ${XA}.`,L:RT('3','<i>a</i>'),R:XP('a','1/3'),A:['a^{1/3}'],tmpl:TPOW}},
   {k:'SQP',f:{q:'',v:3,flat:true,L:RT('','<i>ab</i>'),R:RT('','<i>a</i>')+RT('','<i>b</i>'),A:['r{}[a]r{}[b]','r{}[b]r{}[a]'],cond:C_SQ},
