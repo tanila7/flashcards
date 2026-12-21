@@ -780,7 +780,7 @@ const C_SQ='<i>a</i> ≥ 0, <i>b</i> ≥ 0',C_SQQ='<i>a</i> ≥ 0, <i>b</i> > 0'
 const RAD=[
   {k:'RAT',f:{q:'Write as a root.',L:XP('a','m/n'),R:RT('<i>n</i>',XP('a','m')),A:['r{n}[a^{m}]']},
            b:{q:`Write as a power of ${XA}.`,L:RT('<i>n</i>',XP('a','m')),R:XP('a','m/n'),A:['a^{m/n}'],tmpl:TPOW}},
-  {k:'HALF',f:{q:'Write as a root.',v:5,get note(){return HALFWHY();},L:XP('a','1/2'),R:RT('','<i>a</i>'),A:['r{}[a]']},
+  {k:'HALF',f:{q:'Write as a root.',v:6,get note(){return HALFWHY();},L:XP('a','1/2'),R:RT('','<i>a</i>'),A:['r{}[a]']},
            b:{q:`Write as a power of ${XA}.`,v:5,get note(){return HALFWHY();},L:RT('','<i>a</i>'),R:XP('a','1/2'),A:['a^{1/2}'],tmpl:TPOW}},
   {k:'THIRD',f:{q:'Write as a root.',L:XP('a','1/3'),R:RT('3','<i>a</i>'),A:['r{3}[a]']},
            b:{q:`Write as a power of ${XA}.`,L:RT('3','<i>a</i>'),R:XP('a','1/3'),A:['a^{1/3}'],tmpl:TPOW}},
@@ -2250,10 +2250,12 @@ function monoMake(plain){let m,s;do{m=mono7(plain);s=monoSimp(m);}while(monoBad(
 const STEPQ='You can go in steps: type = for a new box. Only the last box is checked.';
 const MSTD=/^-?(\d+|\(-?\d+\)\/\(\d+\)|\[\(-?\d+\)\/\(\d+\)\])?([a-z](\^\{\d+\})?)*$|^-?\(-?\d*([a-z](\^\{\d+\})?)+\)\/\(\d+\)$/;
 const stdOK=s2=>{if(!MSTD.test(s2))return false;const L=s2.match(/[a-z]/g)||[];if(new Set(L).size!==L.length)return false;if(L.join('')!==[...L].sort().join(''))return false;/* standard form: variables in abc order (Alina) */if(/\^\{0\}/.test(s2))return false;if(/^-?1[a-z]/.test(s2))return false;return true;};
+/* a zero power in the monomial: remind that b⁰ = 1 (Alina) */
+const Z0=m=>/\^\{0\}/.test(monoStr(m))?'<br>Remember: '+M(XP('b','0')+' = 1')+' (any base except 0).':'';
 add7({id:'MON-DEG',set:26,spec:{gen:()=>{const {m,s}=monoMake(Math.random()<1/8);
-  return {q:'What is the degree of this monomial?',ask:'Degree',L:monoHTML(m),R:String(s.deg),A:[String(s.deg)],note:'Add the powers of all the variables (after removing parentheses). A variable with no power written has power 1; numbers don\'t count.'};}}});
+  return {q:'What is the degree of this monomial?',ask:'Degree',L:monoHTML(m),R:String(s.deg),A:[String(s.deg)],note:'Add the powers of all the variables (after removing parentheses). A variable with no power written has power 1; numbers don\'t count.'+Z0(m)};}}});
 add7({id:'MON-STD',set:26,spec:{gen:()=>{const {m,s}=monoMake(false);
-  const I={q:'Write in standard form.',sub:STEPQ,steps:true,L:monoHTML(m),R:s.H,pow:true,A:[],want:monoStr(m),form:/./,extra:stdOK,note:'Standard form: the number first, then each variable once with its power, variables in abc order.'};I.check=vcheck(I);return I;}}});
+  const I={q:'Write in standard form.',sub:STEPQ,steps:true,L:monoHTML(m),R:s.H,pow:true,A:[],want:monoStr(m),form:/./,extra:stdOK,note:'Standard form: the number first, then each variable once with its power, variables in abc order.'+Z0(m)};I.check=vcheck(I);return I;}}});
 /* write as a square of a monomial */
 add7({id:'MON-SQ',set:26,spec:{gen:()=>{let k,p=1,q=1;if(Math.random()<.8){k=rnd(1,13);p=k;}else{do{p=rnd(1,10);q=rnd(2,10);}while(gcd(p,q)!==1);}
   const vs=['x','y','z','a','b','c'].sort(()=>Math.random()-.5).slice(0,2).sort();const es=vs.map(()=>2*rnd(1,4));
@@ -2377,6 +2379,7 @@ function askInline(btn,label,yes){const w=document.createElement('span');w.class
 /* ===== start ===== */
 const CODEKEY='trig_code';
 function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(code)]||'A');CLS=TEACHER?(V7?'X':'TP'):(CODE_C[hc(code)]||'T');PGRP=TEACHER?'A':(CODE_PG[hc(code)]||'');G7=TEACHER?'':(CODE_7[hc(code)]||'');
+  {const c=byId('R-HALF-F');if(c)c.spec.q=CLS==='X'?'':'Write as a root.';} /* SRF: no prompt for Algebra I (Alina) */
   if(CLS==='X')LEVELS[4].name='Square root'; /* Algebra I calls the Radicals section "Square root" */
   {const t=CLS==='X'?'Algebra I Flashcards':CLS==='P'?'Pre-Calc Flashcards':CLS==='TP'?'Trig & Pre-Calc Flashcards':'Trig Flashcards';document.querySelector('h1').textContent=t;document.title=t;}$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
   loadStore();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showMsgs(()=>{if(!CUR)showHome();});});oneWindow();
