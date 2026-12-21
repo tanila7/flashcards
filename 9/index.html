@@ -2205,7 +2205,7 @@ function avExpGen(){const neg=Math.random()<.6;let E,v,A;const r=n=>`r{}[${n}]`;
 add7({id:'AV-EXP',set:25,only73:true,spec:{gen:avExpGen,rad:true}});
 /* when is |x − a| = x − a (or a − x)? (7_3) */
 const avIneq=up=>()=>{const a=rnd(1,10);const L=up?`|${xm(a)}| = ${xm(a)}`:`|${xm(a)}| = ${mx(a)}`;
-  return {q:`When is ${M(L)} true?`,L,C:[DC(x=>x-a,up?'≥':'≤',`${xm(a)} ${up?'≥':'≤'} 0, so ${X_} ${up?'≥':'≤'} ${a}`,up?'the expression inside is not negative':'the expression inside is not positive')]};};
+  return {q:`When is ${M(L)} true? Write the condition.`,L,C:[DC(x=>x-a,up?'≥':'≤',`${xm(a)} ${up?'≥':'≤'} 0, so ${X_} ${up?'≥':'≤'} ${a}`,up?'the expression inside is not negative':'the expression inside is not positive')]};};
 add7({id:'AV-GE',set:25,only73:true,R:R_DOM,plainDom:true,dgen:avIneq(true),spec:{}});
 add7({id:'AV-LE',set:25,only73:true,R:R_DOM,plainDom:true,dgen:avIneq(false),spec:{}});
 
