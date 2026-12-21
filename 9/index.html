@@ -2170,16 +2170,19 @@ addP({id:'D-RT2',set:23,R:R_DOM,plainDomG:'AB',dgen:()=>{const I=simpleDom(true)
 const R_AVEQ={
   show(card){const I=CUR.inst=RU('inst',()=>{const A=R7([1,2,-1,-2]),B=card.negB?-rnd(1,10):rnd(1,10);return {A,B};});
     const L=`|${xm(-I.A)}| = ${I.B<0?'−'+(-I.B):I.B}`;CUR.L=L;
-    $('card').innerHTML=header(card)+`<div class="q">Solve for x. There are two answers, or none.</div><div class="eqrow bl" style="font-size:26px">${M(L)}</div>
-      <div class="t2row" style="justify-content:center;gap:8px;flex-wrap:wrap"><span class="m">${X_} =</span><input id="av1" class="lbox t2in" autocomplete="off" inputmode="text"><span class="sm">or</span><span class="m">${X_} =</span><input id="av2" class="lbox t2in" autocomplete="off" inputmode="text"></div>
+    $('card').innerHTML=header(card)+`<div class="q">Solve for ${X_}.</div><div class="eqrow bl" style="font-size:26px">${M(L)}</div>
+      <div class="t2row" style="justify-content:center"><input id="av1" class="lbox t2in" style="min-width:12em" autocomplete="off" inputmode="text"></div>
       <div style="display:flex;justify-content:center;margin-top:8px"><button class="key word" id="avno">no solution</button></div>
       <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
     setTimeout(()=>$('av1')&&$('av1').focus(),30);
     const want=I.B<0?[]:[-I.A+I.B,-I.A-I.B].sort((a,b)=>a-b);
     const rd=v=>{v=v.trim().replace(/[−–]/g,'-').replace(/\s/g,'');return /^-?\d+(\.\d+)?$/.test(v)?parseFloat(v):NaN;};
-    $('chk').onclick=()=>{const a=$('av1').value,b=$('av2').value;if(!a.trim()){$('av1').focus();return;}if(!b.trim()){$('av2').focus();return;}
-      const got=[rd(a),rd(b)].sort((x,y)=>x-y);CUR.av=a.trim()+' or '+b.trim();finish(want.length===2&&got[0]===want[0]&&got[1]===want[1],CUR.av);};
-    [$('av1'),$('av2')].forEach((el,k)=>el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(k===0)$('av2').focus();else $('chk').click();}});
+    /* one box, two answers typed any way: "3, -7", "x = 3 or x = -7", "3 -7" */
+    $('chk').onclick=()=>{const a=$('av1').value;if(!a.trim()){$('av1').focus();return;}CUR.av=a.trim();
+      if(/no\s*sol|none|∅/i.test(a)){finish(!want.length,CUR.av);return;}
+      const nums=(a.replace(/[−–—]/g,'-').match(/-?\s*\d+(\.\d+)?/g)||[]).map(v=>parseFloat(v.replace(/\s/g,'')));
+      const got=nums.sort((x,y)=>x-y);finish(want.length===2&&got.length===2&&got[0]===want[0]&&got[1]===want[1],CUR.av);};
+    $('av1').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('chk').click();}};
     $('avno').onclick=()=>{CUR.av='no solution';finish(!want.length,'no solution');};
     $('idk').onclick=()=>{CUR.av='';finish(false,"(I don't know)");};},
   answer(card){const I=CUR.inst,L=CUR.L;const a=-I.A+I.B,b=-I.A-I.B;
