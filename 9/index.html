@@ -149,7 +149,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .mapbox .sbtn{margin-top:2px}.mapbox.mP .sbtn{background:var(--mc);border-color:var(--mc)}
 .xpar{cursor:text}
 /* skinny small parentheses, like the big ones (teacher view until released) */
-body.skinny .pgs{position:relative}body.skinny .pgs>.xpar{color:transparent}
+body.skinny .pgs{position:relative}body.skinny .pgs>.xpar.sk{color:transparent}
 .sbp{position:absolute;width:.26em;fill:none;stroke:currentColor;stroke-width:1.6px;overflow:visible;pointer-events:none}
 .t2row{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0}.t2row label{font:700 16px Nunito,sans-serif;min-width:130px;text-align:right}
 .t2in{width:170px;font:22px 'Times New Roman',serif}
@@ -1940,7 +1940,7 @@ function fitMath(root){if(!root)return;
   /* small parentheses drawn as thin curves, as tall as the letters inside (and at least as tall as a typed parenthesis) */
   if(document.body.classList.contains('skinny'))[...root.querySelectorAll('.pgs')].reverse().forEach(g=>{g.querySelectorAll(':scope>.sbp').forEach(x=>x.remove());const ps=g.querySelectorAll(':scope>.xpar');if(ps.length!==2)return;
     const ink=inkOf(g);if(!isFinite(ink.top))return;const gr=g.getBoundingClientRect(),pad=.5;
-    ps.forEach((p,k)=>{p.insertAdjacentHTML('afterend',PSVG(k?')':'(').replace(/class="[^"]*"/,'class="sbp"'));const sv=p.nextElementSibling;const r=p.getBoundingClientRect();
+    ps.forEach((p,k)=>{p.classList.add('sk');p.insertAdjacentHTML('afterend',PSVG(k?')':'(').replace(/class="[^"]*"/,'class="sbp"'));const sv=p.nextElementSibling;const r=p.getBoundingClientRect();
       sv.style.top=(ink.top-gr.top-pad)+'px';sv.style.height=(ink.bot-ink.top+2*pad)+'px';sv.style.left=(r.left-gr.left+(r.width-sv.getBoundingClientRect().width)/2)+'px';});});
   root.querySelectorAll('.pg').forEach(g=>{const fr=g.querySelector('.frac');if(!fr)return;const ink=inkOf(fr);if(!isFinite(ink.top))return;
     const gr=g.getBoundingClientRect(),pad=1.5;const t=ink.top-gr.top-pad,h=ink.bot-ink.top+2*pad;
@@ -2320,7 +2320,8 @@ const R_MIS={
   yours(){return '';}};
 add7({id:'MON-IS',set:26,R:R_MIS,g7:['2A','3A'],spec:{}});
 function monoRefHTML(){return `<div class="eqs"><div class="msg" style="margin:0">${MDEF}</div>
-  <div class="bl">${M('5')}, ${M(vi('x'))}, ${M('−3'+XP('a','2')+vi('b'))}, ${M(fr('2','3')+vi('x')+XP('y','4'))}, ${M(RT('','2')+MDOT+vi('x'))}: monomials. &nbsp;${M('2'+vi('x')+' + '+vi('x'))}, ${M(fr('6'+XP('x','2'),vi('x')))}, ${M(RT('',vi('x')))}: not.</div>
+  <div class="bl">${M('5')}, ${M(vi('x'))}, ${M('−3'+XP('a','2')+vi('b'))}, ${M(fr('2','3')+vi('x')+XP('y','4'))}, ${M(RT('','2')+MDOT+vi('x'))}: monomials.</div>
+  <div class="bl">${M('2'+vi('x')+' + '+vi('x'))}, ${M(fr('6'+XP('x','2'),vi('x')))}, ${M(RT('',vi('x')))}: not.</div>
   <div class="msg" style="margin:0"><b>Degree</b> of a monomial: add the powers of all its variables. Numbers don't count.</div>
   <div class="bl">${M('3'+XP('x','2')+vi('y')+XP('z','4'))} → degree 2 + 1 + 4 = 7</div>
   <div class="msg" style="margin:0"><b>Standard form</b>: the number first, then each variable once with its power, variables in abc order.</div>
