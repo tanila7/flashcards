@@ -241,6 +241,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .mapbox.mP{--mc:#7b4fd6;--ms:#f1ebfc}
 @media (prefers-color-scheme:dark){.mapbox.mP{--mc:#b18cff;--ms:#2d2540}.maphd{color:#12151c!important}}
 .maphd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;background:var(--mc);color:#fff;margin:0 -12px;padding:10px 18px;border-radius:17px 17px 0 0;font:900 22px Nunito,sans-serif}
+.rhint{align-self:center;font:600 14px Nunito,sans-serif;color:var(--muted);margin:0 4px;white-space:nowrap}
 .maphd .mlrn{font-size:14px;font-weight:700;opacity:.9}
 </style>
 </head>
@@ -760,13 +761,13 @@ const XRULES=[
 XRULES.forEach(r=>['f','b'].forEach(d=>CARDS.push({id:'X-'+r.k+'-'+d.toUpperCase(),set:20,cls:'P',spec:{...r[d],rule:d==='b'?r.f.L+' = '+r.f.R:''}})));
 
 /* back of SRF and SRB (a^½ = √a, both ways): why a^½ = √a (Alina, Dec 21) */
-const HALFWHY=()=>{const red=h=>`<span style="color:var(--bad)">${h}</span>`;return `${M('<i>a</i> = '+XP('a','1')+' = '+XPAR(red(XP('a','1/2')),'2'))} by the power of a power rule. But by the definition of the square root, the ${red('red')} number must be ${M(RT('','<i>a</i>'))}, so <span style="white-space:nowrap">${M(XP('a','1/2')+' = '+RT('','<i>a</i>'))}.</span>`;};
+const HALFWHY=()=>{const red=h=>`<span style="color:var(--bad)">${h}</span>`;return `${M('<i>a</i> = '+XP('a','1')+' = '+`<i>a</i><sup>${XE_('1/2')}·2</sup>`+' = '+XPAR(red(XP('a','1/2')),'2'))} by the power of a power rule. But by the definition of the square root, the ${red('red')} number must be ${M(RT('','<i>a</i>'))}, so <span style="white-space:nowrap">${M(XP('a','1/2')+' = '+RT('','<i>a</i>'))}.</span>`;};
 const C_SQ='<i>a</i> ≥ 0, <i>b</i> ≥ 0',C_SQQ='<i>a</i> ≥ 0, <i>b</i> > 0',C_A='<i>a</i> ≥ 0';
 const RAD=[
   {k:'RAT',f:{q:'Write as a root.',L:XP('a','m/n'),R:RT('<i>n</i>',XP('a','m')),A:['r{n}[a^{m}]']},
            b:{q:`Write as a power of ${XA}.`,L:RT('<i>n</i>',XP('a','m')),R:XP('a','m/n'),A:['a^{m/n}'],tmpl:TPOW}},
-  {k:'HALF',f:{q:'Write as a root.',v:3,get note(){return HALFWHY();},L:XP('a','1/2'),R:RT('','<i>a</i>'),A:['r{}[a]']},
-           b:{q:`Write as a power of ${XA}.`,v:3,get note(){return HALFWHY();},L:RT('','<i>a</i>'),R:XP('a','1/2'),A:['a^{1/2}'],tmpl:TPOW}},
+  {k:'HALF',f:{q:'Write as a root.',v:4,get note(){return HALFWHY();},L:XP('a','1/2'),R:RT('','<i>a</i>'),A:['r{}[a]']},
+           b:{q:`Write as a power of ${XA}.`,v:4,get note(){return HALFWHY();},L:RT('','<i>a</i>'),R:XP('a','1/2'),A:['a^{1/2}'],tmpl:TPOW}},
   {k:'THIRD',f:{q:'Write as a root.',L:XP('a','1/3'),R:RT('3','<i>a</i>'),A:['r{3}[a]']},
            b:{q:`Write as a power of ${XA}.`,L:RT('3','<i>a</i>'),R:XP('a','1/3'),A:['a^{1/3}'],tmpl:TPOW}},
   {k:'SQP',f:{q:'',v:3,flat:true,L:RT('','<i>ab</i>'),R:RT('','<i>a</i>')+RT('','<i>b</i>'),A:['r{}[a]r{}[b]','r{}[b]r{}[a]'],cond:C_SQ},
@@ -1278,7 +1279,7 @@ function xBind(){const inp=$('xin'),box=$('xed'),wrap=box.parentNode;
   if(matchMedia('(hover:hover)').matches)setTimeout(foc,50);}
 function xTip(card){return '';}
 function xCardHTML(card){const S=xside(card);
-  const btns=`${(card.set===21||card.set===32||card.spec.rad)&&(!S.tmpl||S.tmpl===TFRAC)?'<button class="key word" data-xk="rad" title="Root"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><path d="M2 12 L5.5 10 L9.5 19 L14 3 H28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="7" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button>':''}${(card.set===22||S.log)&&!S.tmpl?'<button class="key word" data-xk="log">log</button>':''}`;
+  const btns=`${(card.set===21||card.set===32||card.spec.rad)&&(!S.tmpl||S.tmpl===TFRAC)?'<button class="key word" data-xk="rad" title="Root"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><path d="M2 12 L5.5 10 L9.5 19 L14 3 H28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="7" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button><span class="rhint">type r for √</span>':''}${(card.set===22||S.log)&&!S.tmpl?'<button class="key word" data-xk="log">log</button>':''}`;
   return header(card)+`${S.q?`<div class="q">${S.q}</div>`:''}${S.pic&&!S.picLast?`<div style="text-align:center">${S.pic}</div>`:''}
     ${S.ask?`<div class="eqrow bl">${M(S.L)}</div><div class="eqrow bl"><span style="font:700 20px Nunito,sans-serif">${S.ask}:</span>`:S.eq?`<div class="eqrow bl">${M(S.L)}</div><div class="eqrow bl">`:`<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M(S.L)} <span class="m${/class="frac"/.test(S.L+S.R)?'':' eqd'}">=</span>`}
       <div class="xwrap"><div class="ed xed ${S.tmpl===TPOW?'bare':'slim'}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
@@ -1608,7 +1609,7 @@ const R_TRI3={
   show(card){const I=CUR.inst=RU('inst',()=>({unit:Math.random()<.5?'deg':'rad'}));saveStore();
     $('card').innerHTML=header(card)+`<div class="q">The hypotenuse is 1. Find the lengths of both legs.</div>
       <div style="text-align:center">${tri3Pic(I.unit)}</div><div class="spnote">Type the lengths in the boxes on the legs.</div>
-      <div style="display:flex;justify-content:center;margin:6px 0"><button class="key word" id="t3rad" title="Root"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><path d="M2 12 L5.5 10 L9.5 19 L14 3 H28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="7" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button></div>${t2Ftr}`;
+      <div style="display:flex;justify-content:center;margin:6px 0"><button class="key word" id="t3rad" title="Root"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><path d="M2 12 L5.5 10 L9.5 19 L14 3 H28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="7" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button><span class="rhint">type r for √</span></div>${t2Ftr}`;
     spxWire();let t3last=$('t3o');document.querySelectorAll('.tri3').forEach(i=>i.addEventListener('focus',()=>t3last=i));
     $('t3rad').onpointerdown=e=>e.preventDefault();$('t3rad').onclick=()=>{const i=t3last,p=i.selectionStart??i.value.length;i.focus();i.value=i.value.slice(0,p)+'√'+i.value.slice(p);fitW(i,34);i.setSelectionRange(p+1,p+1);};const chk=()=>{const o=$('t3o').value.trim(),a=$('t3a').value.trim();if(!o||!a){(!o?$('t3o'):$('t3a')).focus();return;}
       CUR.typed='short leg '+o+' ; long leg '+a;finish(T3OK.o.includes(T3N(o))&&T3OK.a.includes(T3N(a)),CUR.typed);};
