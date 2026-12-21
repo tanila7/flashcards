@@ -1931,8 +1931,9 @@ function addTNav(){if(!TEACHER||!CUR||!CUR.card||$('tnav'))return;const el=$('ca
  const _fi=finish;finish=function(ok,typed){_fi(ok,typed);addTNav();fitMath($('card'));};}
 /* ===== main loop: map screen, Practice button, cards ===== */
 let WAIT_T=null,AUTO=false;
+/* "x due" counts only cards that tapping the section can open: not cards the teacher skipped, not new cards still waiting for another card */
 function lvlInfo(L,now){const cs_=MYC().filter(c=>L.sets.includes(c.set));let due=0,nw=0;
-  const dots=cs_.map(c=>{const s=ST.cards[c.id];if(isDue(s,now)||!s||s.mode==='new'){due++;return 'd';}
+  const dots=cs_.map(c=>{const s=ST.cards[c.id];if(!TSKIP.has(c.id)&&(isDue(s,now)||((!s||s.mode==='new')&&reqOK(c)))){due++;return 'd';}if(!s||s.mode==='new')return 'g';
     return s.mode==='grow'||s.mode==='done'?'l':'g';});return {due,nw,dots,n:cs_.length};}
 /* new version published while the app is open: the next card is "tap to refresh" (checked every 3 minutes) */
 let UPDATE=false,APPH=null;const hsh=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;};
@@ -1980,6 +1981,8 @@ function showHome(msg){leaveCard();if(UPDATE&&!TEACHER){showUpdate();return;}/* 
     const fc=L.map==='Trig'?'T':'P';
     if(ch.length){CHG=ch.map(c=>c.id);SUBJ=null;FOCUS=L.sets;FCLS=fc;AUTO=true;go();return;}
     CHG=[];
+    /* a card the student left in this section comes back right away when the section is tapped */
+    if(FORCE&&byId(FORCE.id)&&L.sets.includes(byId(FORCE.id).set))FORCE=null;
     if(d.dataset.due==='1'){SUBJ=null;FOCUS=L.sets;FCLS=fc;const nc=nextCard();if(nc&&L.sets.includes(nc.set)){AUTO=true;go();return;}FOCUS=null;}showRef(+d.dataset.lv);});
   if(avail&&$('practice'))$('practice').onclick=()=>{CHG=[];SUBJ=null;FOCUS=null;FCLS=null;AUTO=true;go();};
   el.querySelectorAll('[data-subj]').forEach(b=>b.onclick=()=>{if(b.disabled)return;CHG=[];SUBJ=b.dataset.subj;FOCUS=null;FCLS=null;AUTO=true;go();});
@@ -2016,7 +2019,7 @@ function showRef(k){leaveCard();clearInterval(WAIT_T);ED=null;CUR=null;REFK=k;co
   else if(k===1)h=title(LEVELS[1].name)+`<div class="eqs">${M(fnH('tan')+' = '+fr(fnH('sin'),fnH('cos')))}${M(fnH('cot')+' = '+fr(fnH('cos'),fnH('sin')))}${M(fnH('sec')+' = '+fr('1',fnH('cos')))}${M(fnH('csc')+' = '+fr('1',fnH('sin')))}
     <div class="idrow">${M(fnH('tan')+' · '+fnH('cot')+' = 1')}<details><summary>How do we know? <span class="ar">▸</span></summary>${tcDeriv()}</details></div></div>`;
   else if(k===3)h=title('Exponent rules')+xRefHTML(20);
-  else if(k===4)h=title('Radicals')+xRefHTML(21);
+  else if(k===4)h=title(LEVELS[4].name)+xRefHTML(21);
   else if(k===5)h=title('Logarithms')+xRefHTML(22);
   else if(LEVELS[k]&&LEVELS[k].name==='Domain')h=title('Domain')+domRefHTML();
   else if(LEVELS[k]&&LEVELS[k].name==='Tricky from Algebra II')h=title(LEVELS[k].name)+trickRefHTML();
@@ -2060,6 +2063,7 @@ function askInline(btn,label,yes){const w=document.createElement('span');w.class
 /* ===== start ===== */
 const CODEKEY='trig_code';
 function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(code)]||'A');CLS=TEACHER?(V7?'X':'TP'):(CODE_C[hc(code)]||'T');PGRP=TEACHER?'A':(CODE_PG[hc(code)]||'');
+  if(CLS==='X')LEVELS[4].name='Square root'; /* Algebra I calls the Radicals section "Square root" */
   {const t=CLS==='X'?'Algebra I Flashcards':CLS==='P'?'Pre-Calc Flashcards':CLS==='TP'?'Trig & Pre-Calc Flashcards':'Trig Flashcards';document.querySelector('h1').textContent=t;document.title=t;}$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
   loadStore();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showMsgs(()=>{if(!CUR)showHome();});});oneWindow();
 }
