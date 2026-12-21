@@ -3,4 +3,4 @@
 <!-- Algebra I runs in the same app as /9/ (same progress); shown here so the address stays /7/ -->
 <style>html,body{margin:0;height:100%;overflow:hidden}iframe{display:block;border:0;width:100%;height:100%}</style></head>
 <body><iframe id="app" title="Algebra I Flashcards"></iframe>
-<script>document.getElementById('app').src='../9/?v=7'+location.hash;</script></body></html>
+<script>/* a fresh copy of the app each time (the inner page must not come from the browser cache) */document.getElementById('app').src='../9/?v=7&b='+Date.now()+location.hash;</script></body></html>
