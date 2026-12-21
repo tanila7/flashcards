@@ -261,7 +261,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 /* ===== codes (stored only as hashes) ===== */
 const CODE_G={"km6i4b.lopg3l":"C","ffl8di.fruvxm":"A","1xdfzov.15weln0":"C","it81bg.1pssqxi":"C","b0dals.1fvtvmg":"A","17aedcd.18guujn":"A","1bk9hya.1kc0sbv":"A","1wzmuep.k66yr":"A","1hi3you.zqveen":"A","rwf3m3.bxwg1z":"A","m9v0a4.xnri8z":"A","kelgfc.1h4xr2l":"A","jfguo4.1darpje":"A","sc903i.10dvk2s":"A","132clm4.yh0su1":"A","1c7d8zu.5tyy3":"A","of3s2g.1butozk":"A","m1r4em.n0l5jp":"A","1it8orb.1tjz504":"A"}; /* code hash -> group (A, B or C) */
 /* classes per code: T = trig, P = Pre-Calc (codes not listed: trig only) */
-/* X = Algebra I students: Exponent rules only */
+/* X = Algebra I students: only the cards in ALG1 below */
 const CODE_C={"1bk9hya.1kc0sbv":"TP","1wzmuep.k66yr":"X","1hi3you.zqveen":"X","rwf3m3.bxwg1z":"X","m9v0a4.xnri8z":"X","kelgfc.1h4xr2l":"X","km6i4b.lopg3l":"TP","ffl8di.fruvxm":"TP","1xdfzov.15weln0":"TP","17aedcd.18guujn":"TP","jfguo4.1darpje":"P","sc903i.10dvk2s":"P","132clm4.yh0su1":"P","1c7d8zu.5tyy3":"P","of3s2g.1butozk":"P","m1r4em.n0l5jp":"P","1it8orb.1tjz504":"P"};
 const TEACHER_H='mdnouv.1ygyd9e';
 const _HC={};function hc(s){if(_HC[s])return _HC[s];let a=0x811c9dc5,b=0x9747b28c;for(let r=0;r<3000;r++){for(let k=0;k<s.length;k++){const c=s.charCodeAt(k);a=Math.imul(a^c,16777619)>>>0;b=Math.imul(b^c,2246822519)>>>0;}a=Math.imul(a^(b>>>15),2654435761)>>>0;b=Math.imul(b^(a>>>13),1597334677)>>>0;}return _HC[s]=a.toString(36)+'.'+b.toString(36);}
@@ -298,7 +298,9 @@ const byId=id=>CARDS.find(c=>c.id===id);
 /* cards this student gets (teacher: all) */
 /* Pre-Calc groups, by code: A = Rishi, Arnav (and the test code) */
 const CODE_PG={'ffl8di.fruvxm':'A','17aedcd.18guujn':'A','1bk9hya.1kc0sbv':'A'};let PGRP='';
-const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||!c.lock||!c.lock())&&(!c.tonly||canReset())&&(TEACHER||((CLS==='X'?(c.cls==='P'&&c.set===20):CLS.includes(c.cls||'T'))&&(!c.groups||c.groups.includes(GRP))&&(!c.pgroups||(PGRP&&c.pgroups.includes(PGRP))))));
+/* Algebra I (7th grade, Dec 20): exponent rules, negative bases (−3², (−3)², ...), √(ab) and √(a/b) */
+const ALG1=/^(X-|N-|R-SQP-|R-SQQ-)/;
+const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||!c.lock||!c.lock())&&(!c.tonly||canReset())&&(TEACHER||(CLS==='X'?(c.cls==='P'&&ALG1.test(c.id)):(CLS.includes(c.cls||'T')&&(!c.groups||c.groups.includes(GRP))&&(!c.pgroups||(PGRP&&c.pgroups.includes(PGRP)))))));
 const LEVELS=[{name:'Definitions',sets:[0,5,1],map:'Trig'},{name:'Basic identities',sets:[2,7],map:'Trig'},{name:'Main trig identity',sets:[3,6,4],map:'Trig'},{name:'Exponent rules',sets:[20],map:'Pre-Calc'},{name:'Radicals',sets:[21],map:'Pre-Calc'},{name:'Logarithms',sets:[22],map:'Pre-Calc'},
   {name:'General and reference angles',sets:[30],map:'Trig'},{name:'Radians and degrees',sets:[31],map:'Trig'},{name:'Special angles',sets:[32],map:'Trig'},{name:'Unit circle',sets:[33],map:'Trig'},{name:'Periods',sets:[34],map:'Trig'},{name:'Signs of trig functions',sets:[35],map:'Trig'},{name:'Reduction formulas',sets:[],map:'Trig',soon:true},{name:'Domain',sets:[23],map:'Pre-Calc'},{name:'Tricky from Algebra II',sets:[24],map:'Pre-Calc'}];
 const levelOf=card=>LEVELS.find(l=>l.sets.includes(card.set));
@@ -763,10 +765,10 @@ const RAD=[
            b:{q:`Write as a power of ${XA}.`,L:RT('','<i>a</i>'),R:XP('a','1/2'),A:['a^{1/2}'],tmpl:TPOW}},
   {k:'THIRD',f:{q:'Write as a root.',L:XP('a','1/3'),R:RT('3','<i>a</i>'),A:['r{3}[a]']},
            b:{q:`Write as a power of ${XA}.`,L:RT('3','<i>a</i>'),R:XP('a','1/3'),A:['a^{1/3}'],tmpl:TPOW}},
-  {k:'SQP',f:{q:'',v:2,flat:true,L:RT('','<i>ab</i>'),R:RT('','<i>a</i>')+RT('','<i>b</i>'),A:['r{}[a]r{}[b]','r{}[b]r{}[a]'],cond:C_SQ},
-           b:{q:'Write as one square root.',v:2,flat:true,L:RT('','<i>a</i>')+RT('','<i>b</i>'),R:RT('','<i>ab</i>'),A:['r{}[ab]','r{}[ba]'],cond:C_SQ}},
-  {k:'SQQ',f:{q:'',v:3,flat:true,slashOut:true,L:RT('',fr('<i>a</i>','<i>b</i>')),R:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),A:['(r{}[a])/(r{}[b])'],cond:C_SQQ},
-           b:{q:'Write as one square root.',v:2,flat:true,L:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),R:RT('',fr('<i>a</i>','<i>b</i>')),A:['r{}[(a)/(b)]'],cond:C_SQQ}},
+  {k:'SQP',f:{q:'',v:3,flat:true,L:RT('','<i>ab</i>'),R:RT('','<i>a</i>')+RT('','<i>b</i>'),A:['r{}[a]r{}[b]','r{}[b]r{}[a]'],cond:C_SQ},
+           b:{q:'Write as one square root.',v:3,flat:true,L:RT('','<i>a</i>')+RT('','<i>b</i>'),R:RT('','<i>ab</i>'),A:['r{}[ab]','r{}[ba]'],cond:C_SQ}},
+  {k:'SQQ',f:{q:'',v:4,flat:true,slashOut:true,L:RT('',fr('<i>a</i>','<i>b</i>')),R:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),A:['(r{}[a])/(r{}[b])'],cond:C_SQQ},
+           b:{q:'Write as one square root.',v:3,flat:true,L:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),R:RT('',fr('<i>a</i>','<i>b</i>')),A:['r{}[(a)/(b)]'],cond:C_SQQ}},
   {k:'SQA',f:{q:'',v:2,L:RT('',XP('a','2')),R:'|<i>a</i>|',A:['|a|']},
            b:{q:'Write as a square root.',L:'<i>a</i>',R:RT('',XP('a','2')),A:['r{}[a^{2}]'],tmpl:TROOT,cond:C_A}}];
 RAD.forEach(r=>['f','b'].forEach(d=>CARDS.push({id:'R-'+r.k+'-'+d.toUpperCase(),set:21,cls:'P',spec:{...r[d],rule:d==='b'?r.f.L+' = '+r.f.R:''}})));
@@ -1032,7 +1034,7 @@ function negGen(k,par){return ()=>{let p,q;
   const P=p**k,Q=q**k;const neg=par?(k%2===1):true;const val=k===0?(neg?'-1':'1'):(neg?'-':'')+(Q===1?String(P):`(${P})/(${Q})`);
   const Rh=k===0?(neg?'−1':'1'):(neg?'−':'')+(Q===1?String(P):fr(String(P),String(Q)));
   return {q:'',L:Lfix,R:Rh,A:[val]};};}
-[[2,0,'S2'],[2,1,'P2'],[3,0,'S3'],[3,1,'P3'],[0,0,'S0'],[0,1,'P0']].forEach(([k,par,id])=>CARDS.push({id:'N-'+id,set:20,cls:'P',pgroups:'A',spec:{gen:negGen(k,par)}}));
+[[2,0,'S2'],[2,1,'P2'],[3,0,'S3'],[3,1,'P3'],[0,0,'S0'],[0,1,'P0']].forEach(([k,par,id])=>CARDS.push({id:'N-'+id,set:20,cls:'P',pgroups:'A',spec:{v:2,gen:negGen(k,par)}}));
 
 /* ----- typing box -----
    a or b: the cursor goes up into its power; m, n, digits, + and − then go into the power.
@@ -1323,6 +1325,7 @@ function xNote(){const n=[];if(CUR.dot)n.push("next time you don't need the mult
 /* reference pages */
 function xRefHTML(set){if(set===22)return logRefHTML();
   if(set===21){const one=(id,fr_)=>{const c=byId(id);return `<div class="bl${fr_?' ldef':''}">${M(c.spec.L+XEQ+c.spec.R)}${c.spec.cond?`<div class="xcond">${c.spec.cond}</div>`:''}</div>`;};
+    if(CLS==='X')return `<div class="eqs">${one('R-SQP-F')}${one('R-SQQ-F')}</div>`;
     return `<div class="eqs"><div class="rref2"><div>${one('R-RAT-F',1)}${one('R-HALF-F')}${one('R-THIRD-F')}</div><div>${one('R-SQA-F',1)}${one('R-SQP-F')}${one('R-SQQ-F')}</div></div><div class="msg" style="margin:0">All exponent rules apply to radicals written as powers.</div></div>`;}
   if(set===20){const G=[['Same base',['X-PROD-F','X-QUOT-F','X-POW-F']],['Same exponent',['X-PRODP-F','X-QUOTP-F']],['Negative exponent',['X-NEG-F','X-INV-F','X-NEGQ-F']],['',['X-ZERO-F']]];
     return `<div class="eqs">${G.map(([h,ids])=>(h?`<div class="refsec">${h}</div>`:'<div class="refsec"></div>')+ids.map(id=>{const c=byId(id);return `<div class="bl">${M(c.spec.L+XEQ+c.spec.R)}</div>`;}).join('')).join('')}</div>`;}const C=CARDS.filter(c=>c.set===set&&!c.spec.dom&&!c.spec.gen&&!c.spec.eq&&!/-B$/.test(c.id)&&!(c.spec.A&&['undefined','cant'].includes(c.spec.A[0])));
@@ -2055,7 +2058,7 @@ function askInline(btn,label,yes){const w=document.createElement('span');w.class
 /* ===== start ===== */
 const CODEKEY='trig_code';
 function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(code)]||'A');CLS=TEACHER?'TP':(CODE_C[hc(code)]||'T');PGRP=TEACHER?'A':(CODE_PG[hc(code)]||'');
-  {const t=CLS==='X'?'Exponent Rules Flashcards':CLS==='P'?'Pre-Calc Flashcards':CLS==='TP'?'Trig & Pre-Calc Flashcards':'Trig Flashcards';document.querySelector('h1').textContent=t;document.title=t;}$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
+  {const t=CLS==='X'?'Algebra I Flashcards':CLS==='P'?'Pre-Calc Flashcards':CLS==='TP'?'Trig & Pre-Calc Flashcards':'Trig Flashcards';document.querySelector('h1').textContent=t;document.title=t;}$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
   loadStore();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showMsgs(()=>{if(!CUR)showHome();});});oneWindow();
 }
 /* canCancel: opened by "Change code" — the current code stays until a new valid one is entered */
