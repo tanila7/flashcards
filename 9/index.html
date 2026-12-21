@@ -1059,7 +1059,8 @@ function negGen(k,par){return ()=>{let p,q;
   const Lfix=par&&q===1?`(−${p})<sup>${k}</sup>`:L;
   const P=p**k,Q=q**k;const neg=par?(k%2===1):true;const val=k===0?(neg?'-1':'1'):(neg?'-':'')+(Q===1?String(P):`(${P})/(${Q})`);
   const Rh=k===0?(neg?'−1':'1'):(neg?'−':'')+(Q===1?String(P):fr(String(P),String(Q)));
-  return {q:'',L:Lfix,R:Rh,A:[val]};};}
+  /* zero power: remind that b⁰ = 1 (Alina; teacher view until released) */
+  return {q:'',L:Lfix,R:Rh,A:[val],note:k===0&&TEACHER?'Remember: '+M(XP('b','0')+' = 1')+' (any base except 0).':''};};}
 [[2,0,'S2'],[2,1,'P2'],[3,0,'S3'],[3,1,'P3'],[0,0,'S0'],[0,1,'P0']].forEach(([k,par,id])=>CARDS.push({id:'N-'+id,set:20,cls:'P',pgroups:'A',spec:{v:2,gen:negGen(k,par)}}));
 
 /* ----- typing box -----
@@ -1349,7 +1350,7 @@ function xDomShow(card){const S=xside(card);
   const check=()=>{const typed=$('dtxt').value.trim();const got=(typed?typed.split(/,|;|\band\b/i):[...sel]).map(domNorm).filter(Boolean);
     if(!got.length){$('dtxt').focus();return;}const want=S.A;const ok=got.length===want.length&&want.every(w=>got.includes(w));CUR.dom=got.join(', ');finish(ok,got.join(', '));};
   $('chk').onclick=check;$('dtxt').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check();}};$('idk').onclick=()=>finish(false,"(I don't know)");}
-function xAnswerHTML(card){const S0=xside(card);/* right answer on a new Algebra I card: no explanation (Alina) */const S=CUR&&CUR.okNow&&card.tonly&&(card.alg1||card.only7)?Object.assign(Object.create(S0),{note:'',rule:''}):S0;if(S.back){setTimeout(()=>document.querySelectorAll('.cbf').forEach(f=>{f.style.animation='none';f.style.width='auto';const w=f.getBoundingClientRect().width;f.style.width='';f.style.setProperty('--w',w+'px');f.style.animation='';}),0);return S.back(card);}
+function xAnswerHTML(card){const S=xside(card);if(S.back){setTimeout(()=>document.querySelectorAll('.cbf').forEach(f=>{f.style.animation='none';f.style.width='auto';const w=f.getBoundingClientRect().width;f.style.width='';f.style.setProperty('--w',w+'px');f.style.animation='';}),0);return S.back(card);}
   if(S.ask)return `<div class="eqrow bl" style="font-size:22px"><span>${S.ask} of ${M(S.L)}: ${M(S.R)}</span></div>${S.note?`<div class="msg">${S.note}</div>`:''}`;
   if(S.A&&(S.A[0]==='undefined'||S.A[0]==='cant'))return `<div class="eqrow bl"><span>${M(S.L)} ${WD(S.A[0]==='undefined'?'is undefined.':'→ mission impossible')}</span></div>${S.note?`<div class="msg">${S.note}</div>`:''}`;
   if(S.dom)return `<div class="eqrow" style="font-size:22px">Domain of ${M(S.L)}: ${M(S.A.map(x=>I_(x.replace(/([>≠])/,' $1 '))).join(', '))}</div>`;
@@ -2370,7 +2371,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 21, 12:25 PM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 21, 12:30 PM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="lbox" placeholder="🔍 Find a card" autocomplete="off" style="width:150px;font:14px Nunito,sans-serif;padding:4px 8px"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).map(c=>`<button class="chip" data-p="${c.id}">${c.cls==='P'?shortId(c.id):c.id}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
