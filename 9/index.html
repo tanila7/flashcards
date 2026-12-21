@@ -1121,7 +1121,7 @@ function xType(ch){
   /* ^ opens the power of the letter before the cursor (cards that allow powers of any letter) */
   if(ch==='^'){if(XE.pw)return;const it=XE.cur[XE.pos-1];if(it&&(it.t==='b'||(XE.numPow&&it.t==='num'))){if(it.p==null)it.p='';xPwIn(it);}return;}
   if(ch==='a'||ch==='b'||(XE.anyPow&&/^[a-z]$/.test(ch))){xLeave();if(XE.flat){xIns({t:'v',v:ch});return;}const it=xIns({t:'b',v:ch,p:''});xPwIn(it,0);return;}
-  if(/^[0-9]$/.test(ch)||(XE.dec&&ch==='.'&&!XE.pw)){if(XE.pw){xPwType(ch);return;}const l=L[XE.pos-1];if(l&&l.t==='num')l.v+=ch;else xIns({t:'num',v:ch});return;}
+  if(/^[0-9]$/.test(ch)||(XE.dec&&ch==='.'&&!XE.pw)){if(XE.pw){xPwType(ch);return;}const l=L[XE.pos-1];if(l&&l.t==='num')l.v+=ch;else{const it=xIns({t:'num',v:ch});/* one-digit base: its power box opens right away */if(XE.autoPow&&it&&!(XE.cur.up&&XE.cur.up.t==='par')){it.p='';xPwIn(it);}}return;}
   if(ch==='m'||ch==='n'){if(XE.pw)xPwType(ch);else xIns({t:'v',v:ch});return;}
   if(/^[a-zπ]$/.test(ch)){xLeave();xIns({t:'v',v:ch});return;}
   /* a root over one number: an operation sign ends the root */
@@ -1307,7 +1307,7 @@ function spxWire(){LASTSPX=null;document.querySelectorAll('.spx').forEach(i=>{fi
   i.addEventListener('input',()=>{const p=i.selectionStart,v=i.value.replace(/sqrt|r/gi,'√').replace(/sq√t/gi,'√');if(v!==i.value){const d=i.value.length-v.length;i.value=v;i.setSelectionRange(p-d,p-d);}});
   i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('xin')&&$('xin').focus();}});});
   $('xed')&&$('xed').parentNode.addEventListener('pointerdown',()=>LASTSPX=null);}
-function xShow(card){if(card.spec.gen)CUR.inst=RU('inst',()=>card.spec.gen());const S=xside(card);if(S.dom){xDomShow(card);return;}xNew(S.tmpl,S.flat,S.expL,S.rad1);XE.slashOut=!!S.slashOut;XE.anyPow=!!(S.pow||card.spec.pow);XE.numPow=!!(S.numPow||card.spec.numPow);XE.dec=!!(S.dec||card.spec.dec);$('card').innerHTML=xCardHTML(card);xPaint();xBind();spxWire();
+function xShow(card){if(card.spec.gen)CUR.inst=RU('inst',()=>card.spec.gen());const S=xside(card);if(S.dom){xDomShow(card);return;}xNew(S.tmpl,S.flat,S.expL,S.rad1);XE.slashOut=!!S.slashOut;XE.anyPow=!!(S.pow||card.spec.pow);XE.numPow=!!(S.numPow||card.spec.numPow);XE.dec=!!(S.dec||card.spec.dec);XE.autoPow=!!S.autoPow;$('card').innerHTML=xCardHTML(card);xPaint();xBind();spxWire();
   $('chk').onclick=()=>{const emptyAns=S.tmpl?xStr(XE.root)===XE.init:!XE.root.length;if(emptyAns){$('xin').focus();return;}
     const r=xCheck(card);CUR.dot=r.dot;CUR.lastS=r.s;CUR.flag=r.ok&&(r.idx2||r.one)?(r.idx2?'idx2':'one'):'';finish(r.ok,r.s);};
   document.querySelectorAll('[data-xw]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{const w=b.dataset.xw;CUR.word=b.textContent;CUR.lastS=w;finish((S.A||[]).includes(w),b.textContent);};});
@@ -2095,7 +2095,7 @@ xnCard('XN-QUOTP-3B',20,()=>{const b=rnd(2,6),q=rnd(2,5),a=b*q;let n=rnd(6,9);if
 xnCard('XN-NEG-1F',20,()=>{const b=R7(XNB),n=rnd(2,9);return {q:'Write with a positive power.',L:XP(b,String(-n)),R:fr('1',XP(b,String(n))),pow:true,A:[],want:`(1)/(${b}^{${n}})`,form:/^\(1\)\/\([a-z]\^\{\d+\}\)$/};});
 xnCard('XN-NEG-1B',20,()=>{const b=R7(XNB),n=rnd(2,9);return {q:'Write with a negative power.',L:fr('1',XP(b,String(n))),R:XP(b,String(-n)),pow:true,A:[],want:`${b}^{${-n}}`,form:/^[a-z]\^\{-\d+\}$/};});
 xnCard('XN-NEG-3F',20,()=>{const b=NEG7()?-rnd(2,5):rnd(2,7),n=rnd(8,12);return {q:'Write with a positive power.',L:nbH(b)+supH(-n),R:fr('1',nbH(b)+supH(n)),numPow:true,A:[],want:`(1)/(${nbS(b)}^{${n}})`,form:/^\(1\)\/\((\d+|\[-\d+\])\^\{\d+\}\)$/,note:'Leave it as a power: no need to multiply it out.'};});
-xnCard('XN-NEG-3B',20,()=>{const b=NEG7()?-rnd(2,5):rnd(2,7),n=rnd(8,12);return {q:'Write with a negative power.',L:fr('1',nbH(b)+supH(n)),R:nbH(b)+supH(-n),numPow:true,A:[],want:`${nbS(b)}^{${-n}}`,form:/^(\d+|\[-\d+\])\^\{-\d+\}$/};});
+xnCard('XN-NEG-3B',20,()=>{const b=NEG7()?-rnd(2,5):rnd(2,7),n=rnd(8,12);return {q:'Write with a negative power.',L:fr('1',nbH(b)+supH(n)),R:nbH(b)+supH(-n),numPow:true,autoPow:true,A:[],want:`${nbS(b)}^{${-n}}`,form:/^(\d+|\[-\d+\])\^\{-\d+\}$/};});
 /* (a/b)⁻¹ with numbers; decimals accepted */
 xnCard('XN-INV-3',20,()=>{let a,b;do{a=rnd(1,9);b=rnd(2,9);}while(a===b||gcd(a,b)!==1);const ng=NEG7();const sg=ng?'−':'';
   return {q:'Write without an exponent.',L:XPAR((ng?'<span class="op">−</span>':'')+fr(String(a),String(b)),'-1'),R:sg+(a===1?String(b):fr(String(b),String(a))),dec:true,A:[],want:`${ng?'-':''}(${b})/(${a})`,form:/^-?(\(\d+\)\/\(\d+\)|\d+(\.\d+)?|\[-?\(\d+\)\/\(\d+\)\])$/};});
