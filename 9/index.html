@@ -1246,7 +1246,7 @@ function xStr(L){return L.map(it=>{
   if(it.t==='rad'){let i=it.idx;if(i==='2'){XFL.idx2=true;i='';}return 'r{'+i+'}['+xStr(it.in)+']';}
   if(it.t==='log')return 'log_{'+xStr(it.base)+'}('+xStr(it.arg)+')';return '';}).join('');}
 /* right answer? multiplication sign used? a 2 on a square root or an exponent 1 written? */
-function xCheck(card){XFL={};const s0=xStr(XE.root),s=(xside(card).steps||card.spec.steps)?s0.split('=').pop():s0;/* step cards: only the last part after = is the answer */const dot=s.includes('*');const S=xside(card),s2=s.replace(/\*/g,'');const ok=S.check?S.check(s2,s):S.A.includes(s2);
+function xCheck(card){XFL={};const s0=xStr(XE.root),s=(xside(card).steps||card.spec.steps)?(s0.split('=').filter(x=>x).pop()||''):s0;/* step cards: only the last part after = is the answer */const dot=s.includes('*');const S=xside(card),s2=s.replace(/\*/g,'');const ok=S.check?S.check(s2,s):S.A.includes(s2);
   return {ok,dot,idx2:!!XFL.idx2,one:!!XFL.one,par1:!!XFL.par1,s};}
 /* the typed trig answer, with a · between two functions written next to each other (tan α cot α = tan α · cot α) */
 const xTrigStr=()=>xStr(XE.root).replace(/a(?=(sin|cos|tan|cot|sec|csc))/g,'a*');
@@ -1350,7 +1350,10 @@ function xAnswerHTML(card){const S=xside(card);if(S.back){setTimeout(()=>documen
   if(S.dom)return `<div class="eqrow" style="font-size:22px">Domain of ${M(S.L)}: ${M(S.A.map(x=>I_(x.replace(/([>≠])/,' $1 '))).join(', '))}</div>`;
   if(S.eq)return `<div class="eqrow bl">${M(S.L.replace(' = ',XEQ))} <span class="m" style="margin:0 10px">⇔</span> ${M(S.R.replace(' = ',XEQ))}</div>`;
   return `<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M(S.L+(/class="frac"/.test(S.L+S.R)?' = ':XEQ)+S.R)}</div>${S.cond?`<div class="xcond">${S.cond}</div>`:''}${S.rule?`<div class="msg">It is the rule ${M(S.rule.replace(' = ',XEQ))} read backwards.</div>`:''}${S.note?`<div class="msg">${S.note}</div>`:''}`;}
-function xYours(card){if(CUR&&CUR.word)return esc(CUR.word);if(XE&&XE.trig)return M(xHTML(XE.root,false))||'(empty)';const S=xside(card);if(S.dom)return esc(CUR.dom||'');return M(xHTML(XE.root,false))||'(empty)';}
+function xYours(card){if(CUR&&CUR.word)return esc(CUR.word);if(XE&&XE.trig)return M(xHTML(XE.root,false))||'(empty)';const S=xside(card);if(S.dom)return esc(CUR.dom||'');
+  /* step cards: only the last box that has something in it */
+  if(XE.steps){const segs=[[]];XE.root.forEach(it=>{if(it.t==='op'&&it.v==='=')segs.push([]);else segs[segs.length-1].push(it);});const last=segs.filter(g=>g.length).pop();return last?M(xHTML(last,false)):'(empty)';}
+  return M(xHTML(XE.root,false))||'(empty)';}
 function xNote(){const n=[];if(CUR.dot)n.push("next time you don't need the multiplication sign");
   if(CUR.flag==='idx2')n.push("don't write 2 for a square root");if(CUR.flag==='one')n.push("don't write the exponent 1");if(CUR.flag==='par1')n.push('no parentheses needed around one number');
   return n.length?`<div class="msg">Correct — but ${n.join(', and ')}.</div>`:'';}
