@@ -153,8 +153,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 /* skinny small parentheses, like the big ones */
 .pgs{position:relative}.pgs>.xpar.sk{color:transparent}
 .sbp{position:absolute;width:.26em;fill:none;stroke:currentColor;stroke-width:1.6px;overflow:visible;pointer-events:none}
-.t2row{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0}.t2row label{font:700 16px Nunito,sans-serif;min-width:130px;text-align:right}
-.t2in{width:170px;font:22px 'Times New Roman',serif}
+.t2row{display:flex;gap:10px;align-items:center;justify-content:center;margin:6px 0}.t2row label{font:700 16px Nunito,sans-serif}
 .spl{position:absolute;transform:translate(-50%,-50%);font-size:16px;color:var(--muted);font-weight:bold;white-space:nowrap}
 .spxr{position:absolute;align-items:center;justify-content:center;pointer-events:none;font-size:18px;color:var(--ink);box-sizing:border-box}.spxr .rad>.rs{stroke-width:1.6px}.spxr .frac{font-size:.9em}
 .spl .rad>.rs{stroke-width:2.6px}.spl .rb{padding:.2em 2px 0 3px}
@@ -166,12 +165,13 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .keys.fgrid{display:grid;gap:8px;max-width:560px;margin-left:auto;margin-right:auto}.keys.fgrid .key{min-width:0;width:100%}
 .cylab{font:700 14px Nunito,sans-serif;color:var(--muted);text-align:left;margin:10px 0 -4px}.eqrow.cyours{color:var(--ink)}
 .angrp{display:block;margin:2px auto 6px;font-size:13px;padding:4px 12px;min-width:0}
-.t2in{width:5ch;min-width:5ch;max-width:100%;box-sizing:content-box;padding-left:8px;padding-right:8px;text-align:center}
+/* small typed answers (angles, degrees and radians, periods, |x| = a): no box, a light patch with a cursor that grows while typing (Alina, Dec 22) */
+.lbox.t2in{width:26px;min-width:26px;max-width:100%;height:32px;box-sizing:border-box;padding:0 5px;border:0;border-radius:6px;outline:none;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--ink);font:21px 'Times New Roman',serif;caret-color:var(--accent);text-align:center}
 /* angle cards: front and back keep every part in the same place; flipping only adds things */
 #card.ang .q,#card.ang .verdict{height:28px;margin:0;gap:8px;white-space:nowrap;display:flex;align-items:center;justify-content:center;text-align:center}
 #card.ang .q{font-size:18px}#card.ang .verdict.no{font-size:17px}#card.ang .vy{font:700 15px Nunito,sans-serif;color:var(--ink)}#card.ang .angsvg{max-width:100%}#card.ang .angbox{width:100%}
 #card.ang .angans{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 12px;min-height:40px;margin:0;font:700 15px Nunito,sans-serif}
-#card.ang .angans .p{display:flex;align-items:center;gap:5px;white-space:nowrap}#card.ang .angans .t2in{font-size:18px;width:4ch;min-width:4ch;padding:2px 6px;height:30px;box-sizing:border-box}
+#card.ang .angans .p{display:flex;align-items:center;gap:5px;white-space:nowrap}
 #card.ang .angval{font-size:22px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.05;min-width:5ch}
 #card.ang .angval small{font:700 12px Nunito,sans-serif;color:var(--bad)}
 #card.ang .angmid{height:70px;gap:2px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -316,8 +316,8 @@ const CARDS=[
   {id:'ID-TAN',set:4,f:'tan',req:'ID-MAIN'},{id:'ID-COT',set:4,f:'cot',req:'ID-MAIN'}];
 const byId=id=>CARDS.find(c=>c.id===id);
 /* cards this student gets (teacher: all) */
-/* Pre-Calc groups, by code: A = Rishi, Arnav (and the test code) */
-const CODE_PG={'ffl8di.fruvxm':'A','17aedcd.18guujn':'A','1bk9hya.1kc0sbv':'A'};let PGRP='';
+/* Pre-Calc groups, by code, as in the Key tab */
+const CODE_PG={'ffl8di.fruvxm':'A','17aedcd.18guujn':'A','1bk9hya.1kc0sbv':'A','132clm4.yh0su1':'B','1c7d8zu.5tyy3':'B','of3s2g.1butozk':'B','m1r4em.n0l5jp':'B'};let PGRP='';
 /* Algebra I (7th grade, Dec 20): exponent rules, negative bases (−3², (−3)², ...), √(ab), √(a/b); Dec 21: √(a²) = |a| and a^½ */
 const ALG1=/^(X-|N-|R-SQP-|R-SQQ-|R-SQA-|R-HALF-)/;
 /* Algebra I class limits: no72 = not for 7_2; from72 = 7_2 gets it from that date; only73 = 7_3 only */
@@ -649,7 +649,7 @@ function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();retu
   if(card.set===1){const T=RU('T',makeTri);CUR.T=T;const ls=[T.side.CA,T.side.CB,T.side.AB].sort();
     el.innerHTML=header(card)+`<div class="q">What is ${M(fnH(card.f,'',T.g))} in this right triangle?</div>${triSVG(T,{},true)}
       <div class="eqrow">${M(fnH(card.f,'',T.g))} = ${fr('<input class="lbox" id="ln" maxlength="1" autocomplete="off" autocapitalize="off">','<input class="lbox" id="ld" maxlength="1" autocomplete="off" autocapitalize="off">')}</div>
-      <div class="spnote" style="margin:2px 0 6px">Tap or type</div>
+      <div class="spnote" style="margin:2px 0 6px">Tap or type a side or its letter.</div>
       <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
     let focus=$('ln');const ln=$('ln'),ld=$('ld');const hover=matchMedia('(hover:hover)').matches;
     /* the box being filled; on phones it is only highlighted (no keyboard pops up) until the student taps it */
@@ -835,6 +835,16 @@ XRULES.forEach(r=>['f','b'].forEach(d=>CARDS.push({id:'X-'+r.k+'-'+d.toUpperCase
 /* back of SRF and SRB (a^½ = √a, both ways): why a^½ = √a (Alina, Dec 21) */
 const HALFWHY=()=>{const red=h=>`<span style="color:var(--bad)">${h}</span>`;return `${M('<i>a</i> = '+XP('a','1')+' = '+`<i>a</i><sup>${XE_('1/2')}·2</sup>`+' = '+XPAR(red(XP('a','1/2')),'2'))} by the “power of a power” rule. But by the definition of the square root, the ${red('red')} number must be ${M(RT('','<i>a</i>'))}, so <span style="white-space:nowrap">${M(XP('a','1/2')+' = '+RT('','<i>a</i>'))}.</span>`;};
 const C_SQ='<i>a</i> ≥ 0, <i>b</i> ≥ 0',C_SQQ='<i>a</i> ≥ 0, <i>b</i> > 0',C_A='<i>a</i> ≥ 0';
+/* √a² = |a|, and, once the card is off the ladder (then for good, even after a miss), three more versions as often as √a²:
+   a number, a number times a letter, a letter ± a number (Alina, Dec 22) */
+const SQA={q:'',v:4,L:RT('',XP('a','2')),R:'|<i>a</i>|',A:['|a|']};
+function sqaGen(){const s=cs('R-SQA-F');if(!s.vers&&['grow','lapse','done'].includes(s.mode))s.vers=1;
+  const t=s.vers||TEACHER?rnd(0,3):0;if(!t)return {...SQA};
+  const v=vi(R7(['x','y','a','b','m','n'])),l=v.replace(/<[^>]+>/g,''),note=M(SQA.L+' = '+SQA.R);
+  if(t===1){const n=rnd(2,12);return {q:'',note,L:RT('',(rnd(0,2)?`(−${n})`:n)+'<sup>2</sup>'),R:String(n),A:[String(n)]};}
+  if(t===2){const k=rnd(2,10);return {q:'',note,L:RT('',k*k+XP(l,'2')),R:`${k}|${v}|`,A:[`${k}|${l}|`,`|${l}|${k}`,`|${k}${l}|`,`|${l}${k}|`]};}
+  const n=rnd(1,10),pl=rnd(0,1);return {q:'',note,L:RT('',`(${v} ${pl?'+':'−'} ${n})<sup>2</sup>`),R:`|${v} ${pl?'+':'−'} ${n}|`,
+    A:pl?[`|${l}+${n}|`,`|${n}+${l}|`,`|-${l}-${n}|`,`|-${n}-${l}|`]:[`|${l}-${n}|`,`|${n}-${l}|`,`|-${l}+${n}|`,`|-${n}+${l}|`]};}
 const RAD=[
   {k:'RAT',f:{q:'Write as a root.',L:XP('a','m/n'),R:RT('<i>n</i>',XP('a','m')),A:['r{n}[a^{m}]']},
            b:{q:`Write as a power of ${XA}.`,L:RT('<i>n</i>',XP('a','m')),R:XP('a','m/n'),A:['a^{m/n}'],tmpl:TPOW}},
@@ -846,7 +856,7 @@ const RAD=[
            b:{q:'Write as one square root.',v:3,flat:true,L:RT('','<i>a</i>')+RT('','<i>b</i>'),R:RT('','<i>ab</i>'),A:['r{}[ab]','r{}[ba]'],cond:C_SQ}},
   {k:'SQQ',f:{q:'',v:4,flat:true,slashOut:true,L:RT('',fr('<i>a</i>','<i>b</i>')),R:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),A:['(r{}[a])/(r{}[b])'],cond:C_SQQ},
            b:{q:'Write as one square root.',v:3,flat:true,L:fr(RT('','<i>a</i>'),RT('','<i>b</i>')),R:RT('',fr('<i>a</i>','<i>b</i>')),A:['r{}[(a)/(b)]'],cond:C_SQQ}},
-  {k:'SQA',f:{q:'',v:3,L:RT('',XP('a','2')),R:'|<i>a</i>|',A:['|a|']},
+  {k:'SQA',f:{...SQA,gen:sqaGen},
            b:{q:'Write as a square root.',v:2,L:'<i>a</i>',R:RT('',XP('a','2')),A:['r{}[a^{2}]'],tmpl:TROOT,cond:C_A}}];
 RAD.forEach(r=>['f','b'].forEach(d=>CARDS.push({id:'R-'+r.k+'-'+d.toUpperCase(),set:21,cls:'P',spec:{...r[d],rule:d==='b'?r.f.L+' = '+r.f.R:''}})));
 const LOGS=[
@@ -1517,9 +1527,12 @@ function angFrontWire(th,lab,after){const box=document.querySelector('#card .ang
 function t2Inputs(rows,opts){/* rows: [{id,label}] */
   return `${rows.map(r=>`<div class="t2row"><label for="${r.id}">${r.label}</label><input id="${r.id}" class="lbox t2in" autocomplete="off" autocapitalize="off" spellcheck="false">${r.unit?`<span class="t2u${r.unit==='°'?' deg':''}">${r.unit}</span>`:''}</div>`).join('')}
     <div class="t2keys"><button class="key word" data-t2k="π">π</button>${opts&&opts.none?'<button class="key word" data-t2k="none">none</button>':''}<span class="sm">You can type p for ${M('π')}.${opts&&opts.expr?' Expressions like 3p − p/7 are accepted.':''}</span></div>`;}
-function t2Wire(onCheck){let last=null;const ins=[...document.querySelectorAll('.t2in')];
-  const grow=i=>{const cs=getComputedStyle(i),cx=(t2Wire.cv||(t2Wire.cv=document.createElement('canvas'))).getContext('2d');cx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth);i.style.width=Math.ceil(cx.measureText(i.value).width+pad+parseFloat(cs.fontSize)*.8)+'px';};
+/* the patch is as wide as what is typed */
+function t2Grow(i){const cs=getComputedStyle(i),cx=(t2Wire.cv||(t2Wire.cv=document.createElement('canvas'))).getContext('2d');cx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth);i.style.width=Math.ceil(cx.measureText(i.value).width+pad+(i.value?6:0))+'px';}
+function t2Wire(onCheck){let last=null;const ins=[...document.querySelectorAll('.t2in')],grow=t2Grow;
+  /* the patch is small: tapping anywhere on its line works too */
+  ins.forEach(i=>i.parentElement.addEventListener('click',e=>{if(!e.target.closest('input,button'))i.focus();}));
   ins.forEach(i=>{grow(i);i.addEventListener('input',()=>grow(i));i.addEventListener('focus',()=>last=i);i.addEventListener('input',()=>{let p=i.selectionStart;const v0=i.value.replace(/p/gi,'π');const v=v0.replace(/πi/gi,(m,o)=>{if(o<p)p--;return 'π';});if(v!==i.value){i.value=v;i.setSelectionRange(p,p);}});
     i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();onCheck();}});});
   document.querySelectorAll('[data-t2k]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{const i=last||ins[0];if(!i)return;
@@ -1946,10 +1959,11 @@ CARD_V['ANG-R']=4;CARDS.filter(c=>/^SP-/.test(c.id)).forEach(c=>CARD_V[c.id]=5);
 function spNote(card){const I=CUR.inst;if(!I||!I.alt||!CUR.lastS)return '';const s=CUR.lastS.replace(/\*/g,'');if(!I.alt.includes(s))return '';
   return `<div class="t2remind">We write it as ${M(I.R)} — no root in the denominator.</div>`;}
 function spBack(card){const I=CUR.inst,[a,b]=SPR[I.f],S=SP[I.d];
-  const why=I.d===45?`The hypotenuse is 1 and the legs are congruent: <i>x</i><sup>2</sup> + <i>x</i><sup>2</sup> = 1, so each leg is ${M(fr('1',RT('','2'))+' = '+fr(RT('','2'),'2'))}.`:
-    `The hypotenuse is 1. The leg opposite the ${I.unit==='deg'?'30°':M(fr('π','6'))} angle is half of the hypotenuse: ${M(fr('1','2'))}. By the Pythagorean theorem, the other leg is ${M(RT('','1<sup>2</sup> − ('+fr('1','2')+')<sup>2</sup>')+' = '+fr(RT('','3'),'2'))}.`;
+  const why=I.d===45?`The legs are congruent: <i>x</i><sup>2</sup> + <i>x</i><sup>2</sup> = 1, so each leg is ${M(fr('1',RT('','2'))+' = '+fr(RT('','2'),'2'))}.`:
+    `The leg opposite the ${I.unit==='deg'?'30°':M(fr('π','6'))} angle is half of the hypotenuse: ${M(fr('1','2'))}. By the Pythagorean theorem, the other leg is ${M(RT('','1<sup>2</sup> − ('+fr('1','2')+')<sup>2</sup>')+' = '+fr(RT('','3'),'2'))}.`;
+  const intro=`Here is a special ${I.d===45?'45-45-90':'30-60-90'} triangle. Since ${{sin:'sine',cos:'cosine',tan:'tangent',cot:'cotangent'}[I.f]} is a ratio, we can choose any length for one side. Let's try 1 for the hypotenuse.`;
   /* the answer first (big), then the triangle and where it comes from */
-  return `<div class="eqrow bl" style="font-size:30px">${M(`${I.f} ${angH(I.d,I.unit)} = `+I.R)}</div><div style="text-align:center"><button class="chip" onclick="this.parentNode.nextElementSibling.hidden=false;this.parentNode.remove()" style="font-size:16px;padding:6px 16px">Why?</button></div><div hidden><div style="text-align:center">${spTriH(I.d,I.unit,S)}</div><div class="msg">${why}</div>
+  return `<div class="eqrow bl" style="font-size:30px">${M(`${I.f} ${angH(I.d,I.unit)} = `+I.R)}</div><div style="text-align:center"><button class="chip" onclick="this.parentNode.nextElementSibling.hidden=false;this.parentNode.remove()" style="font-size:16px;padding:6px 16px">Why?</button></div><div hidden><div class="msg">${intro}</div><div style="text-align:center">${spTriH(I.d,I.unit,S)}</div><div class="msg">${why}</div>
     <div class="eqrow ctr" style="font-size:14px;white-space:nowrap;flex-wrap:nowrap">${M(`${I.f} ${angH(I.d,I.unit)} = `+fr(SPW[a],SPW[b])+' = '+(b==='h'?S[a]:fr(S[a],S[b])+' = '+I.R))}</div></div>`;}
 /* reference pages */
 const T2REF=[
@@ -2229,10 +2243,10 @@ const R_AVEQ={
   show(card){const I=CUR.inst=RU('inst',()=>{const A=R7([1,2,-1,-2]),B=card.negB?-rnd(1,10):rnd(1,10);return {A,B};});
     const L=`|${xm(-I.A)}| = ${I.B<0?'−'+(-I.B):I.B}`;CUR.L=L;
     $('card').innerHTML=header(card)+`<div class="q">Solve for ${X_}.</div><div class="eqrow bl" style="font-size:26px">${M(L)}</div>
-      <div class="t2row" style="justify-content:center;gap:8px;align-items:center"><span class="m" style="font-size:30px">${X_} =</span><input id="av1" class="lbox t2in" style="min-width:12em" autocomplete="off" inputmode="text"></div>
+      <div class="t2row" style="justify-content:center;gap:8px;align-items:center"><span class="m" style="font-size:30px">${X_} =</span><input id="av1" class="lbox t2in" autocomplete="off" inputmode="text"></div>
       <div style="display:flex;justify-content:center;margin-top:8px"><button class="key word" id="avno">no solution</button></div>
       <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
-    setTimeout(()=>$('av1')&&$('av1').focus(),30);
+    $('av1').oninput=()=>t2Grow($('av1'));$('av1').parentElement.onclick=()=>$('av1').focus();setTimeout(()=>$('av1')&&$('av1').focus(),30);
     const want=I.B<0?[]:[-I.A+I.B,-I.A-I.B].sort((a,b)=>a-b);
     const rd=v=>{v=v.trim().replace(/[−–]/g,'-').replace(/\s/g,'');return /^-?\d+(\.\d+)?$/.test(v)?parseFloat(v):NaN;};
     /* one box, two answers typed any way: "3, -7", "x = 3 or x = -7", "3 -7" */
@@ -2324,6 +2338,34 @@ add7({id:'MON-SQ',set:26,spec:{gen:()=>{let k,p=1,q=1;if(Math.random()<.8){k=rnd
   const I={q:'Write as a square of a monomial.',sub:STEPQ,steps:true,L,R:XPG(half,'<sup>2</sup>'),pow:true,A:[],want,form:/^\[.+\]\^\{2\}$/};I.check=vcheck(I);
   I.back=()=>`<div class="eqrow bl">${M(L+XEQ+I.R)}</div>${CUR.myOk?'':`<div class="msg">What can you multiply by itself to get ${M(L)}? Take the square root of the number too: ${M(RT('',cH(p*p,q*q)||'1'))} = ${p===1&&q===1?'1':M(cH(p,q))}.</div>`}`;return I;}}});
 /* reference pages */
+/* (√n)²: 30% a number under 10, 10% a negative one (undefined), 30% a fraction and 30% a number that are perfect squares */
+{const c={id:'RS-4',set:21,alg1:true,from72:new Date(2027,0,15).getTime(),spec:{gen:()=>{const z=Math.random();const sq=h=>XPAR(RT('',h),'2');
+  if(z<.1)return {q:'Simplify.',L:sq('<span class="mneg">−</span>'+rnd(1,9)),R:WD('undefined'),A:['cant'],note:'The number under a square root can\'t be negative.'};
+  let p=0,q=1;if(z<.4)p=rnd(1,9);else if(z<.7)p=rnd(4,13)**2;else{do{p=rnd(1,9);q=rnd(2,10);}while(p===q||gcd(p,q)!==1);p*=p;q*=q;}
+  const I={q:'Simplify.',L:sq(q===1?String(p):fr(String(p),String(q))),R:q===1?String(p):fr(String(p),String(q)),A:[],want:q===1?String(p):`(${p})/(${q})`,form:/^(\d+|\(\d+\)\/\(\d+\))$/,
+    note:`Squaring undoes the square root:<div style="white-space:nowrap;margin-top:4px">${M(sq('<i>a</i>')+' = <i>a</i>')} for ${M('<i>a</i> ≥ 0')}</div>`};I.check=vcheck(I);return I;}}};addP(c);}
+/* |Ax + B| = |the same with one or both signs changed|: true or false? The first version, |x| = |−x|, stays until it is answered right once. */
+const abx=(A,B)=>(A===1?'':A===-1?'−':String(A).replace('-','−'))+X_+(B?(B>0?' + ':' − ')+Math.abs(B):'');
+const oppSVG=(A,B)=>{const t=h=>h.replace(/<i>/g,'<tspan font-style="italic">').replace(/<\/i>/g,'</tspan>'),e=t(abx(A,B)),lab=(x,h)=>`<text x="${x}" y="116" text-anchor="middle" font-family="Times New Roman,serif" font-size="19" fill="var(--ink)">${h}</text>`;
+  const arc=(d,x)=>`<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="5 4"/><text x="${x}" y="44" text-anchor="middle" font-family="Nunito,sans-serif" font-size="13" font-weight="700" fill="var(--muted)">same distance</text>`;
+  return `<svg viewBox="0 20 360 106" width="100%" style="max-width:380px;display:block;margin:0 auto"><path d="M14 84 H346 M22 79 L14 84 L22 89 M338 79 L346 84 L338 89 M180 77 V91" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    ${arc('M70 78 Q125 34 180 78',125)}${arc('M180 78 Q235 34 290 78',235)}<circle cx="70" cy="84" r="6" fill="var(--accent)"/><circle cx="290" cy="84" r="6" fill="var(--accent)"/>
+    ${lab(70,B?`−(${e})`:'−'+e)}${lab(180,'0')}${lab(290,e)}</svg>`;};
+const R_AVTF={
+  show(card){const I=CUR.inst=RU('inst',()=>{const s=cs(card.id),z=Math.random(),nz=()=>R7([-9,-8,-7,-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,7,8,9]);
+      if(TEACHER?z<.2:(s.n||0)===(s.w||0))return {A:1,B:0,a:-1,b:0};
+      const A=nz(),B=nz(),k=Math.random();return {A,B,a:k<.75?-A:A,b:k<.5||k>=.75?-B:B};});
+    $('card').innerHTML=header(card)+`<div class="q">True or false?</div><div class="eqrow bl" style="font-size:24px">${M(`|${abx(I.A,I.B)}| = |${abx(I.a,I.b)}|`)}</div>
+      <div class="ftr"><button class="btn tf" data-v="1">True</button><button class="btn tf" data-v="0">False</button></div><div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
+    const T=I.a===-I.A&&I.b===-I.B;
+    document.querySelectorAll('.tf').forEach(b=>b.onclick=()=>finish((b.dataset.v==='1')===T,b.textContent));
+    $('idk').onclick=()=>finish(false,"(I don't know)");},
+  answer(){const I=CUR.inst,e=abx(I.A,I.B),o=abx(-I.A,-I.B),T=I.a===-I.A&&I.b===-I.B;
+    return `<div class="eqrow bl" style="font-size:24px">${M(`|${e}| = |${abx(I.a,I.b)}|`)}</div><div style="font:800 20px Nunito,sans-serif;text-align:center;color:var(--accent)">${T?'True':'False'}</div>
+      <div class="msg" style="text-align:center">The absolute values of opposite numbers are the same.</div>${oppSVG(I.A,I.B)}
+      <div class="msg">The opposite of ${M(e)} is <span style="white-space:nowrap">${M(o)},</span> so <span style="white-space:nowrap">${M(`|${e}| = |${o}|`)}.</span></div>`;},
+  yours(){return '';}};
+addP({id:'AV-S',set:25,R:R_AVTF,alg1:true,pgroups:'AB',spec:{}});
 function absRefHTML(){return `<div class="eqs"><div class="bl">${M('|'+X_+'| = ')}<span class="dbr" style="display:inline-flex;vertical-align:middle">${BRACE}<span class="drows" style="font:22px 'Times New Roman',serif"><span>${X_}, if ${X_} ≥ 0</span><span>−${X_}, if ${X_} < 0</span></span></span></div>
   <div class="msg" style="margin:0">An absolute value is never negative. |${X_}| = 5 means ${X_} = 5 or ${X_} = −5.</div></div>`;}
 /* "Is it a monomial?" (Alina, Dec 21): one card, random kind each time; kinds a student gets right come up less often (weights change after every answer) */
@@ -2383,6 +2425,8 @@ CARDS.filter(c=>c.cls==='P').forEach(c=>{CARD_V[c.id]=c.spec.v||1;});
 ['D-MIX','T-INQ','D-RT1','D-RT2','SQD-1','SQD-2','AV-GE','AV-LE','AV-EQ','AV-NEG','AV-EXP','TR-PW','TR-RSQ','TR-RS','TR-LARG','TR-LPROD','TR-LSQ','TR-LBASE','L-WB-LOG','L-WB-LN','XE-AXX',
   'SQ-SMALL','SQ-NEG','SQ-ZERO','SQ-ADD','SQ-FACT','MON-DEG','MON-STD','MON-SQ','MON-IS','L-UND-B0','L-UND-B1','L-UND-A0','L-UND-AN','L-UND-NB','L-UND-AA','T-BRACE','T-FSS',
   'XN-PROD-3','XN-QUOT-3','XN-POW-3','XN-PRODP-3B','XN-QUOTP-3B','XN-NEG-3F','XN-NEGQ-3'].forEach(id=>CARD_V[id]++);
+/* second Dec 22 batch: new answer fields, the line on the ratio cards, the start of the special angles' "Why?" */
+CARDS.filter(c=>/^(ANG|CONV|PER|R)-(D|R|SIN|COS|TAN|COT|SEC|CSC)$|^SP-(SIN|COS|TAN|COT)|^AV-(EQ|NEG)$/.test(c.id)).forEach(c=>CARD_V[c.id]=(CARD_V[c.id]||0)+1);
 const REFN=['REF-B','REF-I1','REF-I2','REF-X','REF-R','REF-L','REF-A','REF-C','REF-S','REF-U','REF-P','REF-G','REF-RF','REF-D','REF-T','REF-AV','REF-MO'];
 const refOpen=k=>{const L=LEVELS[k];return L&&lvlInfo(L,Date.now()).n>0&&lvlInfo(L,Date.now()).due===0;};
 const refStep=(k,d)=>{for(let x=k+d;x>=0&&x<LEVELS.length;x+=d)if(refOpen(x))return x;return -1;};
@@ -2417,7 +2461,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 22, 11:42 AM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 22, 12:09 PM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="lbox" placeholder="🔍 Find a card" autocomplete="off" style="width:150px;font:14px Nunito,sans-serif;padding:4px 8px"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).map(c=>`<button class="chip" data-p="${c.id}">${c.cls==='P'?shortId(c.id):c.id}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
