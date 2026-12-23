@@ -311,7 +311,7 @@ let PID='',TEACHER=false,GRP='A',CLS='T';
 const V7=(()=>{try{return new URLSearchParams(location.search).get('v')==='7';}catch(e){return false;}})();
 
 /* ===== cards ===== */
-const SETS={30:'Angles',31:'Radians and degrees',32:'Special angles',33:'Unit circle segments',34:'Periods',35:'Signs',20:'Exponent rules',21:'Radicals',22:'Logarithms',23:'Domain',24:'Tricky from Algebra II',25:'Absolute value',26:'Monomials',0:'Memorize',5:'Sides of a right triangle',1:'Ratios in a right triangle',2:'In terms of sin and cos',3:'Main identity',7:'tan and cot',6:'sin² and cos²',4:'tan² + 1 and 1 + cot²'};
+const SETS={30:'Angles',31:'Radians and degrees',32:'Special angles',33:'Unit circle segments',34:'Periods',35:'Signs',20:'Exponent rules',21:'Radicals',22:'Logarithms',23:'Domain',24:'Tricky from Algebra II',25:'Absolute value',26:'Monomials',27:'Signs and fractions',0:'Memorize',5:'Sides of a right triangle',1:'Ratios in a right triangle',2:'In terms of sin and cos',3:'Main identity',7:'tan and cot',6:'sin² and cos²',4:'tan² + 1 and 1 + cot²'};
 const CARDS=[
   {id:'SOH',set:0,streak:5},
   /* Dec 20: group A only: tap a leg / the hypotenuse, no angle marked */
@@ -335,7 +335,7 @@ let G7='';
 const x7ok=c=>TEACHER||!((c.g7&&!c.g7.includes(G7))||(c.no72||c.only73)&&G7[0]!=='3'||(c.from72&&G7[0]==='2'&&Date.now()<c.from72));
 const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||!c.lock||!c.lock())&&(!c.tonly||canReset())&&((TEACHER&&!V7&&!c.only7)||(CLS==='X'?(c.cls==='P'&&(ALG1.test(c.id)||c.alg1)&&x7ok(c)):(!c.only7&&CLS.includes(c.cls||'T')&&(!c.groups||c.groups.includes(GRP))&&(!c.pgroups||(PGRP&&c.pgroups.includes(PGRP)))))));
 const LEVELS=[{name:'Definitions',sets:[0,5,1],map:'Trig'},{name:'Basic identities',sets:[2,7],map:'Trig'},{name:'Main trig identity',sets:[3,6,4],map:'Trig'},{name:'Exponent rules',sets:[20],map:'Pre-Calc'},{name:'Radicals',sets:[21],map:'Pre-Calc'},{name:'Logarithms',sets:[22],map:'Pre-Calc'},
-  {name:'General and reference angles',sets:[30],map:'Trig'},{name:'Radians and degrees',sets:[31],map:'Trig'},{name:'Special angles',sets:[32],map:'Trig'},{name:'Unit circle',sets:[33],map:'Trig'},{name:'Periods',sets:[34],map:'Trig'},{name:'Signs of trig functions',sets:[35],map:'Trig'},{name:'Reduction formulas',sets:[],map:'Trig',soon:true},{name:'Domain',sets:[23],map:'Pre-Calc'},{name:'Tricky from Algebra II',sets:[24],map:'Pre-Calc'},{name:'Absolute value',sets:[25],map:'Pre-Calc'},{name:'Monomials',sets:[26],map:'Pre-Calc'}];
+  {name:'General and reference angles',sets:[30],map:'Trig'},{name:'Radians and degrees',sets:[31],map:'Trig'},{name:'Special angles',sets:[32],map:'Trig'},{name:'Unit circle',sets:[33],map:'Trig'},{name:'Periods',sets:[34],map:'Trig'},{name:'Signs of trig functions',sets:[35],map:'Trig'},{name:'Reduction formulas',sets:[],map:'Trig',soon:true},{name:'Domain',sets:[23],map:'Pre-Calc'},{name:'Tricky from Algebra II',sets:[24],map:'Pre-Calc'},{name:'Absolute value',sets:[25],map:'Pre-Calc'},{name:'Monomials',sets:[26],map:'Pre-Calc'},{name:'Signs and fractions',sets:[27],map:'Pre-Calc'}];
 const levelOf=card=>LEVELS.find(l=>l.sets.includes(card.set));
 const NEW_PER_DAY=10;
 
@@ -2356,6 +2356,69 @@ const R_AVEQ={
       `<div class="eqrow bl" style="font-size:22px">${M(`${xm(-I.A)} = ${I.B}`)} &nbsp;or&nbsp; ${M(`${xm(-I.A)} = <span class="mneg">−</span>${I.B}`)}</div><div class="eqrow bl" style="font-size:22px">${M(`${X_} = ${String(a).replace('-','<span class="mneg">−</span>')}`)} &nbsp;or&nbsp; ${M(`${X_} = ${String(b).replace('-','<span class="mneg">−</span>')}`)}</div>`;
     return `<div class="eqrow bl" style="font-size:24px">${M(L)}</div>${body}${CUR.av&&!CUR.okNow?`<div class="cylab">Yours: ${esc(CUR.av)}</div>`:''}`;},
   yours(){return '';}};
+/* ===== new /7 cards (Alina, Dec 19): teacher-only drafts ===== */
+const XBK=I=>()=>`<div class="eqrow bl">${M(I.L)}</div><div class="eqrow bl">${M(I.askEq+' = '+I.R)}</div>${I.note?`<div class="msg">${I.note}</div>`:''}`;
+const G71=['1','1A','1B','1C'],G72=['2A','2B','2C'],G73=['3A','3B','3C'];
+const nH=n=>n<0?'−'+(-n):String(n),nP=n=>n<0?'(−'+(-n)+')':String(n);
+/* 7_2: canceling only whole factors: (a + 3)/3 can't be simplified, (3√6 + 6)/6 = (√6 + 2)/2, (4x + 8)/4 = x + 2 */
+add7({id:'T7-CAN',set:27,g7:G72,spec:{rad:true,gen:()=>{const v=R7(['a','x','y']),t=Math.random();
+  if(t<.4){const k=rnd(2,9);return {q:'Simplify.',L:fr(vi(v)+' + '+k,String(k)),R:'',A:['cant'],note:`You can cancel only a factor of the <b>whole</b> top. ${k} is a term of ${M(vi(v)+' + '+k)}, not a factor, so the fraction can't be simplified.`};}
+  if(t<.7){const k=rnd(2,6),m=rnd(1,9);const I={q:'Simplify.',L:fr(k+vi(v)+' + '+k*m,String(k)),R:vi(v)+' + '+m,A:[],want:`${v}+${m}`,form:/^([a-z]\+\d+|\d+\+[a-z])$/,
+      note:`${k} divides every term of the top: ${M(fr(k+vi(v)+' + '+k*m,String(k))+' = '+fr(k+'('+vi(v)+' + '+m+')',String(k))+' = '+vi(v)+' + '+m)}`};I.check=vcheck(I);return I;}
+  const [g,n]=R7([[3,6],[2,5],[3,2],[2,3],[2,7],[3,5]]),b1=rnd(1,4),c1=rnd(2,4);const a=g,b=g*b1,c=g*c1;
+  const I={q:'Simplify.',L:fr(a+RT('',String(n))+' + '+b,String(c)),R:fr(RT('',String(n))+' + '+b1,String(c1)),A:[],want:`(r{}[${n}]+${b1})/(${c1})`,form:/^\(.+\)\/\(\d+\)$/,extra:t=>t.endsWith(`/(${c1})`),
+    note:`${g} divides every term: ${M(fr(a+RT('',String(n))+' + '+b,String(c))+' = '+fr(g+'('+RT('',String(n))+' + '+b1+')',g+' · '+c1)+' = '+fr(RT('',String(n))+' + '+b1,String(c1)))}`};I.check=vcheck(I);return I;}}});
+/* 7_1: signs and the order of operations */
+add7({id:'T7-SGN',set:27,g7:G71,spec:{gen:()=>{const r=()=>rnd(2,19),f=rnd(1,4);let L,v,note;
+  if(f===1){const a=-r(),b=r(),c=r();L=`${nH(a)} − ${b} + ${c}`;v=a-b+c;note=`From left to right: ${nH(a)} − ${b} = ${nH(a-b)}, then ${nH(a-b)} + ${c} = ${nH(v)}.`;}
+  else if(f===2){const a=r(),b=rnd(2,6),c=rnd(2,6);L=`${a} − ${b} · ${c}`;v=a-b*c;note=`Multiply first: ${b} · ${c} = ${b*c}, then ${a} − ${b*c} = ${nH(v)}.`;}
+  else if(f===3){const a=r(),b=rnd(2,6),c=rnd(2,6);L=`−${a} + ${b} · (−${c})`;v=-a-b*c;note=`Multiply first: ${b} · (−${c}) = −${b*c}, then −${a} − ${b*c} = ${nH(v)}.`;}
+  else{const a=r(),b=r(),c=r();L=`${a} − (−${b}) − ${c}`;v=a+b-c;note=`Minus a negative is plus: ${a} + ${b} − ${c} = ${nH(v)}.`;}
+  const I={q:'Calculate.',L,R:nH(v),A:[],want:String(v),form:/^-?\d+$/,note};I.check=vcheck(I);return I;}}});
+/* 7_1: k/x = m */
+add7({id:'T7-DIVX',set:27,g7:G71,spec:{gen:()=>{const x=rnd(2,9),m=rnd(2,9),k=x*m;
+  const I={q:'Solve for x.',askEq:vi('x'),L:fr(String(k),vi('x'))+' = '+m,R:String(x),A:[],want:String(x),form:/^\d+$/,note:`${M(fr(String(k),vi('x'))+' = '+m)} means ${M(m+' · '+vi('x')+' = '+k)}, so ${M(vi('x')+' = '+k+' ÷ '+m+' = '+x)}.`};I.back=XBK(I);I.check=vcheck(I);return I;}}});
+/* 7_1: by what number do we multiply … to get 1? */
+add7({id:'T7-RECX',set:27,g7:G71,spec:{gen:()=>{const t=rnd(1,3);let E,R_,want,form;
+  if(t===1){const v=R7(['x','a','y']);E=vi(v);R_=fr('1',vi(v));want=`(1)/(${v})`;form=/^\(1\)\/\([a-z]\)$/;}
+  else if(t===2){const n=rnd(2,12);E=String(n);R_=fr('1',String(n));want=`(1)/(${n})`;form=/^\(1\)\/\(\d+\)$/;}
+  else{let a,b;do{a=rnd(1,9);b=rnd(2,9);}while(a===b||g2(a,b)!==1);E=fr(String(a),String(b));R_=a===1?String(b):fr(String(b),String(a));want=a===1?String(b):`(${b})/(${a})`;form=/^(\(\d+\)\/\(\d+\)|\d+)$/;}
+  const I={q:`By what number do we multiply ${M(E)} to get 1?`,eq:true,L:E+' · ? = 1',R:R_,A:[],want,form,
+    back:()=>`<div class="eqrow bl">${M(E+' · '+R_+' = 1')}</div><div class="msg">To get 1, multiply by the reciprocal: flip the fraction.</div>`};I.check=vcheck(I);return I;}}});
+/* 7_2, 7_3: (5xy²)³ — the number gets the power too */
+add7({id:'T7-PMON',set:26,g7:G72.concat(G73),spec:{pow:true,gen:()=>{const k=rnd(2,5),n=k>3?2:rnd(2,3),a=rnd(1,3),b=rnd(1,4);
+  const pw=(v,e)=>e===1?v:`${v}^{${e}}`,H=(v,e)=>e===1?vi(v):XP(v,String(e));
+  const I={q:'Remove the parentheses.',L:XPAR(k+H('x',a)+H('y',b),String(n)),R:(k**n)+H('x',a*n)+H('y',b*n),A:[],want:`${k**n}${pw('x',a*n)}${pw('y',b*n)}`,form:/^\d+([a-z](\^\{\d+\})?)+$/,
+    note:`Every factor gets the power, the number too: ${M(k+supH(n)+' = '+(k**n))}.`};I.check=vcheck(I);return I;}}});
+/* 7_2: 2√3 · √3 = 6, but (a + √3) · √3 = a√3 + 3 */
+add7({id:'T7-RT',set:21,g7:G72,spec:{rad:true,gen:()=>{const n=R7([2,3,5,6,7]),t=rnd(1,3),r=RT('',String(n));
+  if(t===1){const k=rnd(2,6);const I={q:'Simplify.',L:k+r+' · '+r,R:String(k*n),A:[],want:String(k*n),form:/^\d+$/,note:`${M(r+' · '+r+' = '+n)}, so ${M(k+r+' · '+r+' = '+k+' · '+n+' = '+k*n)}.`};I.check=vcheck(I);return I;}
+  const c=t===2?R7(['a','x']):String(rnd(2,6)),cs=t===2?c:c,cH=t===2?vi(c):c;
+  const I={q:'Multiply.',L:'('+cH+' + '+r+') · '+r,R:cH+r+' + '+n,A:[],want:`${cs}r{}[${n}]+${n}`,form:/^(\d*[a-z]?r\{\}\[\d+\]\+\d+|\d+\+\d*[a-z]?r\{\}\[\d+\])$/,
+    note:`Multiply each term by ${M(r)}: ${M(cH+' · '+r+' + '+r+' · '+r+' = '+cH+r+' + '+n)}.`};I.check=vcheck(I);return I;}}});
+/* exponential equations with a common base (7_2, 7_3, Pre-Calc group A): first true or false, then solve */
+function exPair(){const B=R7([2,3,5]),mx=B===2?6:B===3?4:3;let p,q;do{p=rnd(1,mx);q=rnd(1,mx);}while(p===q);return {B,p,q,N1:B**p,N2:B**q};}
+const R_TF={show(card){const I=CUR.inst=RU('inst',card.spec.gen);
+    $('card').innerHTML=header(card)+`<div class="q">True or false?</div><div class="eqrow bl" style="font-size:30px">${M(I.L)}</div><div class="eqrow bl" style="font-size:22px">so ${M(I.claim)}</div>
+      <div class="t2keys"><button class="btn primary" style="flex:none" data-tf="1">True</button><button class="btn primary" style="flex:none" data-tf="0">False</button></div><div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
+    document.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>finish((b.dataset.tf==='1')===I.ok,b.dataset.tf==='1'?'True':'False'));$('idk').onclick=()=>finish(false,"(I don't know)");},
+  answer(card){const I=CUR.inst;return `<div class="eqrow" style="font-size:24px"><b>${I.ok?'True':'False'}</b></div><div class="msg">${I.why}</div>`;},
+  yours(){return esc(CUR.typed||'');}};
+const exE=(c,s)=>(c===1?'':c)+'x'+(s?(s>0?'+'+s:'−'+(-s)):''),exH=(N,c,s)=>N+`<sup>${XE_(exE(c,s).replace('−','-'))}</sup>`;
+function exTF(){const P=exPair(),s=R7([0,-1,-2,1,2,3]),same=Math.random()<.4;
+  if(same){const B=P.B,c1=rnd(2,4),s2=rnd(1,5);return {L:exH(B,c1,0)+' = '+exH(B,1,s2),claim:exE(c1,0)+' = '+exE(1,s2).replace('+',' + '),ok:true,why:`The bases are the same (${B}), so the exponents are equal.`};}
+  const {B,p,q,N1,N2}=P;const L=exH(N1,1,0)+' = '+exH(N2,1,s),claim='<i>x</i> = '+exE(1,s).replace('x','<i>x</i>').replace(/([+−])/,' $1 ');
+  const c=(k,e)=>k===1?e:`${k}(${e})`,X1=exE(1,s).replace('x','<i>x</i>'),px=(p===1?'':p)+'<i>x</i>',rw=[p>1?N1+' = '+B+supH(p):'',q>1?N2+' = '+B+supH(q):''].filter(Boolean).join(', ');
+  return {L,claim,ok:false,why:`We can set the exponents equal only when the bases are the same. First write both sides with base ${B}: ${M(rw)}, so ${M(B+`<sup>${px}</sup>`+' = '+B+`<sup>${s?c(q,X1):(q===1?'':q)+'<i>x</i>'}</sup>`)}, and ${M(px+' = '+(s?c(q,X1):(q===1?'':q)+'<i>x</i>'))}.`};}
+add7({id:'T7-EXTF',set:20,g7:G72.concat(G73),R:R_TF,spec:{gen:exTF}});byId('T7-EXTF').only7=false;byId('T7-EXTF').pgroups='A';
+add7({id:'T7-EXEQ',set:20,g7:G72.concat(G73),spec:{gen:()=>{let P,s,t,x;do{P=exPair();s=rnd(-3,3);t=rnd(-3,3);const num=P.q*t-P.p*s,den=P.p-P.q;x=num/den;}while(!Number.isInteger(x)||x===0);
+  const {B,p,q,N1,N2}=P,E=k=>'x'+(k?(k>0?'+'+k:'−'+(-k)):''),EH=k=>E(k).replace('x','<i>x</i>').replace(/([+−])/,' $1 '),PH=(N,k)=>N+`<sup>${XE_(E(k).replace('−','-'))}</sup>`,
+    CX=(c,k)=>k?(c===1?EH(k):`${c}(${EH(k)})`):`${c===1?'':c}<i>x</i>`;
+  const I={q:'Solve for x.',askEq:vi('x'),L:PH(N1,s)+' = '+PH(N2,t),R:nH(x),A:[],want:String(x),form:/^-?\d+$/,
+    note:`Same base first: ${M(B+`<sup>${CX(p,s)}</sup>`+' = '+B+`<sup>${CX(q,t)}</sup>`)}, so ${M(CX(p,s)+' = '+CX(q,t))}, and ${M('<i>x</i> = '+nH(x))}.`};I.back=XBK(I);I.check=vcheck(I);return I;}}});
+byId('T7-EXEQ').only7=false;byId('T7-EXEQ').pgroups='A';
+/* square roots only: r opens a root with no index, and + or − after the number ends it */
+['T7-CAN','T7-RT'].forEach(id=>{const c=byId(id),g=c.spec.gen;c.spec.gen=()=>{const I=g();I.flat=true;I.rad1=true;return I;};});
 add7({id:'AV-EQ',set:25,R:R_AVEQ,spec:{}});
 add7({id:'AV-NEG',set:25,R:R_AVEQ,negB:true,spec:{}});
 /* |number expression with roots|, written without the bars (7_3) */
@@ -2525,7 +2588,7 @@ CARDS.filter(c=>/^(ANG|CONV|PER|R)-(D|R|SIN|COS|TAN|COT|SEC|CSC)$|^SP-(SIN|COS|T
 const DEC23=['X-PROD-F','X-PROD-B','X-QUOT-F','X-QUOT-B','X-POW-F','X-POW-B','X-PRODP-F','X-PRODP-B','X-QUOTP-F','X-QUOTP-B','L-EQ-B','T-INQ','L-DOM-X','L-DOM-B','T-FC','R-ABS-G','L-CBS','L-UND-B0','L-UND-B1','L-UND-A0','L-UND-AN','L-UND-NB','L-UND-AA','T-NR','L-CBP-F','L-CBP-B',...['SIN','COS','TAN','COT'].flatMap(f=>[30,45,60].map(d=>'SP-'+f+d)),'T-LEG','T-HYP0','T-OPP','T-ADJ','T-HYP','SEG-SIN','SEG-COS','SEG-TAN','SEG-COT','PER-SIN','PER-COS','PER-TAN','PER-COT',
   ...['SIN','COS','TAN','COT'].flatMap(f=>[1,2,3,4].map(q=>'SG-'+f+q))];
 DEC23.forEach(id=>{if(byId(id))CARD_V[id]=(CARD_V[id]||0)+1;});
-const REFN=['REF-B','REF-I1','REF-I2','REF-X','REF-R','REF-L','REF-A','REF-C','REF-S','REF-U','REF-P','REF-G','REF-RF','REF-D','REF-T','REF-AV','REF-MO'];
+const REFN=['REF-B','REF-I1','REF-I2','REF-X','REF-R','REF-L','REF-A','REF-C','REF-S','REF-U','REF-P','REF-G','REF-RF','REF-D','REF-T','REF-AV','REF-MO','REF-SF'];
 const refOpen=k=>{const L=LEVELS[k];return L&&lvlInfo(L,Date.now()).n>0&&lvlInfo(L,Date.now()).due===0;};
 const refStep=(k,d)=>{for(let x=k+d;x>=0&&x<LEVELS.length;x+=d)if(refOpen(x))return x;return -1;};
 let REFK=-1;
@@ -2545,6 +2608,7 @@ function showRef(k){leaveCard();clearInterval(WAIT_T);ED=null;CUR=null;REFK=k;co
   else if(LEVELS[k]&&LEVELS[k].name==='Tricky from Algebra II')h=title(LEVELS[k].name)+trickRefHTML();
   else if(LEVELS[k]&&LEVELS[k].name==='Absolute value')h=title(LEVELS[k].name)+absRefHTML();
   else if(LEVELS[k]&&LEVELS[k].name==='Monomials')h=title(LEVELS[k].name)+monoRefHTML();
+  else if(LEVELS[k]&&LEVELS[k].name==='Signs and fractions')h=title(LEVELS[k].name)+`<div class="msg" style="text-align:left;line-height:1.6"><b>Order of operations:</b> powers first, then · and ÷ from left to right, then + and − from left to right.<br><b>Canceling:</b> only a factor of the <i>whole</i> top and the <i>whole</i> bottom can be canceled. ${M(fr('<i>a</i> + 3','3'))} can't be simplified; ${M(fr('3<i>a</i> + 6','3')+' = <i>a</i> + 2')}.</div>`;
   else if(k>=6&&k<=11)h=title(LEVELS[k].name)+T2REF[k-6]();
   else h=title(LEVELS[2].name)+`<div class="eqs"><span class="bigid">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</span>
     ${M(fnH('sin','2')+' = 1 − '+fnH('cos','2'))}${M(fnH('cos','2')+' = 1 − '+fnH('sin','2'))}
