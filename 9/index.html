@@ -744,6 +744,8 @@ function mCanon(h){const d=document.createElement('div');d.innerHTML=h;const kid
     if(c.contains('rad')){const i=n.querySelector(':scope>.ridx');return 'r{'+(i?kids(i):'')+'}['+kids(n.querySelector(':scope>.rb'))+']';}
     if(c.contains('lgarg'))return '⟨'+kids(n).replace(/^\(([^()]*)\)$/,'$1')+'⟩';return kids(n);};return kids(d).toLowerCase();}
 /* a right answer in a different form than the one on the back? (typed cards; the others have R.okY) */
+/* √(9x²) answered |3x|: right, with a yellow box that says to take the number out (Alina, Dec 23) */
+const inAbsNote=ok=>ok&&CUR.inst&&CUR.inst.inAbs&&/^\|.*\d.*\|$/.test(String(CUR.lastS||'').replace(/[()[\]{}\s]/g,''))?`<div class="t2remind" style="margin:4px 0 10px">Correct, but take the number out: <span style="white-space:nowrap">${M(CUR.inst.inAbs)}.</span></div>`:'';
 function otherForm(card){if(!XE||CUR.word)return false;const y=mCanon(xYours(card));if(!y)return false;
   if(XE.trig){const d=document.createElement('div');d.innerHTML=answerHTML(card);const L=[...d.querySelectorAll('.m')].slice(0,card.set===7?undefined:1).map(e=>mCanon(e.innerHTML));
     return !L.some(t=>t===y||t.split('=').includes(y)||t.slice(t.indexOf('=')+1)===y);}
@@ -787,7 +789,7 @@ function finish(ok,typed){const card=CUR.card,el=$('card');CUR.fin=true;CUR.okNo
   const dotNote=((card.cls==='P'||card.xe)&&ok?xNote():'')+(card.xe?spNote(card):'');
   const sc=!PREVIEW&&card.streak?ST.cards[card.id]:null;const streak=sc?(sc.mode==='done'?`<div class="yours">🏁 ${card.streak} in a row — you won't see this card again!</div>`:ok?`<div class="yours">${sc.st} of ${card.streak} in a row</div>`:''):'';
   ED=null;XE=null;
-  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${card.R&&card.R.verdict?card.R.verdict(card,ok):ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div class="t2remind" style="margin:4px 0 10px">Tangent and cotangent are reciprocals.</div>':''}${dotNote}${yours}${streak}${body}
+  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${card.R&&card.R.verdict?card.R.verdict(card,ok):ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div class="t2remind" style="margin:4px 0 10px">Tangent and cotangent are reciprocals.</div>':''}${inAbsNote(ok)}${dotNote}${yours}${streak}${body}
     <div class="ftr"><button class="btn primary" id="nx">${PREVIEW==='list'?'Close preview':'Next'}</button></div>`;
   el.classList.add(ok?'bk-ok':'bk-no');el.insertAdjacentHTML('beforeend',`<div class="bkflash" style="color:var(--${ok?'good':'bad'})">${ok?'✓':'✗'}</div>`);
   if(PREVIEW==='list'&&RANDQ&&RANDQ.length)$('nx').textContent=`Next random card (${RANDQ.length} left)`;
@@ -863,7 +865,7 @@ function sqaGen(){const s=cs('R-SQA-F');if(!s.vers&&['grow','lapse','done'].incl
   const t=s.vers||TEACHER?rnd(0,3):0;if(!t)return {...SQA};
   const v=vi(R7(['x','y','a','b','m','n'])),l=v.replace(/<[^>]+>/g,''),note=M(SQA.L+' = '+SQA.R);
   if(t===1){const n=rnd(2,12);return {q:'',note,L:RT('',(rnd(0,2)?`(−${n})`:n)+'<sup>2</sup>'),R:String(n),A:[String(n)]};}
-  if(t===2){const k=rnd(2,10);return {q:'',note,L:RT('',k*k+XP(l,'2')),R:`${k}|${v}|`,A:[`${k}|${l}|`,`|${l}|${k}`,`|${k}${l}|`,`|${l}${k}|`]};}
+  if(t===2){const k=rnd(2,10);return {q:'',note,inAbs:`|${k}${v}| = ${k}|${v}|`,L:RT('',k*k+XP(l,'2')),R:`${k}|${v}|`,A:[`${k}|${l}|`,`|${l}|${k}`,`|${k}${l}|`,`|${l}${k}|`]};}
   const n=rnd(1,10),pl=rnd(0,1);return {q:'',note,L:RT('',`(${v} ${pl?'+':'−'} ${n})<sup>2</sup>`),R:`|${v} ${pl?'+':'−'} ${n}|`,
     A:pl?[`|${l}+${n}|`,`|${n}+${l}|`,`|-${l}-${n}|`,`|-${n}-${l}|`]:[`|${l}-${n}|`,`|${n}-${l}|`,`|-${l}+${n}|`,`|-${n}+${l}|`]};}
 const RAD=[
@@ -2588,6 +2590,7 @@ CARDS.filter(c=>/^(ANG|CONV|PER|R)-(D|R|SIN|COS|TAN|COT|SEC|CSC)$|^SP-(SIN|COS|T
 const DEC23=['X-PROD-F','X-PROD-B','X-QUOT-F','X-QUOT-B','X-POW-F','X-POW-B','X-PRODP-F','X-PRODP-B','X-QUOTP-F','X-QUOTP-B','L-EQ-B','T-INQ','L-DOM-X','L-DOM-B','T-FC','R-ABS-G','L-CBS','L-UND-B0','L-UND-B1','L-UND-A0','L-UND-AN','L-UND-NB','L-UND-AA','T-NR','L-CBP-F','L-CBP-B',...['SIN','COS','TAN','COT'].flatMap(f=>[30,45,60].map(d=>'SP-'+f+d)),'T-LEG','T-HYP0','T-OPP','T-ADJ','T-HYP','SEG-SIN','SEG-COS','SEG-TAN','SEG-COT','PER-SIN','PER-COS','PER-TAN','PER-COT',
   ...['SIN','COS','TAN','COT'].flatMap(f=>[1,2,3,4].map(q=>'SG-'+f+q))];
 DEC23.forEach(id=>{if(byId(id))CARD_V[id]=(CARD_V[id]||0)+1;});
+CARD_V['R-SQA-F']++; /* |3x| accepted with a yellow box */
 const REFN=['REF-B','REF-I1','REF-I2','REF-X','REF-R','REF-L','REF-A','REF-C','REF-S','REF-U','REF-P','REF-G','REF-RF','REF-D','REF-T','REF-AV','REF-MO','REF-SF'];
 const refOpen=k=>{const L=LEVELS[k];return L&&lvlInfo(L,Date.now()).n>0&&lvlInfo(L,Date.now()).due===0;};
 const refStep=(k,d)=>{for(let x=k+d;x>=0&&x<LEVELS.length;x+=d)if(refOpen(x))return x;return -1;};
@@ -2623,7 +2626,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 22, 12:15 PM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 23, 11:37 AM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="lbox" placeholder="🔍 Find a card" autocomplete="off" style="width:150px;font:14px Nunito,sans-serif;padding:4px 8px"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).map(c=>`<button class="chip" data-p="${c.id}">${c.cls==='P'?shortId(c.id):c.id}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
