@@ -183,6 +183,8 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .t2wrap{display:flex;gap:16px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
 .t2calc{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:14px Nunito,sans-serif;max-width:300px}.t2calc .t2c1{font-weight:700;margin-bottom:6px;color:var(--muted);font-size:13px}.t2cline{display:flex;align-items:center;gap:8px}.t2calc input{width:130px;font:16px Nunito,sans-serif}.t2cr{font-weight:800;font-size:17px;white-space:nowrap}
 .t2warn{background:color-mix(in srgb,var(--warn) 18%,transparent);border-radius:10px;padding:8px 12px;font-weight:700}
+/* the quadrant's ASTC letter blinks 3 times on SG backs (Dec 23) */
+.astcb{animation:astcb .5s ease-in-out .4s 6 alternate}@keyframes astcb{to{opacity:.15}}
 .t2remind{background:#ffe9a8;color:#5a3d00;border:2px solid #e0a800;border-radius:12px;padding:10px 14px;font:800 17px Nunito,sans-serif;text-align:center;margin:6px 0}
 .tprev>summary{list-style:none;display:inline-block;cursor:pointer}.tprev>summary::-webkit-details-marker{display:none}
 .tnav{display:flex;gap:10px;justify-content:space-between;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.tnav .btn{flex:none;font-size:14px;padding:6px 14px}
@@ -759,9 +761,9 @@ function finish(ok,typed){const card=CUR.card,el=$('card');CUR.fin=true;CUR.okNo
   if(card.set===0)body+=`
     <div class="eqrow" style="font-size:22px">${M(fnH('sin'))} = ${fr('opposite','hypotenuse')}</div><div class="eqrow" style="font-size:22px;margin-top:-4px">${M(fnH('cos'))} = ${fr('adjacent','hypotenuse')}</div><div class="eqrow" style="font-size:22px;margin-top:-4px">${M(fnH('tan'))} = ${fr('opposite','adjacent')}</div>`;
   else if(card.set===5&&card.side==='leg'){const T=CUR.T;const hi={CA:'var(--good)',CB:'var(--good)'};if(CUR.tapped==='AB')hi.AB='var(--bad)';
-    body=triSVG(T,hi)+`<div class="msg">The <b>legs</b> are the two sides that form the right angle. The side across from the right angle is the hypotenuse.</div>`;}
+    body=`<div class="t2remind">The hypotenuse is the side opposite the right angle (it doesn't touch it).</div>`+triSVG(T,hi)+`<div class="msg">The <b>legs</b> are the two sides that form the right angle. The side across from the right angle is the hypotenuse.</div>`;}
   else if(card.set===5){const T=CUR.T;const hi={};if(CUR.tapped&&CUR.tapped!==T[card.side])hi[CUR.tapped]='var(--bad)';hi[T[card.side]]='var(--good)';
-    body=triSVG(T,hi)+`<div class="msg">${card.side==='hyp'&&T.noAng?'The <b>hypotenuse</b> is the side across from the right angle.':card.side==='hyp'?`The hypotenuse is <b class="v">${T.side.AB}</b>: the side across from the right angle.`:
+    body=`<div class="t2remind">The hypotenuse is the side opposite the right angle (it doesn't touch it).</div>`+triSVG(T,hi)+`<div class="msg">${card.side==='hyp'&&T.noAng?'The <b>hypotenuse</b> is the side across from the right angle.':card.side==='hyp'?`The hypotenuse is <b class="v">${T.side.AB}</b>: the side across from the right angle.`:
       `The leg ${card.side==='opp'?'opposite':'adjacent to'} ${M('<i>'+T.g+'</i>')} is <b class="v">${T.side[T[card.side]]}</b>.`}</div>`;}
   else if(card.set===1){const T=CUR.T,[a,b]=RATIO[card.f];const hi={};hi[T[a]]='var(--accent)';hi[T[b]]='var(--warn)';
     body=triSVG(T,hi)+`<div class="eqrow">${M(fnH(card.f,'',T.g))} = <span class="frac" style="font-size:1.15em"><span class="fn v" style="color:var(--accent);font-weight:bold">${T.side[T[a]]}</span><span class="fd v" style="color:var(--warn);font-weight:bold">${T.side[T[b]]}</span></span></div>
@@ -1769,7 +1771,7 @@ function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),
   if(I.pm){if(has('tan'))s+=fix(X(1)+9,Y(.55)+7,'+',22,mut,'start')+fix(X(1)+9,Y(-.55)+7,'−',22,mut,'start');
     if(has('cot'))s+=fix(X(.55),Y(1)+22,'+',22,mut,'middle')+fix(X(-.55),Y(1)+22,'−',22,mut,'middle');}
   if(I.astc!=null){const L=['A','S','T','C'],TY=has('cot')?Y(1)+30:M_+22,P4=[[W-M_-4,TY,'end'],[M_+4,TY,'start'],[M_+4,H-M_-6,'start'],[W-M_-4,H-M_-6,'end']];
-    L.forEach((c,k)=>{const on=k===I.astc;s+=fix(P4[k][0],P4[k][1],c,on?28:22,on?'var(--accent)':mut,P4[k][2]);});}
+    L.forEach((c,k)=>{const on=k===I.astc;const t=fix(P4[k][0],P4[k][1],c,on?28:22,on?'var(--accent)':mut,P4[k][2]);s+=on?t.replace('<text ','<text class="astcb" '):t;});}
   if(has('tan')||has('cot')){let lo=-1e9,hi=1e9;[[x,x0,xe],[y,y0,ye]].forEach(([d,a0,a1])=>{if(Math.abs(d)<1e-9)return;let p=a0/d,q=a1/d;if(p>q)[p,q]=[q,p];lo=Math.max(lo,p);hi=Math.min(hi,q);});
     s+=`<line x1="${X(lo*x)}" y1="${Y(lo*y)}" x2="${X(hi*x)}" y2="${Y(hi*y)}" stroke="${mut}" stroke-width="${AS?1.4:1.1}" stroke-dasharray="${AS?'6 4':'2 4'}"/>`;}
   /* the angle's sides (thicker on the signs cards, so the angle itself is easy to see) */
@@ -1831,7 +1833,7 @@ const R_SEG={
     document.querySelectorAll('[data-seg]').forEach(e=>e.addEventListener('click',()=>go_(+e.dataset.seg)));$('idk').onclick=()=>finish(false,"(I don't know)");},
   answer(card){const I=CUR.inst;const W={sin:'the <b>y</b>-coordinate of P (OP = 1)',cos:'the <b>x</b>-coordinate of P (OP = 1)',
       tan:'the segment of the tangent axis (x = 1) from the x-axis to where the extension of the angle\'s terminal side (dashed line) meets it',cot:'the segment of the cotangent axis (y = 1) from the y-axis to where the extension of the angle\'s terminal side (dashed line) meets it'};
-    return `<div style="text-align:center">${segSVG(I,true,card.f)}</div><div class="msg">${M(card.f+' <i>α</i>')} is ${W[card.f]}.</div>`;},
+    return `<div style="text-align:center;width:100%;max-width:560px;margin:0 auto">${segSVG(I,true,card.f)}</div><div class="msg">${M(card.f+' <i>α</i>')} is ${W[card.f]}.</div>`;},
   yours(){return '';}};
 
 /* ---- 5. periods ---- */
@@ -1842,15 +1844,16 @@ function perFrame(half,turn){const c=140,R=100,a0=50,P=(r,d)=>pt(c,r,d),A=a0+tur
   const [px,py]=P(R,A),[sx,sy]=P(R,a0);
   s+=`<line x1="${c}" y1="${c}" x2="${c+R}" y2="${c}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/>`;
   /* the original side stays; a purple side runs around the circle */
-  if(turn>.5)s+=`<line x1="${c}" y1="${c}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${ANGC.purple}" stroke-width="3" stroke-linecap="round"/>`;
+  if(Math.abs(turn)>.5)s+=`<line x1="${c}" y1="${c}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${ANGC.purple}" stroke-width="3" stroke-linecap="round"/>`;
   {let d='';for(let i=0;i<=12;i++){const [x,y]=P(30,a0*i/12);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}const [lx,ly]=P(44,a0/2);s+=`<path d="${d}" fill="none" stroke="${ANGC.green}" stroke-width="1.6"/><text x="${lx.toFixed(1)}" y="${(ly+5).toFixed(1)}" text-anchor="middle" font-size="15" font-style="italic" font-weight="bold" fill="${ANGC.green}" font-family="Times New Roman,serif">α</text>`;}
   const lab=(x,y,t,anc)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" font-size="16" font-weight="bold" fill="var(--accent)" font-family="Times New Roman,serif" filter="url(#lblbg)">${t}</text>`;
   s+=`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4.5" fill="${C2.ink}"/>`+lab(sx+6,sy-8,'<tspan font-style="italic">P</tspan>(cos <tspan font-style="italic">α</tspan>, sin <tspan font-style="italic">α</tspan>)','start');
-  if(half&&turn>=180){s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.purple}"/>`+lab(px-6,py+18,'(−cos <tspan font-style="italic">α</tspan>, −sin <tspan font-style="italic">α</tspan>)','end');}
-  else if(turn>0&&turn<(half?180:360))s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.purple}"/>`;
+  if(Math.abs(turn)>.5)s+=`<text x="-28" y="34" font-size="17" font-weight="bold" fill="${ANGC.purple}" font-family="Times New Roman,serif"><tspan font-style="italic">α</tspan> ${turn>0?'+':'−'} ${half?'π':'2π'}</text>`;
+  if(half&&Math.abs(turn)>=180){s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.purple}"/>`+lab(px-6,py+18,'(−cos <tspan font-style="italic">α</tspan>, −sin <tspan font-style="italic">α</tspan>)','end');}
+  else if(Math.abs(turn)>0&&Math.abs(turn)<(half?180:360))s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.purple}"/>`;
   return s+'</svg>';}
-function perAnim(half){const box=document.querySelector('#card .perbox');if(!box)return;const end=half?180:360,dur=half?1600:2600,t0=performance.now(),id=++ANGANIM;
-  const step=t=>{if(id!==ANGANIM||!box.isConnected)return;const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;box.innerHTML=perFrame(half,end*e);if(k<1)requestAnimationFrame(step);else setTimeout(()=>{if(id===ANGANIM&&box.isConnected)perAnim(half);},4000);};
+function perAnim(half,dir){dir=dir||1;const box=document.querySelector('#card .perbox');if(!box)return;const end=(half?180:360)*dir,dur=half?1600:2600,t0=performance.now(),id=++ANGANIM;
+  const step=t=>{if(id!==ANGANIM||!box.isConnected)return;const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;box.innerHTML=perFrame(half,end*e);if(k<1)requestAnimationFrame(step);else setTimeout(()=>{if(id===ANGANIM&&box.isConnected)perAnim(half,-dir);},4000);}; /* both directions, taking turns (Dec 23) */
   box.innerHTML=perFrame(half,0);setTimeout(()=>requestAnimationFrame(step),300);}
 function perSVG(half){const W=200,c=100,R=70,a=50*Math.PI/180;const P=[c+R*Math.cos(a),c-R*Math.sin(a)],Q=half?[c-R*Math.cos(a),c+R*Math.sin(a)]:P;
   return `<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}">${axesSVG(W,c,R+18)}<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
@@ -1863,11 +1866,11 @@ const R_PER={
     const half=card.f==='tan'||card.f==='cot';
     t2Wire(()=>{const v=$('a1').value.trim();if(!v){$('a1').focus();return;}CUR.typed=v;const c=cmpA(parseA(v),half?{rad:[1,1]}:{rad:[2,1]});finish(c.val,v);});},
   answer(card){const half=card.f==='tan'||card.f==='cot';
-    if(half)return `<div class="eqrow" style="font-size:24px">Period = ${M('π (180°)')}</div><div class="eqrow" style="font-size:22px"><span class="m" style="white-space:nowrap">${card.f}(<i>α</i> + π) = ${card.f} <i>α</i></span><span style="margin-left:16px;white-space:nowrap">for every ${M('<i>α</i>')}</span></div>`;
+    if(half)return `<div class="t2remind">The period of sine and cosine is ${M('2π')}; the period of tangent and cotangent is ${M('π')}.</div><div class="eqrow" style="font-size:24px">Period = ${M('π (180°)')}</div><div class="eqrow" style="font-size:22px"><span class="m" style="white-space:nowrap">${card.f}(<i>α</i> + π) = ${card.f} <i>α</i></span><span style="margin-left:16px;white-space:nowrap">for every ${M('<i>α</i>')}</span></div>`;
     setTimeout(()=>perAnim(half),0);
-    return `<div class="eqrow" style="font-size:24px">Period = ${M(half?'π':'2π')} (${half?'180°':'360°'})</div><div class="perbox"></div>
+    return `<div class="t2remind">The period of sine and cosine is ${M('2π')}; the period of tangent and cotangent is ${M('π')}.</div><div class="eqrow" style="font-size:24px">Period = ${M(half?'π':'2π')} (${half?'180°':'360°'})</div><div class="perbox"></div>
       <div class="msg">${half?`After half a turn (π), P moves to the opposite point (−cos α, −sin α). ${card.f==='tan'?'sin α / cos α':'cos α / sin α'} stays the same, because both signs change. So ${card.f} repeats every π.`:
-      `After a full turn (${M('2π')}), <i>P</i> comes back to the same point, so its ${card.f==='sin'?'y':'x'}-coordinate repeats.`}</div>`;},
+      `After a full turn (${M('2π')}) in either direction, <i>P</i> comes back to the same point, so its ${card.f==='sin'?'y':'x'}-coordinate repeats.`}</div>`;},
   okY(card){const half=card.f==='tan'||card.f==='cot';return (half?['π','180']:['2π','360']).includes(angNz(CUR.typed))?'':M(esc(CUR.typed||''));},
   yours(){return esc(CUR.typed||'');}};
 
@@ -1891,7 +1894,7 @@ const R_SGN={
       tan:`The extension of the angle's terminal side (dashed line) crosses the tangent axis on its <b>${s>0?'positive':'negative'} side</b>: the ${W('tan')} segment points ${s>0?'up':'down'}, so tangent is <b>${PN(s)}</b>.`,
       cot:`The extension of the angle's terminal side (dashed line) crosses the cotangent axis on its <b>${s>0?'positive':'negative'} side</b>: the ${W('cot')} segment points ${s>0?'right':'left'}, so cotangent is <b>${PN(s)}</b>.`}[f];
     const ways=[`<b>On the unit circle.</b> ${way1}`];
-    if(f==='tan'||f==='cot')ways.push(`<b>From sine and cosine.</b> ${W('sin',1)} is <b>${PN(y)}</b>, ${W('cos')} is <b>${PN(x)}</b>. ${W(f,1)} = ${f==='tan'?wf('sine','cosine'):wf('cosine','sine')}, so it is <b>${PN(s)}</b>.`);
+    if(f==='tan'||f==='cot')ways.push(`<b>From sine and cosine.</b> ${W('sin',1)} is <b>${PN(y)}</b>, ${W('cos')} is <b>${PN(x)}</b>. ${W(f,1)} = ${f==='tan'?wf(W('sin'),W('cos')):wf(W('cos'),W('sin'))}, so it is <b>${PN(s)}</b>.`);
     const AW=['All','Sine','Tangent','Cosine'][q];
     ways.push(`<b>All Students Take Calculus.</b> Quadrant ${QN[q]} is <b style="color:var(--accent)">${AW[0]}</b>: ${q===0?'all are positive':`only ${q===1?'sine':q===2?'tangent and cotangent':'cosine'} ${q===2?'are':'is'} positive`}, so ${NM[f]} is <b>${PN(s)}</b>.`);
     const t=`<div style="text-align:left;text-align-last:left;margin-bottom:2px">There are several ways to see this:</div><ol style="text-align:left;margin:0;padding-left:22px">${ways.map(w=>`<li style="margin:3px 0;text-align:left;text-align-last:left">${w}</li>`).join('')}</ol>`;
@@ -1984,16 +1987,18 @@ function spBack(card){const I=CUR.inst,[a,b]=SPR[I.f],S=SP[I.d];
     `The leg opposite the ${I.unit==='deg'?'30°':M(fr('π','6'))} angle is half of the hypotenuse: ${M(fr('1','2'))}. By the Pythagorean theorem, the other leg is ${M(RT('','1<sup>2</sup> − ('+fr('1','2')+')<sup>2</sup>')+' = '+fr(RT('','3'),'2'))}.`;
   const intro=`Here is a special ${I.d===45?'45-45-90':'30-60-90'} triangle. Since ${{sin:'sine',cos:'cosine',tan:'tangent',cot:'cotangent'}[I.f]} is a ratio, we can choose any length for one side. Let's try 1 for the hypotenuse.`;
   /* the answer first (big), then the triangle and where it comes from */
-  return `<div class="eqrow bl" style="font-size:30px">${M(`${I.f} ${angH(I.d,I.unit)} = `+I.R)}</div><div style="text-align:center"><button class="chip" onclick="this.parentNode.nextElementSibling.hidden=false;this.parentNode.remove()" style="font-size:16px;padding:6px 16px">Why?</button></div><div hidden><div class="msg">${intro}</div><div style="text-align:center">${spTriH(I.d,I.unit,S)}</div><div class="msg">${why}</div>
+  return `<div class="eqrow bl" style="font-size:30px">${M(`${I.f} ${angH(I.d,I.unit)} = `+I.R)}</div><div style="text-align:center"><button class="chip" onclick="const w=this.parentNode.nextElementSibling;w.hidden=false;this.parentNode.remove();fitMath(w);setTimeout(()=>fitMath(w),60)" style="font-size:16px;padding:6px 16px">How does it work?</button></div><div hidden><div class="msg">${intro}</div><div style="text-align:center">${spTriH(I.d,I.unit,S)}</div><div class="msg">${why}</div>
     <div class="eqrow ctr" style="font-size:14px;white-space:nowrap;flex-wrap:nowrap">${M(`${I.f} ${angH(I.d,I.unit)} = `+fr(SPW[a],SPW[b])+' = '+(b==='h'?S[a]:fr(S[a],S[b])+' = '+I.R))}</div></div>`;}
 /* reference pages */
 const T2REF=[
   ()=>`<div class="msg">The <b>reference angle</b> is the acute angle between the terminal side and the <b>x-axis</b>. An angle whose terminal side lies on an axis has no reference angle.</div><div style="text-align:center">${angSVG(150,'',  '30°')}</div>`,
   ()=>`<div class="eqs">${M('π rad = 180°')}${M('30° = '+fr('π','6'))}${M('45° = '+fr('π','4'))}${M('60° = '+fr('π','3'))}${M('90° = '+fr('π','2'))}</div>`,
   ()=>`<div style="text-align:center">${spTriH(30,'deg',SP[30])}${spTriH(45,'deg',SP[45])}</div><div class="msg">With hypotenuse 1: opposite 30° is half the hypotenuse. In a 45° right triangle the legs are congruent. The Pythagorean theorem gives the third side.</div>`,
-  ()=>`<div style="text-align:center">${segSVG({a:50,q:0,cols:SEGC},true,null)}</div>`,
+  ()=>`<div style="text-align:center;width:100%;max-width:560px;margin:0 auto">${segSVG({a:50,q:0,cols:SEGC,arrows:true},true,null)}</div>`, /* thinner segments with arrowheads (Dec 23) */
   ()=>`<div class="eqs">${M('sin, cos: period 2π (360°)')}${M('tan, cot: period π (180°)')}</div>`,
-  ()=>`<div class="msg">Quadrant I: all positive. II: sin. III: tan, cot. IV: cos.</div><div style="text-align:center">${crossSVG('',0)}</div>`];
+  ()=>`<div style="text-align:center">${signsRefSVG()}</div>`]; /* what is positive, written in each quadrant (Dec 23) */
+function signsRefSVG(){const W=300,c=150,R=120;const Q=[['I','all',c+62,c-58],['II','sin',c-62,c-58],['III','tan, cot',c-62,c+70],['IV','cos',c+62,c+70]];
+  return `<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}" style="max-width:100%">${axesSVG(W,c,R)}${Q.map(([n,t,x,y])=>`<text x="${x}" y="${y-24}" text-anchor="middle" font-size="14" fill="var(--muted)" font-family="Nunito,sans-serif">${n}</text><text x="${x}" y="${y}" text-anchor="middle" font-size="24" font-weight="bold" fill="var(--accent)" font-family="Times New Roman,serif">${t}</text>`).join('')}<text x="${c}" y="${W-4}" text-anchor="middle" font-size="13" fill="var(--muted)" font-family="Nunito,sans-serif">positive in each quadrant</text></svg>`;}
 
 /* ===== fit tall parentheses to the letters inside, and put the exponent after them just below their top ===== */
 const _cv=document.createElement('canvas').getContext('2d');
@@ -2453,6 +2458,10 @@ CARDS.filter(c=>c.cls==='P').forEach(c=>{CARD_V[c.id]=c.spec.v||1;});
   'XN-PROD-3','XN-QUOT-3','XN-POW-3','XN-PRODP-3B','XN-QUOTP-3B','XN-NEG-3F','XN-NEGQ-3'].forEach(id=>CARD_V[id]++);
 /* second Dec 22 batch: new answer fields, the line on the ratio cards, the start of the special angles' "Why?" */
 CARDS.filter(c=>/^(ANG|CONV|PER|R)-(D|R|SIN|COS|TAN|COT|SEC|CSC)$|^SP-(SIN|COS|TAN|COT)|^AV-(EQ|NEG)$/.test(c.id)).forEach(c=>CARD_V[c.id]=(CARD_V[c.id]||0)+1);
+/* Dec 23 batch: cards whose front or back changed */
+const DEC23=['T-NR','L-CBP-F','L-CBP-B',...['SIN','COS','TAN','COT'].flatMap(f=>[30,45,60].map(d=>'SP-'+f+d)),'T-LEG','T-HYP0','T-OPP','T-ADJ','T-HYP','SEG-SIN','SEG-COS','SEG-TAN','SEG-COT','PER-SIN','PER-COS','PER-TAN','PER-COT',
+  ...['SIN','COS','TAN','COT'].flatMap(f=>[1,2,3,4].map(q=>'SG-'+f+q))];
+DEC23.forEach(id=>{if(byId(id))CARD_V[id]=(CARD_V[id]||0)+1;});
 const REFN=['REF-B','REF-I1','REF-I2','REF-X','REF-R','REF-L','REF-A','REF-C','REF-S','REF-U','REF-P','REF-G','REF-RF','REF-D','REF-T','REF-AV','REF-MO'];
 const refOpen=k=>{const L=LEVELS[k];return L&&lvlInfo(L,Date.now()).n>0&&lvlInfo(L,Date.now()).due===0;};
 const refStep=(k,d)=>{for(let x=k+d;x>=0&&x<LEVELS.length;x+=d)if(refOpen(x))return x;return -1;};
