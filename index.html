@@ -44,6 +44,8 @@ h1{font-size:28px;font-weight:700;margin:0 0 12px;letter-spacing:-.3px}
   transition:transform .15s ease-in}
 .card.turn{transform:rotateY(90deg)}
 .card.clickable{cursor:pointer}
+/* teacher view: who gets this card */
+.whog{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft,#e8eefc);border-radius:14px;padding:3px 12px;text-align:center;line-height:1.35;max-width:100%;order:99;margin:10px auto 12px}
 .tag{position:absolute;top:15px;left:18px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--accent)}
 .opt{position:absolute;top:13px;right:16px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;
   background:var(--warn-soft);color:var(--warn);padding:3px 9px;border-radius:999px}
@@ -2722,8 +2724,10 @@ const B3=[S_('Segment vs. its length',segVsLenCard,{self:true}),S_('Size of a po
   S_('PWP: what does it stand for?',pwpStand),S_('PWP: what does it state?',pwpStateTyped),S_('PWP: segments',()=>genPWP('seg'))];
 const angNotationCard=FLIP(()=>`<div class="sym">${ANG('ABC')}</div><div class="vs">vs</div><div class="sym">${MANG('ABC')}</div><div class="ask">What is the difference?</div>`,()=>{const m=ri(30,140),A=pol(100,m),C=pol(100,0);return [[E.ray(P(0,0),A),E.ray(P(0,0),C),E.arc(P(0,0),C,A,{r:26,col:ACC,w:4}),E.alab(P(0,0),C,A,m+'°',{r:50,col:ACC}),pt(P(0,0),'B',mul(add(unit(A),unit(C)),-1)),pt(pol(70,m),'A'),pt(pol(70,0),'C',P(0,1))],`${ANG('ABC')} is the angle.<br>${MANG('ABC')} is its size.`,`Here ${MANG('ABC')} = ${m}°`];});
 /* definition cards for acute / right / obtuse (added Dec 2026; not shown to students who already finished Angles 1, and not part of its mastery) */
+/* WHOG: the group whoGets is listing right now (teacher view), otherwise empty */
+let WHOG='';
 /* groups A and B (and the teacher view) get angle-type questions as 6 cards each, one per type; other groups keep one random-type card */
-function a0Six(){if(window.__realT!==undefined?window.__realT:TEACHER)return true;const g=((typeof prof==='function'&&prof(PID))||{}).g;return g==='A'||g==='B';}
+function a0Six(){if(WHOG)return WHOG==='A'||WHOG==='B';if(window.__realT!==undefined?window.__realT:TEACHER)return true;const g=((typeof prof==='function'&&prof(PID))||{}).g;return g==='A'||g==='B';}
 function a0L(){const six=a0Six();return A0.filter(x=>six?!x.one:!x.six);}
 const ADEF_IDS=['What is an acute angle?','What is a right angle?','What is an obtuse angle?'];
 const angDefCard=(t,mk,txt,sm)=>S_(t,FLIP(TERMQ(t),()=>{const m=mk();return [angleEls(m,{len:100,label:m+'°'}),txt,sm];}),{self:true,six:true});
@@ -3055,8 +3059,24 @@ function frontHTML(s,q){
 function cardCode(s){if(!s||!s.spec)return '';const lv=step?((step.name.match(/Level (\d+)/)||[])[1]||''):'';const tp=step?{Basics:'B',Angles:'A',Triangles:'T',Congruence:'C','Statement | Reason format':'SR'}[step.topic]||'':'';
   let h=5381;const id=String(s.spec.id);for(let k=0;k<id.length;k++)h=((h*33)^id.charCodeAt(k))>>>0;const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let t='';for(let k=0;k<3;k++){t+=A[h%A.length];h=Math.floor(h/A.length);}
   return tp+lv+'-'+t;}
+/* teacher view: which groups and levels get a card (Alina, Dec 23). Every level is run through once per group, the way a student
+   of that group gets it (once all right, once with each card missed first), so the line always follows the levels' own rules */
+let WHOM=null;
+function whoMap(){if(WHOM)return WHOM;const M={},keep={GRP,TEACHER,ST,step,RUNMODE,JUSTDONE,save:saveStore,pause:LADPAUSE,rt:window.__realT};
+  saveStore=()=>{};TEACHER=false;RUNMODE='';window.__realT=undefined;
+  try{STEPS.filter(st=>!/^sr\d*$/.test(st.id)).forEach(st=>['A','B','C','D'].forEach(g=>{WHOG=GRP=g;
+    [0,1,0,1,0,1,0,1,0,1].forEach(miss=>{/* several rounds: some cards come up at random */ST={done:[],cards:{},sessions:0};step=st;const seen=new Set();
+      const got=x=>{const m=M[x.id]=M[x.id]||{};(m[st.id]=m[st.id]||new Set()).add(g);};
+      try{for(const c of st.groups()){let x,k=0;while(k++<600&&(x=c.next())){got(x);const bad=miss&&!seen.has(x.id);seen.add(x.id);try{c.result&&c.result(x,!bad,{});}catch(_){}
+        if(bad&&x.remedial)try{x.remedial().forEach(got);}catch(_){}}}}catch(_){}});}));}
+  finally{WHOG='';GRP=keep.GRP;TEACHER=keep.TEACHER;ST=keep.ST;step=keep.step;RUNMODE=keep.RUNMODE;JUSTDONE=keep.JUSTDONE;saveStore=keep.save;LADPAUSE=keep.pause;window.__realT=keep.rt;}
+  return WHOM=M;}
+function whoGets(id){const m=whoMap()[id];if(!m)return step&&step.topic===SR_STEP.topic?'Not released yet: no group has this level':'Only in teacher view: no group gets this card in a level';
+  const by={};STEPS.forEach(st=>{if(m[st.id]){const g=[...m[st.id]].sort().join(', ');(by[g]=by[g]||[]).push(st);}});
+  return Object.entries(by).map(([g,L])=>`${L.map(lvName).join(', ')}: ${g.length>1?'groups':'group'} ${g}`).join(' · ');}
+const whoLine=id=>{if(!TEACHER||(typeof CC!=='undefined'&&CC&&CC.on))return '';try{return `<div class="whog">${whoGets(id)}</div>`;}catch(e){return '';}};
 function cardHTML(s){
-  const inst=s.inst;const tag=`<span class="tag">${s.hi?'💙 From Ms. Alina':s.rev&&!s.plain?'Review':step?step.topic+' · '+step.name:''}</span><span class="code">${cardCode(s)}</span>`;
+  const inst=s.inst;const tag=`<span class="tag">${s.hi?'💙 From Ms. Alina':s.rev&&!s.plain?'Review':step?step.topic+' · '+step.name:''}</span><span class="code">${cardCode(s)}</span>${whoLine(s.spec.id)}`;
   if(inst.kind==='flip')return tag+(face==='front'?inst.front+'<div class="hint">click the card to flip it</div>':inst.back);
   if(face==='front')return tag+frontHTML(s,cur(s));
   const q=cur(s).kind==='reveal'?s.inst:cur(s);let ansTxt='';
@@ -4018,7 +4038,7 @@ function thPaint(){if(!TH)return;const ov=$('thdeck');
   const keepStep=step;step=STEPS.find(x=>x.id===TH.sid);let code='';try{code=cardCode({spec:sp});}catch(_){}step=keepStep;
   const prevLv=TH.k===0?thNeighbor(-1):null;
   ov.innerHTML=`<div class="thbox ${isRef?'wide':''}"><div class="thhead"><span>📖 <b>Theory</b> · ${TH.name}</span><span class="thn">${TH.k+1} / ${TH.L.length}</span><button class="link" id="thx">✕ Close</button></div>
-    <div class="card thcard ${isRef?'':'clickable'}" id="thcard">${symFix(body)}${isRef?'':`<div class="sm2 thhint">${TH.face==='front'?'tap the card to see the answer':'tap the card to see the question'}</div>`}<div class="thcode">${code}</div></div>
+    <div class="card thcard ${isRef?'':'clickable'}" id="thcard">${isRef?'':whoLine(sp.id)}${symFix(body)}${isRef?'':`<div class="sm2 thhint">${TH.face==='front'?'tap the card to see the answer':'tap the card to see the question'}</div>`}<div class="thcode">${code}</div></div>
     <div class="thnav"><button class="btn" id="thprev" ${TH.k||prevLv?'':'disabled'}>← Back</button><button class="btn primary" id="thnext">Next →</button></div></div>`;
   const c=$('thcard');if(TH.face==='back'||isRef)tAnimStart(c,.3);c.querySelectorAll('[data-mount]').forEach(el=>{const fn=window[el.dataset.mount];if(typeof fn==='function')try{fn(el,{});}catch(_){}});
   c.onclick=isRef?null:()=>{TH.face=TH.face==='front'?'back':'front';thPaint();};
