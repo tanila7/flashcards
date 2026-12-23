@@ -197,7 +197,13 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .xidx.cur{outline:2px solid var(--accent);outline-offset:1px}
 .cbanim{display:inline-block;animation:cbfade 8s linear infinite}.cbanim .cbh{color:var(--accent);font-weight:bold}
 .cbf{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:bottom;width:var(--w,3.2em);outline:2px solid transparent;outline-offset:1px;border-radius:5px;animation:cbdrop 8s infinite}
-.cbanim.rev,.cbanim.rev .cbf{animation-direction:reverse}
+.cbanim.rev,.cbanim.rev .cbf{animation-direction:reverse}.cbanim.rev,.cbanim.rev .cbf{animation-delay:-3.6s} /* reversed: start near the moving part, not after 4 s of nothing (L-CBP-B) */
+/* L-CBP-F (Dec 23): on the top line, once: the middle part is framed, drops below the line and stays there; the gap closes */
+.cbw{position:relative;display:inline-block;vertical-align:bottom}
+.cbw .cbf{animation:cbonce 3.4s .8s both}
+.cbw .cbcl{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;animation:cbcl 3.4s .8s both}
+@keyframes cbonce{0%{width:var(--w,3.2em);outline-color:transparent}18%,32%{width:var(--w,3.2em);opacity:1;outline-color:var(--accent)}46%{width:var(--w,3.2em);opacity:0;outline-color:transparent}80%,100%{width:0;opacity:0}}
+@keyframes cbcl{0%,32%{opacity:0;transform:none}55%,100%{opacity:.55;transform:translateY(1.15em)}}
 /* 1 the whole product, 2 the frame appears, 3 the framed part drops and fades, 4 the gap closes smoothly, 5 the result stays, then everything fades and starts again */
 @keyframes cbdrop{0%,10%{width:var(--w,3.2em);opacity:1;transform:none;outline-color:transparent;animation-timing-function:ease-out}
   18%,26%{width:var(--w,3.2em);opacity:1;transform:none;outline-color:var(--accent);animation-timing-function:ease-in}
@@ -521,7 +527,7 @@ function nextCard0(){const now=Date.now();const PL=()=>POOL().filter(c=>!TSKIP.h
     if(fT.length){const rank=c=>({5:0,0:1,1:2,2:3,7:3,3:4,6:4,4:4,30:5,31:5,32:5,33:5,34:5,35:5})[c.set];const top=Math.min(...fT.map(rank));const pool=fT.filter(c=>rank(c)===top);
       return pool[Math.floor(Math.random()*pool.length)];}}
   return null;}
-function nextDueTime(){const t=MYC().map(c=>ST.cards[c.id]).filter(s=>s&&s.mode!=='new'&&effDue(s)<Infinity).map(effDue);return t.length?Math.min(...t):null;}
+function nextDueTime(){const t=MYC().filter(c=>reqOK(c)).map(c=>ST.cards[c.id]).filter(s=>s&&s.mode!=='new'&&effDue(s)<Infinity).map(effDue);return t.length?Math.min(...t):null;}
 
 /* ===== math rendering ===== */
 const G={sin:'sin',cos:'cos',tan:'tan',cot:'cot',sec:'sec',csc:'csc'};
@@ -909,10 +915,12 @@ addP({id:'L-UND-AN',set:22,spec:{v:2,q:'',L:LG(vi('b'),'(−1)'),R:WD('undefined
 addP({id:'L-UND-NB',set:22,spec:{v:2,gen:()=>{const k=rnd(2,5),n=rnd(2,3),v=(-k)**n;return {q:'',L:LG('−'+k,v<0?'(−'+(-v)+')':String(v)),R:WD('undefined'),A:['undefined','cant'],note:`The base can't be negative, even though (−${k})<sup>${n}</sup> = ${v<0?'−'+(-v):v}. ${UNDN}`};}}});
 addP({id:'L-UND-AA',set:22,spec:{v:2,q:'',L:LG(vi('a'),'(−'+XP('a','3')+')'),R:WD('undefined'),A:['undefined','cant'],note:`−<i>a</i><sup>3</sup> is negative, and the argument must be positive. ${UNDN}`}});
 /* change of base */
+const CBF1=()=>{const mid=`<span class="cbh">${vi('a')}</span> · log<sub class="cbh">${vi('a')}</sub>`;return `log<sub>${vi('b')}</sub><span class="cbw"><span class="cbcl">${mid}</span><span class="cbf">${mid}</span></span> ${vi('c')}`;};
 const CBF=(rev)=>`<span class="cbanim${rev?' rev':''}">log<sub>${vi('b')}</sub><span class="cbf"><span class="cbh">${vi('a')}</span> · log<sub class="cbh">${vi('a')}</sub></span> ${vi('c')}</span>`;
-addP({id:'L-CBP-F',set:22,spec:{q:'Simplify.',L:LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')),R:LG(vi('b'),vi('c')),A:['log_{b}(c)'],
+addP({id:'L-CBP-F',set:22,spec:{v:3,q:'Simplify.',L:LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')),R:LG(vi('b'),vi('c')),A:['log_{b}(c)'],
   back:()=>{const cl=(c,h)=>`<span style="color:${c}">${h}</span>`,C1='#dc2626',C2='#16a34a',C3='#2563eb',A1=cl(C1,LG(vi('b'),vi('a'))),A2=cl(C2,LG(vi('a'),vi('c'))),A3=cl(C3,LG(vi('b'),vi('c')));
-    return `<div class="eqrow bl">${M(A1+' · '+A2+' = '+A3)}</div><div class="eqrow bl" style="font-size:30px">${M(CBF(false))}</div><div class="msg">It comes from the change of base formula you know:</div><div class="eqrow ctr">${M(A2+' = '+fr(A3,A1))}</div>`;}}});
+    setTimeout(()=>document.querySelectorAll('.cbline').forEach(l=>{l.style.minWidth=l.getBoundingClientRect().width+'px';}),0); /* the line keeps its width, so nothing moves sideways when the gap closes */
+    return `<div class="eqrow bl" style="font-size:30px;padding-bottom:1.5em"><span class="cbline" style="display:inline-block;text-align:left">${M(CBF1())}</span></div><div class="eqrow bl">${M(A1+' · '+A2+' = '+A3)}</div><div class="msg">It comes from the change of base formula you know:</div><div class="eqrow ctr">${M(A2+' = '+fr(A3,A1))}</div>`;}}});
 addP({id:'L-CBP-B',set:22,spec:{v:2,q:'Using the change of base formula, write as a product of two logarithms.',L:LG(vi('b'),vi('c')),R:LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')),A:[...'adefghkmnpqrstuvwxyz'].flatMap(x=>[`log_{b}(${x})log_{${x}}(c)`,`log_{${x}}(c)log_{b}(${x})`]),/* any letter in the middle */
   back:()=>`<div class="eqrow bl">${M(LG(vi('b'),vi('c'))+' = '+LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')))}</div><div class="eqrow bl" style="font-size:30px">${M(CBF(true))}</div><div class="msg">Put <b style="color:var(--accent)">a</b> in twice: as the first argument and as the second base.</div>`}});
 const cbX=()=>{const X=rnd(2,10);return {X,B:X===10?'':String(X),Bh:X===10?'':String(X)};};
@@ -2046,6 +2054,9 @@ new MutationObserver(()=>{const c=$('card');if(c&&!c.querySelector('.verdict'))c
 function showUpdate(){$('card').innerHTML=`<div class="tag">Update</div><div style="font:700 20px Nunito,sans-serif;margin:18px 0 8px;text-align:center">There's a new version of the app.</div><div class="msg">Your progress is saved.</div><div class="ftr"><button class="btn primary" id="upd" style="flex:1">Tap to refresh</button></div>`;
   $('upd').onclick=()=>{try{saveStore();}catch(e){}setTimeout(()=>location.reload(),300);};}
 verCheck();setInterval(verCheck,180000);
+/* a card taller than the screen opens at its top, front and back (Alina, Dec 19) */
+function cardTop(){const k=$('card');if(!k)return;const r=k.getBoundingClientRect();if(r.top<0||(r.bottom>innerHeight&&r.height>innerHeight-20))window.scrollBy(0,r.top-6);}
+{const sc=showCard,fi=finish;showCard=function(){const r=sc.apply(this,arguments);requestAnimationFrame(()=>setTimeout(cardTop,30));return r;};finish=function(){const r=fi.apply(this,arguments);requestAnimationFrame(()=>setTimeout(cardTop,30));return r;};}
 /* messages from Ms. Alina (msgs.json, by student code): shown once as a card before practice */
 let LASTMSG=Date.now();
 function showMsgs(done,quiet){fetch('msgs.json?'+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const seen=(ST.msgSeen=ST.msgSeen||{});
@@ -2100,7 +2111,7 @@ function showHome(msg){leaveCard();REPEAT=null;if(UPDATE&&!TEACHER){showUpdate()
   el.querySelectorAll('[data-subj]').forEach(b=>b.onclick=()=>{if(b.disabled)return;CHG=[];SUBJ=b.dataset.subj;FOCUS=null;FCLS=null;AUTO=true;go();});
   WAIT_T=setInterval(()=>{if(!el.querySelector('.home'))return clearInterval(WAIT_T);if(nextCard()){clearInterval(WAIT_T);if(AUTO)go();else showHome();}},15000);}
 /* only day-level waits are mentioned; missed cards just come back by themselves */
-function nextMsg(){const nd=nextDueTime();if(!nd)return '';const left=nd-Date.now();if(left<DAY&&new Date(nd).getDate()===new Date().getDate())return '';
+function nextMsg(){const nd=nextDueTime();if(!nd)return '';const left=nd-Date.now();if(left<=0)return '';/* already due: no date in the past (Dec 19 said Thu Dec 17) */if(left<DAY&&new Date(nd).getDate()===new Date().getDate())return '';
   return `Next cards are due on <b>${new Date(nd).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</b>.`;}
 function go(){clearInterval(WAIT_T);paintStats();const c=nextCard();if(c){showCard(c);return;}showHome('All done for now!');}
 /* reset (teacher and test code only): cards go back to unanswered; the newer time wins when the saved copies are merged */
