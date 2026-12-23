@@ -185,7 +185,8 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .t2warn{background:color-mix(in srgb,var(--warn) 18%,transparent);border-radius:10px;padding:8px 12px;font-weight:700}
 /* the quadrant's ASTC letter blinks 3 times on SG backs (Dec 23) */
 .astcb{animation:astcb .5s ease-in-out .4s 6 alternate}@keyframes astcb{to{opacity:.15}}
-.tapx .rs{pointer-events:none}.tapx .ridx{z-index:2}.tapx .ridx .tp{padding:0 4px}.tapx .tp{cursor:pointer;border-radius:6px;padding:0 3px;transition:background .15s}.tapx .tp:hover{background:rgba(47,111,222,.12)}.tapx .tp.ok{background:rgba(48,164,108,.25)}.tapx .tp.no{background:rgba(229,72,77,.25)}
+.ubase,#card:has(.undc) .eqrow .lg sub{color:#8e4ec6}.uarg,#card:has(.undc) .eqrow .lgarg{color:#e8590c}
+.tapx .rs{pointer-events:none}.tlabs{padding:1.1em 0 1.3em}.tapx .tp{position:relative}.tlab{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:700 13px Nunito,sans-serif;color:var(--muted);white-space:nowrap;margin-top:2px;font-style:normal}.tlab.up{top:auto;bottom:100%;margin:0 0 2px}.tlab.rsl{left:auto;right:100%;top:55%;transform:none;margin:0 6px 0 0}.tlabs .rad{margin-left:5.5em}.tapx .tp.ok .tlab{color:#1a7f4b}.tapx .tp.no .tlab{color:#c62828}.tapx .ridx{z-index:2}.tapx .ridx .tp{padding:0 4px}.tapx .tp{cursor:pointer;border-radius:6px;padding:0 3px;transition:background .15s}.tapx .tp:hover{background:rgba(47,111,222,.12)}.tapx .tp.ok{background:rgba(48,164,108,.25)}.tapx .tp.no{background:rgba(229,72,77,.25)}
 .t2remind{background:#ffe9a8;color:#5a3d00;border:2px solid #e0a800;border-radius:12px;padding:10px 14px;font:800 17px Nunito,sans-serif;text-align:center;margin:6px 0}
 .tprev>summary{list-style:none;display:inline-block;cursor:pointer}.tprev>summary::-webkit-details-marker{display:none}
 .tnav{display:flex;gap:10px;justify-content:space-between;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.tnav .btn{flex:none;font-size:14px;padding:6px 14px}
@@ -923,13 +924,14 @@ const pm=()=>Math.random()<.5?'+':'−';
 const NEWP=[];const WD=t=>`<span style="font-family:Nunito,sans-serif;font-style:normal;font-size:.8em;white-space:nowrap">${t}</span>`;const addP=c=>{c.cls='P';c.tonly=true;CARDS.push(c);NEWP.push(c.id);};
 /* undefined logs */
 /* the conditions on their own lines, smaller (Alina, Dec 19) */
-const UNDN='<div style="font-size:.85em;margin-top:6px;line-height:1.5">The base of the logarithm > 0 and ≠ 1.<br>The argument > 0.</div>';
-addP({id:'L-UND-B0',set:22,spec:{v:2,q:'',L:LG('0',vi('a')),R:WD('undefined'),A:['undefined','cant'],note:`The base can't be 0.${UNDN}`}});
-addP({id:'L-UND-B1',set:22,spec:{v:2,q:'',L:LG('1',vi('a')),R:WD('undefined'),A:['undefined','cant'],note:`The base can't be 1: every power of 1 is 1.${UNDN}`}});
-addP({id:'L-UND-A0',set:22,spec:{v:2,q:'',L:LG(vi('b'),'0'),R:WD('undefined'),A:['undefined','cant'],note:`No power of a positive base is 0.${UNDN}`}});
-addP({id:'L-UND-AN',set:22,spec:{v:2,q:'',L:LG(vi('b'),'(−1)'),R:WD('undefined'),A:['undefined','cant'],note:`No power of a positive base is negative.${UNDN}`}});
-addP({id:'L-UND-NB',set:22,spec:{v:2,gen:()=>{const k=rnd(2,5),n=rnd(2,3),v=(-k)**n;return {q:'',L:LG('−'+k,v<0?'(−'+(-v)+')':String(v)),R:WD('undefined'),A:['undefined','cant'],note:`The base can't be negative, even though (−${k})<sup>${n}</sup> = ${v<0?'−'+(-v):v}.${UNDN}`};}}});
-addP({id:'L-UND-AA',set:22,spec:{v:2,q:'',L:LG(vi('a'),'(−'+XP('a','3')+')'),R:WD('undefined'),A:['undefined','cant'],note:`Either one of <i>a</i> and −<i>a</i><sup>3</sup> is negative, or both are 0.${UNDN}`}});
+/* only the two condition lines, with the base and the argument colored, words and the actual ones (Alina, Dec 23) */
+const UNDN='<div class="undc" style="line-height:1.6">The <b class="ubase">base</b> of the logarithm > 0 and ≠ 1.<br>The <b class="uarg">argument</b> > 0.</div>';
+addP({id:'L-UND-B0',set:22,spec:{v:3,q:'',L:LG('0',vi('a')),R:WD('undefined'),A:['undefined','cant'],note:UNDN}});
+addP({id:'L-UND-B1',set:22,spec:{v:3,q:'',L:LG('1',vi('a')),R:WD('undefined'),A:['undefined','cant'],note:UNDN}});
+addP({id:'L-UND-A0',set:22,spec:{v:3,q:'',L:LG(vi('b'),'0'),R:WD('undefined'),A:['undefined','cant'],note:UNDN}});
+addP({id:'L-UND-AN',set:22,spec:{v:3,q:'',L:LG(vi('b'),'(−1)'),R:WD('undefined'),A:['undefined','cant'],note:UNDN}});
+addP({id:'L-UND-NB',set:22,spec:{v:3,gen:()=>{const k=rnd(2,5),n=rnd(2,3),v=(-k)**n;return {q:'',L:LG('−'+k,v<0?'(−'+(-v)+')':String(v)),R:WD('undefined'),A:['undefined','cant'],note:UNDN};}}});
+addP({id:'L-UND-AA',set:22,spec:{v:3,q:'',L:LG(vi('a'),'(−'+XP('a','3')+')'),R:WD('undefined'),A:['undefined','cant'],note:UNDN}});
 /* change of base */
 const CBF1=()=>{const mid=`<span class="cbh">${vi('a')}</span> · log<sub class="cbh">${vi('a')}</sub>`;return `log<sub>${vi('b')}</sub><span class="cbw"><span class="cbcl">${mid}</span><span class="cbf">${mid}</span></span> ${vi('c')}`;};
 const CBF=(rev)=>`<span class="cbanim${rev?' rev':''}">log<sub>${vi('b')}</sub><span class="cbf"><span class="cbh">${vi('a')}</span> · log<sub class="cbh">${vi('a')}</sub></span> ${vi('c')}</span>`;
@@ -1128,7 +1130,8 @@ const TAPN={rad:'radicand',idx:'index',base:'base',exp:'exponent',arg:'argument'
 function tapGen(kind){const P=a=>a[Math.floor(Math.random()*a.length)];
   if(kind==='rad'||kind==='idx'){const n=P(['3','4','5','6','<i>n</i>']),r=P(['<i>x</i> + 2','7','2<i>a</i>','<i>x</i><sup>2</sup> + 1','<i>a</i> − <i>b</i>','10','5<i>y</i>']);return {t:'root',n,r};}
   const F=[['2','8','3'],['3','81','4'],['5','25','2'],['10','1000','3'],['2','32','5'],['4','16','2'],['3','9','2'],['<i>b</i>','<i>c</i>','<i>a</i>'],['<i>a</i>','<i>x</i>','<i>y</i>']];const [b,c,e]=P(F);return {t:'log',b,c,e};}
-function tapHTML(I,hi){const T=(k,h)=>`<span class="tp${hi&&hi[k]?' '+hi[k]:''}" data-tp="${k}">${h}</span>`;
+function tapHTML(I,hi,lab){const T=(k,h)=>`<span class="tp${hi&&hi[k]?' '+hi[k]:''}" data-tp="${k}">${h}${lab?`<span class="tlab${k==='idx'?' up':''}">${TAPN[k]}</span>`:''}</span>`;
+  if(lab&&I.t==='root')return M(`<span class="rad hasidx"><span class="ridx">${T('idx',I.n)}</span>${RSVG}<span class="tlab rsl">radical sign</span><span class="rb">${T('rad',I.r)}</span></span>`);
   return I.t==='root'?M(`<span class="rad hasidx"><span class="ridx">${T('idx',I.n)}</span>${RSVG}<span class="rb">${T('rad',I.r)}</span></span>`)
     :M(`<span class="lg">log<sub>${T('base',I.b)}</sub></span><span class="lgarg">${T('arg',I.c)}</span>${XEQ}${T('exp',I.e)}`);}
 const R_TAP={show(card){const I=CUR.inst=RU('inst',()=>tapGen(card.part));
@@ -1137,9 +1140,8 @@ const R_TAP={show(card){const I=CUR.inst=RU('inst',()=>tapGen(card.part));
     document.querySelectorAll('#card .tp').forEach(e=>e.onclick=ev=>{ev.stopPropagation();CUR.tapP=e.dataset.tp;finish(e.dataset.tp===card.part,TAPN[e.dataset.tp]);});
     $('idk').onclick=()=>{CUR.tapP='';finish(false,"(I don't know)");};fitMath($('card'));},
   answer(card){const I=CUR.inst,hi={[card.part]:'ok'};if(CUR.tapP&&CUR.tapP!==card.part)hi[CUR.tapP]='no';
-    const W=I.t==='root'?{rad:'The <b>radicand</b> is what is under the root sign.',idx:'The <b>index</b> is the small number that tells which root it is.'}[card.part]
-      :`In ${M(LG('<i>b</i>','<i>c</i>')+XEQ+'<i>a</i>')}: <i>b</i> is the <b>base</b>, <i>c</i> is the <b>argument</b>, and <i>a</i> is the <b>exponent</b>, because ${M(XP('b','a')+XEQ+'<i>c</i>')}.`;
-    return `<div class="eqrow bl tapx" style="font-size:46px">${tapHTML(I,hi)}</div><div class="msg">${W}</div>`;},
+    /* the same picture with every part labeled (Alina, Dec 23) */
+    return `<div class="eqrow bl tapx tlabs" style="font-size:46px">${tapHTML(I,hi,true)}</div>`;},
   yours(){return esc(CUR.typed||'');}};
 [['R-TAP-RAD',21,'rad'],['R-TAP-IDX',21,'idx'],['L-TAP-B',22,'base'],['L-TAP-E',22,'exp'],['L-TAP-A',22,'arg']].forEach(([id,set,part])=>addP({id,set,part,R:R_TAP,spec:{}})); /* one card, a random version each time (Dec 22: was T-INQ1..3) */
 /* what does the brace mean? */
@@ -1187,6 +1189,12 @@ function xInHome(L){for(let x=L;x;x=x.up&&x.up.up){if(x===XE.home)return true;}r
 const xList=up=>{const L=[];L.up=up||null;return L;};
 function xIns(it){it.up=XE.cur;XE.cur.splice(XE.pos,0,it);XE.pos++;return it;}
 function xAfter(it){XE.cur=it.up;XE.pos=it.up.indexOf(it)+1;}
+/* does the card's answer have a power right after what was just typed? true / false / null (can't tell) (Dec 23) */
+function xWantPow(){try{const S=CUR&&CUR.card?xside(CUR.card):null;if(!S)return null;
+  const A=[].concat(S.A||[],S.want?[S.want]:[]).filter(a=>a&&a!=='cant').map(a=>a.replace(/\*/g,''));if(!A.length)return null;
+  const mk={t:'v',v:'§'};XE.cur.splice(XE.pos,0,mk);let st;try{st=xStr(XE.root);}finally{XE.cur.splice(XE.pos,1);}
+  let pre=st.slice(0,st.indexOf('§')).replace(/\*/g,'');pre=pre.slice(pre.lastIndexOf('=')+1);
+  if(A.some(a=>a.startsWith(pre+'^')))return true;if(A.some(a=>a.startsWith(pre)))return false;return null;}catch(e){return null;}}
 function xPwIn(it,at){XE.pwAuto=false;XE.pw=it;xAfter(it);XE.pp=at==null?it.p.length:at;}
 function xLeave(){if(XE.expOnly)return;XE.pw=null;if(XE.ri){XE.cur=XE.ri.in;XE.pos=0;XE.ri=null;}}
 const isBaseList=L=>L.up&&L.up.t==='log'&&L===L.up.base;
@@ -1220,6 +1228,8 @@ function xType(ch){
   if(!XE)return;
   if(ch==='–'||ch==='—'||ch==='−')ch='-';
   xDelSel();
+  /* step cards: = from anywhere (a power, a root, parentheses, a fraction) closes the box and opens the next one (Dec 23) */
+  if(ch==='='&&XE.steps&&!XE.expOnly){XE.pw=null;XE.ri=null;XE.buf='';XE.cur=XE.root;XE.pos=XE.root.length;xIns({t:'op',v:'='});return;}
   /* letters with powers on any letter: an operator after the power ends it */
   if(XE.anyPow&&XE.pw&&/^[+\-=)\]]$/.test(ch)&&!(ch==='-'&&!XE.pw.p&&(!XE.pwAuto||XE.negPow)))XE.pw=null; /* a minus at the start of a power is part of it, but after a letter whose power box opened by itself it is a minus sign (a − b), unless the card's answer has a negative power (Dec 23) */
   if(XE.anyPow&&XE.pw&&ch==='/'&&XE.pw.p){xPwType('/');return;} /* a fraction in the power: x^3/4 */
@@ -1243,8 +1253,8 @@ function xType(ch){
   if(XE.pw&&XE.expL&&XE.expL.includes(ch)){xPwType(ch);return;}
   /* ^ opens the power of the letter before the cursor (cards that allow powers of any letter) */
   if(ch==='^'){if(XE.pw)return;const it=XE.cur[XE.pos-1];if(it&&(it.t==='b'||((XE.numPow||XE.anyPow)&&it.t==='num')||(it.t==='par'))){if(it.p==null)it.p='';xPwIn(it);}return;}
-  if(ch==='a'||ch==='b'||(XE.anyPow&&/^[a-z]$/.test(ch))){xLeave();if(XE.flat){xIns({t:'v',v:ch});return;}const it=xIns({t:'b',v:ch,p:''});xPwIn(it,0);XE.pwAuto=true;return;}
-  if(/^[0-9]$/.test(ch)||(XE.dec&&ch==='.'&&!XE.pw)){if(XE.pw){xPwType(ch);return;}const l=L[XE.pos-1];const it=l&&l.t==='num'?l:xIns({t:'num',v:''});if(it===l)l.v+=ch;else it.v=ch;/* number-base cards: once the base has its digits, its power box opens */if(XE.autoPow&&it.v.length>=XE.autoPow&&it.p==null&&!XE.cur.up){it.p='';it.auto=1;xPwIn(it);}return;}
+  if(ch==='a'||ch==='b'||(XE.anyPow&&/^[a-z]$/.test(ch))){xLeave();if(XE.flat){xIns({t:'v',v:ch});return;}const it=xIns({t:'b',v:ch,p:''});const w=xWantPow();if(w===false)return;/* the answer has no power here: stay on the line */xPwIn(it,0);XE.pwAuto=true;return;}
+  if(/^[0-9]$/.test(ch)||(XE.dec&&ch==='.'&&!XE.pw)){if(XE.pw){xPwType(ch);return;}const l=L[XE.pos-1];const it=l&&l.t==='num'?l:xIns({t:'num',v:''});if(it===l)l.v+=ch;else it.v=ch;/* number-base cards: once the base has its digits, its power box opens */if(XE.autoPow&&it.v.length>=XE.autoPow&&it.p==null&&!XE.cur.up&&xWantPow()!==false){it.p='';it.auto=1;xPwIn(it);}return;}
   if(ch==='m'||ch==='n'){if(XE.pw)xPwType(ch);else xIns({t:'v',v:ch});return;}
   if(/^[a-zπ]$/.test(ch)){xLeave();xIns({t:'v',v:ch});return;}
   /* a root over one number: an operation sign ends the root */
@@ -1261,9 +1271,17 @@ function xType(ch){
     let i=XE.pos;while(i>0&&C[i-1].t!=='op')i--;const num=C.splice(i,XE.pos-i);const f={t:'frac',n:xList(),d:xList()};f.n.up=f;f.d.up=f;f.up=C;
     num.forEach(it=>{it.up=f.n;f.n.push(it);});C.splice(i,0,f);XE.cur=f.d;XE.pos=0;return;}
   /* ( in front of something already typed takes it in (up to the next + − · =) */
-  if(ch==='('){xLeave();const C=XE.cur;let j=XE.pos;while(j<C.length&&C[j].t!=='op')j++;const got=C.splice(XE.pos,j-XE.pos);
+  if(ch==='('){xLeave();const C=XE.cur;
+    /* a lone ) later in this box: the new ( pairs with it */
+    let rp=-1;for(let k=XE.pos;k<C.length;k++){if(C[k].t==='op'&&C[k].v==='=')break;if(C[k].t==='rp'){rp=k;break;}}
+    let j=XE.pos;if(rp>=0)j=rp;else while(j<C.length&&!(C[j].t==='op'&&C[j].v==='='))j++; /* up to the end of the box, not just one letter (Dec 23) */
+    const got=C.splice(XE.pos,j-XE.pos);if(rp>=0)C.splice(XE.pos,1);
     const p=xIns({t:'par',in:xList(),p:''});p.in.up=p;got.forEach(it=>{it.up=p.in;p.in.push(it);});XE.cur=p.in;XE.pos=0;return;}
-  if(ch===')'){xLeave();let C=XE.cur;while(C.up&&C.up.t!=='par')C=C.up.up;
+  if(ch===')'){xLeave();
+    /* a lone ( earlier in this box: pair it with this ) */
+    {const L=XE.cur;let lp=-1;for(let k=XE.pos-1;k>=0;k--){if(L[k].t==='op'&&L[k].v==='=')break;if(L[k].t==='lp'){lp=k;break;}}
+      if(lp>=0){const got=L.splice(lp+1,XE.pos-lp-1);L.splice(lp,1);const p={t:'par',in:xList(),p:'',up:L};p.in.up=p;got.forEach(it=>{it.up=p.in;p.in.push(it);});L.splice(lp,0,p);XE.pos=lp+1;if(isArgList(L))xAfter(p);else xPwIn(p);return;}}
+    let C=XE.cur;while(C.up&&C.up.t!=='par')C=C.up.up;
     if(!C.up){/* no ( before it: put parentheses around what was just typed */
       const L=XE.cur;let i=XE.pos;while(i>0&&L[i-1].t!=='op')i--;if(i===XE.pos)return;
       if(XE.pos-i===1&&L[i].t==='par'){if(!isArgList(L))xPwIn(L[i]);return;} /* already in parentheses */
@@ -1282,7 +1300,7 @@ function xDown(){if(!XE||XE.expOnly)return;if(XE.sel){const S=XE.sel;XE.sel=null
   if(o.t==='log'){if(L===o.base){XE.cur=o.arg;XE.pos=o.arg.length;return;}if(!o.lock)xAfter(o);return;}
   if(o.t==='rad')xAfter(o);}
 function xLeft(){if(!XE)return;if(XE.selP){XE.selP=false;XE.pp=0;return;}if(XE.sel){const S=XE.sel;XE.sel=null;XE.cur=S.L;XE.pos=S.a;XE.pw=null;XE.ri=null;return;}XE.buf='';
-  if(XE.pw){if(XE.pp>0){XE.pp--;return;}if(XE.expOnly)return;const it=XE.pw;XE.pw=null;XE.cur=it.up;XE.pos=it.up.indexOf(it);return;}
+  if(XE.pw){if(XE.pp>0){XE.pp--;return;}if(XE.expOnly)return;const it=XE.pw;XE.pw=null;XE.cur=it.up;XE.pos=it.up.indexOf(it)+(it.p?0:1);/* empty power: land right after the number or letter (Dec 23) */if(!it.p&&it.t==='num')it.p=null;return;}
   if(XE.ri)return;if(XE.pos>0){XE.pos--;return;}
   /* at the very start of a fraction, parentheses or root: ← goes out in front of it, so ( can be typed there */
   const o=XE.cur.up;if(!o||!o.up)return;
@@ -1299,7 +1317,7 @@ function xBack(){if(!XE)return;if(xDelSel())return;if(XE.buf){XE.buf=XE.buf.slic
     if(XE.expOnly||it.lock)return;
     if(!it.p&&it.t==='b'){const P=it.up,i=P.indexOf(it);P.splice(i,1);XE.pw=null;XE.cur=P;XE.pos=i;return;}
     if(it.t==='fn'&&!it.p){XE.pw=null;xAfter(it);return;}
-    if(!it.p&&it.t==='par'){XE.pw=null;XE.cur=it.in;XE.pos=it.in.length;return;}
+    if(!it.p&&it.t==='par'){/* ⌫ in the empty power right after ): the ) goes, the ( stays (Dec 23) */XE.pw=null;const P=it.up,i=P.indexOf(it),items=it.in.slice();items.forEach(x=>x.up=P);P.splice(i,1,{t:'lp',up:P},...items);XE.cur=P;XE.pos=i+1+items.length;return;}
     if(!it.p&&it.t==='num'){it.p=null;XE.pw=null;XE.cur=it.up;XE.pos=it.up.indexOf(it)+1;return;} /* empty power box of a number: it goes away, the next ⌫ erases a digit */
     XE.pw=null;XE.cur=it.up;XE.pos=it.up.indexOf(it);return;}
   const L=XE.cur;
@@ -1308,7 +1326,7 @@ function xBack(){if(!XE)return;if(xDelSel())return;if(XE.buf){XE.buf=XE.buf.slic
     if(it.t==='b'||it.t==='fn'){if(it.p){xPwIn(it);xBack();}else drop();return;}
     if(it.t==='num'){if(it.v.length>1)it.v=it.v.slice(0,-1);else drop();return;}
     if(it.t==='frac'){XE.cur=it.d;XE.pos=it.d.length;xBack();return;}
-    if(it.t==='par'){if(it.p){xPwIn(it);xBack();}else{/* ⌫ right after ): the pair goes away, what was inside stays */const items=it.in.slice();items.forEach(x=>x.up=L);L.splice(XE.pos-1,1,...items);XE.pos+=items.length-1;}return;}
+    if(it.t==='par'){if(it.p){xPwIn(it);xBack();}else{/* ⌫ right after ): only the ) goes; the ( stays on its own (Dec 23) */const items=it.in.slice();items.forEach(x=>x.up=L);const lp={t:'lp',up:L};L.splice(XE.pos-1,1,lp,...items);XE.pos+=items.length;}return;}
     if(it.t==='rad'){if(it.in.length){XE.cur=it.in;XE.pos=it.in.length;}else drop();return;}
     if(it.t==='log'){if(it.arg.length){XE.cur=it.arg;XE.pos=it.arg.length;}else if(it.base.length){XE.cur=it.base;XE.pos=it.base.length;}else drop();return;}
     drop();return;}
@@ -1319,7 +1337,8 @@ function xBack(){if(!XE)return;if(xDelSel())return;if(XE.buf){XE.buf=XE.buf.slic
   if(o.t==='log'&&L===o.arg){XE.cur=o.base;XE.pos=o.base.length;return;}
   if(o.t==='log'){if(!o.arg.length&&!o.base.length)removeO();else{XE.cur=P;XE.pos=i;}return;}
   /* ⌫ right after ( or at the start of a root: the parentheses or the root go away, what was inside stays */
-  if((o.t==='par'&&!o.p)||o.t==='rad'){const items=L.slice();items.forEach(x=>x.up=P);P.splice(i,1,...items);XE.cur=P;XE.pos=i;return;}
+  if(o.t==='par'){/* ⌫ right after (: only the ( goes; the ) stays on its own, with the power it had (Dec 23) */const items=L.slice();items.forEach(x=>x.up=P);const rp={t:'rp',up:P};P.splice(i,1,...items,rp);if(o.p)rp.p=o.p;XE.cur=P;XE.pos=i;return;}
+  if(o.t==='rad'){const items=L.slice();items.forEach(x=>x.up=P);P.splice(i,1,...items);XE.cur=P;XE.pos=i;return;}
   if(!L.length)removeO();else{XE.cur=P;XE.pos=i;}}
 /* drawing: every list, item and power character carries its place, so a click can put the cursor exactly there */
 let XREG=null;
@@ -1338,6 +1357,7 @@ function xHTML(L,caret){const reg=XREG;const lid=reg?reg.L.push(L)-1:0;
     if(it.t==='fn')return `${it.f}${pwHTML(it)}&#8202;<i>α</i>`;
     if(it.t==='num')return esc(it.v)+(it.p!=null?pwHTML(it):'');
     if(it.t==='op'){if(it.v==='|')return '|';const j=it.up?it.up.indexOf(it):-1,pv=j>0?it.up[j-1]:null;const un=it.v==='-'&&j>=0&&(!pv||(pv.t==='op'&&pv.v!=='|'));return `<span class="op${un?' uneg':''}">${it.v==='-'?'−':it.v}</span>`;}
+    if(it.t==='lp')return '<span class="op">(</span>';if(it.t==='rp')return '<span class="op">)</span>';
     if(it.t==='frac')return fr(sub(it.n),sub(it.d));
     if(it.t==='par'){const h=xHTML(it.in,caret);return XPG(h,pwHTML(it),reg?reg.L.indexOf(it.in):null);}
     if(it.t==='rad'){const ic=caret&&XE.ri===it;const rid=reg?reg.I.push(it)-1:0;
@@ -1354,6 +1374,7 @@ const xNormExp=e=>{e=e.replace(/\s/g,'').replace(/−/g,'-');if(e==='1'){XFL.one
 function xStr(L){return L.map(it=>{
   const ex=p=>{const e=p?xNormExp(p):'';return e?'^{'+e+'}':'';};
   if(it.t==='fn')return it.f+(it.p&&it.p!=='1'?'^'+it.p:'')+'a';
+  if(it.t==='lp')return '(';if(it.t==='rp')return ')';
   if(it.t==='b'||it.t==='num')return it.v+ex(it.p);if(it.t==='v')return it.v;if(it.t==='op')return it.v==='·'?'*':it.v;
   if(it.t==='frac')return '('+xStr(it.n)+')/('+xStr(it.d)+')';
   if(it.t==='par'){if(it.in.length===1&&it.in[0].t==='num'&&!it.in[0].p&&!/^-/.test(it.in[0].v))XFL.par1=true;return '['+xStr(it.in)+']'+ex(it.p);}
@@ -1783,7 +1804,7 @@ function spGen(f,d){return ()=>{const unit=Math.random()<.5?'deg':'rad';const v=
     pic:spScratch(d,unit)};};}
 
 /* ---- 4. unit circle segments ---- */
-const SEGC=['#e5484d','#30a46c','#3e63dd','#f5a524'];
+const SEGC=['#ff3b3b','#16c45c','#2f7bff','#ffa600']; /* brighter (Dec 23) */
 /* α stays 35°–55° from the x-axis, so the sine segment is clear of the tangent axis and P of the cotangent axis */
 /* the 4 basic colors, shuffled every time, so students learn the position, not the color */
 const SEGF=[['#e5484d'],['#f5a524'],['#30a46c','#5c9e1f'],['#12a594'],['#3e63dd','#0091c2'],['#d6409f'],['#a1662f'],['#64748b']];
@@ -1791,7 +1812,7 @@ function segGen(){const q=rnd(0,3),a=q*90+rnd(35,55);const cols=[...SEGC].sort((
 /* I.only: draw only these segments (and only their axes); I.arrows: arrowheads show each segment's direction */
 function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),t=y/x,ct=x/y;const R=120;const has=f=>!I.only||I.only.includes(f);const AS=I.arrows||I.segArr;
   const tb=has('tan')?t:0,cb=has('cot')?ct:0;
-  const x0=Math.min(-1.12,cb-.12),xe=Math.max(back&&has('tan')?1.55:1.22,cb+.22),y0=Math.min(-1.12,tb-.12),ye=Math.max(1.22,tb+.22),M_=8;
+  const x0=Math.min(-1.12,cb-.12),xe=Math.max(has('tan')?1.55:1.22,cb+.22),/* the same frame front and back, so nothing moves on the flip (Dec 23) */y0=Math.min(-1.12,tb-.12),ye=Math.max(1.22,tb+.22),M_=8;
   const W=(xe-x0)*R+2*M_,H=(ye-y0)*R+2*M_,cx=M_-x0*R,cy=M_+ye*R;const X=u=>cx+u*R,Y=v=>cy-v*R;
   const segs={cos:[[0,0],[x,0]],sin:[[x,0],[x,y]],tan:[[1,0],[1,t]],cot:[[0,1],[ct,1]]};const FN=['cos','sin','tan','cot'].filter(has);
   const mut='var(--muted)',ink='var(--ink)',AC='#8e4ec6';const CI=f=>I.cols[['cos','sin','tan','cot'].indexOf(f)];
@@ -1814,6 +1835,10 @@ function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),
   let s=`<svg class="segsvg" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" preserveAspectRatio="xMidYMid meet" style="display:block;margin:0 auto;width:100%;height:auto;max-height:calc(100svh - 250px)"><defs><filter id="lblbg" x="-0.04" y="-0.12" width="1.08" height="1.24"><feFlood style="flood-color:var(--card)" flood-opacity=".88"/><feComposite in="SourceGraphic"/></filter></defs>`;
   s+=`<g${AS?' opacity=".35"':''}><line x1="${X(x0)}" y1="${Y(0)}" x2="${X(xe)}" y2="${Y(0)}" stroke="${mut}" stroke-width="${AS?1.1:1.4}"/>`+arrR(X(xe),Y(0));
   s+=`<line x1="${X(0)}" y1="${Y(y0)}" x2="${X(0)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="${AS?1.1:1.4}"/>`+arrU(X(0),Y(ye))+'</g>';
+  /* front of a signs card: the same frame with only the axes, the quadrant numbers and the function in its quadrant */
+  if(I.frameOnly){const Q=[[1,1],[-1,1],[-1,-1],[1,-1]];s+=`<text x="${X(xe)-4}" y="${Y(0)+20}" font-size="17" font-style="italic" fill="${mut}" font-family="Times New Roman,serif" text-anchor="end">x</text><text x="${X(0)+10}" y="${Y(ye)+16}" font-size="17" font-style="italic" fill="${mut}" font-family="Times New Roman,serif">y</text>`;
+    Q.forEach(([a,b],k)=>{s+=`<text x="${X(a*.95)}" y="${Y(b*.95)+(b>0?14:0)}" text-anchor="middle" font-size="15" fill="${mut}" font-family="Nunito,sans-serif">${['I','II','III','IV'][k]}</text>`;});
+    const [a,b]=Q[I.q];s+=`<text x="${X(a*.55)}" y="${Y(b*.55)+10}" text-anchor="middle" font-size="34" fill="var(--accent)" font-family="Times New Roman,serif">${I.frameOnly}</text>`;return s+'</svg>';}
   if(has('tan'))s+=`<line x1="${X(1)}" y1="${Y(y0)}" x2="${X(1)}" y2="${Y(ye)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="5 5"/>`+arrU(X(1),Y(ye));
   if(has('cot'))s+=`<line x1="${X(x0)}" y1="${Y(1)}" x2="${X(xe)}" y2="${Y(1)}" stroke="${mut}" stroke-width="1.1" stroke-dasharray="5 5"/>`+arrR(X(xe),Y(1));
   s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${AS?mut:ink}" stroke-width="${AS?1.3:1.8}"${AS?' opacity=".38"':''}/>`;
@@ -1879,13 +1904,13 @@ function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),
 
 const R_SEG={
   show(card){const I=CUR.inst=RU('inst',()=>segGen());I.segArr=true;const fi=['cos','sin','tan','cot'].indexOf(card.f);
-    $('card').innerHTML=header(card)+`<div class="q">Tap the segment that shows ${M(card.f+' <i>α</i>')}.</div>${segSVG(I,false)}
+    $('card').innerHTML=header(card)+`<div class="verdict" style="visibility:hidden">✓ Correct!</div><div class="eqrow" style="font-size:22px">Tap the segment that shows&nbsp;${M(card.f+' <i>α</i>')}.</div><div style="text-align:center;width:100%;max-width:560px;margin:0 auto">${segSVG(I,false)}</div>
       <div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
     const go_=i=>{CUR.tapSeg=i;finish(i===fi,'segment '+(i+1));};
     document.querySelectorAll('[data-seg]').forEach(e=>e.addEventListener('click',()=>go_(+e.dataset.seg)));$('idk').onclick=()=>finish(false,"(I don't know)");},
   answer(card){const I=CUR.inst;const W={sin:'the <b>y</b>-coordinate of P (OP = 1)',cos:'the <b>x</b>-coordinate of P (OP = 1)',
       tan:'the segment of the tangent axis (x = 1) from the x-axis to where the extension of the angle\'s terminal side (dashed line) meets it',cot:'the segment of the cotangent axis (y = 1) from the y-axis to where the extension of the angle\'s terminal side (dashed line) meets it'};
-    return `<div style="text-align:center;width:100%;max-width:560px;margin:0 auto">${segSVG(I,true,card.f)}</div><div class="msg">${M(card.f+' <i>α</i>')} is ${W[card.f]}.</div>`;},
+    return `<div class="eqrow" style="font-size:22px">Tap the segment that shows&nbsp;${M(card.f+' <i>α</i>')}.</div><div style="text-align:center;width:100%;max-width:560px;margin:0 auto">${segSVG(I,true,card.f)}</div><div class="msg">${M(card.f+' <i>α</i>')} is ${W[card.f]}.</div>`;},
   yours(){return '';}};
 
 /* ---- 5. periods ---- */
@@ -1932,13 +1957,14 @@ const sgnOf=(f,q)=>{const [x,y]=QS[q];return f==='sin'?y:f==='cos'?x:x*y;};
 function crossSVG(f,q){const W=220,c=110,R=95;const pos=[[c+48,c-42],[c-48,c-42],[c-48,c+48],[c+48,c+48]][q];
   return `<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}">${axesSVG(W,c,R)}${QN.map((n,i)=>{const p=[[c+48,c-80],[c-48,c-80],[c-48,c+88],[c+48,c+88]][i];return `<text x="${p[0]}" y="${p[1]}" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Nunito,sans-serif">${n}</text>`;}).join('')}
     <text x="${pos[0]}" y="${pos[1]}" text-anchor="middle" font-size="24" fill="var(--accent)" font-family="Times New Roman,serif">${f}</text></svg>`;}
+function sgInst(card){const q=card.qd,f=card.f,I=segGen();I.cols=[...SEGC].sort(()=>Math.random()-.5);I.a=q*90+rnd(35,55);I.q=q;I.arrows=true;I.only=f==='tan'||f==='cot'?['cos','sin',f]:['cos','sin'];return I;}
 const R_SGN={
-  show(card){$('card').innerHTML=header(card)+`<div class="q">Is ${M(card.f)} positive or negative here?</div><div style="text-align:center">${crossSVG(card.f,card.qd)}</div>
+  show(card){const I=CUR.inst=RU('inst',()=>sgInst(card));
+    $('card').innerHTML=header(card)+`<div class="verdict" style="visibility:hidden">✓ Correct!</div><div class="eqrow" style="font-size:24px">Is&nbsp;${M(card.f)}&nbsp;positive or negative here?</div><div style="text-align:center">${segSVG({...I,frameOnly:card.f},true,null)}</div>
       <div class="t2keys"><button class="btn primary" style="flex:none" data-sg="1">Positive</button><button class="btn primary" style="flex:none" data-sg="-1">Negative</button></div>
       <div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
     document.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{CUR.typed=b.textContent;finish(+b.dataset.sg===sgnOf(card.f,card.qd),b.textContent);});$('idk').onclick=()=>finish(false,"(I don't know)");},
-  answer(card){const q=card.qd,[x,y]=QS[q],s=sgnOf(card.f,q),f=card.f;const I=segGen();I.cols=[...SEGC].sort(()=>Math.random()-.5);I.a=q*90+rnd(35,55);I.q=q;I.arrows=true;
-    I.only=f==='tan'||f==='cot'?['cos','sin',f]:['cos','sin'];const C=g=>I.cols[['cos','sin','tan','cot'].indexOf(g)];
+  answer(card){const q=card.qd,[x,y]=QS[q],s=sgnOf(card.f,q),f=card.f;const I=CUR.inst||sgInst(card);const C=g=>I.cols[['cos','sin','tan','cot'].indexOf(g)];
     I.astc=q;const PN=v=>v>0?'positive':'negative',NM={sin:'sine',cos:'cosine',tan:'tangent',cot:'cotangent'};
     const W=(g,cap)=>{const w=NM[g];return `<b style="color:${C(g)}">${cap?w[0].toUpperCase()+w.slice(1):w}</b>`;};
     const wf=(n,d)=>`<span class="frac" style="font-size:1em"><span class="fn"><span class="fi">${n}</span></span><span class="fd"><span class="fi">${d}</span></span></span>`;
@@ -2590,6 +2616,8 @@ CARDS.filter(c=>/^(ANG|CONV|PER|R)-(D|R|SIN|COS|TAN|COT|SEC|CSC)$|^SP-(SIN|COS|T
 const DEC23=['X-PROD-F','X-PROD-B','X-QUOT-F','X-QUOT-B','X-POW-F','X-POW-B','X-PRODP-F','X-PRODP-B','X-QUOTP-F','X-QUOTP-B','L-EQ-B','T-INQ','L-DOM-X','L-DOM-B','T-FC','R-ABS-G','L-CBS','L-UND-B0','L-UND-B1','L-UND-A0','L-UND-AN','L-UND-NB','L-UND-AA','T-NR','L-CBP-F','L-CBP-B',...['SIN','COS','TAN','COT'].flatMap(f=>[30,45,60].map(d=>'SP-'+f+d)),'T-LEG','T-HYP0','T-OPP','T-ADJ','T-HYP','SEG-SIN','SEG-COS','SEG-TAN','SEG-COT','PER-SIN','PER-COS','PER-TAN','PER-COT',
   ...['SIN','COS','TAN','COT'].flatMap(f=>[1,2,3,4].map(q=>'SG-'+f+q))];
 DEC23.forEach(id=>{if(byId(id))CARD_V[id]=(CARD_V[id]||0)+1;});
+/* Dec 23, second round: tap backs labeled, SG/SEG keep their place on the flip, brighter SEG colors */
+['R-TAP-RAD','R-TAP-IDX','L-TAP-B','L-TAP-E','L-TAP-A','SEG-SIN','SEG-COS','SEG-TAN','SEG-COT',...['SIN','COS','TAN','COT'].flatMap(f=>[1,2,3,4].map(q=>'SG-'+f+q))].forEach(id=>{if(byId(id))CARD_V[id]=(CARD_V[id]||0)+1;});
 CARD_V['R-SQA-F']++; /* |3x| accepted with a yellow box */
 const REFN=['REF-B','REF-I1','REF-I2','REF-X','REF-R','REF-L','REF-A','REF-C','REF-S','REF-U','REF-P','REF-G','REF-RF','REF-D','REF-T','REF-AV','REF-MO','REF-SF'];
 const refOpen=k=>{const L=LEVELS[k];return L&&lvlInfo(L,Date.now()).n>0&&lvlInfo(L,Date.now()).due===0;};
@@ -2637,7 +2665,7 @@ function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   {const inp=$('tsrch'),box=$('tsres'),nz=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,'');
     inp.oninput=()=>{const q=nz(inp.value);if(!q){box.innerHTML='';return;}
       const hits=CARDS.filter(c=>nz(c.id).includes(q)||nz(shortId(c.id)).includes(q)||nz(SETS[c.set]||'').includes(q)||nz(levelOf(c).name).includes(q)).slice(0,30);
-      box.innerHTML=hits.length?hits.map(c=>`<button data-id="${c.id}">${shortId(c.id)!==c.id?esc(shortId(c.id))+' ('+esc(c.id)+')':esc(c.id)} <span>${esc(levelOf(c).name)}${c.tonly?' · teacher-only':''}</span></button>`).join(''):'<div class="sm" style="padding:6px">No cards</div>';
+      box.innerHTML=hits.length?hits.map(c=>`<button data-id="${c.id}">${esc(shortId(c.id))} <span>${esc(levelOf(c).name)}${c.tonly?' · teacher-only':''}</span></button>`).join(''):'<div class="sm" style="padding:6px">No cards</div>';
       box.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{box.innerHTML='';inp.value='';RANDQ=null;clearInterval(WAIT_T);showCard(byId(b.dataset.id),'list');/* bring the card into view */setTimeout(()=>{const k=$('card');if(k)k.scrollIntoView({block:'start',behavior:'smooth'});},60);});};
     inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!box.querySelector('[data-id]'))inp.oninput();const f=box.querySelector('[data-id]');if(f)f.click();}if(e.key==='Escape'){box.innerHTML='';inp.value='';}};}
   $('trand').onclick=()=>{const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);const pool=CARDS.filter(c=>!c.hidden);
