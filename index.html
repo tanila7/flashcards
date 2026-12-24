@@ -473,7 +473,7 @@ const E={tlab:(a,b,t,o={})=>({k:'tlab',a,b,t,...o}),
   tick:(a,b,n,o={})=>({k:'tick',a,b,n,...o}), right:(v,a,b,o={})=>({k:'right',v,a,b,...o}),
   chev:(a,b,n,o={})=>({k:'chev',a,b,n,...o}), poly:(pts,o={})=>({k:'poly',pts,...o}),
   circ:(c,r,o={})=>({k:'circ',c,r,...o}), txt:(p,t,o={})=>({k:'txt',p,t,...o}),
-  hot:(v,a,b,id,o={})=>({k:'hot',v,a,b,id,...o}), hotc:(p,id,o={})=>({k:'hotc',p,id,...o}),
+  hot:(v,a,b,id,o={})=>({k:'hot',v,a,b,id,...o}), hots:(a,b,id,o={})=>({k:'hots',a,b,id,...o}), hotc:(p,id,o={})=>({k:'hotc',p,id,...o}),
   badge:(t,o={})=>({k:'badge',t,...o}),
 };
 const pt=(p,name,dir,o={})=>[E.dot(p,o),E.lab(p,name,{dir,...o})];
@@ -599,6 +599,8 @@ function draw(els,o={}){
       h=`<polygon points="${pts}" fill="${e.fill||'none'}" ${e.op?`fill-opacity="${e.op}"`:''} stroke="${e.stroke||(e.fill?'none':col)}" stroke-width="${w}" stroke-linejoin="round"${dash}/>`;}
     else if(e.k==='circ'){const c=F(e.c);h=`<circle cx="${f(c.x)}" cy="${f(c.y)}" r="${f(e.r*s)}" fill="${e.fill||'none'}" ${e.op?`fill-opacity="${e.op}"`:''} stroke="${e.stroke||col}" stroke-width="${w}"/>`;}
     else if(e.k==='hot'){const g=arcGeo(e);const r=e.r||40;hots+=`<path class="hot" data-h="${e.id}" d="M${f(g.v.x)},${f(g.v.y)} L${arcD(g.v,r,g.a1,g.d).slice(1)} Z"/>`;return;}
+    else if(e.k==='hots'){const a=F(e.a),b=F(e.b),u=unit(sub(b,a)),n=perp(u),L0=len(sub(b,a)),cut=Math.min(30,L0*.22),wd=e.wd||17;const a2=add(a,mul(u,cut)),b2=add(b,mul(u,-cut));
+      const q=[add(a2,mul(n,wd)),add(b2,mul(n,wd)),add(b2,mul(n,-wd)),add(a2,mul(n,-wd))];hots+=`<polygon class="hot" data-h="${e.id}" points="${q.map(z=>f(z.x)+','+f(z.y)).join(' ')}"/>`;return;}
     else if(e.k==='hotc'){const p=F(e.p);hots+=`<circle class="hot" data-h="${e.id}" cx="${f(p.x)}" cy="${f(p.y)}" r="${e.r||52}"/>`;return;}
     else if(e.k==='badge'){let q;
       const BR=12,score=c=>{let pen=0;obs.forEach(([a,b])=>{const t=distSeg(c,a,b);if(t<BR+2)pen+=(BR+2-t)*10;});placed.forEach(q=>{const t=len(sub(c,q.c));if(t<q.rad+BR+3)pen+=(q.rad+BR+3-t)*30;});
@@ -2902,7 +2904,9 @@ const OPEN_ALL=['b1','b2','b3','a0','a1','tri1','tri2','tri3','c0','cm'];
 /* strict students: a level opens only when the level(s) before it are fully finished, with no cards left over */
 const STRICT=new Set(['182ifyo.15nvq1x']);
 const fullyDone=r=>isDone(r)&&!pendSend(r)&&!(ST.left&&ST.left[r]&&ST.left[r].length);
-const unlocked=s=>TEACHER?true:(PID&&STRICT.has(hc(PID)))?(isDone(s.id)||s.req.every(fullyDone)):(((prof(PID)||{}).open||[]).includes(s.id))||s.req.every(r=>isDone(r)&&!pendSend(r))||isDone(s.id)||!!(ST.lv&&ST.lv[s.id]&&ST.lv[s.id].total>0);
+const EARLY={tri6:2},EARLYK={tri6:['median','bis','alt','altout']};/* Triangles 4: the next level opens after 2 right in a row on each construction */
+const earlyOK=r=>{const n=EARLY[r];if(!n)return false;const g=(ST.gm||{})[r];if(!g||!g.best)return false;return (EARLYK[r]||[]).every(k=>(g.best[k]||0)>=n);};
+const unlocked=s=>TEACHER?true:(PID&&STRICT.has(hc(PID)))?(isDone(s.id)||s.req.every(r=>fullyDone(r)||earlyOK(r))):(((prof(PID)||{}).open||[]).includes(s.id))||s.req.every(r=>(isDone(r)&&!pendSend(r))||earlyOK(r))||isDone(s.id)||!!(ST.lv&&ST.lv[s.id]&&ST.lv[s.id].total>0);
 function cardRec(id){return ST.cards[id]=ST.cards[id]||{views:0,got:0,wrong:0,sv:{},lastT:0,lastSess:0,firstSess:0,firstT:0,phase2:0,askedSess:0};}
 /* review rules for self-marked cards (by group) */
 const MIN=60000,HR=3600000,DAY=24*HR;
@@ -3292,7 +3296,7 @@ function quietSend(url,btn,ok){
 let RUNMODE='',UPDRUN=null;
 function lvRestore(){if(!ST||!ST.lvBak)return;ST.lv=ST.lv||{};Object.keys(ST.lvBak).forEach(id=>{ST.lv[id]=ST.lvBak[id];});delete ST.lvBak;}
 /* new or changed cards in a level: students get new cards, the teacher gets every change */
-function pendUpd(id){const seen=(ST.upd||{})[id]||0;return UPDATES.filter(u=>u.step===id&&u.n>seen&&(TEACHER||u.who==='all'));}
+function pendUpd(id){const seen=(ST.upd||{})[id]||0;return UPDATES.filter(u=>u.step===id&&u.n>seen&&(TEACHER||u.who==='all')&&!(u.skip&&!TEACHER&&u.skip()));}
 function updSeen(id){const m=Math.max(0,...UPDATES.filter(u=>u.step===id).map(u=>u.n));ST.upd=ST.upd||{};ST.upd[id]=Math.max(ST.upd[id]||0,m);}
 function resOK(){return !RUNMODE&&step&&step.cc===undefined&&step.id!=='pin'&&(typeof QUIZSTEP==='undefined'||step!==QUIZSTEP)&&!(typeof CC!=='undefined'&&CC&&CC.on);}
 function resLog(sid,ok){if(!resOK())return;ST.res=ST.res||{};const r=ST.res[step.id]=ST.res[step.id]||{log:[],at:null,n:0};r.log.push([sid,ok===undefined?null:ok]);if(r.at===sid){r.at=null;r.n=0;}saveStore();}
@@ -3984,6 +3988,8 @@ const UPDATES=[
   {n:33,step:'a0',who:'teacher',specs:()=>[SPEC_BY_ID['What is an angle bisector?']].filter(Boolean)},
   {n:34,step:'a0',who:'teacher',specs:()=>ADEF_IDS.map(x=>SPEC_BY_ID[x]).filter(Boolean)},
   {n:39,step:'tri3',who:'teacher',specs:()=>['median','alt','bis'].map(k=>tIdSeg(k,['acute','right']))},
+  {n:40,step:'tri6',who:'all',skip:()=>isDone('tri7'),specs:()=>[ALTOUT]},
+  {n:41,step:'iso1',who:'teacher',specs:()=>ISO_KEYS.map(isoTap)},
   {n:37,step:'b3',who:'teacher',specs:()=>[SPEC_BY_ID['Points on a line']].filter(Boolean)},
   {n:36,step:'a0',who:'teacher',specs:()=>ATYPES.flatMap(T=>[SPEC_BY_ID['Angle type: '+T.n],SPEC_BY_ID['Which angle is it?: '+T.n]]).filter(Boolean)},
   {n:35,step:'tri3',who:'teacher',specs:()=>[tDefSeg('alt','height'),tDefSeg('alt','altitude')]},
@@ -4006,7 +4012,7 @@ const UPDATES=[
 /* ST.gm[level] = {st:{kind: streak}, mast:[kinds]}  ·  ST.mp[level] = % mastered  ·  ST.mrep[level] = "MASTERED" report sent */
 let REPLAYING=false;
 const MASTRUN=()=>RUNMODE==='mast';
-function gmSave(sid,st,mast,total){if(REPLAYING||!sid)return;ST.gm=ST.gm||{};ST.gm[sid]={st:{...st},mast:[...mast],n:total};gmPct(sid,total?Math.round(100*mast.size/total):0);}
+function gmSave(sid,st,mast,total){if(REPLAYING||!sid)return;ST.gm=ST.gm||{};const ob=(ST.gm[sid]&&ST.gm[sid].best)||{},best={...ob};Object.keys(st).forEach(k=>{if((st[k]||0)>(best[k]||0))best[k]=st[k];});ST.gm[sid]={st:{...st},mast:[...mast],n:total,best};gmPct(sid,total?Math.round(100*mast.size/total):0);}
 function gmPct(sid,p){if(REPLAYING)return;ST.mp=ST.mp||{};const old=ST.mp[sid]||0;ST.mp[sid]=Math.max(old,p);
   if(ST.mp[sid]>=100&&!(ST.mrep||{})[sid]&&!TEACHER){ST.mrep=ST.mrep||{};ST.mrep[sid]=1;const st=STEPS.find(x=>x.id===sid);try{fetch(formHref(`MASTERED: ${lvName(st)}`,lvLine(sid)),{mode:'no-cors',keepalive:true});}catch(_){}}
   saveStore();}
@@ -4732,6 +4738,42 @@ TRI7_STEP.name='Level 5: Construct special segments (medium)';
 /* the typing level is now part of Levels 2 and 3 */
 {const _ti=triInstall;triInstall=function(){_ti();const i=STEPS.findIndex(s=>s.id==='tri5');if(i>=0)STEPS.splice(i,1);};}
 REF_PAGES.tri1=[REF_T1,REF_T2,REF_T3];REF_PAGES.tri2=[REF_T1,REF_T2];
+
+/* ---- Dec 24, 2026: Triangles 4 and 5 merged into one construction level; new Level 5: Isosceles triangles ---- */
+/* altitude that lands outside (obtuse) or on a leg (right): the old Level 5 card */
+const ALTOUT={...tConstruct('alt',7),key:'altout'};
+/* after 2 right in a row on every card: "good job, keep going or try the next level" */
+function earlyWrap(c,sid,nextId){let pop=false;const live=()=>typeof ctrls!=='undefined'&&ctrls.includes(self)&&step&&step.id===sid;
+  const self={...c,next(){if(pop&&live()){pop=false;const nx=STEPS.find(x=>x.id===nextId);
+      setTimeout(()=>{if(document.getElementById('celebrate'))return;const ov=showLeftPop(`<b>Great job!</b> You constructed each segment right 2 times in a row, so <b>${nx?nx.topic+' · '+nx.name:'the next level'}</b> is open now.<br>You can keep working here until you graduate this level, or go to the next level and come back later to graduate.`,'Keep going here ▶',null,false);
+        ov.querySelector('.celebbig').textContent='🌟';const b=document.createElement('button');b.className='btn celebgo';b.style.marginTop='8px';b.textContent='Go to the next level';
+        b.onclick=()=>{ov.remove();try{startStep(nextId);}catch(e){}};ov.querySelector('.celebcard').appendChild(b);},60);}
+      return c.next();},
+    result(s,ok,inst){c.result(s,ok,inst);try{if(!REPLAYING&&live()&&!MASTRUN()&&!isDone(sid)&&ok===true){ST.earlyPop=ST.earlyPop||{};if(!ST.earlyPop[sid]&&earlyOK(sid)){ST.earlyPop[sid]=1;saveStore();pop=true;}}}catch(e){}},
+    status(){return c.status?c.status():'';}};return self;}
+TRI6_STEP.name='Level 4: Construct special segments';
+TRI6_STEP.groups=()=>[earlyWrap(gmCtrl('tri6',['median','bis','alt','altout'],()=>3,()=>4,k=>k==='altout'?ALTOUT:k==='alt'?tConstruct('alt',6):tConstruct(k,Math.random()<.5?6:7),{unit:''}),'tri6','iso1')];
+/* isosceles triangle drawn to scale: apex first */
+function isoTri(){let a;do{a=ri(30,120);}while(a>44&&a<76);const Lg=150,h=Math.cos(a/2*D2R),w=Math.sin(a/2*D2R);
+  const V=P(0,-Lg*h),B1=P(-Lg*w,0),B2=P(Lg*w,0),c0=cen([V,B1,B2]);return {pts:[V,B1,B2].map(q=>sub(q,c0)),a};}
+const ISO_KEYS=['apex','legs','base','apexang','baseang'];
+const ISO_Q={apex:['vertices','an <b>apex</b>'],legs:['sides','a <b>leg</b>'],base:['sides','a <b>base</b>'],apexang:['angles','an <b>apex angle</b>'],baseang:['angles','a <b>base angle</b>']};
+const ISO_OK={apex:['v0'],legs:['s1','s2'],base:['s0'],apexang:['a0'],baseang:['a1','a2']};
+function isoTap(k){return S_('Isosceles: tap '+k,()=>{const T=isoTri(),p=T.pts,L=letters(3),tf=TF(true),o={...BIG,H:300};
+  const oth=j=>[0,1,2].filter(x=>x!==j);const typ=ISO_Q[k][0];
+  const hots=typ==='vertices'?p.map((q,j)=>E.hotc(q,'v'+j,{r:26})):typ==='sides'?p.map((q,j)=>{const [i,m]=oth(j);return E.hots(p[i],p[m],'s'+j);}):p.map((q,j)=>{const [i,m]=oth(j);return E.hot(q,p[i],p[m],'a'+j,{r:40});});
+  const base=triEls(p,L);
+  const mark=(id,col)=>{const j=+id.slice(1),[i,m]=oth(j);if(id[0]==='v')return [E.dot(p[j],{col,r:8})];if(id[0]==='s')return [E.seg(p[i],p[m],{col,w:6})];return [E.arc(p[j],p[i],p[m],{col,fill:col,op:.35,r:30,w:3})];};
+  const sg=(i,m)=>NT('seg',L[i]+L[m]),an=j=>NT(null,'∠'+L[j]);
+  const legend=`Apex: ${NT(null,L[0])} · Legs: ${sg(0,1)} and ${sg(0,2)} (congruent) · Base: ${sg(1,2)}<br>Apex angle: ${an(0)} · Base angles: ${an(1)} and ${an(2)}`;
+  return {kind:'click',q:`This is an <b>isosceles</b> triangle drawn to scale. Tap <b>all</b> the ${ISO_Q[k][0]} that we call ${ISO_Q[k][1]}.`,fig:fig([...base,...hots],tf,o),correct:ISO_OK[k],
+    wrongWhy:sel=>{const ok=ISO_OK[k];const out=[];if([...sel].some(x=>!ok.includes(x)))out.push('Red = picked by mistake.');const miss=ok.filter(x=>!sel.has(x)).length;if(miss)out.push(`You missed ${miss}. The right answer is shown in green.`);return out.join(' ');},
+    backFn:sel=>{const ok=ISO_OK[k];const ms=[...ok.flatMap(x=>mark(x,GOOD)),...[...(sel||[])].filter(x=>!ok.includes(x)).flatMap(x=>mark(x,RED))];
+      const lab=[E.tick(p[0],p[1],1),E.tick(p[0],p[2],1),E.tlab(p[1],p[2],'base',{aw:p[0]}),E.tlab(p[0],p[1],'leg',{aw:p[2]}),E.tlab(p[0],p[2],'leg',{aw:p[1]})];
+      const baseB=[E.poly(p),E.lab(p[0],L[0]+' (apex)',{dir:p[0]}),E.lab(p[1],L[1],{dir:p[1]}),E.lab(p[2],L[2],{dir:p[2]})];
+      return fig([...ms,...baseB,...lab],tf,{...o,pad:44,H:320})+EXP(legend,'The two congruent sides are the legs. The apex is where the legs meet.');}};},{key:k});}
+const ISO_STEP={id:'iso1',topic:'Triangles',name:'Level 5: Isosceles triangles',teacherOnly:true,req:['tri6'],mastery:true,groups:()=>[gmCtrl('iso1',ISO_KEYS,()=>2,()=>3,isoTap,{unit:''})]};
+{const _ti3=triInstall;triInstall=function(){_ti3();const i=STEPS.findIndex(s=>s.id==='tri7');if(i>=0)STEPS.splice(i,1,ISO_STEP);else if(!STEPS.some(s=>s.id==='iso1')){const j=STEPS.findIndex(s=>s.id==='tri6');if(j>=0)STEPS.splice(j+1,0,ISO_STEP);}};}
 
 /* Triangles Level 1 and Congruence Level 1 open together, after Angles Level 2 and Basics Level 3 */
 {const _ti2=triInstall;triInstall=function(){_ti2();TRI1_STEP.req=['a1','b3'];const c0=STEPS.find(s=>s.id==='c0');if(c0)c0.req=TRI1_STEP.req.slice();};}
