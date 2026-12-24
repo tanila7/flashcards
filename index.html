@@ -209,6 +209,8 @@ body.ccmode #banner,body.ccmode #who,body.ccmode #skipt,body.ccmode #share,body.
 .cctab tr.right td:nth-child(5){color:var(--good);font-weight:800}.cctab tr.wrong td:nth-child(5),.cctab tr.idk td:nth-child(5){color:var(--bad);font-weight:800}.cctab tr.seen td{color:var(--muted)}
 .cclist{display:flex;flex-direction:column;gap:6px}.ccitem{text-align:left;font:600 16px Nunito,sans-serif;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center}.ccbadge{display:inline-block;min-width:38px;text-align:center;border-radius:8px;padding:2px 6px;font-weight:900}
 .revealbox{font-size:19px;line-height:1.5;max-width:560px;margin:12px auto 4px;padding:12px 16px;border-radius:12px;background:var(--accent-soft)}
+/* yellow box under "Correct!" */
+.yelbox{background:#fff3c4;color:#5c4300;border:1px solid #e9c95c;border-radius:10px;padding:8px 14px;font-weight:700;font-size:17px;margin:8px auto 4px;width:fit-content;max-width:min(560px,100%);text-align:center}
 .missone{color:var(--warn);font-weight:800;font-size:19px;margin-top:4px}.opt-btn.missed{border-color:var(--warn);background:var(--warn-soft)}
 .fmans{font-size:20px;line-height:1.6;margin-top:8px}.numsgrid{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:center;margin-top:10px}.numsitem{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:600}.numsitem .nl{color:var(--accent);font-style:italic;font-family:Georgia,serif;font-size:24px}.numsitem .nbox{width:96px;font:600 22px Nunito,sans-serif}.nbox.right{border-color:var(--good);background:var(--good-soft)}.nbox.wrong{border-color:var(--bad);background:var(--bad-soft)}.numrow.wrap{flex-wrap:wrap}.fixed{font-size:20px;color:var(--muted)}
 .opt-btn.picked{border-color:var(--accent);background:var(--accent-soft)}
@@ -377,6 +379,14 @@ const D2R=Math.PI/180;
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
+/* cards with different kinds of question: the odds change after every answer (Alina, Dec 23). Every kind starts at its usual odds; a right answer makes that kind
+   come up less (×0.6, never under 0.15 of the usual), a wrong one more (×2, at most 3 times the usual). Saved for each student in ST.kw, one entry per card and choice */
+let KZ=null;const kwOf=d=>(KZ&&typeof ST!=='undefined'&&ST&&ST.kw&&ST.kw[KZ.id+':'+d]||{w:{}}).w;
+function kpick(d,arr){const u=[...new Set(arr)],W=kwOf(d),w=u.map(v=>arr.filter(x=>x===v).length*(W[v]==null?1:W[v]));let t=w.reduce((a,b)=>a+b,0)*Math.random(),k=0;for(;k<u.length-1;k++){t-=w[k];if(t<=0)break;}if(KZ)KZ.z[d]=u[k];return u[k];}
+/* yes/no with starting odds p */
+function kflip(d,p){const W=kwOf(d),y=p*(W.y==null?1:W.y),n=(1-p)*(W.n==null?1:W.n),r=Math.random()*(y+n)<y;if(KZ)KZ.z[d]=r?'y':'n';return r;}
+function kGen(spec){KZ={id:spec.id,z:{}};try{const o=spec.gen();if(o&&Object.keys(KZ.z).length)o.kz=KZ.z;return o;}finally{KZ=null;}}
+function kLearn(id,z,ok){ST.kw=ST.kw||{};Object.entries(z).forEach(([d,v])=>{const K=ST.kw[id+':'+d]=ST.kw[id+':'+d]||{w:{}},w=K.w[v]==null?1:K.w[v];K.w[v]=ok?Math.max(.15,w*.6):Math.min(3,w*2);K.t=Date.now();});}
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const LET='ABCDEFGHJKLMNPQRSTUVWXYZ'.split('');
 const FAMILIAR=['ABCDEF','KLMN','ABCD','DEF','KMLN','PQRS'];
@@ -592,6 +602,11 @@ const norm=s=>String(s||'').toLowerCase().replace(/[‐-―-]/g,' ').replace(/[^
 function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
 const near=(w,t)=>w===t||(t.length>=4&&w.length>=3&&lev(w,t)<=(t.length>=8?3:t.length>=5?2:1));
 /* text contains one of the ideas (single words fuzzy, phrases exact-ish) */
+/* "equal" used for sides, angles, segments or triangles: right, with a yellow box (Alina, Dec 23) */
+const EQ_YEL='<div class="yelbox">Correct, but we say <b>congruent</b> for geometry objects.</div>';
+const saysEqual=t=>!/cong|≅/i.test(t)&&!hasIdea(t,['length','lengths','lenght','lenghts','long','measure','measures','degrees'])&&(/=/.test(t)||hasIdea(t,['equal','equals','same']));
+/* a right answer that says "equal" gets the yellow box */
+const eqYes=t=>saysEqual(t)?{v:'yes',hint:EQ_YEL}:{v:'yes'};
 function hasIdea(ans,ideas){const s=norm(ans),ws=s.split(' ');return ideas.some(t=>t.includes(' ')?s.includes(t):ws.some(w=>near(w,t)));}
 /* boxes typed in order must match a sequence of word choices */
 function seqMatch(tokens,seq){if(tokens.length!==seq.length)return false;return seq.every((alts,k)=>alts.some(t=>near(tokens[k],t)));}
@@ -836,7 +851,7 @@ function genColorTrap(){
 
 /* Naming (random highlight color) */
 function busyName(){
-  const ask=pick(['line','ray','segment']);const C=pickColor();const L=letters(12);const Ls=[...L];const nm=()=>[Ls.shift(),Ls.shift()];
+  const ask=kpick('ask',['line','ray','segment']);const C=pickColor();const L=letters(12);const Ls=[...L];const nm=()=>[Ls.shift(),Ls.shift()];
   const hi={line:nm(),ray:nm(),segment:nm()};const blacks=[0,1,2].map(()=>({t:pick(['line','ray','segment']),n:nm()}));
   const mk=(t,[a,b],col,g)=>{const o={col,w:col?3.6:2.6};
     if(t==='line')return G(g,[E.line(P(-58,0),P(58,0),o),pt(P(-26,0),a,P(0,-1)),pt(P(26,0),b,P(0,-1))]);
@@ -894,7 +909,7 @@ function genTicks(kind){
 }
 /* don't trust your eyes */
 function genEyes(t){
-  t=t||pick(['segLook','segTicks','angLook','right']);const yes='Yes',no='No';
+  t=t||kpick('kind',['segLook','segTicks','angLook','right']);const yes='Yes',no='No';
   if(t==='segLook'){const [a,b,c,d]=letters(4),x=ri(10,30);const y=x+pick([-1,1])*ri(1,Math.max(1,Math.floor(x*.1)));const tf=TF();
     const els=[E.seg(P(-80,-30),P(80,-30)),pt(P(-80,-30),a,P(0,-1)),pt(P(80,-30),b,P(0,-1)),E.lab(P(0,-30),`${x} cm`,{dir:P(0,1)}),E.seg(P(-80,40),P(80,40)),pt(P(-80,40),c,P(0,-1)),pt(P(80,40),d,P(0,-1)),E.lab(P(0,40),`${y} cm`,{dir:P(0,1)})];
     return choice(`Are ${SEG(a+b)} and ${SEG(c+d)} congruent?`,fig(els,tf),[yes,no],1,fig(els,tf)+EXP(`No! ${x} cm ≠ ${y} cm, even though they look the same.`,EYES),{cols:2});}
@@ -944,7 +959,7 @@ const PAIRWHY={comp:'Complementary: they add up to 90°. They don\'t have to tou
   vert:'Vertical angles (also called vertically opposite angles): across from each other where 2 lines cross. Always congruent.',linear:'Linear pair: side by side on a straight line. Always add up to 180°.',
   adj:'Adjacent: they share a vertex and a side, and don\'t overlap.'};
 function genPairType(){
-  const nl=window.NOLIN&&window.NOLIN.id==='Angle pair type'&&window.NOLIN.v;const t=pick(nl?['comp','supp','vert','adj']:['comp','supp','vert','linear','adj']);if(t==='linear')window.LINLAST=true;const V_='Vertical';
+  const nl=window.NOLIN&&window.NOLIN.id==='Angle pair type'&&window.NOLIN.v;const t=kpick('kind',nl?['comp','supp','vert','adj']:['comp','supp','vert','linear','adj']);if(t==='linear')window.LINLAST=true;const V_='Vertical';
   const sets={comp:['Complementary','Supplementary',V_,'Linear pair'],supp:['Supplementary','Complementary',V_,'Linear pair'],vert:[V_,'Linear pair','Adjacent','Complementary'],linear:['Linear pair',V_,'Complementary'],adj:['Adjacent',V_,'Linear pair','Complementary']};
   const pic=pairPic(t),tf=TFs();const o=shuffle(sets[t]);const BO={W:440,H:260};
   return choice('What kind of angle pair is this?',fig(pic.els,tf,BO),o,o.indexOf(PAIRNAME[t]),fig(pic.els,tf,BO)+EXP(PAIRWHY[t],pic.m1&&t!=='adj'?`${pic.m1}° + ${pic.m2}° = ${pic.m1+pic.m2}°`:''),{cols:o.length===3?3:2});
@@ -1029,7 +1044,7 @@ function PAIRDEF(name){const p=PAIRPARTS[name];if(!p)return `<b>${name}</b> angl
 function genClickPairType(name){const valid=PAIRPOS[name].map(p=>p.map(([w,r])=>`${w}-${r}`));
   const v=sel=>sel.size===2&&valid.some(pr=>pr.every(x=>sel.has(x)));
   const c=clickCard(`Click any <b>2</b> angles that are <b>${name.toLowerCase()}</b> angles.`,null,()=>valid[0],{t:PAIRDEF(name),sm:`The name works the same for parallel and non-parallel lines.`,why:sel=>{const w=[...sel].map(x=>x.split('-')[0]);return sel.size===2&&w[0]===w[1]?' Both angles you picked are at the same crossing, but a pair always has one angle at each crossing.':'';}},2,v);return c;}
-function genPairTypePick(name){const par=Math.random()<.5;const rest=shuffle(Object.keys(PAIRPOS).filter(n=>n!==name)).slice(0,3);
+function genPairTypePick(name){const par=kflip('par',.5);const rest=shuffle(Object.keys(PAIRPOS).filter(n=>n!==name)).slice(0,3);
   return pickPics(`Which picture shows <b>${name.toLowerCase()}</b> angles?`,[name,...rest].map(n=>({name:n,mk:()=>pairEls(n,par)})),true,
     `${PAIRDEF(name)}<span class="sm">${par?'':'These lines are NOT parallel, but the names still work!'}</span>`);}
 function genPairProperty(name){
@@ -1092,7 +1107,7 @@ function triByAngles(type,rmode){rmode=rmode||'both';let a,b,c;
   const pts=[A,B,C].map(p=>sub(p,cen([A,B,C])));const els=[E.poly(pts)];
   pts.forEach((p,k)=>{const [i,j]=others(k);const rt=ang[k]===90;if(rt&&rmode!=='num')els.push(E.right(p,pts[i],pts[j],{s:11}));if(!rt||rmode!=='sq')els.push(E.alab(p,pts[i],pts[j],ang[k]+'°',{r:ang[k]<40?38:ang[k]>90?17:28,size:13,col:WARN}));});
   return els;}
-function genClickTriAngles(){const ask=pick(['acute','right','obtuse']);const nYes=ask==='right'?3:ri(2,3);
+function genClickTriAngles(){const ask=kpick('ask',['acute','right','obtuse']);const nYes=ask==='right'?3:ri(2,3);
   const types=shuffle([...Array(nYes)].map(()=>ask).concat(shuffle(['acute','right','obtuse'].filter(x=>x!==ask).flatMap(x=>[x,x])).slice(0,6-nYes)));
   const rmodes=shuffle(['sq','num','both']);let rk=0;
   const items=types.map(t=>({t,tf:{angle:rf(-.3,.3)+(Math.random()<.5?Math.PI:0),fl:Math.random()<.5?-1:1},els:triByAngles(t,t==='right'?rmodes[(rk++)%3]:'both')}));const d=it=>draw(it.els,{angle:it.tf.angle,fl:it.tf.fl,W:240,H:170,pad:12});
@@ -1156,10 +1171,18 @@ const hasCase=(s,names)=>names.some(n=>new RegExp(`(^|[^A-Za-z])${n}([^A-Za-z]|$
 const hasAnyCase=(s,names)=>names.some(n=>new RegExp(`(^|[^A-Za-z])${n}([^A-Za-z]|$)`,'i').test(s));
 const wc=s=>norm(s).split(' ').filter(Boolean).length;
 /* generic 3-way checker: ideas (must), objects (must), names (case-sensitive) */
-function grade(s,{ideas,objects=[],names=[],objectWord,forbid=[]}){
+/* letters typed with spaces: "angle A B C" is angle ABC */
+const joinCaps=s=>s.replace(/\b([A-Z])((?:[ ,]+[A-Z]\b)+)/g,(m,a,b)=>a+b.replace(/[ ,]/g,''));
+/* "line through points A and B", "ray from point A through point B": the letters one by one, called points. order: the first letter has to come first */
+function byPoints(s,[a,b],{order,full}){if(!hasCase(s,[a])||!hasCase(s,[b])||hasCase(joinCaps(s),[a+b,b+a]))return null;
+  if(order&&s.search(new RegExp(`(^|[^A-Za-z])${a}([^A-Za-z]|$)`))>s.search(new RegExp(`(^|[^A-Za-z])${b}([^A-Za-z]|$)`))&&!/(start|begin|endpoint|vertex)/i.test(s))return RES('no',`A ray is named starting at its endpoint: ${full}.`);
+  return /point/i.test(s)?RES('yes'):RES('no',`Close! Say what ${NO(a)} and ${NO(b)} are: <i>${full}</i>.`);}
+function grade(s,o){const r=grade1(s,o),j=joinCaps(s);if(r.v==='yes'||j===s)return r;const q=grade1(j,o);return q.v==='yes'||r.v==='unsure'?q:r;}
+function grade1(s,{ideas,objects=[],names=[],objectWord,forbid=[],eq}){
+  if(eq&&hasIdea(s,objects[0]))s=s.replace(/=/g,' equal ').replace(/≅/g,' congruent ');
   const idea=hasIdea(s,ideas),obj=objects.every(o=>hasIdea(s,o)),bad=forbid.length&&hasIdea(s,forbid);
   const nameOK=names.every(alts=>hasCase(s,alts)),nameLoose=names.every(alts=>hasAnyCase(s,alts));
-  if(idea&&obj&&nameOK&&!bad)return RES('yes');
+  if(idea&&obj&&nameOK&&!bad)return eq?eqYes(s):RES('yes');
   /* name typed with the wrong capitals: say exactly what to fix */
   const caseFix=()=>{for(const alts of names){if(hasCase(s,alts))continue;for(const n of alts){const m=s.match(new RegExp(`(^|[^A-Za-z])(${n})([^A-Za-z]|$)`,'i'));if(m)return {typed:m[2],want:n};}}return null;};
   const caseMsg=f=>`You wrote <b>${f.typed}</b>, but it should be <b>${f.want}</b>. `+(/^[a-z]$/.test(f.want)?'A line named with one letter uses a <b>lowercase</b> letter.':'Points are always named with <b>CAPITAL</b> letters.');
@@ -1175,16 +1198,16 @@ function grade(s,{ideas,objects=[],names=[],objectWord,forbid=[]}){
 function notationSpecs(){
   const mk=(id,fn)=>({id:'Notation: '+id,fn});const two=(a,b)=>[a+b,b+a];
   return [
-  mk('line',()=>{const [a,b]=letters(2);return {sym:LINE(a+b),els:[E.line(P(-95,0),P(95,0)),pt(P(-35,0),a,P(0,-1)),pt(P(35,0),b,P(0,-1))],model:`${LINE(a+b)} = line ${NO(a+b)}`,ans:`line ${NO(a+b)}`,sm:'Double-sided arrow on top = a line, which extends infinitely both ways',check:s=>grade(s,{ideas:['line'],objects:[],names:[two(a,b)],forbid:['segment','ray'],objectWord:'line'})};}),
-  mk('ray',()=>{const [a,b]=letters(2);return {sym:RAY(a+b),els:[E.ray(P(-75,0),P(95,0)),pt(P(-75,0),a,P(0,-1)),pt(P(10,0),b,P(0,-1))],model:`${RAY(a+b)} = ray ${NO(a+b)}`,ans:`ray ${NO(a+b)}`,sm:`It starts at ${NO(a)} (the first letter is the endpoint) and extends infinitely in one direction`,check:s=>grade(s,{ideas:['ray','rays','rey'],names:[[a+b]],objectWord:'ray'})};}),
-  mk('segment',()=>{const [a,b]=letters(2);return {sym:SEG(a+b),els:[E.seg(P(-75,0),P(75,0)),pt(P(-75,0),a,P(0,-1)),pt(P(75,0),b,P(0,-1))],model:`${SEG(a+b)} = segment ${NO(a+b)}`,ans:`segment ${NO(a+b)}`,sm:'Bar on top = a segment',check:s=>grade(s,{ideas:['segment','segmant'],names:[two(a,b)],objectWord:'segment'})};}),
-  mk('length',()=>{const [a,b]=letters(2),n=ri(3,15);return {sym:LEN(a+b),els:[E.seg(P(-75,0),P(75,0)),pt(P(-75,0),a,P(0,-1)),pt(P(75,0),b,P(0,-1)),E.lab(P(0,0),`${n} cm`,{dir:P(0,1),size:15,col:ACC})],model:`The length of segment ${NO(a+b)}`,sm:`No bar on top of the letters = a number (a distance). Here ${NO(a+b)} = ${n} cm.`,check:s=>(hasIdea(s,['distance'])&&hasCase(s,[a])&&hasCase(s,[b])&&hasIdea(s,['between','from','point','points']))?RES('yes'):grade(s,{ideas:['length','long','distance','measure','size'],objects:[['segment','segmant']],names:[two(a,b)],objectWord:'segment'})};}),
-  mk('parallel',()=>{const [a,b]=LOW2();return {sym:`${V(a)} &nbsp;∥&nbsp; ${V(b)}`,els:[E.line(P(-95,-28),P(95,-28)),E.line(P(-95,28),P(95,28)),E.chev(P(-95,-28),P(95,-28),1),E.chev(P(-95,28),P(95,28),1),E.lab(P(88,-28),a,{dir:P(0,-1),it:true}),E.lab(P(88,28),b,{dir:P(0,1),it:true})],model:`Line ${V(a)} is parallel to line ${V(b)}`,sm:'They never meet. Note that only lines are denoted with lowercase Latin (English) letters.',check:s=>grade(s,{ideas:['parallel','paralel','paralell','never meet','never cross'],objects:[['line','lines']],names:[[a],[b]],objectWord:'line'})};}),
-  mk('perpendicular',()=>{const [a,b]=LOW2();return {sym:`${V(a)} &nbsp;⊥&nbsp; ${V(b)}`,els:[E.line(P(-90,0),P(90,0)),E.line(P(0,-80),P(0,80)),E.right(P(0,0),P(1,0),P(0,-1)),E.lab(P(84,0),a,{dir:P(0,-1),it:true}),E.lab(P(0,-74),b,{dir:P(1,0),it:true})],model:`Line ${V(a)} is perpendicular to line ${V(b)}`,sm:'They meet at 90°. Note that only lines are denoted with lowercase Latin (English) letters.',check:s=>grade(s,{ideas:['perpendicular','perpendiculer','90','right angle','right angles'],objects:[['line','lines']],names:[[a],[b]],objectWord:'line'})};}),
+  mk('line',()=>{const [a,b]=letters(2);return {sym:LINE(a+b),els:[E.line(P(-95,0),P(95,0)),pt(P(-35,0),a,P(0,-1)),pt(P(35,0),b,P(0,-1))],model:`${LINE(a+b)} = line ${NO(a+b)}`,ans:`line ${NO(a+b)}`,sm:'Double-sided arrow on top = a line, which extends infinitely both ways',check:s=>(hasIdea(s,['line'])&&!hasIdea(s,['segment','ray'])&&byPoints(s,[a,b],{full:`line through points ${a} and ${b}`}))||grade(s,{ideas:['line'],objects:[],names:[two(a,b)],forbid:['segment','ray'],objectWord:'line'})};}),
+  mk('ray',()=>{const [a,b]=letters(2);return {sym:RAY(a+b),els:[E.ray(P(-75,0),P(95,0)),pt(P(-75,0),a,P(0,-1)),pt(P(10,0),b,P(0,-1))],model:`${RAY(a+b)} = ray ${NO(a+b)}`,ans:`ray ${NO(a+b)}`,sm:`It starts at ${NO(a)} (the first letter is the endpoint) and extends infinitely in one direction`,check:s=>(hasIdea(s,['ray','rays','rey'])&&byPoints(s,[a,b],{order:true,full:`ray from point ${a} through point ${b}`}))||grade(s,{ideas:['ray','rays','rey'],names:[[a+b]],objectWord:'ray'})};}),
+  mk('segment',()=>{const [a,b]=letters(2);return {sym:SEG(a+b),els:[E.seg(P(-75,0),P(75,0)),pt(P(-75,0),a,P(0,-1)),pt(P(75,0),b,P(0,-1))],model:`${SEG(a+b)} = segment ${NO(a+b)}`,ans:`segment ${NO(a+b)}`,sm:'Bar on top = a segment',check:s=>(hasIdea(s,['segment','segmant'])&&byPoints(s,[a,b],{full:`segment from point ${a} to point ${b}`}))||grade(s,{ideas:['segment','segmant'],names:[two(a,b)],objectWord:'segment'})};}),
+  mk('length',()=>{const [a,b]=letters(2),n=ri(3,15);return {sym:LEN(a+b),els:[E.seg(P(-75,0),P(75,0)),pt(P(-75,0),a,P(0,-1)),pt(P(75,0),b,P(0,-1)),E.lab(P(0,0),`${n} cm`,{dir:P(0,1),size:15,col:ACC})],model:`The length of segment ${NO(a+b)}`,sm:`No bar on top of the letters = a number (a distance). Here ${NO(a+b)} = ${n} cm.`,check:s=>(hasIdea(s,['distance','length','long'])&&byPoints(s,[a,b],{full:hasIdea(s,['distance'])?`distance between points ${a} and ${b}`:`length of the segment from point ${a} to point ${b}`}))||grade(s,{ideas:['length','long','distance','measure','size'],objects:[['segment','segmant']],names:[two(a,b)],objectWord:'segment'})};}),
+  mk('parallel',()=>{const [a,b]=LOW2();return {sym:`${V(a)} &nbsp;∥&nbsp; ${V(b)}`,els:[E.line(P(-95,-28),P(95,-28)),E.line(P(-95,28),P(95,28)),E.chev(P(-95,-28),P(95,-28),1),E.chev(P(-95,28),P(95,28),1),E.lab(P(88,-28),a,{dir:P(0,-1),it:true}),E.lab(P(88,28),b,{dir:P(0,1),it:true})],model:`Line ${V(a)} is parallel to line ${V(b)}`,sm:'They never meet. Note that only lines are denoted with lowercase Latin (English) letters.',check:s=>grade(s,{ideas:['parallel','paralel','paralell','never meet','never cross','never intersect','never touch','not intersect','not meet','not cross','t intersect','t meet','t cross','∥'],objects:[['line','lines']],names:[[a],[b]],objectWord:'line'})};}),
+  mk('perpendicular',()=>{const [a,b]=LOW2();return {sym:`${V(a)} &nbsp;⊥&nbsp; ${V(b)}`,els:[E.line(P(-90,0),P(90,0)),E.line(P(0,-80),P(0,80)),E.right(P(0,0),P(1,0),P(0,-1)),E.lab(P(84,0),a,{dir:P(0,-1),it:true}),E.lab(P(0,-74),b,{dir:P(1,0),it:true})],model:`Line ${V(a)} is perpendicular to line ${V(b)}`,sm:'They meet at 90°. Note that only lines are denoted with lowercase Latin (English) letters.',check:s=>grade(s,{ideas:['perpendicular','perpendiculer','90','90°','right angle','right angles'],objects:[['line','lines']],names:[[a],[b]],objectWord:'line'})};}),
   mk('congruent segments',()=>{const [a,b,c,d]=letters(4),A=P(-120,10),B=add(A,pol(80,ri(15,45))),C=P(30,20),D=add(C,pol(80,-ri(15,45)));
-    return {sym:`${SEG(c+d)} &nbsp;≅&nbsp; ${SEG(a+b)}`,els:[E.seg(A,B),E.seg(C,D),E.tick(A,B,1),E.tick(C,D,1),pt(A,a),pt(B,b),pt(C,c),pt(D,d)],model:`Segment ${NO(c+d)} is congruent to segment ${NO(a+b)}`,sm:'They have equal lengths (marked by the same tick marks)',check:s=>grade(s,{ideas:['congruent','same length','equal','same size'],objects:[['segment','segments','segmant']],names:[two(c,d),two(a,b)],objectWord:'segment'})};}),
-  mk('congruent angles',()=>{const [a,b]=letters(2),m=ri(35,80);return {sym:`${ANG(a)} &nbsp;≅&nbsp; ${ANG(b)}`,els:(()=>{const b1=ri(-30,5),b2=b1+ri(25,40),V1=P(-170,0),V2=P(50,0);return [angleEls(m,{v:V1,base:b1,len:120,r:30}),angleEls(m,{v:V2,base:b2,len:120,r:30}),E.lab(V1,a,{dir:pol(1,b1+m/2+180)}),E.lab(V2,b,{dir:pol(1,b2+m/2+180)})];})(),noRot:true,model:`Angle ${NO(a)} is congruent to angle ${NO(b)}`,sm:'They have equal measures (marked by the same arcs)',check:s=>grade(s,{ideas:['congruent','same measure','equal','same size'],objects:[['angle','angles','angel']],names:[[a],[b]],objectWord:'angle'})};}),
-  mk('point on line',()=>{const p=letters(1)[0],l=LOWN(),x=ri(-60,50);return {sym:`${NO(p)} &nbsp;∈&nbsp; ${V(l)}`,els:[E.line(P(-95,0),P(95,0)),pt(P(x,0),p,P(0,-1)),E.lab(P(88,0),l,{dir:P(0,1),it:true})],model:`Point ${NO(p)} is on line ${V(l)}`,sm:'∈ means "is on" or "belongs to". Note that only lines are denoted with lowercase Latin (English) letters.',check:s=>grade(s,{ideas:['on','belongs','belong','lies','part of','in'],objects:[['point'],['line']],names:[[p],[l]],objectWord:'point … line'})};}),
+    return {sym:`${SEG(c+d)} &nbsp;≅&nbsp; ${SEG(a+b)}`,els:[E.seg(A,B),E.seg(C,D),E.tick(A,B,1),E.tick(C,D,1),pt(A,a),pt(B,b),pt(C,c),pt(D,d)],model:`Segment ${NO(c+d)} is congruent to segment ${NO(a+b)}`,sm:'They have equal lengths (marked by the same tick marks)',check:s=>grade(s,{eq:true,ideas:['congruent','same length','equal','equals','same size','same'],objects:[['segment','segments','segmant']],names:[two(c,d),two(a,b)],objectWord:'segment'})};}),
+  mk('congruent angles',()=>{const [a,b]=letters(2),m=ri(35,80);return {sym:`${ANG(a)} &nbsp;≅&nbsp; ${ANG(b)}`,els:(()=>{const b1=ri(-30,5),b2=b1+ri(25,40),V1=P(-170,0),V2=P(50,0);return [angleEls(m,{v:V1,base:b1,len:120,r:30}),angleEls(m,{v:V2,base:b2,len:120,r:30}),E.lab(V1,a,{dir:pol(1,b1+m/2+180)}),E.lab(V2,b,{dir:pol(1,b2+m/2+180)})];})(),noRot:true,model:`Angle ${NO(a)} is congruent to angle ${NO(b)}`,sm:'They have equal measures (marked by the same arcs)',check:s=>grade(s,{eq:true,ideas:['congruent','same measure','equal','equals','same size','same'],objects:[['angle','angles','angel']],names:[[a],[b]],objectWord:'angle'})};}),
+  mk('point on line',()=>{const p=letters(1)[0],l=LOWN(),x=ri(-60,50);return {sym:`${NO(p)} &nbsp;∈&nbsp; ${V(l)}`,els:[E.line(P(-95,0),P(95,0)),pt(P(x,0),p,P(0,-1)),E.lab(P(88,0),l,{dir:P(0,1),it:true})],model:`Point ${NO(p)} is on line ${V(l)}`,sm:'∈ means "is on" or "belongs to". Note that only lines are denoted with lowercase Latin (English) letters.',check:s=>grade(s,{ideas:['on','belongs','belong','lies','part of','in','goes through','passes through','through','contains','has'],objects:[['point'],['line']],names:[[p],[l]],objectWord:'point … line'})};}),
   mk('intersection',()=>{const [a,b]=LOW2(),m=pick(['M','P','K']),t=ri(35,145);return {sym:`${V(a)} &nbsp;∩&nbsp; ${V(b)} &nbsp;=&nbsp; ${NO(m)}`,els:[E.line(P(-95,0),P(95,0)),E.line(pol(-95,t),pol(95,t)),pt(P(0,0),m,pol(1,t/2+90)),E.lab(P(88,0),a,{dir:P(0,1),it:true}),E.lab(pol(88,t),b,{dir:pol(1,t-90),it:true})],model:`Lines ${V(a)} and ${V(b)} intersect (cross) at point ${NO(m)}`,sm:'∩ means "intersect". Note that only lines are denoted with lowercase Latin (English) letters.',check:s=>grade(s,{ideas:['intersect','intersection','cross','crossing','meet','meets'],objects:[['line','lines']],names:[[a],[b],[m]],objectWord:'lines … point'})};}),
   mk('triangle',()=>{const L3=letters(3),T=randTri(30);const perms=[0,1,2].flatMap(i=>[0,1,2].filter(j=>j!==i).map(j=>L3[i]+L3[j]+L3[3-i-j]));return {sym:TRI(L3.join('')),els:triEls(T.pts,L3),model:`Triangle ${NO(L3.join(''))} (with vertices ${NO(L3[0])}, ${NO(L3[1])} and ${NO(L3[2])})`,check:s=>{const tri=hasIdea(s,['triangle','triangel','traingle','triangles','tringle']);const vx=hasIdea(s,['vertex','vertices','vertexes','verticies','vertice','corners','points']);const all=L3.every(l=>hasCase(s,[l]));if(tri&&vx&&all)return RES('yes');return grade(s,{ideas:['triangle','triangel','traingle'],names:[perms],objectWord:'triangle'});},
     follow:s=>/vert|corner|point/i.test(s)&&L3.every(l=>hasCase(s,[l]))?null:{kind:'text',q:`<div class="sym">${TRI(L3.join(''))}</div>Correct! You wrote: <i>“${esc(s)}”</i><br><b>What vertices does this triangle have?</b>`,ph:'Type the vertices',check:t=>{const run=(t.match(/[A-Z]{2,}/g)||[]).find(w=>[...w].every(c=>L3.includes(c)));if(run)return RES('no',`${NO(run)} is not a vertex: ${NO(L3[0])}, ${NO(L3[1])}, and ${NO(L3[2])} are.`);return L3.every(l=>hasCase(t,[l]))?RES('yes'):RES('no');},ansText:`${NO(L3[0])}, ${NO(L3[1])} and ${NO(L3[2])}`}};}),
@@ -1226,7 +1249,7 @@ function genColor(){
 const SYMOPTS=[{k:'line',t:'double-sided arrow'},{k:'ray',t:'one arrow'},{k:'seg',t:'bar'},{k:'',t:'nothing'}];
 function symIcon(k){return k?NT(k,'&nbsp;&nbsp;&nbsp;'):'';}
 function busyName(){
-  const ask=pick(['line','ray','segment']);const C=pickColor();const L=letters(12);const Ls=[...L];const nm=()=>{const x=Ls.shift(),y=Ls.shift();return Math.random()<.5?[x,y]:[y,x];};/* letters in alphabetical or reverse order, at random */
+  const ask=kpick('ask',['line','ray','segment']);const C=pickColor();const L=letters(12);const Ls=[...L];const nm=()=>{const x=Ls.shift(),y=Ls.shift();return Math.random()<.5?[x,y]:[y,x];};/* letters in alphabetical or reverse order, at random */
   const hi={line:nm(),ray:nm(),segment:nm()};const blacks=[0,1,2].map(()=>({t:pick(['line','ray','segment']),n:nm()}));
   const mk=(t,[a,b],col,g)=>{const o={col,w:col?3.6:2.6};
     if(t==='line')return G(g,[E.line(P(-58,0),P(58,0),o),pt(P(-26,0),a,P(0,-1)),pt(P(26,0),b,P(0,-1))]);
@@ -1331,25 +1354,20 @@ function genNameKnow(name,par){
     back:figB(els,tf,o)+stated+EXP(PAIRDEF(name),backTxt)};
 }
 /* typed triangle names */
-/* "equal sides" is the right idea, but about segments we say congruent ("sides of equal length" is fine: lengths are numbers) */
-const congSoft=t=>!hasIdea(t,['congruent','congurent','congrunt','congruant'])&&!hasIdea(t,['length','lengths','lenght','lenghts','long'])&&hasIdea(t,['equal','same']);
-const CONG_MSG='But we say <b>equal</b> about numbers, and <b>congruent</b> about geometric objects (segments, angles, triangles). So we say "congruent sides" or "sides of equal length".';
 function triTyped(kind){
   if(kind==='iso'){const w=ri(50,80),h=ri(80,130);const T=[P(-w,h/2),P(w,h/2),P(0,-h/2)];const tf=TF();const els=[E.poly(T),E.tick(T[0],T[2],1),E.tick(T[1],T[2],1)];
-    return typedQ(TERMQ('What is an isosceles triangle?')+fig([E.poly(T)],tf),s=>{const two=hasIdea(s,['2','two','at least 2']),eq=hasIdea(s,['congruent','equal','same']),side=hasIdea(s,['side','sides','sids']);
-      if(two&&eq&&side&&congSoft(s))return RES('soft',CONG_MSG);
-      return two&&eq&&side?RES('yes'):(two||eq||side)&&wc(s)>=2?RES('unsure'):RES('no');},'At least 2 congruent sides',fig(els,tf)+DEF('At least 2 congruent sides'),'Type what it is');}
+    return typedQ(TERMQ('What is an isosceles triangle?')+fig([E.poly(T)],tf),s=>{const two=hasIdea(s,['2','two','pair','both']),eq=/=|≅/.test(s)||hasIdea(s,['congruent','equal','same']),side=hasIdea(s,['side','sides','sids','leg','legs','angle','angles']);
+      return two&&eq&&side?eqYes(s):(two||eq||side)&&wc(s)>=2?RES('unsure'):RES('no');},'At least 2 congruent sides',fig(els,tf)+DEF('At least 2 congruent sides'),'Type what it is');}
   const T=[pol(80,90),pol(80,210),pol(80,330)];const tf=TF();const els=[E.poly(T),E.tick(T[0],T[1],1),E.tick(T[1],T[2],1),E.tick(T[2],T[0],1)];
-  return typedQ(TERMQ('What is an equilateral triangle?')+fig([E.poly(T)],tf),s=>{const three=hasIdea(s,['3','three','all']),eq=hasIdea(s,['congruent','equal','same']),side=hasIdea(s,['side','sides','sids']);
-    if(three&&eq&&side&&congSoft(s))return RES('soft',CONG_MSG);
-    return three&&eq&&side?RES('yes'):(three||eq||side)&&wc(s)>=2?RES('unsure'):RES('no');},'3 congruent sides',fig(els,tf)+DEF('3 congruent sides'),'Type what it is');
+  return typedQ(TERMQ('What is an equilateral triangle?')+fig([E.poly(T)],tf),s=>{const three=hasIdea(s,['3','three','all','every','each']),eq=/=|≅/.test(s)||hasIdea(s,['congruent','equal','same']),side=hasIdea(s,['side','sides','sids','angle','angles']),d60=/\b60\b/.test(s)&&three&&hasIdea(s,['angle','angles']);
+    return d60?RES('yes'):three&&eq&&side?eqYes(s):(three||eq||side)&&wc(s)>=2?RES('unsure'):RES('no');},'3 congruent sides',fig(els,tf)+DEF('3 congruent sides'),'Type what it is');
 }
 function genExtName(){
   const t=extTri(),L=letters(4),[a,b,c]=t.ang,tf=TFs();const ext=a+b;
   const els=[E.poly(t.pts),E.ray(t.C,t.D),...triEls(t.pts,L).slice(1),pt(t.D,L[3],sub(t.D,t.C)),
     E.arc(t.A,t.B,t.C,{r:20}),E.alab(t.A,t.B,t.C,a+'°',{r:38,size:13}),E.arc(t.B,t.A,t.C,{r:20,col:GOOD}),E.alab(t.B,t.A,t.C,b+'°',{r:38,size:13}),
     E.arc(t.C,t.A,t.B,{r:18,col:GRAY}),E.alab(t.C,t.A,t.B,c+'°',{r:36,col:GRAY,size:13}),E.arc(t.C,t.A,t.D,{r:24,col:ACC,w:3.6,fill:ACC,op:.2}),E.alab(t.C,t.A,t.D,ext+'°',{r:48,col:ACC,size:15})];
-  return typedQ('What do we call the blue angle? Type its name.'+fig(els,tf,EXO),s=>hasIdea(s,['exterior','exterier','exteriour','exteror'])?RES('yes'):RES('no'),`Exterior angle of ${TRI(L[0]+L[1]+L[2])}`,
+  return typedQ('What do we call the blue angle? Type its name.'+fig(els,tf,EXO),s=>hasIdea(s,['exterior','exterier','exteriour','exteror','external','outside','outer'])&&!/\bint/i.test(s)||/\bext\b/i.test(s)?RES('yes'):RES('no'),`Exterior angle of ${TRI(L[0]+L[1]+L[2])}`,
     fig(els,tf,EXO)+DEF(`Exterior angle of ${TRI(L[0]+L[1]+L[2])}`,'An exterior angle is formed by one side of a triangle and the extension of another side.'),'Type the name');
 }
 function genHowManyExt(){return {kind:'num',q:'How many exterior angles does a triangle have?',fig:'',ans:6,unit:'',back:sixExt()+EXP('6','2 at each vertex: one for each way we can extend a side.')};}
@@ -1386,7 +1404,11 @@ function genClickScalene(){
 function pwpStand(){return wordsQ(SYM('PWP','What does this abbreviation stand for?'),[''],toks=>{const t=toks.join(' ').split(' ').filter(Boolean);
     const ok=seqMatch(t,[['part','parts'],['whole'],['postulate']])||(t.length===2&&near(t[1],'postulate')&&/^parts?whole$/.test(t[0]));return ok?RES('yes'):t.length>=2&&hasIdea(t.join(' '),['whole','part','parts'])?RES('unsure'):RES('no');},'Part-Whole Postulate',
   draw(pwpBoth(),{W:460,H:220,cls:'wide'})+DEF('Part-Whole Postulate','The whole equals the sum of its parts.'));}
-function pwpStateTyped(){return typedQ(SYM('PWP','What does PWP state?'),s=>{const w=hasIdea(s,['whole','hole']),p=hasIdea(s,['sum','parts','part','add','added','plus','total']);return w&&p?RES('yes'):(w||p)?RES('unsure'):RES('no');},
+/* AB + BC = AC, or m∠KLN + m∠NLM = m∠KLM: the parts share a point (or a side) and make the whole */
+function pwpFormula(s){const t=s.replace(/angle|[m∠<\s.]/g,''),m=t.match(/^([A-Z]{2,3})\+([A-Z]{2,3})=([A-Z]{2,3})$/)||(x=>x&&[0,x[2],x[3],x[1]])(t.match(/^([A-Z]{2,3})=([A-Z]{2,3})\+([A-Z]{2,3})$/));if(!m)return false;
+  let P=[m[1],m[2],m[3]];if(new Set(P.map(x=>x.length)).size>1)return false;if(P[0].length===3){const v=P[0][1];if(P.some(x=>x[1]!==v))return false;P=P.map(x=>x[0]+x[2]);}
+  const c=[...P[0]].filter(x=>P[1].includes(x));if(c.length!==1)return false;const e=[...P[0],...P[1]].filter(x=>x!==c[0]).sort().join('');return e.length===2&&e[0]!==e[1]&&[...P[2]].sort().join('')===e;}
+function pwpStateTyped(){return typedQ(SYM('PWP','What does PWP state?'),s=>{if(pwpFormula(s))return RES('yes');const w=hasIdea(s,['whole','hole','entire']),t=hasIdea(s,['total']),p=hasIdea(s,['sum','parts','part','add','added','plus','together','pieces']);return (w&&(p||t))||(t&&p)?RES('yes'):(w||p||t)?RES('unsure'):RES('no');},
   'The whole equals the sum of its parts',draw(pwpBoth(),{W:460,H:220,cls:'wide'})+DEF('The whole equals the sum of its parts',`Segment: ${LEN('AB')} + ${LEN('BC')} = ${LEN('AC')}<br>Angle: ${MANG('KLN')} + ${MANG('NLM')} = ${MANG('KLM')}`),'Type what it says');}
 
 /* =====================================================================
@@ -1449,7 +1471,7 @@ const RULE_HINT={SSS:'Do you see 3 pairs of congruent corresponding sides?',SAS:
   AAS:'Do you see 2 angles and a corresponding side that is NOT in between them?',SSA:'Is the angle in between the 2 sides?',AAA:'Do you know any corresponding sides at all?'};
 /* "which rule?" with two triangles */
 function genRuleTyped(rule,hard){
-  if(rule==='NONE')rule=pick(['SSA','AAA']);
+  if(rule==='NONE')rule=kpick('rule',['SSA','AAA']);
   const [L1,L2]=twoNames();const pr=hard?triPair(false):triPairEasy();
   /* AAA: front shows same-size triangles (they LOOK congruent); back adds a similar-but-not-congruent example */
   let backAdd='';if(rule==='AAA'){const t=pr.t1,c=cen(t);const mv=(sc,dx)=>t.map(p=>add(mul(sub(p,c),sc),P(dx,0)));const A=mv(1,-120),B=mv(.55,140);
@@ -1459,7 +1481,7 @@ function genRuleTyped(rule,hard){
     q:`Are ${TRI(L1.join(''))} and ${TRI(L2.join(''))} congruent? Which rule?`,tf:hard?{angle:rf(-.4,.4),fl:1}:{angle:0,fl:1},o:{W:440,H:270,pad:20,cls:'wide'}});
 }
 const spyO={W:440,H:260,cls:'wide'};
-function bowtie(rule){rule=rule||pick(['SAS','ASA','AAS']);const th=rf(0,360),ps=ri(45,80),s1=ri(70,105),s2=ri(70,105);
+function bowtie(rule){rule=rule||kpick('rule',['SAS','ASA','AAS']);const th=rf(0,360),ps=ri(45,80),s1=ri(70,105),s2=ri(70,105);
   const u=pol(1,th),w=pol(1,th+ps);const M=P(0,0),A=mul(u,s1),B=mul(w,s2),C=mul(u,-s1),D=mul(w,-s2);
   const [la,lb,lc,ld]=letters(4),lm=interName();
   const base=[E.seg(A,C),E.seg(B,D),E.seg(A,B),E.seg(C,D),...pt(A,la),...pt(B,lb),...pt(C,lc),...pt(D,ld),E.lab(M,lm,{dir:perp(unit(add(u,w)))})];
@@ -1467,14 +1489,14 @@ function bowtie(rule){rule=rule||pick(['SAS','ASA','AAS']);const th=rf(0,360),ps
   const parts={SAS:[sAM,aM,sBM],ASA:[aA,sAM,aM],AAS:[aB,aM,sAM]}[rule];
   return pairProblem({base,parts,rule,key:'bowtie-'+rule,c1:cen([A,B,M]),c2:cen([C,D,M]),q:`Are ${TRI(la+lm+lb)} and ${TRI(lc+lm+ld)} congruent? Which rule?`,tf:TF(),o:spyO,
     note:`The angles at ${NO(lm)} are <b>vertical angles</b>, so they're congruent too!`,spy:true});}
-function kite(rule){rule=rule||pick(['SSS','SAS','ASA','AAS']);const cx=ri(-35,35),cy=ri(55,90);
+function kite(rule){rule=rule||kpick('rule',['SSS','SAS','ASA','AAS']);const cx=ri(-35,35),cy=ri(55,90);
   const A=P(-70,0),B=P(70,0),C=P(cx,-cy),D=P(cx,cy);const [la,lb,lc,ld]=letters(4);
   const base=[E.seg(A,B),E.seg(A,C),E.seg(B,C),E.seg(A,D),E.seg(B,D),...pt(A,la,P(-1,0)),...pt(B,lb,P(1,0)),...pt(C,lc,P(0,-1)),...pt(D,ld,P(0,1))];
   const sAB={t:'S',p:[A,B],hidden:true},sAC={t:'S',p:[A,C],q:[A,D]},sBC={t:'S',p:[B,C],q:[B,D]},aA={t:'A',p:[A,C,B],q:[A,D,B]},aB={t:'A',p:[B,C,A],q:[B,D,A]},aC={t:'A',p:[C,A,B],q:[D,A,B]};
   const parts={SSS:[sAC,sAB,sBC],SAS:[sAC,aA,sAB],ASA:[aA,sAB,aB],AAS:[aC,aA,sAB]}[rule];
   return pairProblem({base,parts,rule,key:'kite-'+rule,c1:cen([A,B,C]),c2:cen([A,B,D]),q:`Are ${TRI(la+lb+lc)} and ${TRI(la+lb+ld)} congruent? Which rule?`,tf:TF(),o:spyO,
     note:`<b>Shared side:</b> ${SEG(la+lb)} ≅ ${SEG(lb+la)} (reflexive property)`,spy:true});}
-function fan(rule){rule=rule||pick(['SAS','ASA','AAS']);const g=ri(35,55),p=ri(160,190),q=ri(70,100);
+function fan(rule){rule=rule||kpick('rule',['SAS','ASA','AAS']);const g=ri(35,55),p=ri(160,190),q=ri(70,100);
   const A=P(0,0),u=pol(1,0),w=pol(1,g);const B=mul(u,p),D=mul(u,q),C=mul(w,p),Ee=mul(w,q);const [la,lb,lc,ld,le]=letters(5);
   const base=[E.seg(A,B),E.seg(A,C),E.seg(B,Ee),E.seg(C,D),...pt(A,la),...pt(B,lb),...pt(C,lc),...pt(D,ld),...pt(Ee,le)];
   const aA={t:'A',p:[A,B,Ee],hidden:true},sAB={t:'S',p:[A,B],q:[A,C]},sAE={t:'S',p:[A,Ee],q:[A,D]},aB={t:'A',p:[B,A,Ee],q:[C,A,D]},aE={t:'A',p:[Ee,A,B],q:[D,A,C]};
@@ -1565,7 +1587,7 @@ const howWorks=rule=>FLIP(SYM(RD(rule),'How does this rule work?'),()=>[rulePair
 const cpctcStand=FLIP(SYM('CPCTC','What does this abbreviation stand for?'),()=>[colorPair(),'Corresponding Parts of Congruent Triangles are Congruent'],CO);
 const cpctcState=FLIP(SYM('CPCTC','What does this state?'),()=>[colorPair(),'IF two triangles are congruent, THEN every pair of corresponding sides and angles is congruent too.','How to use it: first prove the triangles are congruent with SSS, SAS, ASA or AAS (SAA). Then CPCTC lets you say any matching sides or angles are congruent.'],CO);
 const reflexiveCard=FLIP(TERMQ('What is the reflexive property?'),()=>{
-  if(Math.random()<.5){const [a,b,c,d]=letters(4),cx=ri(-30,30);const A=P(-70,0),B=P(70,0),C=P(cx,-ri(55,85)),D=P(cx+ri(-20,20),ri(55,85));
+  if(kflip('fig',.5)){const [a,b,c,d]=letters(4),cx=ri(-30,30);const A=P(-70,0),B=P(70,0),C=P(cx,-ri(55,85)),D=P(cx+ri(-20,20),ri(55,85));
     return [[E.seg(A,C),E.seg(B,C),E.seg(A,D),E.seg(B,D),E.seg(A,B,{col:ACC,w:5}),...pt(A,a,P(-1,0)),...pt(B,b,P(1,0)),...pt(C,c,P(0,-1)),...pt(D,d,P(0,1))],'Anything is congruent to itself.',`${SEG(a+b)} ≅ ${SEG(b+a)}: it's the same segment.`];}
   const g=ri(35,55),p=ri(160,190),q=ri(70,100);const A=P(0,0),B=pol(p,0),D=pol(q,0),C=pol(p,g),Ee=pol(q,g);const [la,lb,lc,ld,le]=letters(5);
   return [[E.seg(A,B),E.seg(A,C),E.seg(B,Ee),E.seg(C,D),E.arc(A,B,C,{r:30,col:ACC,fill:ACC,op:.3,w:3.6}),...pt(A,la),...pt(B,lb),...pt(C,lc),...pt(D,ld),...pt(Ee,le)],'Anything is congruent to itself.',`${ANG(la)} ≅ ${ANG(la)}: it's the same angle.`];},{small:true});
@@ -1575,7 +1597,7 @@ const ORDER_NOTE='The order of the letters in a congruence statement matters! It
 function genLetterOrder(){
   const [L1,L2]=twoNames();const pr=triPair(false);const tf={angle:rf(-.3,.3),fl:1};const o={W:420,H:240,cls:'wide'};
   const base=[...triEls(pr.t1,L1),...triEls(pr.t2,L2)];const stmt=`${TRI(L1.join(''))} ≅ ${TRI(L2.join(''))}`;
-  if(Math.random()<.5){const k=ri(0,2);
+  if(kflip('form',.5)){const k=ri(0,2);
     const hl=[E.arc(pr.t1[k],pr.t1[others(k)[0]],pr.t1[others(k)[1]],{r:22,col:ACC,fill:ACC,op:.3}),E.arc(pr.t2[k],pr.t2[others(k)[0]],pr.t2[others(k)[1]],{r:22,col:ACC,fill:ACC,op:.3})];
     return choice(`${stmt}<br>Which angle matches ${ANG(L1[k])}?`,fig(base,tf,o),[0,1,2].map(x=>ANG(L2[x])),k,
       fig([...base,...hl],tf,o)+alignHTML(L1,L2,[k])+EXP(`${ANG(L1[k])} matches ${ANG(L2[k])}: both are letter #${k+1}.`,ORDER_NOTE),{cols:3});}
@@ -1587,7 +1609,7 @@ function genLetterOrder(){
 function genCongFind(){
   const [L1,L2]=twoNames();const pr=triPair(false);const tf={angle:rf(-.3,.3),fl:1};const o={W:420,H:240,cls:'wide'};
   const kf=ri(9,14);const sideLen=(t,k)=>{const [a,b]=sideEnds(k);return Math.max(2,Math.round(len(sub(t[a],t[b]))/kf));};
-  const S=[0,1,2].map(k=>sideLen(pr.t1,k)),A=pr.ang;const askSide=Math.random()<.5,k=ri(0,2);
+  const S=[0,1,2].map(k=>sideLen(pr.t1,k)),A=pr.ang;const askSide=kflip('side',.5),k=ri(0,2);
   const els=[...triEls(pr.t1,L1),...triEls(pr.t2,L2)];
   const sideLab=(t,k,txt,col)=>{const [a,b]=sideEnds(k),m=lerp(t[a],t[b],.5);return E.lab(m,txt,{dir:sub(m,cen(t)),col});};
   const angLab=(t,k,txt,col)=>{const [a,b]=others(k);return [E.arc(t[k],t[a],t[b],{r:20,col:col||WARN}),E.alab(t[k],t[a],t[b],txt,{r:40,col})];};
@@ -1605,7 +1627,7 @@ function genCongFind(){
 const WHY_OPTS=['PWP (Part-Whole Postulate)','Reflexive property','CPCTC','Vertical angles'];
 function genPWP(kind){
   const tf=TFs();const why=()=>choice('Correct! Now: <b>why</b> do we know that?','',WHY_OPTS,0,'',{cols:2});
-  if(kind==='seg'){const [a,b,c]=letters(3),x=ri(2,12),y=ri(2,12),z=x+y,ask=pick(['AB','BC']),s=14;
+  if(kind==='seg'){const [a,b,c]=letters(3),x=ri(2,12),y=ri(2,12),z=x+y,ask=kpick('ask',['AB','BC']),s=14;
     const A=P(-(z*s)/2,0),B=add(A,P(x*s,0)),C=add(A,P(z*s,0));
     const mk=rev=>[E.seg(A,C),pt(A,a,P(0,1)),pt(B,b,P(0,1)),pt(C,c,P(0,1)),
       E.lab(lerp(A,B,.5),rev||ask!=='AB'?String(x):'?',{dir:P(0,-1),col:ask==='AB'?ACC:undefined,size:17,fixed:true}),E.lab(lerp(B,C,.5),rev||ask!=='BC'?String(y):'?',{dir:P(0,-1),col:ask==='BC'?ACC:undefined,size:17,fixed:true})];
@@ -1613,7 +1635,7 @@ function genPWP(kind){
     const inst={kind:'num',q:`The whole segment ${LEN(a+c)} is ${z}. How long is ${LEN(nm)}?`,fig:fig(mk(false),tf),ans,unit:'',
       back:fig(mk(true),tf)+DEF('The whole equals the sum of its parts (PWP).',`${x} + ${y} = ${z}`)};
     inst.then=why();return inst;}
-  const [a,b,c,d]=letters(4),x=ri(20,75),y=ri(20,75),z=x+y,ask=pick(['x','y']);
+  const [a,b,c,d]=letters(4),x=ri(20,75),y=ri(20,75),z=x+y,ask=kpick('ask',['x','y']);
   const Bv=P(0,0),A=pol(130,0),D=pol(130,x),C=pol(130,z);
   const mk=rev=>[E.ray(Bv,A),E.ray(Bv,D),E.ray(Bv,C),E.dot(Bv),E.lab(Bv,b,{dir:mul(pol(1,z/2),-1)}),pt(pol(118,0),a,P(0,1)),pt(pol(118,x),d,pol(1,x-90)),pt(pol(118,z),c,pol(1,z+90)),
     E.arc(Bv,A,D,{r:30,col:ask==='x'?ACC:WARN}),E.alab(Bv,A,D,rev||ask!=='x'?x+'°':'?',{r:52,col:ask==='x'?ACC:undefined}),
@@ -1630,7 +1652,7 @@ function pwpBoth(){const [a,b,c]=['A','B','C'],[k,l,m,n]=['K','L','M','N'];const
 const pwpState=FLIP(SYM('PWP','What does this state?'),()=>[pwpBoth(),'The whole equals the sum of its parts',`Segment: ${LEN('AB')} + ${LEN('BC')} = ${LEN('AC')}<br>Angle: ${MANG('KLN')} + ${MANG('NLM')} = ${MANG('KLM')}`],{rotate:false,W:460,H:220,cls:'wide'});
 function genAngNotationQ(){const [a,b,c]=letters(3),m=ri(30,140),A=pol(100,m),C=pol(100,0),tf=TF();
   const els=[E.ray(P(0,0),A),E.ray(P(0,0),C),E.arc(P(0,0),C,A,{r:26,col:ACC,w:3.4}),pt(P(0,0),b,mul(add(unit(A),unit(C)),-1)),pt(pol(78,m),a),pt(pol(78,0),c,P(0,1))];
-  const isM=Math.random()<.5;const o=['The angle itself','The measure (size) of the angle in degrees','The vertex of the angle','A line through 3 points'];
+  const isM=kflip('m',.5);const o=['The angle itself','The measure (size) of the angle in degrees','The vertex of the angle','A line through 3 points'];
   return choice(`What does notation ${isM?MANG(a+b+c):ANG(a+b+c)} mean?`,fig(els,tf),o,isM?1:0,fig(els,tf)+EXP(`${ANG(a+b+c)} is the angle.`,`${MANG(a+b+c)} is its size: here ${m}°.`),{cols:2});}
 
 
@@ -1708,7 +1730,7 @@ function ssaSVG(){
   </svg>${EXP('Same 2 sides, same angle (not in between), but 2 different triangles! So SSA is not a congruence rule.','Side BC swings like a door and touches the bottom ray in 2 places.')}</div>`;
 }
 /* fan: the long sides have a point in the middle, so they are color-coded; sometimes only the pieces are given (PWP) */
-function fan(rule){rule=rule||pick(['SAS','ASA','AAS']);const pieces=true;const g=ri(35,55),p=ri(160,190),q=ri(70,100);
+function fan(rule){rule=rule||kpick('rule',['SAS','ASA','AAS']);const pieces=true;const g=ri(35,55),p=ri(160,190),q=ri(70,100);
   const A=P(0,0),u=pol(1,0),w=pol(1,g);const B=mul(u,p),D=mul(u,q),C=mul(w,p),Ee=mul(w,q);const [la,lb,lc,ld,le]=letters(5);
   const base=[E.seg(A,B),E.seg(A,C),E.seg(B,Ee),E.seg(C,D),...pt(A,la),...pt(B,lb),...pt(C,lc),...pt(D,ld),...pt(Ee,le)];
   const aA={t:'A',p:[A,B,Ee],q:[A,C,D],hidden:true},sAB={t:'S',p:[A,B],q:[A,C],color:GOOD},sAE={t:'S',p:[A,Ee],q:[A,D]},aB={t:'A',p:[B,A,Ee],q:[C,A,D]},aE={t:'A',p:[Ee,A,B],q:[D,A,C]};
@@ -1754,7 +1776,7 @@ function streakMinCtrl(pool,need,minId,minN){let n=0,vc=0,last=null;
     status(){return `${Math.min(n,need)}/${need} in a row · vertical angles ${Math.min(vc,minN)}/${minN}`}};}
 
 /* what do we know about the shaded angles? (no giveaways) */
-function pairSetup(name){const how=pick(['marks','stated','none']);const par=how!=='none';const looksPar=par||Math.random()<.5;
+function pairSetup(name){const how=kpick('how',['marks','stated','none']);const par=how!=='none';const looksPar=par||Math.random()<.5;
   const [la,lb]=LOW2();const b=transBase({parallel:looksPar,chev:how==='marks',tilt:looksPar?0:pick([-1,1])*ri(3,6)});const pos=pick(PAIRPOS[name]);
   const els=[...b.els,E.lab(add(b.T,mul(b.r1,140)),la,{it:true,size:17}),E.lab(add(b.B,mul(b.r2,140)),lb,{it:true,size:17}),...pos.map(([w,r])=>regionArc(b.reg[w][r],{col:ACC,fill:ACC,op:.35}))];
   const stated=how==='stated'?`<div class="given big">Given: ${V(la)} ∥ ${V(lb)}</div>`:'';
@@ -1779,7 +1801,7 @@ function genReflexName(){const m=ri(205,330);const opts=['Acute','Obtuse','Strai
 function genReflexPick(){const r=ri(205,320);const others=shuffle([{n:'Acute',m:ri(25,75)},{n:'Obtuse',m:ri(105,165)},{n:'Straight',m:180},{n:'Right',m:90}]).slice(0,3);
   return pickPics('Click the <b>reflex</b> angle.',[{name:`Reflex (${r}°)`,els:angleEls(r,{len:95})},...others.map(o=>({name:`${o.n} (${o.m}°)`,els:angleEls(o.m,{len:95})}))],false,'<b>Reflex</b>: between 180° and 360°. The arc goes the long way around.');}
 /* is it a right angle? looks like 90° but no mark (sometimes marked) */
-function genIsRight(){const [a,b,c]=letters(3);const marked=Math.random()<.25;const base=ri(0,359);
+function genIsRight(){const [a,b,c]=letters(3);const marked=kflip('marked',.25);const base=ri(0,359);
   const Vx=P(0,0),A=pol(100,base),C=pol(100,base+90);
   const els=[E.ray(Vx,A),E.ray(Vx,C),E.dot(Vx),marked?E.right(Vx,A,C):null,...pt(pol(78,base),a),...pt(pol(78,base+90),c),E.lab(Vx,b,{dir:mul(add(unit(A),unit(C)),-1)})];
   const opts=['Yes','No','We can\'t tell'];const tf={angle:0,fl:1};
@@ -1858,7 +1880,7 @@ function pairProblem(cfg){
     back:fig(backEls,cfg.tf,cfg.o)+stmts+(LV6?backList+(cfg.lv6note?EXP(cfg.lv6note):''):(cfg.note?EXP(cfg.note):''))+[cfg.rule,...(cfg.alt||[])].map(ruleLine).join('')+(cfg.rule==='SSA'?ssaSVG():'')+(cfg.backAdd||'')};
 }
 /* fan: pieces given (PWP) or the whole long sides given; pieces drawn with colors or ticks */
-function fan(rule){rule=rule||pick(['SAS','ASA','AAS']);const pieces=Math.random()<.5,useColor=Math.random()<.5;const g=ri(35,55),p=ri(160,190),q=ri(70,100);
+function fan(rule){rule=rule||kpick('rule',['SAS','ASA','AAS']);const pieces=Math.random()<.5,useColor=Math.random()<.5;const g=ri(35,55),p=ri(160,190),q=ri(70,100);
   const A=P(0,0),u=pol(1,0),w=pol(1,g);const B=mul(u,p),D=mul(u,q),C=mul(w,p),Ee=mul(w,q);const [la,lb,lc,ld,le]=letters(5);
   const base=[E.seg(A,B),E.seg(A,C),E.seg(B,Ee),E.seg(C,D),...pt(A,la),...pt(B,lb),...pt(C,lc),...pt(D,ld),...pt(Ee,le)];
   const aA={t:'A',p:[A,B,Ee],q:[A,C,D],hidden:true,why:'shared angle, reflexive property'},sAB={t:'S',p:[A,B],q:[A,C]},sAE={t:'S',p:[A,Ee],q:[A,D]},aB={t:'A',p:[B,A,Ee],q:[C,A,D]},aE={t:'A',p:[Ee,A,B],q:[D,A,C]};
@@ -1958,9 +1980,9 @@ const zIdea3=()=>{const a=fig(zFig({small:true,marks:true,col:ZCOL[1]}),{angle:0
 const Z_IDEAS=[zIdea1,zIdea2,zIdea3];
 
 /* ---------- practice shapes ---------- */
-function zShape(){const kind=pick(['hour','hour','gram','gram','lines']);
+function zShape(){const kind=kpick('kind',['hour','hour','gram','gram','lines']);
   if(kind==='hour'){const th=rf(-25,25),ps=ri(50,80),s1=ri(85,110),s2=ri(85,110);const u=pol(1,th+180-ps/2),w=pol(1,th+ps/2);const M=P(0,0),A=mul(u,s1),B=mul(w,s2),D=mul(u,-s1),C=mul(w,-s2);
-    const [la,lb,lc,ld]=letters(4),lm=interName();const how=pick(['marks','marks','stated','none']);const par=how!=='none';
+    const [la,lb,lc,ld]=letters(4),lm=interName();const how=kpick('how',['marks','marks','stated','none']);const par=how!=='none';
     const base=[E.seg(A,D),E.seg(B,C),E.seg(A,B),E.seg(C,D),...(how==='marks'?[E.chev(A,B,1),E.chev(D,C,1)]:[]),...pt(A,la),...pt(B,lb),...pt(C,lc),...pt(D,ld),E.lab(M,lm,{dir:perp(unit(sub(B,A)))})];
     const regs={a:[A,B,M],b:[B,A,M],c:[C,D,M],d:[D,C,M],m1:[M,A,B],m2:[M,B,D],m3:[M,D,C],m4:[M,C,A]};
     const nm={a:ANG(lb+la+lm),b:ANG(la+lb+lm),c:ANG(ld+lc+lm),d:ANG(lc+ld+lm),m1:ANG(la+lm+lb),m2:ANG(lb+lm+ld),m3:ANG(ld+lm+lc),m4:ANG(lc+lm+la)};
@@ -1969,13 +1991,13 @@ function zShape(){const kind=pick(['hour','hour','gram','gram','lines']);
     const notes={'m1|m3':'are vertical angles, not Z-angles','m2|m4':'are vertical angles, not Z-angles'};
     return {base,regs,nm,shapes,notes,stated:how==='stated'?`${SEG(la+lb)} ∥ ${SEG(lc+ld)}`:'',shared:[0,2]};}
   if(kind==='gram'){const A=P(0,0),vv=pol(ri(140,175),0),ww=pol(ri(85,115),ri(50,78));const B=add(A,vv),D=add(A,ww),C=add(B,ww);const [la,lb,lc,ld]=letters(4);
-    const which=pick(['both','both','ab','ad','none']);const mAB=which==='both'||which==='ab',mAD=which==='both'||which==='ad';
+    const which=kpick('how',['both','both','ab','ad','none']);const mAB=which==='both'||which==='ab',mAD=which==='both'||which==='ad';
     const base=[E.poly([A,B,C,D]),E.seg(A,C),...(mAB?[E.chev(A,B,1),E.chev(D,C,1)]:[]),...(mAD?[E.chev(A,D,2),E.chev(B,C,2)]:[]),...pt(A,la),...pt(B,lb),...pt(C,lc),...pt(D,ld)];
     const regs={bac:[A,B,C],cad:[A,C,D],bca:[C,B,A],acd:[C,A,D],b:[B,A,C],d:[D,A,C]};
     const nm={bac:ANG(lb+la+lc),cad:ANG(lc+la+ld),bca:ANG(lb+lc+la),acd:ANG(la+lc+ld),b:ANG(la+lb+lc),d:ANG(la+ld+lc)};
     const shapes=[{ids:['bac','acd'],path:[B,A,C,D],par:mAB,lines:`${SEG(la+lb)} and ${SEG(ld+lc)}`,tr:SEG(la+lc)},{ids:['cad','bca'],path:[D,A,C,B],par:mAD,lines:`${SEG(la+ld)} and ${SEG(lb+lc)}`,tr:SEG(la+lc)}];
     return {base,regs,nm,shapes,notes:{},stated:'',shared:[]};}
-  const how=pick(['marks','marks','stated','none']);const par=how!=='none';const looks=par||Math.random()<.5;
+  const how=kpick('how',['marks','marks','stated','none']);const par=how!=='none';const looks=par||Math.random()<.5;
   const b=transBase({parallel:looks,chev:how==='marks',tilt:looks?0:pick([-1,1])*ri(4,7)});const [l1,l2]=LOW2();
   const base=[...b.els,E.lab(add(b.T,mul(b.r1,140)),l1,{it:true,size:17}),E.lab(add(b.B,mul(b.r2,140)),l2,{it:true,size:17})];
   const R=b.reg,regs={};['TL','TR','BL','BR'].forEach(k=>{regs['t'+k]=[R.top[k][0],add(R.top[k][0],R.top[k][1]),add(R.top[k][0],R.top[k][2])];regs['b'+k]=[R.bot[k][0],add(R.bot[k][0],R.bot[k][1]),add(R.bot[k][0],R.bot[k][2])];});
@@ -2054,7 +2076,7 @@ function genBisectorPick(){const nYes=ri(2,3),nTrap=ri(1,2);
   const items=[...[...yes,...traps,...rest].slice(0,5),tri];
   return multiPics('Which pictures show an <b>angle bisector</b>? Click <b>all</b> that do.',items,`We are looking for a sign that the angle is split in half (this is what a <b>bisector</b> does) - look at the captions under each drawing for explanation. If a ray only <i>looks</i> like it splits the angle in half, that doesn't count. ${NOSCALE}`,2);}
 /* which lines are parallel / perpendicular to line a? (click all) */
-function genWhichLine(rel){rel=rel||pick(['parallel','perpendicular']);const both=Math.random()<.35;
+function genWhichLine(rel){rel=rel||kpick('rel',['parallel','perpendicular']);const both=Math.random()<.35;
   const names=['a','b','c','d'];const order=shuffle([1,2,3]);const [kTrue,kSecond,kTrap]=order;const els=[E.line(P(-120,-50),P(120,-50)),E.lab(P(112,-50),'a',{it:true})];
   let chevDone=false;const CT=rel==='parallel'?.3:.48;
   const vline=(x,nm,mark)=>{els.push(E.line(P(x,-100),P(x,90)),E.lab(P(x,84),nm,{it:true}));if(mark)els.push(E.right(P(x,-50),P(x+1,-50),P(x,-49)));};
@@ -2099,7 +2121,7 @@ function genAngleParts(kind){const n=kind==='inner'?pick([3,4]):pick([2,3]);let 
 function genCongFind(){
   const [L1,L2]=twoNames();const pr=triPair(false);const tf={angle:rf(-.3,.3),fl:1};const o={W:420,H:240,cls:'wide'};
   const kf=ri(9,14);const sideLen=(t,k)=>{const [a,b]=sideEnds(k);return Math.max(2,Math.round(len(sub(t[a],t[b]))/kf));};
-  let S=[0,1,2].map(k=>sideLen(pr.t1,k));if(new Set(S).size<3)S=S.map((x,k)=>x+k);const A=pr.ang;const askSide=Math.random()<.5,k=ri(0,2);
+  let S=[0,1,2].map(k=>sideLen(pr.t1,k));if(new Set(S).size<3)S=S.map((x,k)=>x+k);const A=pr.ang;const askSide=kflip('side',.5),k=ri(0,2);
   const els=[...triEls(pr.t1,L1),...triEls(pr.t2,L2)];
   const sideLab=(t,k,txt,col)=>{const [a,b]=sideEnds(k),m=lerp(t[a],t[b],.5);return E.lab(m,String(txt),{dir:sub(m,cen(t)),col});};
   const angLab=(t,k,txt,col)=>{const [a,b]=others(k);return [E.arc(t[k],t[a],t[b],{r:20,col:col||WARN}),E.alab(t[k],t[a],t[b],txt,{r:40,col})];};
@@ -2138,13 +2160,13 @@ function crossPic(nLines){const base=ri(0,179),gaps=nLines===2?[ri(40,75)]:[ri(3
   const sec=rays.map((d,k)=>[pol(60,d),pol(60,rays[(k+1)%rays.length])]);return {els,sec,O,n:rays.length};}
 function genTypeVertical(){const c=crossPic(2);const k=ri(0,3);const col=pickColor().c;
   const els=[...c.els,...[k,(k+2)%4].map(j=>E.arc(c.O,c.sec[j][0],c.sec[j][1],{r:28,col,fill:col,op:.3,w:3.4}))];const tf=TF();
-  return typedQ(QF('Type the name of this angle pair.')+'<div class="given">These are 2 straight lines crossing at one point.</div>'+fig(els,tf,BIGO),s=>{if(hasIdea(s,['vertical','verticle','vertically','vertcal']))return RES('yes');if(hasIdea(s,['opposite','oposite']))return RES('no','Close! The name we use is <b>vertical angles</b>.');return wc(s)>=3?RES('unsure'):RES('no');},
+  return typedQ(QF('Type the name of this angle pair.')+'<div class="given">These are 2 straight lines crossing at one point.</div>'+fig(els,tf,BIGO),s=>{if(hasIdea(s,['vertical','verticle','vertically','vertcal'])||/\bvert\b/i.test(s))return RES('yes');if(hasIdea(s,['opposite','oposite']))return RES('no','Close! The name we use is <b>vertical angles</b>.');return wc(s)>=3?RES('unsure'):RES('no');},
     'Vertical angles',fig(els,tf,BIGO)+EXP('<b>Vertical angles</b>','Across from each other where 2 lines cross. Always congruent.'),'Type the name');}
 function genTypeLinear(){const t=ri(35,145);const c1=pickColor().c,c2=pickColor().c;const els=[E.tlab(P(t<90?-110:18,0),P(t<90?-18:110,0),'straight line',{aw:pol(60,t),size:16}),E.line(P(-110,0),P(110,0)),E.ray(P(0,0),pol(100,t)),E.arc(P(0,0),pol(5,0),pol(5,t),{r:26,col:c1,w:3.4}),E.arc(P(0,0),pol(5,t),pol(5,180),{r:34,col:c2===c1?ACC:c2,w:3.4}),E.dot(P(0,0))];const tf=TF();
   return typedQ(QF('What is the most specific name for this angle pair?')+fig(els,tf,BIGO),s=>{if(hasIdea(s,['linear','linar','liner']))return RES('yes');
       if(hasIdea(s,['supplementary','suplementary','supplement','adjacent','adjecent','adjacant']))return RES('unsure','True! But there\'s a more specific name. They\'re adjacent AND supplementary: that\'s a <b>linear pair</b>.');return wc(s)>=3?RES('unsure'):RES('no');},
     'Linear pair',fig(els,tf,BIGO)+EXP('<b>Linear pair</b>','Side by side on a straight line: adjacent AND supplementary (they add up to 180°).'),'Type the name');}
-function genNamesFit(){const nl=window.NOLIN&&window.NOLIN.id==='Names that fit an angle pair'&&window.NOLIN.v;const kind=pick(nl?['sepSupp','adj','adjComp','vert']:['linear','sepSupp','adj','adjComp','vert']);if(kind==='linear')window.LINLAST=true;let els;
+function genNamesFit(){const nl=window.NOLIN&&window.NOLIN.id==='Names that fit an angle pair'&&window.NOLIN.v;const kind=kpick('kind',nl?['sepSupp','adj','adjComp','vert']:['linear','sepSupp','adj','adjComp','vert']);if(kind==='linear')window.LINLAST=true;let els;
   if(kind==='adjComp'){const m1=ri(25,65),m2=90-m1;els=[E.ray(P(0,0),pol(100,0)),E.ray(P(0,0),pol(100,m1)),E.ray(P(0,0),pol(100,90)),E.arc(P(0,0),pol(5,0),pol(5,m1),{r:26}),E.arc(P(0,0),pol(5,m1),pol(5,90),{r:34,col:ACC}),
     E.alab(P(0,0),pol(5,0),pol(5,m1),m1+'°',{r:58,size:13}),E.alab(P(0,0),pol(5,m1),pol(5,90),m2+'°',{r:58,size:13,col:ACC}),E.dot(P(0,0))];}
   else els=pairPic(kind).els;
@@ -2153,7 +2175,7 @@ function genNamesFit(){const nl=window.NOLIN&&window.NOLIN.id==='Names that fit 
   const why={linear:'They share a side, don\'t overlap and make a straight line: adjacent + supplementary = linear pair.',sepSupp:'They add up to 180° but don\'t touch: supplementary only.',adj:'They share a vertex and a side: adjacent. Not a straight line, so not supplementary.',adjComp:'They share a side (adjacent) and add up to 90° (complementary).',vert:'Across from each other where 2 lines cross: vertical.'}[kind];
   const note={linear:'The long line is a straight line.',vert:'These are 2 straight lines crossing at one point.'}[kind];
   return multi('Click <b>all</b> the names that fit this angle pair.'+(note?`<div class="given">${note}</div>`:''),fig(els,tf,BIGO),opts,fits,fig(els,tf,BIGO)+EXP(why,'Linear pair = adjacent + supplementary. Every linear pair is both, but not every supplementary pair is a linear pair.'),{cols:3,ansText:fits.map(k=>opts[k]).join(', ')});}
-function genSpotPair(kind){const c=crossPic(kind==='vertical'?pick([2,3]):2);const n=c.n;const tf=TF();const nl=n/2;
+function genSpotPair(kind){const c=crossPic(kind==='vertical'?kpick('lines',[2,3]):2);const n=c.n;const tf=TF();const nl=n/2;
   const hots=c.sec.map(([a,b],k)=>E.hot(c.O,a,b,'s'+k,{r:72}));
   const isPair=sel=>{const [x,y]=[...sel].map(s=>+s.slice(1)).sort((a,b)=>a-b);if(kind==='vertical')return y-x===n/2;return y-x===1||(x===0&&y===n-1);};
   const ex=kind==='vertical'?[0,n/2]:[0,1];
@@ -2182,7 +2204,7 @@ function genRayBA(){const C=pickColor();const L=shuffle(FIRST?LET.slice(0,12):LE
 function genAngOtherName(){const [a,b,c]=letters(3),gr=pick(['α','β','γ']);const m=ri(40,120),A=pol(100,m),Cc=pol(100,0),tf=TF();
   const els=[E.ray(P(0,0),A),E.ray(P(0,0),Cc),E.arc(P(0,0),Cc,A,{r:26,col:ACC,w:3.4}),E.alab(P(0,0),Cc,A,gr,{r:48,col:ACC,size:20,it:true}),pt(P(0,0),b,mul(add(unit(A),unit(Cc)),-1)),pt(pol(78,m),a),pt(pol(78,0),c,P(0,1))];
   const ok=[b,a+b+c,c+b+a];
-  return typedQ(QF(`Type a different name for angle ${V(gr)}.`)+fig(els,tf),s=>{const t=s.replace(/angle/gi,'').replace(/[∠\s.]/g,'');
+  return typedQ(QF(`Type a different name for angle ${V(gr)}.`)+fig(els,tf),s=>{const ps=s.replace(/\b(the|angles?|it'?s|its)\b/gi,' ').split(/\bor\b|\band\b|[,;\/]/i).map(x=>x.replace(/[∠∡<\s.]/g,'')).filter(Boolean);/* "ABC or CBA": every name has to be right */const t=ps.find(x=>!ok.includes(x))||ps[0]||'';
       if(ok.includes(t))return RES('yes');if(ok.includes(t.toUpperCase()))return RES('no','Point names use CAPITAL letters.');
       if(t.length===3&&t.toUpperCase().split('').sort().join('')===[a,b,c].sort().join(''))return RES('no',`The vertex ${NO(b)} has to be in the middle.`);
       if(t.length===2)return RES('no','Two letters never name an angle.');return RES('no');},
@@ -2385,7 +2407,7 @@ function walkCard(){const T=realTri();const r1=rf(-.4,.4),r2=r1+rf(90,270)*D2R;c
   return {kind:'flip',anim:b+D+0.4,animStrict:true,front:`<div class="term" style="font-size:22px;line-height:1.45">These two triangles are congruent. Let's take a walk around each one! 🐞<br>We'll walk <b>in the same direction</b> around both and write down everything we meet.</div>`+SVGW(triSVG(pp1,Tr,{show:{s:[],a:[]}})+triSVG(pp2,Tr,{show:{s:[],a:[]}}),900,470)+`<div style="text-align:center;margin:6px 0 2px"><button class="btn primary" style="font-size:18px;padding:10px 22px">🐞 Start the walk!</button></div>`,
     back:svg+`<div class="fadein" style="animation-delay:${b+D}s">${DEF('Compare the circles: we met the same numbers in the <b>same order</b> around each triangle.','When triangles are congruent, we meet all the sides and angles in the same order if we walk around each triangle in the same direction. That order is the triangle\'s <b>sequence</b>.')}<div class="seqline">${seq} → …</div><div class="seqline">${seq} → …</div></div>`};}
 /* card: type the sequence of the left triangle; does the right one have the same sequence? */
-function genSeqCard(cong){const T=realTri();const start=(!cong||Math.random()<.5)?{t:'s',k:ri(0,2)}:{t:'a',k:ri(0,2)};
+function genSeqCard(cong){const T=realTri();const start=(!cong||kflip('side',.5))?{t:'s',k:ri(0,2)}:{t:'a',k:ri(0,2)};
   let T2=T;if(!cong){const r=nearTri(T,start.t==='s'?start.k:undefined);T2=r.T;}
   const r1=rf(-.4,.4),r2=r1+rf(90,270)*D2R;const W1=P(225,235),W2=P(675,235);const p1=placeTri(T.pts,r1,false,W1,1.3),p2=placeTri(T2.pts,r2,false,W2,1.3);
   const seq=walkSeq(p1,T,start);const sv=seq[0].txt;
@@ -2567,7 +2589,7 @@ const PKNOW=['Congruent','Supplementary','Complementary','Vertical','Nothing','O
 function pairNameOf(a,b){const [w1,r1]=a.split('-'),[w2,r2]=b.split('-');
   for(const n of Object.keys(PAIRPOS))for(const pp of PAIRPOS[n]){const ids=pp.map(([w,r])=>w+'-'+r);if((ids[0]===a&&ids[1]===b)||(ids[0]===b&&ids[1]===a))return n;}return 'Other';}
 const congClass=r=>r==='TL'||r==='BR';
-function genParClick(){const how=pick(['marks','stated']);const [la,lb]=LOW2();
+function genParClick(){const how=kpick('how',['marks','stated']);const [la,lb]=LOW2();
   const b=transBase({parallel:true,chev:how==='marks'});const tf=TFs();const o={W:420,H:260,cls:'wide'};
   const labs=[E.lab(add(b.T,mul(b.r1,140)),la,{it:true,size:17}),E.lab(add(b.B,mul(b.r2,140)),lb,{it:true,size:17})];
   const hots=[];['top','bot'].forEach(w=>REGS.forEach(r=>hots.push(regionHot(b.reg[w][r],`${w}-${r}`))));
@@ -2611,7 +2633,7 @@ function genLenNotation(){const L=letters(6);const [a,b]=[L[0],L[1]];const n=ri(
 
 /* trap: same letters, different order. Square mark at the middle letter's vertex only when the order keeps it in the middle */
 function genIsRightTrap(){const [a,b,c]=letters(3);const B=P(0,0),A=P(0,-ri(90,130)),C=P(ri(110,160),0);const g=cen([A,B,C]);const pts=[A,B,C].map(p=>sub(p,g));
-  const [pA,pB,pC]=pts;const kind=pick(['other','other','same']);const ask=kind==='same'?c+b+a:pick([b+a+c,a+c+b,c+a+b,b+c+a]);const vtx=ask[1];
+  const [pA,pB,pC]=pts;const kind=kpick('kind',['other','other','same']);const ask=kind==='same'?c+b+a:pick([b+a+c,a+c+b,c+a+b,b+c+a]);const vtx=ask[1];
   const vp={[a]:pA,[b]:pB,[c]:pC}[vtx];const others2={[a]:[pB,pC],[b]:[pA,pC],[c]:[pA,pB]}[vtx];
   const lab=(p,t)=>pt(p,t,unit(sub(p,cen(pts))));
   const base=[E.poly(pts),E.right(pB,pA,pC,{s:16}),...lab(pA,a),...lab(pB,b),...lab(pC,c)];
@@ -2745,7 +2767,7 @@ const A0=[...ADEF,S_('Degrees in a full circle',()=>genDegQ('full')),S_('Degrees
   S_('Angle pair type',genPairType),S_('Linear pair',()=>genPairPick('linear')),S_('Click all: adjacent',genClickAdjacent),S_('Click complementary',()=>genClickPair('comp')),S_('Click supplementary',()=>genClickPair('supp')),
   S_('What is an angle bisector?',genBisectorDef,{self:true}),S_('Angle bisector',genBisectorPick,{after:'What is an angle bisector?'}),S_('Angle notation',angNotationCard,{self:true}),S_('Type: vertical angles',genTypeVertical),S_('Type: linear pair',genTypeLinear),S_('Names that fit an angle pair',genNamesFit,{min:2}),S_('Spot a vertical pair',()=>genSpotPair('vertical')),S_('Spot a linear pair',()=>genSpotPair('linear')),S_('Reflex: what is it called?',genReflexName),S_('Click the reflex angle',genReflexPick)];
 const A1=[S_('Matching marks: angles',()=>genTicks('ang')),S_('Name: angle (3 letters)',()=>genName('ang3')),S_('Name: all correct names for an angle',genClickNames,{streak:3}),S_('∠ vs m∠',genAngNotationQ),
-  S_('Don\'t trust your eyes: angles',()=>genEyes(pick(['angLook','right']))),S_('Is it a right angle?',genIsRight),S_('Is it a right angle? (letter order)',genIsRightTrap),S_('Angle bisector',genBisectorPick),S_('PWP: angles',()=>genPWP('ang')),S_('Which angle? whole',()=>genAngleParts('whole')),S_('Which angle? one leg outside',()=>genAngleParts('outer')),S_('Which angle? both legs inside',()=>genAngleParts('inner'))];
+  S_('Don\'t trust your eyes: angles',()=>genEyes(kpick('kind',['angLook','right']))),S_('Is it a right angle?',genIsRight),S_('Is it a right angle? (letter order)',genIsRightTrap),S_('Angle bisector',genBisectorPick),S_('PWP: angles',()=>genPWP('ang')),S_('Which angle? whole',()=>genAngleParts('whole')),S_('Which angle? one leg outside',()=>genAngleParts('outer')),S_('Which angle? both legs inside',()=>genAngleParts('inner'))];
 const PAIR4=['Alternate interior','Alternate exterior','Same-side interior','Same-side exterior'];
 const pairSpecs=n=>[S_('Click: '+n,()=>genClickPairType(n),{remedial:()=>remedialFor(n)}),S_('Picture: '+n,()=>genPairTypePick(n),{remedial:()=>remedialFor(n)})];
 const LINES=[
@@ -3093,7 +3115,7 @@ function cardHTML(s){
   if(s.idk)v=`<div class="verdict neutral">Here's the answer${ansTxt?': '+ansTxt:''}</div><div class="sm2">That's OK! We'll come back to this one.</div>`;
   else if(s.correct===null&&s.soft)v=`<div class="verdict neutral">You have the correct idea!</div><div class="sm2">${s.hint||''}</div>`;
   else if(s.correct===null)v=`<div class="verdict neutral">Here's the answer: ${ansTxt}</div><div class="sm2">${s.hint?s.hint+' ':''}We'll come back to this one.</div>`;
-  else v=s.correct?`<div class="verdict good">✓ Correct!</div>${s.hint?`<div class="missone">${s.hint}</div>`:''}`:`<div class="verdict bad">Not quite.${ansTxt?` The answer is ${ansTxt}.`:''}</div>${(()=>{const ww=typeof inst.wrongWhy==='function'?inst.wrongWhy(s.sel||new Set()):'';const h=[s.hint,ww].filter(Boolean).join(' ');return h?`<div class="sm2">${h}</div>`:'';})()}`;
+  else v=s.correct?`<div class="verdict good">✓ Correct!</div>${s.hint?(/^<div/.test(s.hint)?s.hint:`<div class="missone">${s.hint}</div>`):''}`:`<div class="verdict bad">Not quite.${ansTxt?` The answer is ${ansTxt}.`:''}</div>${(()=>{const ww=typeof inst.wrongWhy==='function'?inst.wrongWhy(s.sel||new Set()):'';const h=[s.hint,ww].filter(Boolean).join(' ');return h?`<div class="sm2">${h}</div>`:'';})()}`;
   return tag+v+(inst.backFn?inst.backFn(s.sel||new Set(),s.gsel||[],s.r3||{},s):inst.back);
 }
 function formHref(question,msg){return REPORT_FORM_URL.replace('STUDENT',encodeURIComponent(PID)).replace('QUESTION',encodeURIComponent(question)).replace('MESSAGE',encodeURIComponent(msg));}
@@ -3120,7 +3142,7 @@ function paint(){
   $('openmap').onclick=()=>showMap(!$('map').classList.contains('closed')?false:true);
   $('score').textContent=(tally.got||tally.miss)?`✓ ${tally.got} · still learning ${tally.miss}`:'';
   const s=slots[i];if(!s)return;
-  if(!s.inst){const seen=slots.slice(0,i).some(x=>x.spec.id===s.spec.id);FIRST=step.topic==='Basics'&&!seen;try{s.inst=s.spec.gen();}finally{FIRST=false;}}
+  if(!s.inst){const seen=slots.slice(0,i).some(x=>x.spec.id===s.spec.id);FIRST=step.topic==='Basics'&&!seen;try{s.inst=kGen(s.spec);}finally{FIRST=false;}}
   const card=$('card');card.innerHTML=symFix(cardHTML(s));card.classList.toggle('clickable',s.inst.kind==='flip'||s.answered);
   if(face==='back')tAnimStart(card,.35);
   try{nbFix(card);mathFix(card);}catch(_){}tagFix(card);
@@ -3193,7 +3215,7 @@ function flip(){const s=slots[i];if(!s)return;if(s.inst.kind!=='flip'&&!s.answer
 function go(d){const s=slots[i];if(d>0&&s&&!s.done)return;if(d>0&&animBlock())return;
   if(d>0&&i===slots.length-1){if(!pull()){stepDone();return;}}
   i=Math.max(0,Math.min(slots.length-1,i+d));face='front';paint();resCur();}
-function record(s,ok){if(s.hi)return;if(!s.rev&&ok!==undefined&&ST.hi&&!ST.hi.shown){ST.hi.n++;saveStore();}if(!s.rev&&s.ctrl&&!s.resLogged&&ok!==undefined){s.resLogged=true;resLog(s.spec.id,ok);}if(typeof CC!=='undefined'&&CC&&CC.on)ccLog(s,ok);if(step&&!s.rev&&!s.counted&&(ok===true||ok===false)){s.counted=true;const r=lvRec(step.id);window.LVSEEN=window.LVSEEN||new Set();if(!LVSEEN.has(s.spec.id)){LVSEEN.add(s.spec.id);r.total++;if(ok)r.right++;}if(!ok){const c=cardCode(s);r.missed[c]=(r.missed[c]||0)+1;}saveStore();}if(ok===true)tally.got++;else if(ok===false)tally.miss++;if(s.ctrl&&s.ctrl.result)s.ctrl.result(s.spec,ok,s.inst);if(!s.rev&&window.MOBS)MOBS.forEach(m=>{try{m.see(s.spec,ok);}catch(_){}});}
+function record(s,ok){if(s.hi)return;if(s.inst&&s.inst.kz&&!s.kzDone&&(ok===true||ok===false||s.idk)){s.kzDone=true;kLearn(s.spec.id,s.inst.kz,ok===true);saveStore();}if(!s.rev&&ok!==undefined&&ST.hi&&!ST.hi.shown){ST.hi.n++;saveStore();}if(!s.rev&&s.ctrl&&!s.resLogged&&ok!==undefined){s.resLogged=true;resLog(s.spec.id,ok);}if(typeof CC!=='undefined'&&CC&&CC.on)ccLog(s,ok);if(step&&!s.rev&&!s.counted&&(ok===true||ok===false)){s.counted=true;const r=lvRec(step.id);window.LVSEEN=window.LVSEEN||new Set();if(!LVSEEN.has(s.spec.id)){LVSEEN.add(s.spec.id);r.total++;if(ok)r.right++;}if(!ok){const c=cardCode(s);r.missed[c]=(r.missed[c]||0)+1;}saveStore();}if(ok===true)tally.got++;else if(ok===false)tally.miss++;if(s.ctrl&&s.ctrl.result)s.ctrl.result(s.spec,ok,s.inst);if(!s.rev&&window.MOBS)MOBS.forEach(m=>{try{m.see(s.spec,ok);}catch(_){}});}
 function mark(ok){const s=slots[i];if(!s||!s.seen||s.done)return;if(animBlock())return;
   if(ok&&needAsk(s.spec)&&!s.asked){s.asking=true;paint();return;}
   s.asking=false;s.done=true;noteView(s.spec,ok);record(s,ok);buddyEvent(ok?'good':'oops');go(1);}
@@ -3453,7 +3475,8 @@ const SR_CPCTC=()=>srTyped({fig:srTwoTri(),rows:[[`${SEG('AB')} ≅ ${SEG('PR')}
   def:'CPCTC (Corresponding Parts of Congruent Triangles are Congruent)',sm:'We say <b>CPCTC</b> when we already know two triangles are congruent, and now we state that a matching pair of their parts is congruent too.'});
 /* ---- "Definition of ..." cards: given fact -> what follows; reason = Definition of ... ---- */
 const DEFW=['definition','def','defenition','defintion','definiton','deffinition','defn'];
-const srDefOk=keys=>t=>{const d=hasIdea(t,DEFW)||/\bdef/i.test(t),k=keys.some(k=>k instanceof RegExp?k.test(t):hasIdea(t,[k]));return d&&k?RES('yes'):k?RES('no','Almost! Start with <b>Definition of</b> …'):RES('no');};
+const srDefOk=keys=>t0=>{/* "definition of equal segments" */const eqs=keys.some(k=>k instanceof RegExp&&k.test('congruent'))&&saysEqual(t0),t=eqs?t0+' congruent':t0;const rr=srDefOk1(keys)(t);return eqs&&rr.v==='yes'?{v:'yes',hint:EQ_YEL}:rr;};
+const srDefOk1=keys=>t=>{const d=hasIdea(t,DEFW)||/\bdef/i.test(t),k=keys.some(k=>k instanceof RegExp?k.test(t):hasIdea(t,[k]));return d&&k?RES('yes'):k?RES('no','Almost! Start with <b>Definition of</b> …'):RES('no');};
 const srF=(els,o={})=>{const tf=TFs();return [fig(els,tf,{W:420,H:230,...o}),tf];};
 const SR_DEFS=[
   ['SR: def congruent segments',()=>{const [a,b,c,d]=letters(4);const els=bk=>[E.seg(P(-150,-30),P(-30,-30)),E.seg(P(30,30),P(150,30)),...pt(P(-150,-30),a,P(0,-1)),...pt(P(-30,-30),b,P(0,-1)),...pt(P(30,30),c,P(0,-1)),...pt(P(150,30),d,P(0,-1)),E.tick(P(-150,-30),P(-30,-30),1),E.tick(P(30,30),P(150,30),1)];
@@ -3526,7 +3549,7 @@ function srRevOk(k,par){return t=>{const l=t.toLowerCase();const corr=/corr|core
   const said=corr?'Corresponding':alt&&int?'Alternate interior':alt&&ext?'Alternate exterior':ss&&int?'Same-side interior':ss&&ext?'Same-side exterior':null;if(said!==k)return RES('no');
   const supp=/Same-side/.test(k),neg=/\bnot\b|n't|≇|\bnon/.test(l),fact=supp?/supp|supl|180/.test(l):/congr|≅|≇|equal|same measure|=/.test(l);
   if(!fact)return RES('no',supp?'Almost! Say what we know about the angles: they are (not) <b>supplementary</b>.':'Almost! Say what we know about the angles: they are (not) <b>congruent</b>.');
-  return neg===!par?RES('yes'):RES('no',par?'These angles <b>are</b> '+(supp?'supplementary':'congruent')+', so the lines are parallel.':'These angles are <b>not</b> '+(supp?'supplementary':'congruent')+', so the lines are not parallel.');};}
+  return neg===!par?(supp?RES('yes'):eqYes(t)):RES('no',par?'These angles <b>are</b> '+(supp?'supplementary':'congruent')+', so the lines are parallel.':'These angles are <b>not</b> '+(supp?'supplementary':'congruent')+', so the lines are not parallel.');};}
 /* two lines + transversal with the crossings far apart (room for measures) */
 function srTB(tilt){const d=pick([-1,1])*ri(35,70),T=P(d,-85),B=P(-d,85),u=unit(sub(T,B)),r1=P(1,0),r2=unit(pol(1,tilt)),W=175;
   const els=[E.line(add(T,mul(r1,-W)),add(T,mul(r1,W))),E.line(add(B,mul(r2,-W)),add(B,mul(r2,W))),E.line(add(B,mul(u,-70)),add(T,mul(u,70)))];
@@ -3554,7 +3577,7 @@ function srRevSpec(k){return S_('SR: '+k+' angles ⇒ lines ∥ or not',()=>{if(
 /* ---- the 12 cards ---- */
 function srFixed(q){q.fixed=true;return q;}
 const SR_CARDS=[
-  ['SR: given',()=>{const kind=pick(['par','seg','mid','ang']);let els,fact;const [a,b,c,d]=letters(4);
+  ['SR: given',()=>{const kind=kpick('fact',['par','seg','mid','ang']);let els,fact;const [a,b,c,d]=letters(4);
      if(kind==='par'){const g=ri(36,50);els=[E.line(P(-130,-g/2),P(130,-g/2)),E.line(P(-130,g/2),P(130,g/2)),E.chev(P(-130,-g/2),P(130,-g/2),1),E.chev(P(-130,g/2),P(130,g/2),1),E.lab(P(120,-g/2),'a',{it:true,size:18,dir:P(0,-1)}),E.lab(P(120,g/2),'b',{it:true,size:18,dir:P(0,1)})];fact=`${V('a')} ∥ ${V('b')}`;}
      else if(kind==='seg'){els=[E.seg(P(-150,-25),P(-30,-25)),E.seg(P(30,25),P(150,25)),...pt(P(-150,-25),a,P(0,-1)),...pt(P(-30,-25),b,P(0,-1)),...pt(P(30,25),c,P(0,-1)),...pt(P(150,25),d,P(0,-1)),E.tick(P(-150,-25),P(-30,-25),1),E.tick(P(30,25),P(150,25),1)];fact=`${SEG(a+b)} ≅ ${SEG(c+d)}`;}
      else if(kind==='mid'){const m=pick(['M','K','N','P'].filter(x=>![a,b].includes(x)));els=[E.seg(P(-150,0),P(150,0)),...pt(P(-150,0),a,P(0,-1)),...pt(P(0,0),m,P(0,-1)),...pt(P(150,0),b,P(0,-1))];fact=`${NO(m)} is the midpoint of ${SEG(a+b)}`;}
@@ -3563,7 +3586,7 @@ const SR_CARDS=[
      return srTyped({q:'What do we write as a <b>reason</b> when the statement is a fact we read in the problem?',fig:f,rows:[],last:fact,ans:'Given',ok:t=>hasIdea(t,['given','givn','gievn','giben']),
        def:'Given',sm:'When the statement is a fact we read in the problem, the reason is <b>Given</b>.'});}],
   ['SR: reflexive again',()=>({kind:'text',q:'What is the <b>reflexive property</b>, again?',ph:'Type what it says',
-     check:t=>hasIdea(t,['itself','itslef','itsef','it self'])?RES('yes'):RES('no'),ansText:'Every geometric figure is congruent to itself.',back:DEF('Every geometric figure is congruent to itself.',`For example, ${SEG('AB')} ≅ ${SEG('BA')}, ${ANG('A')} ≅ ${ANG('A')}, ${ANG('ABC')} ≅ ${ANG('CBA')}.<br>Writing the letters in reverse order doesn't change the object: ${SEG('AB')} and ${SEG('BA')} are the same segment, and ${ANG('ABC')} and ${ANG('CBA')} are the same angle (the vertex ${NO('B')} stays in the middle).`)})],
+     check:t=>hasIdea(t,['itself','itslef','itsef','it self'])?eqYes(t):RES('no'),ansText:'Every geometric figure is congruent to itself.',back:DEF('Every geometric figure is congruent to itself.',`For example, ${SEG('AB')} ≅ ${SEG('BA')}, ${ANG('A')} ≅ ${ANG('A')}, ${ANG('ABC')} ≅ ${ANG('CBA')}.<br>Writing the letters in reverse order doesn't change the object: ${SEG('AB')} and ${SEG('BA')} are the same segment, and ${ANG('ABC')} and ${ANG('CBA')} are the same angle (the vertex ${NO('B')} stays in the middle).`)})],
   ['SR: when reflexive',()=>{const svg=srReflexFig();
      return {kind:'flip',front:TERMQ('When might we want to use the <b>reflexive property</b>?'),
        back:DEF('When two triangles share a side.',`In ${TRI('ABC')} ≅ ${TRI('DCB')} the order of the letters matters: ${NO('A')} ↔ ${NO('D')}, ${NO('B')} ↔ ${NO('C')}, ${NO('C')} ↔ ${NO('B')}.<br>So side ${SEG('BC')} matches side ${SEG('CB')}. But ${SEG('BC')} and ${SEG('CB')} are the <b>same segment</b>, so ${SEG('BC')} ≅ ${SEG('CB')} by the <b>reflexive property</b>.`)+svg};}],
@@ -3691,7 +3714,7 @@ const T_ANGDEF={acute:['All 3 angles are <b>acute</b> (less than 90°).'],right:
 const T_ANGWORD={acute:['Acute',55,'An <b>acute</b> angle is less than 90°.'],right:['Right',90,'A <b>right</b> angle is exactly 90°.'],obtuse:['Obtuse',125,'An <b>obtuse</b> angle is more than 90°.']};
 const tAngDef=type=>S_('Def: '+type+' triangle',()=>{const els=triByAngles(type,'both'),tf=tTFlong(els[0].pts);return {kind:'flip',front:TERMQ(`What is ${type==='right'?'a':'an'} <b>${type}</b> triangle?`),
   back:fig(els,tf,BIG)+DEF(`${tCap(type)} triangle`,T_ANGDEF[type][0]+'<br>We can classify triangles based on angles or sides.')};},{self:true});
-function tIdAngles(type){return S_('Identify by angles: '+type,()=>{const els=triByAngles(type,pick(['sq','num','both'])),tf=tTFlong(els[0].pts);const w=T_ANGWORD[type];
+function tIdAngles(type){return S_('Identify by angles: '+type,()=>{const els=triByAngles(type,kpick('how',['sq','num','both'])),tf=tTFlong(els[0].pts);const w=T_ANGWORD[type];
   return {...choice('Classify this triangle by its <b>angles</b>.',fig(els,tf,BIG),['Acute','Right','Obtuse'],['acute','right','obtuse'].indexOf(type),
     fig(els,tf,BIG)+DEF(`${w[0]} triangle`,T_ANGDEF[type][0])+tAngleOpen(w[1],w[0])+EXP(w[2]),{cols:3}),fixed:true};},{key:type});}
 const tTwo=type=>S_('Can a triangle have 2 '+type+' angles?',()=>({...choice(`Can a triangle have <b>2 ${type}</b> angles?`,'',['Yes','No'],1,
@@ -3772,11 +3795,11 @@ function tWords(txt){const ws=norm(txt).split(' ').filter(Boolean),out=new Set()
   if(out.has('mid')&&ws.includes('segment'))out.add('midsegment');return out;}
 const T_ANGW=['acute','right','obtuse'],T_SIDEW=['scalene','isosceles','equilateral'];
 function tTyped(key){
-  if(T_ANGW.includes(key))return S_('Type: angles '+key,()=>{const els=triByAngles(key,pick(['sq','num','both'])),tf=tTFlong(els[0].pts);const w=T_ANGWORD[key];
+  if(T_ANGW.includes(key))return S_('Type: angles '+key,()=>{const els=triByAngles(key,kpick('how',['sq','num','both'])),tf=tTFlong(els[0].pts);const w=T_ANGWORD[key];
     return {kind:'text',q:'Classify this triangle by its <b>ANGLES</b>.',fig:fig(els,tf,BIG),ph:'Type the name',ansText:w[0],
       check:t=>{const s=tWords(t);if(s.has(key))return RES('yes');if(!T_ANGW.some(x=>s.has(x))&&T_SIDEW.some(x=>s.has(x)))return RES('again','That\'s how we classify by <b>sides</b>. Here we want <b>classification by angles</b>.');return RES('no');},
       back:fig(els,tf,BIG)+DEF(`${w[0]} triangle`,T_ANGDEF[key][0])};},{key});
-  if(T_SIDEW.includes(key))return S_('Type: sides '+key,()=>{const els=triBySides(key,pick(['marks','nums'])),tf=tTFlong(els[0].pts);const nm=tCap(key);
+  if(T_SIDEW.includes(key))return S_('Type: sides '+key,()=>{const els=triBySides(key,kpick('how',['marks','nums'])),tf=tTFlong(els[0].pts);const nm=tCap(key);
     const why={scalene:'No congruent sides.',isosceles:'At least 2 congruent sides.',equilateral:'3 congruent sides.'}[key];
     return {kind:'text',q:'Classify this triangle by its <b>SIDES</b>.',fig:fig(els,tf,BIG),ph:'Type the name',ansText:nm,
       check:t=>{const s=tWords(t);if(s.has(key))return RES('yes');
@@ -4751,6 +4774,8 @@ function mergeExtra(L,R){let ch=false;const skip={sessions:1,hi:1,lvBak:1,wipe:1
   ['msgSeen','refSeen'].forEach(f=>{L[f]=L[f]||{};Object.keys(R[f]||{}).forEach(k=>{if(!L[f][k]){L[f][k]=R[f][k];ch=true;}});});
   L.lad=L.lad||{};Object.entries(R.lad||{}).forEach(([k,v])=>{const l=L.lad[k];if(!l||(v.due||0)>(l.due||0)){L.lad[k]=v;ch=true;}});
   L.ms=L.ms||{};Object.entries(R.ms||{}).forEach(([k,v])=>{const l=L.ms[k];if(!l){L.ms[k]=v;ch=true;return;}if((v.r||0)>(l.r||0)){l.r=v.r;ch=true;}if(v.f&&!l.f){l.f=v.f;ch=true;}if(v.g&&!l.g){l.g=v.g;ch=true;}});
+  /* odds of the kinds of question: the newer answer counts */
+  L.kw=L.kw||{};Object.entries(R.kw||{}).forEach(([k,v])=>{const l=L.kw[k];if(!l||(v.t||0)>(l.t||0)){L.kw[k]=v;ch=true;}});
   /* leftovers and review lists are not combined key by key: a level cleared on one device must stay cleared */
   Object.keys(R).forEach(k=>{if(skip[k]||L[k]!==undefined)return;L[k]=R[k];ch=true;});
   return ch;}
