@@ -249,7 +249,7 @@ sup .mo-b{margin:0 .14em}
 .t2warn{background:color-mix(in srgb,var(--warn) 18%,transparent);border-radius:10px;padding:8px 12px;font-weight:700}
 /* the quadrant's ASTC letter blinks 3 times on SG backs (Dec 23) */
 .astcb{animation:astcb .5s ease-in-out .4s 6 alternate}@keyframes astcb{to{opacity:.15}}
-.ubase,#card:has(.undc) .eqrow .lg sub{color:#8e4ec6}.uarg,#card:has(.undc) .eqrow .lgarg{color:#e8590c}
+.ubase,#card:has(.undc) .eqrow .lg sub{color:var(--pu1)}.uarg,#card:has(.undc) .eqrow .lgarg{color:#e8590c}
 .tapx .rs{pointer-events:none}.tlabs{padding:1.1em 0 1.3em}.tapx .tp{position:relative}.tlab{position:absolute;left:50%;top:100%;transform:translateX(-50%);font:700 13px Nunito,sans-serif;color:var(--muted);white-space:nowrap;margin-top:2px;font-style:normal}.tlab.up{top:auto;bottom:100%;margin:0 0 2px}.tlab.rsl{left:auto;right:100%;top:55%;transform:none;margin:0 6px 0 0}.tlabs .rad{margin-left:5.5em}.tlabs{--p1:#2563eb;--p2:#8a3fd1;--p3:#c2570c}@media (prefers-color-scheme:dark){.tlabs{--p1:#6ea0ff;--p2:#c58cff;--p3:#ffa95c}}.tlabs [data-tp="base"],.tlabs [data-tp="idx"]{--pc:var(--p1)}.tlabs [data-tp="exp"],.tlabs .rs,.tlabs .rsl{--pc:var(--p2)}.tlabs [data-tp="arg"],.tlabs [data-tp="rad"]{--pc:var(--p3)}.tlabs .tp,.tlabs .tp .tlab,.tlabs .rs,.tlabs .rsl{color:var(--pc)}.tapx .ridx{z-index:2}.tapx .ridx .tp{padding:0 4px}.tapx .tp{cursor:pointer;border-radius:6px;padding:0 3px;transition:background .15s}.tapx .tp:hover{background:rgba(47,111,222,.12)}.tlabs .tp{cursor:default}.tlabs .tp:hover{background:none}.tlabs [data-tp="base"] .tlab{left:auto;right:0;transform:none;margin-top:11px}.tlabs [data-tp="rad"]{outline-offset:-1px!important}.tapx .tp.ok{outline:2.5px solid var(--good);outline-offset:1px}.tapx .tp.no{outline:2.5px dashed var(--bad);outline-offset:1px}
 /* reduction formulas: the gray sides are only background until they are pointed at */
 .rfbox{text-align:center}.rfs{width:100%;max-width:390px;display:block;margin:0 auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -361,12 +361,24 @@ sup .mo-b{margin:0 .14em}
 .rcol{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
 .rhint{font:600 12px Nunito,sans-serif;color:var(--muted);white-space:nowrap}
 .maphd .mlrn{font-size:14px;font-weight:700;opacity:.9}
+/* tabs for students who have both apps (Alina, Dec 24) */
+#tabpanel{display:contents}body.tabs .top{align-items:flex-end;justify-content:flex-start;gap:0 5px;margin:0 -14px}body.tabs .top h1,.othertab{font-family:inherit;font-weight:800;letter-spacing:0;border:2px solid var(--accent);border-bottom:0;border-radius:12px 12px 0 0;white-space:nowrap;line-height:1.3}
+body.tabs .top h1{background:var(--card);font-size:20px;padding:9px 16px 11px;margin:0 0 -2px;position:relative;z-index:1}
+.othertab{display:none}body.tabs .othertab{display:block;background:var(--tab);border-color:var(--tabl);color:var(--tabt);font-size:16px;padding:7px 14px 8px;margin:0;cursor:pointer}.othertab:hover{color:var(--ink)}
+body.tabs .top.away h1{background:var(--tab);border-color:var(--tabl);color:var(--tabt);z-index:0}body.tabs .top.away .othertab{background:var(--card);border-color:var(--accent);color:var(--ink)}
+body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.tabs #tabpanel{display:block;background:var(--card);border:2px solid var(--accent);border-radius:0 12px 12px 12px;padding:14px 12px 16px;margin:0 -14px}
+:root{--tab:#e4dfd3;--tabl:#cfc9bb;--tabt:#565c6d}@media (prefers-color-scheme:dark){:root{--tab:#2c303c;--tabl:#434858;--tabt:#b4bac8}}
+@media (max-width:620px){body.tabs .top>.who,body.tabs .top>span:not(.othertab){order:-1;flex:0 0 auto;margin:0 14px 10px auto}body.tabs .top::before{content:'';order:-1;flex:1 0 0}body.tabs .top>.brk{order:-1;flex:0 0 100%;height:0;margin:0}}
+@media (max-width:430px){.tabw{display:none}}body.ccmode .othertab{display:none!important}
+/* dark mode: lighter purple and blue on cards, darker blue under white words (Alina, Dec 24) */
+:root{--pu1:#8e4ec6;--pu2:#9333ea;--bl2:#2563eb}@media (prefers-color-scheme:dark){:root{--pu1:#c49bf2;--pu2:#c084fc;--bl2:#7aa8ff}.btn.primary:not(.sbtn){background:#3b72e0;border-color:#3b72e0}#chk{border-color:#3b72e0 #3b72e0 #1d4aa0}.newtag{background:#b85c10}}
 </style>
 </head>
 <body>
 <div id="codebox"><div class="codecard" style="position:relative"><button id="codecancel" title="Close" aria-label="Close" style="display:none;position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;line-height:1;color:var(--muted);cursor:pointer;padding:4px 8px">✕</button><h2>Welcome! 👋</h2><p>Type your code:</p><input id="codein" type="text" autocomplete="off" placeholder="like abcd-1234"><button class="btn primary" id="codego">Start</button><div id="codemsg" class="codemsg"></div><p class="sm">Use the code Ms. Alina gave you. Your progress is saved with your code, so you can continue on any device.</p></div></div>
 <div class="wrap">
   <div class="top"><h1>Trig Flashcards</h1><span><span class="who" id="who"></span> <button class="btn small" id="mapb">Map</button> <button class="btn small" id="chg">Change code</button></span></div>
+  <div id="tabpanel">
   <div class="stats" id="stats"></div>
   <div id="tbar"></div>
   <div class="card" id="card"></div>
@@ -374,6 +386,7 @@ sup .mo-b{margin:0 .14em}
   <div id="supportbox" class="supportbox" style="display:none"><textarea id="supportmsg" rows="3" placeholder="Write your message to Ms. Alina…"></textarea><a class="btn primary" id="supportsend" href="#" target="_blank" rel="noopener" style="flex:none;text-decoration:none">Send</a></div>
   <div id="supportthanks" class="sm" style="display:none;text-align:center;margin-top:8px">Sent! Ms. Alina will see your message. 💙 (a page may open — just close it)</div>
   <p class="sm" style="text-align:center;margin-top:14px">Created by Alina Ter-Saakov</p>
+  </div>
 </div>
 <script>
 'use strict';
@@ -1126,7 +1139,7 @@ CARDS.push({id:'L-EXP',set:22,cls:'P',spec:{q:'',v:2,L:`<i>b</i><sup>${LG('<i>b<
 /* why tan = sin/cos: divide both legs of the fraction by the hypotenuse */
 function tanWhy(f){const R='#dc2626',G='#16a34a',cl=(c,h)=>`<span style="color:${c}">${h}</span>`,a=cl(R,vi('a')),b=cl(G,vi('b')),c=vi('c');
   const svg=`<svg viewBox="0 0 200 120" width="190" style="display:block;margin:0 auto"><path d="M20 105 L170 105 L170 25 Z" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M160 105 v-10 h10" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
-    <path d="M52 105 A32 32 0 0 0 48 90" fill="none" stroke="#9333ea" stroke-width="1.8"/><text x="58" y="100" font-size="15" font-style="italic" fill="#9333ea" font-family="Times New Roman">α</text>
+    <path d="M52 105 A32 32 0 0 0 48 90" fill="none" stroke="var(--pu2)" stroke-width="1.8"/><text x="58" y="100" font-size="15" font-style="italic" fill="var(--pu2)" font-family="Times New Roman">α</text>
     <text x="95" y="120" font-size="17" font-style="italic" fill="${G}" font-family="Times New Roman" text-anchor="middle">b</text><text x="180" y="70" font-size="17" font-style="italic" fill="${R}" font-family="Times New Roman">a</text><text x="86" y="56" font-size="17" font-style="italic" fill="var(--ink)" font-family="Times New Roman">c</text></svg>`;
   const row=f==='tan'?M(fnH('tan')+' = '+fr(a,b)+' = '+fr(fr(a,c),fr(b,c))+' = '+fr(cl(R,fnH('sin')),cl(G,fnH('cos')))):M(fnH('cot')+' = '+fr(b,a)+' = '+fr(fr(b,c),fr(a,c))+' = '+fr(cl(G,fnH('cos')),cl(R,fnH('sin'))));
   return `${svg}<div class="msg" style="margin:0">Why: divide the top and the bottom of the definition fraction by the hypotenuse <i>c</i>:</div><div class="eqrow ctr" style="font-size:20px">${row}</div>`;}
@@ -1155,7 +1168,7 @@ addP({id:'L-UND-AA',set:22,spec:{v:3,q:'',L:LG(vi('a'),'(−'+XP('a','3')+')'),R
 const CBF1=()=>{const mid=`<span class="cbh">${vi('a')}</span> · log<sub class="cbh">${vi('a')}</sub>`;return `log<sub>${vi('b')}</sub><span class="cbw"><span class="cbcl">${mid}</span><span class="cbf">${mid}</span></span> ${vi('c')}`;};
 const CBF=(rev)=>`<span class="cbanim${rev?' rev':''}">log<sub>${vi('b')}</sub><span class="cbf"><span class="cbh">${vi('a')}</span> · log<sub class="cbh">${vi('a')}</sub></span> ${vi('c')}</span>`;
 addP({id:'L-CBP-F',set:22,spec:{v:3,q:'Simplify.',L:LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')),R:LG(vi('b'),vi('c')),A:['log_{b}(c)'],
-  back:()=>{const cl=(c,h)=>`<span style="color:${c}">${h}</span>`,C1='#dc2626',C2='#16a34a',C3='#2563eb',A1=cl(C1,LG(vi('b'),vi('a'))),A2=cl(C2,LG(vi('a'),vi('c'))),A3=cl(C3,LG(vi('b'),vi('c')));
+  back:()=>{const cl=(c,h)=>`<span style="color:${c}">${h}</span>`,C1='#dc2626',C2='#16a34a',C3='var(--bl2)',A1=cl(C1,LG(vi('b'),vi('a'))),A2=cl(C2,LG(vi('a'),vi('c'))),A3=cl(C3,LG(vi('b'),vi('c')));
     setTimeout(()=>document.querySelectorAll('.cbline').forEach(l=>{l.style.minWidth=l.getBoundingClientRect().width+'px';}),0); /* the line keeps its width, so nothing moves sideways when the gap closes */
     return `<div class="eqrow bl" style="font-size:30px;padding-bottom:1.5em"><span class="cbline" style="display:inline-block;text-align:left">${M(CBF1())}</span></div><div class="eqrow bl">${M(A1+' · '+A2+' = '+A3)}</div><div class="msg">It comes from the change of base formula you know:</div><div class="eqrow ctr">${M(A2+' = '+fr(A3,A1))}</div>`;}}});
 addP({id:'L-CBP-B',set:22,spec:{v:2,q:'Using the change of base formula, write as a product of two logarithms.',L:LG(vi('b'),vi('c')),R:LG(vi('b'),vi('a'))+' · '+LG(vi('a'),vi('c')),A:[...'adefghkmnpqrstuvwxyz'].flatMap(x=>[`log_{b}(${x})log_{${x}}(c)`,`log_{${x}}(c)log_{b}(${x})`]),/* any letter in the middle */
@@ -2118,7 +2131,7 @@ function arcPath(c,r,a0,a1){const n=Math.max(2,Math.ceil(Math.abs(a1-a0)/4));let
 /* an angle in standard position. Both sides red and thick; the turning arrow blue; green arcs (the measures).
    lab: front label (angle to the nearest axis). back: the reference angle's measure — then the reference angle is drawn
    in standard position in quadrant I and shaded. upto: how far the angle has opened (for the opening animation). */
-const ANGC={side:'#dc2626',arrow:'#2563eb',green:'#16a34a',purple:'#9333ea'};
+const ANGC={side:'#dc2626',arrow:'var(--bl2)',green:'#16a34a',purple:'var(--pu2)'};
 function angSVG(th,lab,back,upto){if(upto==null)upto=th;const c=140,R=118;const P=(r,d)=>pt(c,r,d);
   const arc=(r,a0,a1)=>{const n=Math.max(2,Math.ceil(Math.abs(a1-a0)/3));let d='';for(let i=0;i<=n;i++){const [x,y]=P(r,a0+(a1-a0)*i/n);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}return d;};
   let s=`<svg viewBox="6 6 268 268" class="angsvg" style="width:100%;max-width:400px;display:block;margin:0 auto">`;
@@ -2347,7 +2360,7 @@ function segSVG(I,back,hiF){const a=I.a*Math.PI/180,x=Math.cos(a),y=Math.sin(a),
   const x0=Math.min(-1.12,cb-.12),xe=Math.max(has('tan')?1.55:1.22,cb+.22),/* the same frame front and back, so nothing moves on the flip (Dec 23) */y0=Math.min(-1.12,tb-.12),ye=Math.max(1.22,tb+.22),M_=8;
   const W=(xe-x0)*R+2*M_,H=(ye-y0)*R+2*M_,cx=M_-x0*R,cy=M_+ye*R;const X=u=>cx+u*R,Y=v=>cy-v*R;
   const segs={cos:[[0,0],[x,0]],sin:[[x,0],[x,y]],tan:[[1,0],[1,t]],cot:[[0,1],[ct,1]]};const FN=['cos','sin','tan','cot'].filter(has);
-  const mut='var(--muted)',ink='var(--ink)',AC='#8e4ec6';const CI=f=>I.cols[['cos','sin','tan','cot'].indexOf(f)];
+  const mut='var(--muted)',ink='var(--ink)',AC='var(--pu1)';const CI=f=>I.cols[['cos','sin','tan','cot'].indexOf(f)];
   /* label placement: each label tries its spots in order and takes the first one clear of segments, the radius, the α arc and other labels */
   const obst=[];FN.forEach(f=>{const [[a1,b1],[a2,b2]]=segs[f];obst.push({x1:X(a1),y1:Y(b1),x2:X(a2),y2:Y(b2),w:10});});
   obst.push({x1:X(0),y1:Y(0),x2:X(x),y2:Y(y),w:5});
@@ -3588,7 +3601,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 24, 2:42 PM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 24, 3:03 PM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
@@ -3615,6 +3628,23 @@ function askInline(btn,label,yes){const w=document.createElement('span');w.class
   w.onclick=e=>e.stopPropagation();btn.replaceWith(w);w.querySelector('.ay').onclick=e=>{e.stopPropagation();yes();};
   w.querySelector('.an').onclick=e=>{e.stopPropagation();w.replaceWith(btn);};}
 
+/* ---------- tabs: the students who are both in Geometry and in Algebra I switch between the two apps (Alina, Dec 24) ----------
+   TWO_H: codes that are in both apps (PROFH in /index.html and CODE_7 in /9/index.html), as hashes. The same list is in both files. */
+const TWO_H=new Set(['1v2i3sg.1fqtvff','sy8tvv.uuuqxx','uryril.11a8vxk']);
+/* how many posts to the spreadsheet are on their way */
+let NETN=0;{const f=window.fetch.bind(window);window.fetch=function(u,o){const p=f(u,o);if(o&&o.method==='POST'){NETN++;const d=()=>{NETN--;};p.then(d,d);}return p;};}
+function tabsPaint(){const on=TEACHER?V7:TWO_H.has(hc(PID)),top=document.querySelector('.top'),h=top.querySelector('h1');let b=top.querySelector('.othertab');document.body.classList.toggle('tabs',on);top.classList.remove('away');
+  if(!on){if(b){b.remove();top.querySelector('.brk').remove();h.textContent='Algebra Flashcards';}return;}
+  h.innerHTML='Algebra<span class="tabw"> Flashcards</span>';if(b)return;
+  b=document.createElement('button');b.className='othertab';b.innerHTML='Geometry<span class="tabw"> Flashcards</span>';h.insertAdjacentElement('beforebegin',b);const br=document.createElement('i');br.className='brk';top.appendChild(br);
+  b.onclick=()=>{if(top.classList.contains('away'))return;top.classList.add('away');const c=(TEACHER?localStorage.getItem(CODEKEY)||'':PID),t0=Date.now();
+    /* the same code in the other app; then send what is not saved yet, and go */
+    let kept=false;try{localStorage.setItem('geo_code',c);kept=localStorage.getItem('geo_code')===c;}catch(e){}
+    try{saveStore();cloudSave(true);clogFlush();}catch(e){}
+    const u=new URL('../',location.href.split(/[?#]/)[0]).href+(kept?'':'#'+encodeURIComponent(c));
+    const go=()=>{if(NETN>0&&Date.now()-t0<3000)return setTimeout(go,60);(window.top||window).location.href=u;};setTimeout(go,60);};}
+window.addEventListener('pageshow',e=>{if(e.persisted)document.querySelector('.top').classList.remove('away');});
+
 /* ===== start ===== */
 const CODEKEY='trig_code';
 function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(code)]||'A');CLS=TEACHER?(V7?'X':'TP'):(CODE_C[hc(code)]||'T');PGRP=TEACHER?'A':(CODE_PG[hc(code)]||'');G7=TEACHER?'':(CODE_7[hc(code)]||'');
@@ -3623,7 +3653,7 @@ function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(
   /* Pre-Calc has no "Monomials" or "Absolute value" section: their cards are in "Tricky from Algebra II" (Alina, Dec 24) */
   else['MON-DEG','AV-S'].forEach(id=>{byId(id).set=24;});
   if(CLS==='X')LEVELS[4].name='Square root'; /* Algebra I calls the Radicals section "Square root" */
-  {const t=CLS==='X'?'Algebra I Flashcards':CLS==='P'?'Pre-Calc Flashcards':CLS==='TP'?'Trig & Pre-Calc Flashcards':'Trig Flashcards';document.querySelector('h1').textContent=t;document.title=t;}$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
+  {const t=CLS==='X'?'Algebra I Flashcards':CLS==='P'?'Pre-Calc Flashcards':CLS==='TP'?'Trig & Pre-Calc Flashcards':'Trig Flashcards';document.querySelector('h1').textContent=t;document.title=t;tabsPaint();}$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
   loadStore();if(TEACHER){relMerge(ST.rel);ST.rel=REL;}else relLoad();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showMsgs(()=>{if(!CUR)showHome();});});oneWindow();
 }
 /* canCancel: opened by "Change code" — the current code stays until a new valid one is entered */

@@ -10,12 +10,12 @@
 :root{
   --bg:#f6f4ef; --card:#ffffff; --ink:#1f2433; --muted:#6b7080; --line:#e3dfd6;
   --accent:#2f6fde; --accent-soft:#e6eefc; --good:#1f9d6b; --good-soft:#e2f5ec; --warn:#d9822b; --warn-soft:#fbeedd;
-  --bad:#d64545; --bad-soft:#fbe4e4;
+  --bad:#d64545; --bad-soft:#fbe4e4; --trv:#4b5563;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#16181f; --card:#22252f; --ink:#eef0f5; --muted:#9aa0b0; --line:#343846;
     --accent:#6ea0ff; --accent-soft:#26324a; --good:#4cc795; --good-soft:#1e3a30; --warn:#f0a65a; --warn-soft:#3d2f1f;
-    --bad:#ff7b7b; --bad-soft:#3d2224; }
+    --bad:#ff7b7b; --bad-soft:#3d2224; --trv:#cbd5e1; }
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;min-height:100vh;
@@ -140,7 +140,7 @@ ol.steps{text-align:left;margin:6px 0 0;padding-left:22px;line-height:1.5}ol.ste
 .zgrid{grid-template-columns:1fr 1fr}
 #codebox{position:fixed;inset:0;background:var(--bg,#f6f4ef);z-index:60;align-items:center;justify-content:center;padding:16px}
 .codecard{background:var(--card);border-radius:22px;padding:28px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.12)}.codecard input{margin:6px 0 12px;width:100%;text-align:center;font-size:20px}.codecard .btn{width:100%}.codemsg{color:var(--warn);margin-top:10px;min-height:20px}
-.codefind{display:flex;gap:8px;align-items:center;margin:0 0 10px;flex-wrap:wrap}.codein{width:200px;font-size:15px;padding:6px 10px;border:1.5px solid #c9d3e6;border-radius:10px;font:inherit}#cfmsg{color:#b33;font-size:14px}#moved{position:fixed;inset:0;z-index:9999;background:#f4f7fc;color:#223;color-scheme:light;display:flex;align-items:center;justify-content:center;padding:20px}.movedbox{text-align:center;max-width:460px}.movedbox h1{color:#1d2333;font-size:30px;margin:6px 0 12px}.movedbox .movedtxt{color:#223;font-size:17px;line-height:1.5;margin:0 0 14px}.movedbox .movedgo{margin-top:12px}.movedmid{margin-top:6px!important}.movedbig{display:inline-block;line-height:1.35}.movedbig .movedlose{color:#ffe1e1!important;font-size:15px;font-weight:500}.movedsub{display:block;font-size:15px;font-weight:500;opacity:.9;margin-top:4px}.movedskipbtn{background:#fff!important;border:1.5px solid #c9d3e6!important;color:#334!important;display:inline-block;margin-top:14px;font-size:15px;padding:10px 18px;text-decoration:none;color:#334;line-height:1.35}.movedlose{color:#b33;font-size:14px}.movedgo{background:#2f6fdf!important;color:#fff!important;border-color:#2f6fdf!important;display:inline-block;font-size:22px;padding:18px 30px;text-decoration:none;border-radius:16px}.movedbox p{color:#556;margin-top:18px}.movedwarn{font-size:15px;color:#7a4b00!important;background:#fff6e0;border-radius:12px;padding:10px 14px;margin-top:22px;line-height:1.45}#celebrate{position:fixed;inset:0;z-index:9000;background:rgba(20,30,60,.45);display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}#celebrate .celebcard{position:relative;background:#fff;color:#1d2333;border-radius:22px;padding:26px 22px 22px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:celebpop .55s cubic-bezier(.2,1.6,.4,1) both,celebshake .6s .6s ease-in-out 2}#celebrate .celebbig{font-size:64px;line-height:1;margin-bottom:6px}#celebrate .donebox{background:none!important;font-size:22px!important;padding:0!important;margin:0!important;color:#1d2333}#celebrate .donebox .btn{display:block;margin:18px auto 0;font-size:19px;padding:14px 20px}#celebrate .celebgo{margin-top:18px;font-size:19px;padding:12px 26px}#celebrate .cf{position:absolute;top:-40px;animation:celebfall 2.6s linear forwards}@keyframes celebpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}@keyframes celebshake{0%,100%{transform:rotate(0)}20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(2deg)}}@keyframes celebfall{to{transform:translateY(110vh) rotate(360deg);opacity:.8}}@media(prefers-reduced-motion:reduce){#celebrate .celebcard,#celebrate .cf{animation:none}}.pvlinks{font-size:13px;color:#667;margin:-4px 0 12px}.pvlinks a{color:#2f6fdf}.movedwho{font-size:13px;color:#667;margin-top:18px}.movedwho .link{font-size:13px}.tmove{margin:0 0 12px}.tmove .btn{font-size:14px;padding:8px 14px;display:inline-block;text-decoration:none}#card .box.wbox.wide,#card input#ans.box.wide{width:100%!important;max-width:none;text-align:left}.cloudwait{text-align:center;font-weight:600;color:#2f6fdf;margin:8px 0 12px}.sendwait{opacity:.35;pointer-events:none}.donebox{background:var(--accent-soft,#e8efff);border-radius:16px;padding:14px;margin:0 0 12px;text-align:center;font-size:17px}.donebox .btn{display:block;margin:10px auto 0;max-width:420px}
+.codefind{display:flex;gap:8px;align-items:center;margin:0 0 10px;flex-wrap:wrap}.codein{width:200px;font-size:15px;padding:6px 10px;border:1.5px solid #c9d3e6;border-radius:10px;font:inherit}#cfmsg{color:#b33;font-size:14px}#moved{position:fixed;inset:0;z-index:9999;background:#f4f7fc;color:#223;color-scheme:light;display:flex;align-items:center;justify-content:center;padding:20px}.movedbox{text-align:center;max-width:460px}.movedbox h1{color:#1d2333;font-size:30px;margin:6px 0 12px}.movedbox .movedtxt{color:#223;font-size:17px;line-height:1.5;margin:0 0 14px}.movedbox .movedgo{margin-top:12px}.movedmid{margin-top:6px!important}.movedbig{display:inline-block;line-height:1.35}.movedbig .movedlose{color:#ffe1e1!important;font-size:15px;font-weight:500}.movedsub{display:block;font-size:15px;font-weight:500;opacity:.9;margin-top:4px}.movedskipbtn{background:#fff!important;border:1.5px solid #c9d3e6!important;color:#334!important;display:inline-block;margin-top:14px;font-size:15px;padding:10px 18px;text-decoration:none;color:#334;line-height:1.35}.movedlose{color:#b33;font-size:14px}.movedgo{background:#2f6fdf!important;color:#fff!important;border-color:#2f6fdf!important;display:inline-block;font-size:22px;padding:18px 30px;text-decoration:none;border-radius:16px}.movedbox p{color:#556;margin-top:18px}.movedwarn{font-size:15px;color:#7a4b00!important;background:#fff6e0;border-radius:12px;padding:10px 14px;margin-top:22px;line-height:1.45}#celebrate{position:fixed;inset:0;z-index:9000;background:rgba(20,30,60,.45);display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}#celebrate .celebcard{position:relative;background:#fff;color:#1d2333;border-radius:22px;padding:26px 22px 22px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:celebpop .55s cubic-bezier(.2,1.6,.4,1) both,celebshake .6s .6s ease-in-out 2}#celebrate .celebbig{font-size:64px;line-height:1;margin-bottom:6px}#celebrate .donebox{background:none!important;font-size:22px!important;padding:0!important;margin:0!important;color:#1d2333}#celebrate .donebox .btn{display:block;margin:18px auto 0;font-size:19px;padding:14px 20px}#celebrate .celebgo{margin-top:18px;font-size:19px;padding:12px 26px}#celebrate .cf{position:absolute;top:-40px;animation:celebfall 2.6s linear forwards}@keyframes celebpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}@keyframes celebshake{0%,100%{transform:rotate(0)}20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(2deg)}}@keyframes celebfall{to{transform:translateY(110vh) rotate(360deg);opacity:.8}}@media(prefers-reduced-motion:reduce){#celebrate .celebcard,#celebrate .cf{animation:none}}.pvlinks{font-size:13px;color:var(--muted);margin:-4px 0 12px}.pvlinks a{color:#2f6fdf}.movedwho{font-size:13px;color:#667;margin-top:18px}.movedwho .link{font-size:13px}.tmove{margin:0 0 12px}.tmove .btn{font-size:14px;padding:8px 14px;display:inline-block;text-decoration:none}#card .box.wbox.wide,#card input#ans.box.wide{width:100%!important;max-width:none;text-align:left}.cloudwait{text-align:center;font-weight:600;color:#2f6fdf;margin:8px 0 12px}.sendwait{opacity:.35;pointer-events:none}.donebox{background:var(--accent-soft,#e8efff);border-radius:16px;padding:14px;margin:0 0 12px;text-align:center;font-size:17px}.donebox .btn{display:block;margin:10px auto 0;max-width:420px}
 .buildbox{font-size:40px;min-height:64px;margin:6px auto 10px;padding:6px 18px;display:inline-block;border:2px dashed var(--line,#d9d4c7);border-radius:14px}
 .symrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}.symbtn{flex:0 0 auto;width:64px;min-height:44px;padding:6px}.nosym{font-size:13px;color:var(--muted)}
 .replay{font-size:13px;margin-top:-6px}
@@ -344,8 +344,21 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 .lvbd{position:absolute;z-index:2;right:-6px;top:-14px;background:#2456d6;color:#fff;border:2px solid #fff;border-radius:12px;font-size:12px;line-height:1.3;padding:2px 8px;box-shadow:0 1px 4px rgba(0,0,0,.4);text-shadow:none;white-space:nowrap}
 .lvb:has(.lvbd) .lvt{padding-top:4px}.lvt .newtag{text-shadow:none}#gonext{white-space:normal!important;text-align:left;min-width:0;max-width:100%}
 .mstep.lvred.next,.mstep.lvb.next{outline:3px solid var(--accent);outline-offset:2px}
-.lvleg{flex:0 0 100%;display:flex;flex-direction:column;gap:6px;font:700 13px Nunito,sans-serif;padding:3px 0 9px}.lvleg span{display:flex;align-items:center;gap:10px}.lvleg em{width:110px;height:18px;border-radius:7px;border:1px solid rgba(0,0,0,.35);box-sizing:border-box}
+.lvleg{display:flex;flex-direction:column;gap:4px;margin-top:7px;max-width:96px}.lvleg em{font:800 12px/1.25 Nunito,system-ui,sans-serif;text-align:center;padding:2px 0 3px;border-radius:7px;border:1px solid rgba(0,0,0,.4);color:#1d1408;text-shadow:0 0 2px #fff,0 0 3px #fff}.lvleg .kcr{color:#fff;text-shadow:0 0 2px #3a0a00,0 0 2px #3a0a00}
+.mstep.lvb.one{min-width:0;padding:5px 11px;font-size:13.5px;border-radius:12px}.mstep.lvb.one .lvin{border-radius:10px}
 #celebrate.srref .celebbig{display:none}.isoref{margin:12px auto 0;border-top:1px solid #d6dae3;padding-top:10px}.isoreft{font-weight:800}.isoref svg{display:block;margin:4px auto 0}
+/* dark mode: a darker blue under white words (Alina, Dec 24) */
+:root{--srm:#5b6476}@media (prefers-color-scheme:dark){:root{--srm:#a9b2c4}.btn.primary,.hi{background:#3b72e0;border-color:#3b72e0}}
+@media (max-width:560px){.rgrid .ranim .rplay{position:static;display:block;margin:4px auto 6px}}
+/* tabs for students who have both apps (Alina, Dec 24) */
+#tabpanel{display:contents}body.tabs .top{align-items:flex-end;justify-content:flex-start;gap:0 5px;margin:0 -14px}body.tabs .top h1,.othertab{font-family:inherit;font-weight:800;letter-spacing:0;border:2px solid var(--accent);border-bottom:0;border-radius:12px 12px 0 0;white-space:nowrap;line-height:1.3}
+body.tabs .top h1{background:var(--card);font-size:20px;padding:9px 16px 11px;margin:0 0 -2px;position:relative;z-index:1}
+.othertab{display:none}body.tabs .othertab{display:block;background:var(--tab);border-color:var(--tabl);color:var(--tabt);font-size:16px;padding:7px 14px 8px;margin:0;cursor:pointer}.othertab:hover{color:var(--ink)}
+body.tabs .top.away h1{background:var(--tab);border-color:var(--tabl);color:var(--tabt);z-index:0}body.tabs .top.away .othertab{background:var(--card);border-color:var(--accent);color:var(--ink)}
+body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.tabs #tabpanel{display:block;background:var(--card);border:2px solid var(--accent);border-radius:0 12px 12px 12px;padding:14px 12px 16px;margin:0 -14px}
+:root{--tab:#e4dfd3;--tabl:#cfc9bb;--tabt:#565c6d}@media (prefers-color-scheme:dark){:root{--tab:#2c303c;--tabl:#434858;--tabt:#b4bac8}}
+@media (max-width:620px){body.tabs .top>.who,body.tabs .top>span:not(.othertab){order:-1;flex:0 0 auto;margin:0 14px 10px auto}body.tabs .top::before{content:'';order:-1;flex:1 0 0}body.tabs .top>.brk{order:-1;flex:0 0 100%;height:0;margin:0}}
+@media (max-width:430px){.tabw{display:none}}body.ccmode .othertab{display:none!important}
 /* theory pages on a phone: everything inside the card */
 @media (max-width:480px){.thgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ref .thangt{font-size:13px}
  .thcard:has(.ift){padding-left:14px;padding-right:14px}.thcard .ift,.thcard .ift.prop,.thcard .ift.crit{gap:10px 24px;width:100%}.thcard .ift .grp{font-size:12.5px;padding:3px 7px}.thcard .ift .res{font-size:13px}.thcard .ift .par{font-size:15px}
@@ -355,6 +368,7 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 <body>
 <div class="wrap">
   <div class="top"><h1>Geometry Flashcards</h1><span class="who" id="who" style="display:none"></span></div>
+  <div id="tabpanel">
   <div class="banner" id="banner" style="display:none">👩‍🏫 Teacher view: all levels unlocked. Progress here is saved separately from students.</div>
   <div class="map" id="map"></div>
   <div class="levelbar" id="lvlinfo" style="display:none"></div>
@@ -393,6 +407,7 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
   </div>
   <div id="supportthanks" class="need" style="display:none">Sent! Ms. Alina will see your message. 💙</div>
   <div class="keys">Keyboard: Space = flip · 1–5 = pick an answer · Enter = check / next · ← → = move</div>
+  </div>
 </div>
 <div id="buddy"></div>
 
@@ -1332,7 +1347,7 @@ function busyName(){
     partA:{label:'1. The letters',opts:letChoices.map(NO),ok:letChoices.map((x,k)=>letOk.includes(x)?k:-1).filter(k=>k>=0)},
     partB:{label:'2. The symbol on top',opts:SYMOPTS.map(o=>`${symIcon(o.k)} ${o.t}`),ok:[SYMOPTS.findIndex(o=>o.k===symK)]},build:true,
     explainWrong:(aOk,bOk)=>!aOk&&bOk?'Right symbol, but check the letters'+(ask==='ray'?': a ray starts with its endpoint.':'.'):aOk&&!bOk?`Right letters, but a ${ask} needs a ${SYMOPTS.find(o=>o.k===symK).t} on top.`:'',
-    ansText:correctName,back:draw(els,{...W,focus:['h-'+ask]})+EXP(`<span class="big">${correctName}${ask==='ray'?'':` <span style="font-size:.55em;color:#667;margin:0 .3em">or</span> ${{line:LINE,segment:SEG}[ask](b+a)}`}</span>`,{line:'<b>Double-sided arrow</b> on top, representing going infinitely in <b>both directions</b>.',ray:`A ray is named endpoint first: ${NO(a)}. <b>One arrow</b> on top, representing going infinitely in exactly <b>one direction</b>.`,segment:'A <b>bar</b> on top, with no arrows, representing stopping at <b>both endpoints</b>.'}[ask])};
+    ansText:correctName,back:draw(els,{...W,focus:['h-'+ask]})+EXP(`<span class="big">${correctName}${ask==='ray'?'':` <span style="font-size:.55em;color:var(--muted);margin:0 .3em">or</span> ${{line:LINE,segment:SEG}[ask](b+a)}`}</span>`,{line:'<b>Double-sided arrow</b> on top, representing going infinitely in <b>both directions</b>.',ray:`A ray is named endpoint first: ${NO(a)}. <b>One arrow</b> on top, representing going infinitely in exactly <b>one direction</b>.`,segment:'A <b>bar</b> on top, with no arrows, representing stopping at <b>both endpoints</b>.'}[ask])};
 }
 /* single-object names: no color mentioned */
 function genName(type){
@@ -2168,7 +2183,7 @@ function genSameName(kind){const [a,b]=shuffle(LET).slice(0,2);const sym={line:L
   const backEls=kind==='ray'?[{...draw1(A,B,ACC),b:add(B,P(55,-0))},...pts].concat([E.ray(B,P(-110,8),{col:WARN,w:3.4})]):[draw1(A,B),...pts];
   const sh=p=>add(p,P(180,48));const ptsS=[...pt(sh(A),a,P(0,-1)),...pt(sh(B),b,P(0,-1))];const fig2=kind==='ray'?draw([E.ray(sh(A),sh(P(150,0)),{col:ACC,w:3.4}),...ptsS],{W:360,H:80,fit:false})+draw([E.ray(sh(B),sh(P(-150,0)),{col:WARN,w:3.4}),...ptsS],{W:360,H:80,fit:false}):draw(backEls,o);
   return choice(`Is ${sym(a+b)} the same as ${sym(b+a)}?`,'',['Yes','No'],yes?0:1,fig2+EXP(yes?`<b>Yes!</b> ${kind==='line'?'A line goes forever both ways, so the order of the letters doesn\'t matter.':'Same 2 endpoints, same segment.'}`:
-    `<b>No!</b> <span style="color:${ACC}">Ray ${NO(a+b)}</span> starts at ${NO(a)} and goes through ${NO(b)}. <span style="color:${WARN}">Ray ${NO(b+a)}</span> starts at ${NO(b)} and goes in a different direction.<div style="font-size:.8em;color:#667;margin-top:12px;line-height:1.45">We are not using arrows on top here because we are explicitly saying "ray ${NO(a+b)}". When we use an actual word for a line, ray, or segment, we don't have to use anything on top of the 2-letter notation.</div>`),{cols:2});}
+    `<b>No!</b> <span style="color:${ACC}">Ray ${NO(a+b)}</span> starts at ${NO(a)} and goes through ${NO(b)}. <span style="color:${WARN}">Ray ${NO(b+a)}</span> starts at ${NO(b)} and goes in a different direction.<div style="font-size:.8em;color:var(--muted);margin-top:12px;line-height:1.45">We are not using arrows on top here because we are explicitly saying "ray ${NO(a+b)}". When we use an actual word for a line, ray, or segment, we don't have to use anything on top of the 2-letter notation.</div>`),{cols:2});}
 /* which angle are we talking about? (rays splitting a big angle) */
 function genAngleParts(kind){const n=kind==='inner'?pick([3,4]):pick([2,3]);let ms;do{ms=[...Array(n+1)].map(()=>ri(2,6)*10);if(Math.random()<.5){const k=ri(0,n);ms[k]=ms[k]-5;}}while(ms.reduce((s,x)=>s+x,0)>170||ms.reduce((s,x)=>s+x,0)<70);
   const LL=shuffle(LET.filter(x=>x!=='O'));const L=(Math.random()<.4?['A','B','C','D','E','F']:LL).slice(0,n+2);const vO=Math.random()<.5?'O':pick(LL.slice(n+2,n+6));if(Math.random()<.5)L.reverse();const base=ri(0,359);
@@ -2692,7 +2707,7 @@ function genLenNotation(){const L=letters(6);const [a,b]=[L[0],L[1]];const n=ri(
   return {kind:'two',q:`Write in geometry language: <b>the length of segment ${NO(a+b)} is ${n} inches</b>.`,fig:'',build:true,suffix:` = ${n}`,
     partA:{label:'1. The letters',opts:lets.map(NO),ok:[lets.indexOf(a+b),lets.indexOf(b+a)]},
     partB:{label:'2. The symbol on top',opts:SYMOPTS.map(o=>`${symIcon(o.k)} ${o.t}`),ok:[none]},
-    back:`<div style="text-align:center"><div class="buildbox" style="display:inline-block">${NO(a+b)} = ${n}</div><span style="font-size:22px;color:#667;margin:0 14px;vertical-align:middle">or</span><div class="buildbox" style="display:inline-block">${NO(b+a)} = ${n}</div></div>`+EXP('',`The length is a number, so there is <b>no bar on top</b>. With the bar, ${SEG(a+b)} means the segment itself: "the length of ${SEG(a+b)} is ${n} inches".<br>Also, when we say <b>"segment ${NO(a+b)}"</b>, we don't have to put anything on top, because we already said "segment".`),
+    back:`<div style="text-align:center"><div class="buildbox" style="display:inline-block">${NO(a+b)} = ${n}</div><span style="font-size:22px;color:var(--muted);margin:0 14px;vertical-align:middle">or</span><div class="buildbox" style="display:inline-block">${NO(b+a)} = ${n}</div></div>`+EXP('',`The length is a number, so there is <b>no bar on top</b>. With the bar, ${SEG(a+b)} means the segment itself: "the length of ${SEG(a+b)} is ${n} inches".<br>Also, when we say <b>"segment ${NO(a+b)}"</b>, we don't have to put anything on top, because we already said "segment".`),
     explainWrong:(aOk,bOk)=>!aOk&&bOk?`Right symbol! But check the letters: the segment is ${NO(a+b)}.`:aOk&&!bOk?'Right letters! But a length is a number, so no symbol on top.':'',
     ansText:`${a+b} = ${n} or ${b+a} = ${n}`};}
 
@@ -2720,7 +2735,8 @@ function letterGrade(p){const L=[[97,'A+'],[93,'A'],[90,'A−'],[87,'B+'],[83,'B
 const gradeBg=g=>g[0]==='A'?'#2fae5f':g[0]==='B'?'#a6e3a1':g[0]==='C'?'#f6d84a':'#e5484d';
 const gradeInk=g=>g[0]==='A'||g[0]==='D'||g[0]==='F'?'#fff':'#1d2433';
 /* every card of a level, once each (run its controllers as if everything were right) */
-function ccLevelSpecs(stp){const keepT=TEACHER;TEACHER=false;const seen=new Set(),out=[];
+function ccLevelSpecs(stp){return dryRun(()=>ccLevelSpecs0(stp));}
+function ccLevelSpecs0(stp){const keepT=TEACHER;TEACHER=false;const seen=new Set(),out=[];
   try{for(const c of stp.groups()){let n=0,s;while(n++<300&&(s=c.next())){if(!seen.has(s.id)){seen.add(s.id);out.push(s);}if(c.result)c.result(s,true,null);}}}catch(e){}
   TEACHER=keepT;return out;}
 function ccAnswer(s){const q=cur(s);if(!q)return '';if(s.idk)return "I don't know";
@@ -3090,7 +3106,7 @@ function mapHTML(){
   const pid0=JUSTDONE&&pendSend(JUSTDONE)?JUSTDONE:(ST.pend||[]).find(x=>STEPS.some(y=>y.id===x)&&!TEACHER);const jd=pid0?STEPS.find(x=>x.id===pid0):(JUSTDONE?STEPS.find(x=>x.id===JUSTDONE):null);const jdP=jd&&pendSend(jd.id);
   const lm=LADMSG?`<div class="donebox" style="background:#fff3cd">⏳ ${LADMSG}</div>`:'';LADMSG='';
   let h=lm+(jd?`<div class="donebox">🎉 You finished <b>${jd.topic} · ${jd.name}</b>!${jdP?`<a class="btn primary" id="donesend" data-id="${jd.id}" href="${levelDoneHref(jd.id)}" target="_blank" rel="noopener">💾 Click this button to save your progress<span class="btnsub">(a page might open - just close it)</span></a>`:''}</div>`:'')+`${TEACHER?'<div class="codefind"><input id="cfbox" class="codein" placeholder="Card code, e.g. B3-EG3" autocomplete="off"><button class="btn small" id="cfgo">Open card</button><span id="cfmsg"></span>'+(()=>{const n=tonlySpecs().length;return n?`<button class="btn small" id="tonlyb" title="Cards that students don\'t have yet">Only in teacher view (${n})</button>`:'';})()+'</div><div class="pvlinks">Preview: <a href="#" data-pv="fin-new">Level finished</a> · <a href="#" data-pv="fin-old">Level finished (old link)</a> · <a href="#" data-pv="move-none">Moving screen</a> · <a href="#" data-pv="move-go">Moving (a little done)</a> · <a href="#" data-pv="move-stay">Moving (¾ done)</a></div>':''}<div class="maphead"><b>${TEACHER?'Teacher view: everything is unlocked':'Your path'}</b>${nu?`<button class="btn primary small" id="gonext">▶ Next up: ${nu.topic} · ${nu.name}</button>`:jdP?'':STEPS.every(s=>isDone(s.id))?'<span class="champ">🏆 You finished everything!</span>':'<span class="champ">✓ All done for now</span>'}</div>`;
-  TOPIC_ORDER.forEach(t=>{h+=`<div class="maprow"><div class="maptopic">${t}</div><div class="mapsteps">`+(t==='Triangles'?srLegend():'')+STEPS.filter(s=>s.topic===t).map(s=>{const nw=isDone(s.id)&&pendUpd(s.id).length>0,d=isDone(s.id)&&!nw,u=unlocked(s)||nw;
+  TOPIC_ORDER.forEach(t=>{h+=`<div class="maprow"><div class="maptopic">${t}${t==='Triangles'?srLegend():''}</div><div class="mapsteps">`+STEPS.filter(s=>s.topic===t).map(s=>{const nw=isDone(s.id)&&pendUpd(s.id).length>0,d=isDone(s.id)&&!nw,u=unlocked(s)||nw;
       const mp=d&&s.mastery?mPct(s.id):null,gold=mp>=100;const tip=s.mastery?(()=>{const m=String(((ST.lv||{})[s.id]||{}).extra||'').match(/Graduated: (\d+) of (\d+).*Mastered: (\d+) of (\d+)/);if(m){const g=((ST.gm||{})[s.id])||{},N=g.n||+m[4],mm=Math.min(N,Math.max(+m[3],Math.round(mPct(s.id)*N/100)));return `${d?N:Math.min(+m[1],N)}/${N} graduated, ${mm}/${N} mastered`;}const g2=((ST.gm||{})[s.id])||{};if(g2.n&&d){const N=g2.n,mm=Math.min(N,Math.max((g2.mast||[]).length,Math.round((mp||0)*N/100)));return `${N}/${N} graduated, ${mm}/${N} mastered`;}return mp!=null?`100% graduated, ${mp}% mastered`:'';})():'';
       if(srIs(s.id))return `<span class="mwrap">${srBtn(s,unlocked(s),nu&&nu.id===s.id)}</span>`;
       const red=!u||!(d||nw||lvStarted(s));const inner=`${gold?'★ ':d?'✓ ':u?'':'🔒 '}${s.name}${nw?' <span class="newtag">NEW</span>':''}${mp!=null&&!gold?`<span class="mpsub">${mp}% mastered</span>`:''}`;const fill=mp!=null&&mp>0&&!gold?`<span class="mfill" style="width:${mp}%"><span class="mfx" style="width:${(10000/mp).toFixed(3)}%">${inner}</span></span>`:'';
@@ -3434,8 +3450,8 @@ function srTriPanel(ox,title,icons,rel){const A=[ox+40,215],B=[ox+240,215],C=[ox
   const line=(p,q,col,dash)=>`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${col}" stroke-width="${dash?4:3.5}" ${dash?'stroke-dasharray="9 7"':''}/>`;
   const mid=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
   const m1=mid(A,C),m2=mid(B,C),m3=mid(A,B);
-  return line(A,C,'#5b6476')+line(B,C,'#5b6476')+line(A,B,SRC.org,true)+
-    srTxt(m1[0]-30,m1[1]-6,rel,{s:17,c:'#5b6476',extra:`transform="rotate(-54 ${m1[0]-38} ${m1[1]-6})"`})+srTxt(m2[0]+30,m2[1]-6,rel,{s:17,c:'#5b6476',extra:`transform="rotate(54 ${m2[0]+38} ${m2[1]-6})"`})+
+  return line(A,C,'var(--srm)')+line(B,C,'var(--srm)')+line(A,B,SRC.org,true)+
+    srTxt(m1[0]-30,m1[1]-6,rel,{s:17,c:'var(--srm)',extra:`transform="rotate(-54 ${m1[0]-38} ${m1[1]-6})"`})+srTxt(m2[0]+30,m2[1]-6,rel,{s:17,c:'var(--srm)',extra:`transform="rotate(54 ${m2[0]+38} ${m2[1]-6})"`})+
     icons(A,B,C)+srTxt(m3[0],m3[1]-36,'so also',{s:17,c:SRC.org,w:800})+srTxt(m3[0],m3[1]-15,rel+'!',{s:17,c:SRC.org,w:800})+srTxt(ox+140,290,title,{s:20});}
 function srCard7Back(){
   const kidIcon=(p,k)=>srKid(p[0],p[1]+38,84,{...SR_KIDS[k],name:''});
@@ -4075,9 +4091,13 @@ const UPDATES=[
 /* ST.gm[level] = {st:{kind: streak}, mast:[kinds]}  ·  ST.mp[level] = % mastered  ·  ST.mrep[level] = "MASTERED" report sent */
 let REPLAYING=false;
 const MASTRUN=()=>RUNMODE==='mast';
+/* go through a level's cards as if they were answered (to count or find them): nothing of it may reach the student's progress */
+let DRY=0;
+function dryRun(f){const k=[ST,saveStore,LADPAUSE,window.LEFTRUN];ST=JSON.parse(JSON.stringify(ST));saveStore=()=>{};window.LEFTRUN=new Set(k[3]||[]);DRY++;
+  try{return f();}finally{DRY--;[ST,saveStore,LADPAUSE,window.LEFTRUN]=k;}}
 function gmSave(sid,st,mast,total){if(REPLAYING||!sid)return;ST.gm=ST.gm||{};const ob=(ST.gm[sid]&&ST.gm[sid].best)||{},best={...ob};Object.keys(st).forEach(k=>{if((st[k]||0)>(best[k]||0))best[k]=st[k];});ST.gm[sid]={st:{...st},mast:[...mast],n:total,best};gmPct(sid,total?Math.round(100*mast.size/total):0);}
 function gmPct(sid,p){if(REPLAYING)return;ST.mp=ST.mp||{};const old=ST.mp[sid]||0;ST.mp[sid]=Math.max(old,p);
-  if(ST.mp[sid]>=100&&!(ST.mrep||{})[sid]&&!TEACHER){ST.mrep=ST.mrep||{};ST.mrep[sid]=1;const st=STEPS.find(x=>x.id===sid);try{fetch(formHref(`MASTERED: ${lvName(st)}`,lvLine(sid)),{mode:'no-cors',keepalive:true});}catch(_){}}
+  if(ST.mp[sid]>=100&&!(ST.mrep||{})[sid]&&!TEACHER&&!DRY){ST.mrep=ST.mrep||{};ST.mrep[sid]=1;const st=STEPS.find(x=>x.id===sid);try{fetch(formHref(`MASTERED: ${lvName(st)}`,lvLine(sid)),{mode:'no-cors',keepalive:true});}catch(_){}}
   saveStore();}
 const mPct=sid=>{const v=(ST.mp||{})[sid];if(v!=null)return v;if(sid==='c5'&&ST.gm&&ST.gm.c5&&ST.gm.c5.mast&&typeof COMBOS!=='undefined')return Math.round(100*ST.gm.c5.mast.length/COMBOS.length);return 0;};
 /* kinds controller:
@@ -4134,12 +4154,14 @@ let TH=null;
 const thOK=s=>(TEACHER||isDone(s.id))&&thIds(s.id).length>0;
 const thLevels=()=>STEPS.filter(thOK);
 /* teacher only: which reference sheets changed, and when (a dot on the 📖 button until you open that sheet) */
-const REF_CHANGED={'Ref: a1-1':['Dec 9','notation in the title in the notation font'],'Ref: a0-1':['Dec 13','a subtle frame around each angle'],
-  'Ref: a0-2':['Dec 13','"They share a vertex…", "They add up to…"'],'Ref: a0-3':['Dec 13','staggered arcs'],
-  'Ref: l1-1':['Dec 16','the transversal is labeled'],'Ref: l1-2':['Dec 16','the transversal is labeled'],'Ref: l3-1':['Dec 16','no arrows from THEN; green/orange underlines and boxes for the two groups'],'Ref: l3-2':['Dec 16','larger drawings and text'],'Ref: l3-3':['Dec 16','green/orange underlines and boxes for the two groups']};
+const REF_CHANGED={'Ref: l1-1':['Dec 24','the transversal is easier to see in dark mode'],'Ref: l1-2':['Dec 24','the transversal is easier to see in dark mode'],'Ref: l3-2':['Dec 24','the 90° drawing is gone'],'Ref: c1-1':['Dec 24','the Play buttons no longer cover the names on a phone']};
 const refChgKey=id=>id+'|'+(REF_CHANGED[id]||[''])[0];
-const refUnseen=sid=>TEACHER&&(thIds(sid)||[]).flat(3).some(sp=>sp&&REF_CHANGED[sp.id]&&!((ST.refSeen||{})[refChgKey(sp.id)]));
-function thOpen(sid,at){const L=thIds(sid);if(!L.length)return;const st=STEPS.find(x=>x.id===sid);TH={sid,L,k:at==='last'?L.length-1:0,face:'front',inst:null,end:false,name:`${st.topic} · ${st.name}`};
+/* the dot goes away when the deck is opened, the "Changed" line shows only the first time the card is opened (Alina, Dec 24) */
+const refChgIn=sid=>TEACHER?[...new Set((thIds(sid)||[]).flat(3).filter(sp=>sp&&REF_CHANGED[sp.id]).map(sp=>refChgKey(sp.id)))]:[];
+const refUnseen=sid=>refChgIn(sid).some(k=>!(ST.refSeen||{})[k]&&!(ST.refSeen||{})[sid+'>'+k]);
+function refDeckSeen(sid){const L=refChgIn(sid).filter(k=>!(ST.refSeen||{})[sid+'>'+k]);if(!L.length)return;ST.refSeen=ST.refSeen||{};L.forEach(k=>ST.refSeen[sid+'>'+k]=1);saveStore();
+  document.querySelectorAll('.thbtn.thnew').forEach(b=>{if(b.dataset.th===sid)b.classList.remove('thnew');});}
+function thOpen(sid,at){const L=thIds(sid);if(!L.length)return;const st=STEPS.find(x=>x.id===sid);TH={sid,L,k:at==='last'?L.length-1:0,face:'front',inst:null,end:false,name:`${st.topic} · ${st.name}`,chg:new Set()};refDeckSeen(sid);
   let ov=$('thdeck');if(!ov){ov=document.createElement('div');ov.id='thdeck';document.body.appendChild(ov);}ov.style.display='';thPaint();}
 function thClose(){const ov=$('thdeck');if(ov){ov.style.display='none';ov.innerHTML='';}TH=null;}
 function thNeighbor(d){const ls=thLevels(),j=ls.findIndex(s=>s.id===TH.sid);return ls[j+d]||null;}
@@ -4151,8 +4173,8 @@ function thPaint(){if(!TH)return;const ov=$('thdeck');
     $('thx').onclick=thClose;$('thmap').onclick=thClose;$('thpract').onclick=()=>{const id=TH.sid;thClose();poke();startStep(id);};if($('thnextlv'))$('thnextlv').onclick=()=>thOpen(nx.id);$('thprev').onclick=()=>{TH.end=false;thPaint();};ov.onclick=e=>{if(e.target===ov)thClose();};return;}
   const sp=TH.L[TH.k];if(!TH.inst)try{TH.inst=sp.gen();}catch(e){TH.inst={kind:'flip',front:'(this card could not be shown)',back:''};}
   const q=TH.inst;let body;const isRef=q.kind==='ref';
-  if(isRef&&TEACHER&&REF_CHANGED[sp.id]){ST.refSeen=ST.refSeen||{};if(!ST.refSeen[refChgKey(sp.id)]){ST.refSeen[refChgKey(sp.id)]=1;saveStore();}}
-  if(isRef){const tmp=document.createElement('div');tmp.innerHTML=(TEACHER&&REF_CHANGED[sp.id]?`<div class="refchg">✎ Changed ${REF_CHANGED[sp.id][0]}: ${REF_CHANGED[sp.id][1]}</div>`:'')+q.html;try{refBlue(tmp);nbFix(tmp);}catch(_){}body=tmp.innerHTML;}else if(TH.face==='front')body=q.kind==='flip'?q.front:QF(q.q||'')+(q.fig||'');
+  if(isRef&&TEACHER&&REF_CHANGED[sp.id]){ST.refSeen=ST.refSeen||{};if(!ST.refSeen[refChgKey(sp.id)]){ST.refSeen[refChgKey(sp.id)]=1;TH.chg.add(sp.id);saveStore();}}
+  if(isRef){const tmp=document.createElement('div');tmp.innerHTML=(TEACHER&&REF_CHANGED[sp.id]&&TH.chg.has(sp.id)?`<div class="refchg">✎ Changed ${REF_CHANGED[sp.id][0]}: ${REF_CHANGED[sp.id][1]}</div>`:'')+q.html;try{refBlue(tmp);nbFix(tmp);}catch(_){}body=tmp.innerHTML;}else if(TH.face==='front')body=q.kind==='flip'?q.front:QF(q.q||'')+(q.fig||'');
   else body=q.kind==='flip'?q.back:(typeof q.backFn==='function'?(()=>{try{return q.backFn(null,null,null,{correct:true});}catch(_){return '';}})():'')||q.back||DEF(q.ansText||'');
   const keepStep=step;step=STEPS.find(x=>x.id===TH.sid);let code='';try{code=cardCode({spec:sp});}catch(_){}step=keepStep;
   const prevLv=TH.k===0?thNeighbor(-1):null;
@@ -4513,8 +4535,8 @@ function xShade(mode,o={}){/* parallel (or tilted) lines + transversal, with who
   else{h+=`<path d="M0,0 L${tx(0)},0 L${tx(H)},${H} L0,${H}Z" fill="${WARN}" fill-opacity=".16"/><path d="M${tx(0)},0 L${W},0 L${W},${H} L${tx(H)},${H}Z" fill="${ACC}" fill-opacity=".14"/>`+
       sTx(80,H/2,'one side',WARN,{s:26})+sTx(W-90,H/2,'other side',ACC,{s:26});}
   const ln=(x1,y1_,x2,y2_,c,w)=>`<line x1="${x1}" y1="${y1_}" x2="${x2}" y2="${y2_}" stroke="${c}" stroke-width="${w||3.4}" stroke-linecap="round"/>`;
-  h+=ln(0,y1,W,y1,'currentColor')+ln(0,ly2(0),W,ly2(W),'currentColor')+ln(tx(0),0,tx(H),H,'#4b5563',4.6);
-  h+=`<g>${sTx(tx(20)+12,24,'transversal','#4b5563',{s:30,a:'start'})}</g>`;/* name the transversal */
+  h+=ln(0,y1,W,y1,'currentColor')+ln(0,ly2(0),W,ly2(W),'currentColor')+ln(tx(0),0,tx(H),H,'var(--trv)',4.6);
+  h+=`<g>${sTx(tx(20)+12,24,'transversal','var(--trv)',{s:30,a:'start'})}</g>`;/* name the transversal */
   if(!o.tilt){h+=`<path d="M${W-70},${y1-7} L${W-60},${y1} L${W-70},${y1+7}" fill="none" stroke="${ACC}" stroke-width="3"/><path d="M${W-70},${y2-7} L${W-60},${y2} L${W-70},${y2+7}" fill="none" stroke="${ACC}" stroke-width="3"/>`;}
   return svgW(h,`0 0 ${W} ${H}`,o.mw||420);}
 REF_L1[0]=REFP('l1-1','Transversal; interior and exterior angles',rGrid([rCell(xShade('io'),'Parallel lines and a transversal'),rCell(xShade('io',{tilt:10}),'Non-parallel lines and a transversal')],2)+
@@ -4533,7 +4555,7 @@ const X8=(lab,o={})=>{const W=460,H=o.big?460:260,y1=o.big?100:85,y2=o.big?345:1
     if(o.perp){if(k===0)h+=`<path d="M${V[0]+12},${V[1]} L${V[0]+12},${V[1]-12} L${V[0]},${V[1]-12}" fill="none" stroke="${WARN}" stroke-width="2.6"/>`;}else h+=sArc(V,a,b,RA,col,{fill:true,w:2.4});
     if(lab){const m=sMid(V,a,b,RL);h+=sTx(m[0],m[1],meas[k]+'°',col,{s:FS});}}});
   return svgW(h,`0 0 ${W} ${H}`,o.mw||440);};
-REF_L3[1]=REFP('l3-2','Only 2 different measures',rGrid([rCell(X8(true,{big:true}),''),rCell(X8(true,{perp:true,big:true}),'<span class="capbig">Perpendicular transversal: all 8 angles are 90°.</span>')],2)+
+REF_L3[1]=REFP('l3-2','Only 2 different measures',rGrid([rCell(X8(true,{big:true}),'')],1)+
   rNote('<span style="font-size:19px;line-height:1.5">With parallel lines, all 8 angles have only <b>2 different measures</b>, and those 2 add up to 180°. (If the transversal is perpendicular, all 8 angles are 90°.)<br>So if we know <b>just 1 angle</b>, we know all 8!</span>'));
 /* IF / THEN with arrows; hovering a name lights up those angle pairs on the drawing (in turns) */
 const IFT_PAIRS={corr:[[0,0],[1,1],[2,2],[3,3]],ai:[[3,1],[2,0]],ae:[[1,3],[0,2]],si:[[3,0],[2,1]],se:[[0,3],[1,2]]};
@@ -4929,7 +4951,8 @@ function cloudLoad(){if(!cloudOn()){CLOUD_READY=true;return;}const ctl=typeof Ab
  window.addEventListener('pagehide',()=>cloudSave(true));}
 
 /* ---------- Teacher: open any card by its code (e.g. B3-EG3) ---------- */
-function findCardByCode(code){
+function findCardByCode(code){return dryRun(()=>findCardByCode0(code));}
+function findCardByCode0(code){
   code=String(code||'').trim().toUpperCase().replace(/\s+/g,'');const m=code.match(/^([A-Z]+)(\d+)-([A-Z0-9]{3})$/);if(!m)return null;
   const TP={B:'Basics',A:'Angles',T:'Triangles',C:'Congruence',SR:'Statement | Reason format'}[m[1]];if(!TP)return null;
   const cands=STEPS.filter(s=>s.topic===TP&&((s.name.match(/Level (\d+)/)||[])[1]||'')===m[2]);
@@ -4945,12 +4968,14 @@ function openCardByCode(code){const f=findCardByCode(code);const msg=$('cfmsg');
   if(!f){if(msg)msg.textContent='No card with that code.';return;}
   lvRestore();RUNMODE='';step={...f.st,id:'pin',groups:()=>[orderedCtrl([f.spec])]};ctrls=step.groups();ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();}
 /* every card students don't have yet (the levels only the teacher sees), one after another (Alina, Dec 24) */
-function tonlySpecs(){const oS=step,out=new Map(),M=whoMap();try{STEPS.filter(s=>s.teacherOnly).forEach(st=>{step=st;for(const g of st.groups()){let s,k=0;while(k<500&&(s=g.next())){k++;if(!M[s.id]&&!out.has(s.id))out.set(s.id,s);try{g.result&&g.result(s,true,{});}catch(_){}}}});}catch(_){}finally{step=oS;}return [...out.values()];}
+function tonlySpecs(){return dryRun(tonlySpecs0);}
+function tonlySpecs0(){const oS=step,out=new Map(),M=whoMap();try{STEPS.filter(s=>s.teacherOnly).forEach(st=>{step=st;for(const g of st.groups()){let s,k=0;while(k<500&&(s=g.next())){k++;if(!M[s.id]&&!out.has(s.id))out.set(s.id,s);try{g.result&&g.result(s,true,{});}catch(_){}}}});}catch(_){}finally{step=oS;}return [...out.values()];}
 function openTonly(){const L=tonlySpecs();if(!L.length)return;lvRestore();RUNMODE='';step={...SR_STEP,id:'pin',name:'Only in teacher view',groups:()=>[orderedCtrl(L)]};ctrls=step.groups();ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();}
 /* ---------- claude.ai version: students are sent to the app's own website (one tap) ---------- */
 const NEW_SITE='https://flashcards.tersaakov.com/';
 /* how many different cards a level has, and how many of them a student has learned (latest answer right) */
-function lvIds(st){const oS=step,oT=TEACHER;window.__realT=oT;TEACHER=true;step=st;const seen=new Set();
+function lvIds(st){return dryRun(()=>lvIds0(st));}
+function lvIds0(st){const oS=step,oT=TEACHER;window.__realT=oT;TEACHER=true;step=st;const seen=new Set();
   try{for(const g of st.groups()){let s,k=0;while(k<500&&(s=g.next())){k++;seen.add(s.id);try{g.result&&g.result(s,true,{});}catch(_){}}}}catch(_){}finally{step=oS;TEACHER=oT;window.__realT=undefined;}return seen;}
 function lvTotal(st){return lvIds(st).size;}
 /* learned = right on the first try, or 2 right in a row after the last miss (review cards from other levels don't count) */
@@ -5046,7 +5071,7 @@ function teacherPreview(kind){
   /* moving screen with a pretend student */
   const realST=ST,realPID=PID;const st3=STEPS.find(x=>x.id==='b3');const tot=lvTotal(st3);
   const n=kind==='move-stay'?Math.ceil(tot*0.8):kind==='move-go'?Math.max(12,Math.round(tot*0.3)):0;
-  const ids=[];(function(){const oS=step,oT=TEACHER;TEACHER=true;step=st3;try{for(const g of st3.groups()){let x,k=0;while(k<500&&(x=g.next())){k++;if(!ids.includes(x.id))ids.push(x.id);try{g.result&&g.result(x,true,{});}catch(_){}}}}catch(_){}finally{step=oS;TEACHER=oT;}})();
+  const ids=[];dryRun(function(){const oS=step,oT=TEACHER;TEACHER=true;step=st3;try{for(const g of st3.groups()){let x,k=0;while(k<500&&(x=g.next())){k++;if(!ids.includes(x.id))ids.push(x.id);try{g.result&&g.result(x,true,{});}catch(_){}}}}catch(_){}finally{step=oS;TEACHER=oT;}});
   ST={done:['b1','b2'],res:n?{b3:{log:ids.slice(0,n).map(id=>[id,true]).concat(Array.from({length:3},()=>[ids[0],true])),at:null,n:0}}:{}};PID='preview';
   try{showMoved(true);}finally{ST=realST;PID=realPID;}
   const m=document.getElementById('moved');if(!m)return;
@@ -5401,14 +5426,33 @@ const lvStarted=s=>isDone(s.id)||!!((ST.lv||{})[s.id]&&ST.lv[s.id].total)||!!((S
 const SR_WORD={r:'not started',l:'learning',g:'learned',o:'needs work',y:'mastered'};
 function srBtn(s,open,next){const K=SR_LV[s.id],n=K.length,P=[];['y','g','l','o','r'].forEach(c=>[0,1].forEach(d=>{const m=K.filter(k=>{const r=srRec(k);return srCol(r)===c&&(/[yg]/.test(c)&&srLate(r)?1:0)===d;}).length;if(m)P.push({c,d,m});}));
   const all=c=>P.every(p=>c.includes(p.c)&&!p.d),one=P.length===1,cls=one&&P[0].c==='r'?'red':all('y')?'goldd':all('yg')?'green':'';let used=0;
-  const parts=P.map((p,j)=>{const v=j===P.length-1?100-used:Math.round(100*p.m/n);used+=v;return `<b class="kc${p.c}${p.d?' du':''}" style="width:${100*p.m/n}%"><u>${p.m/n>=.14?v+'%':''}</u></b>`;}).join('');
+  const parts=P.map((p,j)=>{const v=j===P.length-1?100-used:Math.round(100*p.m/n);used+=v;return `<b class="kc${p.c}${p.d?' du':''}" style="width:${100*p.m/n}%">${one||p.m/n<.14?'':`<u>${v}%</u>`}</b>`;}).join('');
   const due=open?srDueN(s.id):0,tip=P.map(p=>`${p.m} of ${n} ${SR_WORD[p.c]}${p.d?' (late)':''}`).join(', ');
-  return `<button class="mstep lvb ${cls} ${open?'':'locked'} ${next?'next':''}" data-id="${s.id}" ${open?'':'disabled'} title="${tip}"><i class="lvin">${parts}${one&&cls!=='red'&&cls?'<i class="lvsh"></i>':''}</i><i class="lvt">${open?'':'🔒 '}${s.name}${TEACHER&&pendUpd(s.id).length?' <i class="newtag">NEW</i>':''}</i>${due?`<i class="lvbd">${due} to review</i>`:''}</button>`;}
+  return `<button class="mstep lvb ${one?'one ':''}${cls} ${open?'':'locked'} ${next?'next':''}" data-id="${s.id}" ${open?'':'disabled'} title="${tip}"><i class="lvin">${parts}${one&&cls!=='red'&&cls?'<i class="lvsh"></i>':''}</i><i class="lvt">${open?'':'🔒 '}${s.name}${TEACHER&&pendUpd(s.id).length?' <i class="newtag">NEW</i>':''}</i>${due?`<i class="lvbd">${due} to review</i>`:''}</button>`;}
 /* Tracker, "Working on" */
 {const _ms=midSummary;midSummary=function(){const L=[_ms.apply(this,arguments)];try{const o=ST.sr;if(o&&o.c)Object.keys(SR_LV).forEach(id=>{const C=srCards(id).map(k=>o.c[k]).filter(c=>c&&c.n);if(isDone(id)||!C.length)return;const st=STEPS.find(x=>x.id===id);
   if(st)L.push(`${lvName(st)}: ${SR_LV[id].filter(k=>/[yg]/.test(srCol(srRec(k)))).length}/${SR_LV[id].length} learned, ${C.reduce((a,c)=>a+c.n,0)} cards in`);});}catch(_){}return L.filter(Boolean).join('; ');};}
-const srLegend=()=>`<div class="lvleg">${['r','l','g','o','y'].map(c=>`<span><em class="kc${c}"></em>${SR_WORD[c]}</span>`).join('')}</div>`;
+/* the color key: under the word "Triangles", the words inside the bars (Alina, Dec 24) */
+const srLegend=()=>`<div class="lvleg">${['r','o','l','g','y'].map(c=>`<em class="kc${c}">${SR_WORD[c]}</em>`).join('')}</div>`;
 
+
+/* ---------- tabs: the students who are both in Geometry and in Algebra I switch between the two apps (Alina, Dec 24) ----------
+   TWO_H: codes that are in both apps (PROFH in /index.html and CODE_7 in /9/index.html), as hashes. The same list is in both files. */
+const TWO_H=new Set(['1v2i3sg.1fqtvff','sy8tvv.uuuqxx','uryril.11a8vxk']);
+/* how many posts to the spreadsheet are on their way */
+let NETN=0;{const f=window.fetch.bind(window);window.fetch=function(u,o){const p=f(u,o);if(o&&o.method==='POST'){NETN++;const d=()=>{NETN--;};p.then(d,d);}return p;};}
+function tabsPaint(){const on=TEACHER||TWO_H.has(hc(PID)),top=document.querySelector('.top'),h=top.querySelector('h1');let b=top.querySelector('.othertab');document.body.classList.toggle('tabs',on);top.classList.remove('away');
+  if(!on){if(b){b.remove();top.querySelector('.brk').remove();h.textContent='Geometry Flashcards';}return;}
+  h.innerHTML='Geometry<span class="tabw"> Flashcards</span>';if(b)return;
+  b=document.createElement('button');b.className='othertab';b.innerHTML='Algebra<span class="tabw"> Flashcards</span>';h.insertAdjacentElement('afterend',b);const br=document.createElement('i');br.className='brk';top.appendChild(br);
+  b.onclick=()=>{if(top.classList.contains('away'))return;top.classList.add('away');const c=storedCode(),t0=Date.now();
+    /* the same code in the other app; then send what is not saved yet, and go */
+    let kept=false;try{localStorage.setItem('trig_code',c);kept=localStorage.getItem('trig_code')===c;}catch(e){}
+    try{saveStore();cloudSave(true);clogFlush();}catch(e){}
+    const u=new URL('7/',location.href.split(/[?#]/)[0]).href+(kept?'':'#'+encodeURIComponent(c));
+    const go=()=>{if(NETN>0&&Date.now()-t0<3000)return setTimeout(go,60);(window.top||window).location.href=u;};setTimeout(go,60);};}
+window.addEventListener('pageshow',e=>{if(e.persisted)document.querySelector('.top').classList.remove('away');});
+{const _sa=startApp;startApp=function(){const r=_sa.apply(this,arguments);tabsPaint();return r;};}
 
 /* start */
 window.addEventListener('hashchange',()=>{location.reload();});
