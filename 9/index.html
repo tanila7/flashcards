@@ -197,25 +197,27 @@ sup .mo-b{margin:0 .14em}
 .keys.fgrid{display:grid;gap:8px;max-width:560px;margin-left:auto;margin-right:auto}.keys.fgrid .key{min-width:0;width:100%}
 .cylab{font:700 14px Nunito,sans-serif;color:var(--muted);text-align:left;margin:10px 0 -4px}.eqrow.cyours{color:var(--ink)}
 .angrp{display:block;margin:2px auto 6px;font-size:13px;padding:4px 12px;min-width:0}
-/* small typed answers (angles, degrees and radians, periods, |x| = a): no box, a light patch with a cursor that grows while typing (Alina, Dec 22) */
-.lbox.t2in{width:26px;min-width:26px;max-width:100%;height:32px;box-sizing:border-box;padding:0 5px;border:0;border-radius:6px;outline:none;background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--ink);font:21px 'Times New Roman',serif;caret-color:var(--accent);text-align:center}
+/* every typed answer looks like the exponent cards: big, blue, a thin border (Alina, Dec 24). The boxes inside a triangle keep their size */
+.xed{color:var(--accent)}
+#card .lbox{color:var(--accent);caret-color:var(--accent);background:none;border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);border-radius:6px;font-family:"Times New Roman",serif;outline:none}
+#card .lbox:not(.spx){font-size:34px}#card .lbox:focus,#card .lbox.cur{border-color:var(--accent)}#card .lbox::placeholder{color:var(--muted);opacity:.55}
+#card .spx{background:var(--card)}#card .spxr{color:var(--accent)}
+.iinr{font-size:19px}#card .iinr .lbox{font-size:26px;height:44px;width:min(300px,68vw)}#card .iinr .lbox::placeholder{font-size:21px}
+.tbx{position:relative}.xed.slim.tb{box-sizing:border-box}.xed.slim.tb:empty{min-height:1.5em}.cvx .deg{margin-left:-5px}.tbx .m{white-space:nowrap}
+.cvx{row-gap:8px}.cvx #cvr:empty{display:none}.cvx .xed.steps .xseg{padding:.12em .2em}.key.cvb{color:var(--accent);font:24px "Times New Roman",serif;padding:4px 12px}.key.cvb .m{white-space:nowrap}
+.pertx{font:27px/1.55 "Times New Roman",serif;color:var(--accent);text-align:center}.pertx .xed{font-size:1em;min-width:1.6em;vertical-align:baseline;text-align:center}.pertx .perin{white-space:nowrap}
 /* angle cards: front and back keep every part in the same place; flipping only adds things */
 #card.ang .q,#card.ang .verdict{height:28px;margin:0;gap:8px;white-space:nowrap;display:flex;align-items:center;justify-content:center;text-align:center}
 #card.ang .q{font-size:18px}#card.ang .verdict.no{font-size:17px}#card.ang .vy{font:700 15px Nunito,sans-serif;color:var(--ink)}#card.ang .angsvg{max-width:100%}#card.ang .angbox{width:100%}
-#card.ang .angans{display:flex;flex-direction:column;gap:6px;margin:2px 0 4px;font:700 15px Nunito,sans-serif}
-#card.ang .angans .p{display:grid;grid-template-columns:124px minmax(64px,auto) 128px;gap:7px;align-items:center;white-space:nowrap;height:40px}
-#card.ang .angans label{text-align:right}#card.ang .angans .pu{display:flex;align-items:center;gap:8px}#card.ang .angans .pu .key{min-width:0;padding:4px 10px;font-size:15px;min-height:32px}
-#card.ang .angans .lbox.t2in{min-width:64px;height:38px;border-radius:6px 6px 0 0;border-bottom:3px solid color-mix(in srgb,var(--accent) 45%,transparent)}#card.ang .angans .lbox.t2in:focus{border-bottom-color:var(--accent)}
-#card.ang .angval{font-size:22px;display:inline-flex;align-items:center;justify-content:center;line-height:1.05;min-width:64px;height:40px}
+#card.ang .angans{position:relative;display:grid;grid-template-columns:auto minmax(76px,auto) auto;grid-auto-rows:42px;gap:6px 7px;align-items:center;justify-content:center;white-space:nowrap;margin:2px 0 4px;font:25px 'Times New Roman',serif;color:var(--accent)}
+#card.ang .angans.rad{grid-auto-rows:56px}@media(max-width:520px){#card.ang .angans.rad{font-size:22px;column-gap:6px;grid-template-columns:auto minmax(68px,auto) auto}#card.ang .angans.rad .xed{min-width:64px}}#card.ang .angans .p{display:contents}
+#card.ang .angans label{text-align:right}#card.ang .angans .xed{font-size:1em;text-align:center;justify-self:center;min-width:72px;padding:.22em 5px .1em}
+#card.ang .angval{display:inline-flex;align-items:center;justify-content:center;line-height:1.05;min-width:64px}
 #card.ang .angval small{font:700 12px Nunito,sans-serif;color:var(--bad)}
 #card.ang .angmid{min-height:44px;gap:2px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #card.ang .angmid .t2keys{margin:0;gap:6px;row-gap:2px}#card.ang .angmid .t2keys .sm{font-size:12px;line-height:1.25}#card.ang .ftr{margin-top:4px}#card.ang .angmid .msg{margin:0;font-size:14px;text-align:center}
 #card.ang .yours{display:none}
-.t2u.deg{min-width:0;font:22px 'Times New Roman',serif;color:var(--ink);margin-left:-6px}
-.t2u{font:600 15px Nunito,sans-serif;color:var(--muted);min-width:62px}
 .t2keys{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
-.t2wrap{display:flex;gap:16px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
-.t2calc{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:14px Nunito,sans-serif;max-width:300px}.t2calc .t2c1{font-weight:700;margin-bottom:6px;color:var(--muted);font-size:13px}.t2cline{display:flex;align-items:center;gap:8px}.t2calc input{width:130px;font:16px Nunito,sans-serif}.t2cr{font-weight:800;font-size:17px;white-space:nowrap}
 .t2warn{background:color-mix(in srgb,var(--warn) 18%,transparent);border-radius:10px;padding:8px 12px;font-weight:700}
 /* the quadrant's ASTC letter blinks 3 times on SG backs (Dec 23) */
 .astcb{animation:astcb .5s ease-in-out .4s 6 alternate}@keyframes astcb{to{opacity:.15}}
@@ -231,10 +233,10 @@ sup .mo-b{margin:0 .14em}
 @media (hover:hover){.rfs:not(.bk) .ray:hover:not(.me) line.side{stroke:var(--ink);stroke-width:4.2}.rfs:not(.bk) .ray:hover:not(.me) .arc{stroke:var(--ink);stroke-width:2}.rfs:not(.bk) .ray:hover:not(.me) text{fill:var(--ink)}.rfs:not(.bk) .me:hover line.side{stroke-width:7}}
 .rfs .ok line.side,.rfs .me.ok line.side{stroke:var(--good);stroke-width:5.4}.rfs .ok .arc,.rfs .me.ok .arc{stroke:var(--good);stroke-width:2.6}.rfs .ok text,.rfs .me.ok text{fill:var(--good);font-size:19px;font-weight:bold}
 .rfs .no line.side,.rfs .me.no line.side{stroke:var(--bad);stroke-width:4.2;stroke-dasharray:9 8}
+.ts:not(.bk){cursor:pointer}.rfs .tsok,.rfs .tsno{stroke-linecap:round;stroke:var(--good);stroke-width:5.4}.rfs .tsno{stroke:var(--bad);stroke-width:4;stroke-dasharray:9 8}.tsl{font-size:20px;gap:8px}
 .q.rfq{display:block;text-align:center;text-align-last:center}.rfb{display:inline-block;white-space:nowrap;font-size:1.25em;margin:4px 0 0 4px;vertical-align:middle}
 /* the period explanation */
 .perbig{font:500 17px/1.5 Nunito,sans-serif;color:var(--ink);text-align:left;width:100%}.perbig p{margin:12px 0}.perclk{margin:6px 0}
-.perln{flex-wrap:wrap;justify-content:center}.perin{white-space:nowrap;font:700 18px Nunito,sans-serif}.perln .lbox.t2in{min-width:46px}
 #whybox{position:fixed;inset:0;z-index:900;overflow:auto;background:rgba(20,22,30,.55);padding:16px 12px}.t2remind>div{text-wrap:balance}#whybox .xclose{top:10px;right:12px}#whybox .pwc{position:relative;max-width:560px;margin:0 auto;box-sizing:border-box;padding-top:44px}
 .t2remind{background:#ffe9a8;color:#5a3d00;border:2px solid #e0a800;border-radius:12px;padding:10px 14px;font:800 17px Nunito,sans-serif;text-align:center;margin:6px 0}
 .tprev>summary{list-style:none;display:inline-block;cursor:pointer}.tprev>summary::-webkit-details-marker{display:none}
@@ -376,7 +378,7 @@ const CARDS=[
   {id:'E-TAN',set:2,f:'tan'},{id:'E-COT',set:2,f:'cot'},{id:'E-SEC',set:2,f:'sec'},{id:'E-CSC',set:2,f:'csc'},
   {id:'ID-TC',set:7},
   {id:'ID-MAIN',set:3},
-  {id:'ID-SIN2',set:6,f:'sin',req:'ID-MAIN',hidden:true},{id:'ID-COS2',set:6,f:'cos',req:'ID-MAIN',hidden:true},
+  {id:'ID-SIN2',set:6,f:'sin',req:'ID-MAIN',tonly:true},{id:'ID-COS2',set:6,f:'cos',req:'ID-MAIN',tonly:true},
   {id:'ID-TAN',set:4,f:'tan',req:'ID-MAIN'},{id:'ID-COT',set:4,f:'cot',req:'ID-MAIN'}];
 const byId=id=>CARDS.find(c=>c.id===id);
 /* cards this student gets (teacher: all) */
@@ -739,7 +741,7 @@ function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();retu
   if(card.cls==='P'||card.xe){xShow(card);return;}
   if(card.set===0){
     el.innerHTML=header(card)+`<div class="q">Write the mnemonic that helps you remember ${M(fnH('sin'))}, ${M(fnH('cos'))} and ${M(fnH('tan'))}.</div>
-      <input id="soh" class="lbox" style="width:min(320px,100%);font:700 26px Nunito,sans-serif;font-style:normal" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <input id="soh" class="lbox" style="width:min(340px,100%);font-style:normal;letter-spacing:.04em" autocomplete="off" autocapitalize="characters" spellcheck="false">
       <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
     const inp=$('soh');const check=()=>{const v=inp.value.trim();if(!v){inp.focus();return;}finish(v.toUpperCase().replace(/[^A-Z]/g,'')==='SOHCAHTOA',v);};
     inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();check();}};$('chk').onclick=check;$('idk').onclick=()=>finish(false,"(I don't know)");
@@ -756,7 +758,7 @@ function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();retu
     $('idk').onclick=()=>finish(false,"(I don't know)");return;}
   if(card.set===1){const T=RU('T',makeTri);CUR.T=T;const ls=[T.side.CA,T.side.CB,T.side.AB].sort();
     el.innerHTML=header(card)+`<div class="q">What is ${M(fnH(card.f,'',T.g))} in this right triangle?</div>${triSVG(T,{},true)}
-      <div class="eqrow">${M(fnH(card.f,'',T.g))} = ${fr('<input class="lbox" id="ln" maxlength="1" autocomplete="off" autocapitalize="off">','<input class="lbox" id="ld" maxlength="1" autocomplete="off" autocapitalize="off">')}</div>
+      <div class="eqrow ctr">${M(fnH(card.f,'',T.g)+' =')} ${fr('<input class="lbox" id="ln" maxlength="1" autocomplete="off" autocapitalize="off">','<input class="lbox" id="ld" maxlength="1" autocomplete="off" autocapitalize="off">')}</div>
       <div class="spnote" style="margin:2px 0 6px">Tap or type a side or its letter.</div>
       <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
     let focus=$('ln');const ln=$('ln'),ld=$('ld');const hover=matchMedia('(hover:hover)').matches;
@@ -1261,7 +1263,7 @@ function ineqSame(I,t){const P=domParse(t);if(!P)return false;const e=1e-9,z=x=>
 const R_INEQ={show(card){const I=CUR.inst=RU('inst',ineqGen);CUR.pf=I.pts.map(()=>false);CUR.sn=[0,0,0,0];const draw=()=>{
     $('card').innerHTML=header(card)+`<div class="eqrow bl" style="font-size:22px">${M(I.L)}</div><div class="sm" style="text-align:center">1. Tap a point to fill or empty it. 2. Tap above the line for +, below for −. 3. Write the answer.</div>
       <div style="text-align:center">${ineqSVG(I,CUR.pf,CUR.sn,true)}</div>
-      <div class="eqrow bl" style="font-size:18px">${M(X_+' ∈')} <input class="lbox" id="iin" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:min(250px,60vw);font:19px 'Times New Roman',serif;text-align:left" placeholder="(−∞, 1] ∪ {2} ∪ [5, ∞)"></div>
+      <div class="eqrow bl iinr">${M(X_+' ∈')} <input class="lbox" id="iin" autocomplete="off" autocapitalize="off" spellcheck="false" style="text-align:left;font-style:normal" placeholder="(−∞, 1] ∪ {2} ∪ [5, ∞)"></div>
       <div class="t2keys" style="margin-top:4px">${['∪','−∞','∞','(',')','[',']','{','}',','].map(o=>`<button class="key" data-iop="${o}" style="min-width:38px;font:20px 'Times New Roman',serif">${o}</button>`).join('')}</div>
       <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;wire();};
     const wire=()=>{document.querySelectorAll('[data-pt]').forEach(g=>g.onclick=()=>{const k=+g.dataset.pt;CUR.pf[k]=!CUR.pf[k];const v=$('iin').value;draw();$('iin').value=v;});
@@ -1404,7 +1406,16 @@ function xRad(){if(XE.expOnly)return;xDelSel();xLeave();XE.buf='';
   if(XE.flat||XE.lines){XE.cur=r.in;XE.pos=0;}else XE.ri=r;}
 function xLog(){if(XE.expOnly)return;xDelSel();xLeave();XE.buf='';xOut(['rad','log']);/* a log can go inside a fraction (e.g. 1 over log_b(ab)) */const g=xIns({t:'log',base:xList(),arg:xList()});g.base.up=g;g.arg.up=g;XE.cur=g.base;XE.pos=0;}
 const xIns0=c=>{XE.pw=null;xIns({t:'op',v:c});};
-function xType(ch){
+/* angle boxes (XE.conv): numbers, π, + − · / ( ) and =; p types π, no powers, no other letters */
+function xType(ch){if(!XE||!XE.conv)return xType0(ch);
+  if(/[–—−]/.test(ch))ch='-';if(ch==='p')ch='π';if(ch==='=' &&(!XE.steps||!XE.root.length))return;
+  if(XE.none&&XE.root.length&&XE.root[0].v==='none')return;
+  if(XE.none&&!XE.root.length&&/[nud∅]/.test(ch)){xIns({t:'op',v:'none'});return;}
+  if(!/^[0-9.π+\-*·×/÷()=]$/.test(ch))return;
+  /* + − · after a denominator: the fraction is finished (5/6·π, 3π/2 − π) */
+  {const o=XE.cur.up;if(/[+\-*·×]/.test(ch)&&o&&o.t==='frac'&&XE.cur===o.d&&o.d.length&&XE.pos===o.d.length)xAfter(o);}
+  xType0(ch);const w=XE.pw;if(w){if(w.t==='num'&&!w.p)w.p=null;xAfter(w);XE.pw=null;}}
+function xType0(ch){
   if(!XE)return;
   if(ch==='–'||ch==='—'||ch==='−')ch='-';
   xDelSel();
@@ -1503,7 +1514,7 @@ function xDown(){if(!XE||XE.expOnly)return;if(XE.lines&&XE.buf&&XE.buf!=='!'){co
   if(o.lock&&o.t==='frac'){if(L===o.n){XE.cur=o.d;XE.pos=0;}return;}
   if(o.lock&&o.t!=='log')return;
   if(o.t==='frac'){if(L===o.n){XE.cur=o.d;XE.pos=0;}else xAfter(o);return;}
-  if(o.t==='par'){xPwIn(o);return;}
+  if(o.t==='par'){if(XE.conv)xAfter(o);else xPwIn(o);return;}
   if(o.t==='log'){if(L===o.base){XE.cur=o.arg;XE.pos=o.arg.length;return;}if(!o.lock)xAfter(o);return;}
   if(o.t==='rad')xAfter(o);}
 function xLeft(){if(!XE)return;if(XE.selP){XE.selP=false;XE.pp=0;return;}if(XE.sel){const S=XE.sel;XE.sel=null;XE.cur=S.L;XE.pos=S.a;XE.pw=null;XE.ri=null;return;}XE.buf='';
@@ -1560,7 +1571,7 @@ function xHTML(L,caret){const reg=XREG;const lid=reg?reg.L.push(L)-1:0;
     const body=k>=0?`<span class="frac sfr"><span class="fn"><span class="fi">${chs(0,k)||'&nbsp;'}</span></span><span class="fd"><span class="fi">${chs(k+1,p.length)||(cur&&XE.pp>k?'':'&nbsp;')}</span></span></span>`:chs(0,p.length);
     return `<sup class="xpw${p?'':' empty'}${cur?' cur':''}${hi?' hi':''}${cur&&XE.selP?' xsel':''}" data-pw="${iid}">${body}</sup>`;};
   const item=it=>{
-    if(it.t==='b'||it.t==='v')return `<i>${it.v}</i>${it.t==='b'?pwHTML(it):''}`;
+    if(it.t==='v'&&it.v==='π')return 'π';if(it.t==='b'||it.t==='v')return `<i>${it.v}</i>${it.t==='b'?pwHTML(it):''}`;
     if(it.t==='fn')return `${it.f}${pwHTML(it)}&#8202;<i>α</i>`;
     if(it.t==='num')return esc(it.v)+(it.p!=null?pwHTML(it):'');
     if(it.t==='op'){if(it.v==='|')return '|';if(XE&&XE.lines&&!/^[+\-·]$/.test(it.v))return /^[=<>≤≥≠∪]$/.test(it.v)?`<span class="xrel"> ${esc(it.v)} </span>`:/[a-z]/.test(it.v)?`<span class="xrel xwd">${it.v}</span>`:/[,;]/.test(it.v)?`<span class="xrel">${it.v} </span>`:esc(it.v);const j=it.up?it.up.indexOf(it):-1,pv=j>0?it.up[j-1]:null;const un=it.v==='-'&&j>=0&&(!pv||(pv.t==='op'&&pv.v!=='|'));return `<span class="op${un?' uneg':''}">${it.v==='-'?'−':it.v}</span>`;}
@@ -1751,7 +1762,7 @@ function xCheck(card){XFL={};const s0=xStr(XE.root),s=isSteps(card)?(s0.split('=
   return {ok,dot,idx2:!!XFL.idx2,one:!!XFL.one,par1:!!XFL.par1,s};}
 /* the typed trig answer, with a · between two functions written next to each other (tan α cot α = tan α · cot α) */
 const xTrigStr=()=>xStr(XE.root).replace(/a(?=(sin|cos|tan|cot|sec|csc))/g,'a*');
-function xPaint(){const b=$('xed');if(!b)return;XREG={L:[],I:[]};b.innerHTML=xHTML(XE.root,true)||'<span class="caret xc"></span>';b._reg=XREG;XREG=null;fitMath(b);}
+function xPaint(){const b=$('xed');if(!b)return;XREG={L:[],I:[]};b.innerHTML=xHTML(XE.root,true)||'<span class="caret xc"></span>';b._reg=XREG;XREG=null;fitMath(b);if(CUR&&CUR.mb&&CUR.mb.after)CUR.mb.after();}
 /* a click only moves the cursor, to exactly where it was clicked */
 function xClick(e){const b=$('xed'),reg=b&&b._reg;if(!XE||!reg)return;XE.buf='';const t=e.target;
   const half=(el)=>{const r=el.getBoundingClientRect();return e.clientX<r.left+r.width/2;};
@@ -1772,7 +1783,7 @@ document.addEventListener('keydown',e=>{const inp=$('xin');if(!inp||!XE||documen
    Enter in a card with an answer box checks the answer. */
 document.addEventListener('mousedown',e=>{const b=e.target.closest&&e.target.closest('#card button');if(b&&document.querySelector('#card input, #xin'))e.preventDefault();},true);
 document.addEventListener('keydown',e=>{const a=document.activeElement;if(!(a&&a.tagName==='BUTTON'&&a.closest('#card')))return;
-  if(a.id==='nx')return;if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();const inp=$('xin')||document.querySelector('#card input.t2in, #card input.lbox');
+  if(a.id==='nx')return;if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();const inp=$('xin')||document.querySelector('#card input.lbox');
     if(e.key==='Enter'&&$('chk')&&(XE?XE.root.length:inp&&inp.value.trim()))$('chk').click();else if(inp)inp.focus();}},true);
 /* a tiny hidden text box catches typing (and brings up the keyboard on phones) */
 /* typed characters, before anything is checked (Alina, Dec 23: ½ was marked wrong; a Mac turns 1/2 into ½ by itself).
@@ -1813,6 +1824,7 @@ function xBind(){const inp=$('xin'),wrap=inp.parentNode,bx=()=>$('xed'); /* on c
       if(K==='Enter'){e.preventDefault();mlEnter();return;}
       if(K==='ArrowUp'){e.preventDefault();if(m.act)mlGo(m.act-1);return;}
       if((K==='ArrowDown'||(K==='Tab'&&XE.pos===XE.cur.length))&&!XE.pw&&!XE.ri&&XE.cur===XE.root&&m.act<L-1){e.preventDefault();mlGo(m.act+1);return;}}
+    if(CUR&&CUR.mb){const ks=Object.keys(CUR.mb.rows),k=ks.indexOf(CUR.mb.act),up=e.key==='ArrowUp'||(e.key==='Tab'&&e.shiftKey),dn=(e.key==='ArrowDown'||(e.key==='Tab'&&!e.shiftKey))&&!(XE.cur.up&&XE.cur.up.n===XE.cur),g=up?ks[k-1]:dn?ks[k+1]:null;if(g){e.preventDefault();tbGo(g);return;}}
     if(e.key==='Enter'){e.preventDefault();$('chk')&&$('chk').click();return;}
     if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='Tab'){e.preventDefault();xRight();xPaint();return;}
     if(e.key==='ArrowLeft'){e.preventDefault();xLeft();xPaint();return;}
@@ -1822,6 +1834,7 @@ function xBind(){const inp=$('xin'),wrap=inp.parentNode,bx=()=>$('xed'); /* on c
   let anc=null;
   wrap.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;e.preventDefault();
     const rw=CUR&&CUR.ml&&e.target.closest('[data-row]');if(rw&&+rw.dataset.row!==CUR.ml.act){mlGo(+rw.dataset.row);const t=document.elementFromPoint(e.clientX,e.clientY);xClick({target:t||bx(),clientX:e.clientX,clientY:e.clientY});xPaint();foc();return;}
+    const bw=CUR&&CUR.mb&&e.target.closest('[data-bx]');if(bw&&bw.dataset.bx!==CUR.mb.act){tbGo(bw.dataset.bx);const t=document.elementFromPoint(e.clientX,e.clientY);xClick({target:t||bx(),clientX:e.clientX,clientY:e.clientY});xPaint();foc();return;}
     XE.sel=null;XE.selP=false;anc=e.pointerType==='mouse'&&!XE.expOnly?xPosOf(e):null;xClick(e);xPaint();foc();
     if(anc)try{wrap.setPointerCapture(e.pointerId);}catch(_){}});
   wrap.addEventListener('pointermove',e=>{if(!anc||!(e.buttons&1))return;const t=document.elementFromPoint(e.clientX,e.clientY);if(!t||!bx()||!bx().contains(t))return;
@@ -1872,7 +1885,7 @@ const domNorm=t=>t.replace(/\s/g,'').replace(/!=|=\/|<>/g,'≠').replace(/>=/g,'
 function xDomShow(card){const S=xside(card);
   $('card').innerHTML=header(card)+`<div class="q">What is the domain of ${M(S.L)}?</div>
     <div class="sm">Type every condition, separated by commas.</div>
-    <input id="dtxt" class="lbox" style="width:min(320px,100%);font:22px 'Times New Roman',serif;font-style:normal" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <input id="dtxt" class="lbox" style="width:min(340px,100%);font-style:normal" autocomplete="off" autocapitalize="off" spellcheck="false">
     <div class="t2keys" style="margin-top:6px">${['≠','≤','≥','>','<','=',','].map(o=>`<button class="key" data-dop="${o}" style="min-width:42px;font:22px 'Times New Roman',serif">${o}</button>`).join('')}</div>
     <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
   const sel=new Set();setTimeout(()=>$('dtxt')&&$('dtxt').focus(),30);
@@ -2014,23 +2027,25 @@ function angAnim(box,th,lab,after){const id=++ANGANIM;const dur=Math.min(3000,12
 function angFront(th,lab){return `<div class="angbox"></div>`;}
 function angFrontWire(th,lab,after){const box=document.querySelector('#card .angbox');if(!box)return;angAnim(box,th,lab,after);}
 
-/* ---- shared plain answer boxes (angles, conversions, periods) ---- */
-function t2Inputs(rows,opts){/* rows: [{id,label}] */
-  return `${rows.map(r=>`<div class="t2row"><label for="${r.id}">${r.label}</label><input id="${r.id}" class="lbox t2in" autocomplete="off" autocapitalize="off" spellcheck="false">${r.unit?`<span class="t2u${r.unit==='°'?' deg':''}">${r.unit}</span>`:''}</div>`).join('')}
-    <div class="t2keys"><button class="key word" data-t2k="π">π</button>${opts&&opts.none?'<button class="key word" data-t2k="none">none</button>':''}<span class="sm">You can type p for ${M('π')}.${opts&&opts.expr?' Expressions like 3p − p/7 are accepted.':''}</span></div>`;}
-/* the patch is as wide as what is typed */
-function t2Grow(i){const cs=getComputedStyle(i),cx=(t2Wire.cv||(t2Wire.cv=document.createElement('canvas'))).getContext('2d');cx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    const pad=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight)+parseFloat(cs.borderLeftWidth)+parseFloat(cs.borderRightWidth);i.style.width=Math.ceil(cx.measureText(i.value).width+pad+(i.value?6:0))+'px';}
-function t2Wire(onCheck){let last=null;const ins=[...document.querySelectorAll('.t2in')],grow=t2Grow;
-  /* the patch is small: tapping anywhere on its line works too */
-  ins.forEach(i=>i.parentElement.addEventListener('click',e=>{if(!e.target.closest('input,button'))i.focus();}));
-  ins.forEach(i=>{grow(i);i.addEventListener('input',()=>grow(i));i.addEventListener('focus',()=>last=i);i.addEventListener('input',()=>{let p=i.selectionStart;const v0=i.value.replace(/p/gi,'π');const v=v0.replace(/πi/gi,(m,o)=>{if(o<p)p--;return 'π';});if(v!==i.value){i.value=v;i.setSelectionRange(p,p);}});
-    i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();onCheck();}});});
-  document.querySelectorAll('[data-t2k]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{const i=last||ins[0];if(!i)return;
-    if(b.dataset.t2k==='none'){const r=ins[ins.length-1];r.value='none';grow(r);r.focus();return;}
-    const p=i.selectionStart??i.value.length;i.value=i.value.slice(0,p)+'π'+i.value.slice(i.selectionEnd??p);grow(i);i.focus();i.setSelectionRange(p+1,p+1);};});
-  if(ins[0]&&matchMedia('(hover:hover)').matches)setTimeout(()=>ins[0].focus(),30);
+/* ---- answer boxes of the angle, conversion and period cards: the math box of the exponent cards (Alina, Dec 24) ----
+   CUR.mb = {rows: the typing state of each box, act: the box being typed in, after: called after every change} */
+const tbBox=id=>`<span class="ed xed slim tb" data-bx="${id}"></span>`;
+const TBXIN='<input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer">';
+const tbPi=x=>`<div class="t2keys"><button class="key word" data-xk="ch:π">π</button>${x||''}<span class="sm">You can type p for ${M('π')}.</span></div>`;
+/* boxes: {id: options}; none = the box also takes the word none, steps = typing = starts a new box */
+function tbWire(boxes,onCheck,after){const rows={};for(const [id,o] of Object.entries(boxes)){xNew(null);Object.assign(XE,{conv:true},o);rows[id]=XE;}
+  CUR.mb={rows,act:null,after};document.querySelectorAll('#card [data-bx]').forEach(e=>{if(boxes[e.dataset.bx].steps)e.classList.add('steps');});tbGo(Object.keys(boxes)[0]);xBind();
+  document.querySelectorAll('#card [data-tbnone]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{tbGo(b.dataset.tbnone);XE.root.length=0;XE.cur=XE.root;XE.pos=0;xType('n');xPaint();$('xin').focus({preventScroll:true});};});
   $('chk').onclick=onCheck;$('idk').onclick=()=>finish(false,"(I don't know)");}
+function tbGo(id){const m=CUR.mb,o=$('xed'),on=o&&o.classList.contains('on');if(o){XE.sel=null;o.removeAttribute('id');o.classList.remove('on');o.innerHTML=xHTML(XE.root,false);o._reg=null;fitMath(o);}
+  m.act=id;XE=m.rows[id];XE.pw=null;XE.sel=null;XE.cur=XE.root;XE.pos=XE.root.length;const n=document.querySelector(`#card [data-bx="${id}"]`);n.id='xed';if(on)n.classList.add('on');xPaint();}
+/* what is in a box: the last part after = that isn't empty. s: as the math readers take it; v: as plain text */
+const tbSeg=L=>{let g=[],last=[];L.forEach(i=>{if(i.t==='op'&&i.v==='='){if(g.length)last=g;g=[];}else g.push(i);});return g.length?g:last;};
+const tbStr=L=>xStr(L).replace(/\[/g,'(').replace(/\]/g,')');
+const tbTxt=s=>s.replace(/\((-?(?:[\d.]*π|[\d.]+))\)(?=\/)/g,'$1').replace(/\/\(([\d.]+|π)\)/g,'/$1').replace(/\*/g,'·').replace(/=/g,' = ');
+const tbVal=id=>{const s=tbStr(tbSeg(CUR.mb.rows[id].root));return {s,v:tbTxt(s)};};
+/* the first empty box gets the cursor; true when every box has something */
+const tbFull=()=>{const e=Object.keys(CUR.mb.rows).find(k=>!CUR.mb.rows[k].root.length);if(e)tbGo(e);$('xin').focus({preventScroll:true});return !e;};
 const t2Ftr=`<div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
 
 /* ---- 1. measure and reference angle ---- */
@@ -2057,53 +2072,69 @@ function angLab(I){const phi=((I.th%360)+360)%360;if(phi%90===0)return null;
 const angNz=v=>unitA(v).s.replace(/[\s°()]/g,'').replace(/[−–]/g,'-').replace(/p/gi,'π').replace(/πi/gi,'π').toLowerCase().replace(/^\+/,'');
 const R_ANG={
   show(card){const I=CUR.inst=RU('inst',()=>angGen(card.unit));saveStore();const U=card.unit==='deg'?'°':'radians';$('card').classList.add('ang');
-    const bx=(id,lab)=>`<div class="p"><label for="${id}">${lab}</label><input id="${id}" class="lbox t2in" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="pu"><span class="t2u${U==='°'?' deg':''}">${U}</span>${id==='a2'?'<button class="key word" data-t2k="none">none</button>':''}</span></div>`;
+    const bx=(id,lab)=>`<div class="p"><label for="${id}">${lab}</label>${tbBox(id)}<span class="pu">${U}</span></div>`;
     $('card').innerHTML=header(card)+`<div class="q">Find the angle and its reference angle.</div>
-      <div class="angans">${bx('a1','Angle =')}${bx('a2','Reference angle =')}</div>${angFront(I.th,angLab(I))}<div class="angmid">${card.unit==='rad'?`<div class="t2keys"><button class="key word" data-t2k="π">π</button><span class="sm">You can type p for ${M('π')}. Expressions like 3p − p/7 are accepted.</span></div>`:''}</div>${t2Ftr}`;angFrontWire(I.th,angLab(I));
-    t2Wire(()=>{const v1=$('a1').value.trim(),v2=$('a2').value.trim();if(!v1||!v2){(!v1?$('a1'):$('a2')).focus();return;}
+      <div class="angans${card.unit==='rad'?' rad':''}">${bx('a1','Angle =')}${bx('a2','Reference angle =')}${TBXIN}</div>${angFront(I.th,angLab(I))}<div class="angmid"><div class="t2keys">${card.unit==='rad'?'<button class="key word" data-xk="ch:π">π</button>':''}<button class="key word" data-tbnone="a2" title="No reference angle">none</button>${card.unit==='rad'?`<span class="sm">You can type p for ${M('π')}. Expressions like 3p − p/7 are accepted.</span>`:''}</div></div>${t2Ftr}`;angFrontWire(I.th,angLab(I));
+    tbWire({a1:{},a2:{none:true}},()=>{if(!tbFull())return;const w1=tbVal('a1'),w2=tbVal('a2'),v1=w1.v,v2=w2.v;
       const t1=I.unit==='deg'?{deg:I.th}:{rad:I.c},t2=I.r==null?{none:true}:I.unit==='deg'?{deg:I.r}:{rad:I.r};
-      const c1=cmpA(parseAx(v1),t1),c2=cmpA(parseAx(v2),t2);CUR.typed=v1+' ; '+v2;CUR.angY=[c1.same?'':v1,c2.same?'':v2];
+      const c1=cmpA(parseAx(w1.s),t1),c2=cmpA(parseAx(w2.s),t2);CUR.typed=v1+' ; '+v2;CUR.angY=[c1.same?'':v1,c2.same?'':v2];
       if(c1.same&&c2.same)finish(true,CUR.typed);else if(c1.val&&c2.val){CUR.noSched=true;finish(false,CUR.typed);}else finish(false,CUR.typed);});},
   /* the top line: the verdict and, when wrong, the student's answer */
   verdict(card,ok){const I=CUR.inst,[v1,v2]=String(CUR.typed||'').split(' ; ');
     if(ok&&!((angNz(v1)!==angNz(I.unit==='deg'?degTxt(I.th):radTxt(...I.c))||angNz(v2)!==angNz(I.r==null?NOANG.test(v2.replace(/\s/g,''))?v2:'none':I.unit==='deg'?I.r+'°':radTxt(...I.r)))))return '✓ Correct!';const U=I.unit==='deg'?'°':'';
-    const y=`<span class="vy">Yours: ${esc(v1||'')}${/°|π|none|[a-z]/i.test(v1||'')?'':U}, ${esc(v2||'')}${/°|π|none|[a-z]/i.test(v2||'')?'':U}</span>`;
+    const y=!CUR.typed?'':`<span class="vy">Yours: ${esc(v1||'')}${/°|π|none|[a-z]/i.test(v1||'')?'':U}, ${esc(v2||'')}${/°|π|none|[a-z]/i.test(v2||'')?'':U}</span>`;
     return (ok?'✓ Correct!':CUR.noSched?`Right numbers, but answer in ${I.unit==='deg'?'degrees':'radians'}.`:'✗ Not quite.')+' '+y;},
   /* the back: same picture, same rows; the right values take the boxes' places, a wrong answer shows small under its value */
-  answer(card,ok){const I=CUR.inst;$('card').classList.add('ang');const r=I.r==null?null:I.unit==='deg'?I.r+'°':radTxt(...I.r);const U=I.unit==='deg'?'':' <span class="t2u">radians</span>';
+  answer(card,ok){const I=CUR.inst;$('card').classList.add('ang');const r=I.r==null?null:I.unit==='deg'?I.r+'°':radTxt(...I.r);const U=I.unit==='deg'?'':'radians';
     const turns=Math.trunc(I.th/360);const yv=()=>'';
     const row=(l,v,u)=>`<div class="p"><label>${l}</label><span class="angval">${v}</span><span class="pu">${u}</span></div>`;
-    return `<div class="angans">${row('Angle =',M(I.unit==='deg'?degTxt(I.th):radHTML(...I.c)),U)}${row('Reference angle =',r?M(I.unit==='deg'?r:radHTML(...I.r)):'none',r?U:'')}</div>${angSVG(I.th,angLab(I),r)}
+    return `<div class="angans${I.unit==='rad'?' rad':''}">${row('Angle =',M(I.unit==='deg'?degTxt(I.th):radHTML(...I.c)),U)}${row('Reference angle =',M(r?(I.unit==='deg'?r:radHTML(...I.r)):'none'),r?U:'')}</div>${angSVG(I.th,angLab(I),r)}
       <div class="angmid">${`<div class="msg">${r?'The reference angle is the acute angle between the terminal side and the <b>x-axis</b>.':'The terminal side lies on an axis, so there is no reference angle.'}${turns?` The arrow makes ${Math.abs(turns)} full turn${Math.abs(turns)>1?'s':''} ${I.th<0?'clockwise':'counterclockwise'} first.`:''}</div>`}</div>`;},
   yours(){return esc(CUR.typed||'');}};
 
 /* ---- 2. radians ↔ degrees ---- */
 function convGen(){for(;;){const step=pick1([30,45]),k=rnd(-24,24),d=step*k;if(Math.abs(d)<=720&&d!==0)return {d,c:radRed(d,180)};}}
-function calcHTML(){return `<div class="t2calc"><div class="t2c1">Calculator (+ − * / and parentheses)</div><div class="t2cline"><input id="cx" class="lbox" autocomplete="off" spellcheck="false"><span id="cxr" class="t2cr"></span></div></div>`;}
-/* a division that doesn't come out even: 150/45 = 3 R 15 */
-function calcVal(s){const ev=x=>Function('"use strict";return ('+x+')')();const v=ev(s);if(!Number.isFinite(v))return '';if(Number.isInteger(v))return String(v);
-  let dep=0,k=-1;for(let i=0;i<s.length;i++){const c=s[i];if(c==='(')dep++;else if(c===')')dep--;else if(!dep&&(c==='+'||c==='-')&&i>0)k=-2;else if(!dep&&c==='/'&&k!==-2)k=i;}
-  if(k>=0){const a=ev(s.slice(0,k)),b=ev(s.slice(k+1));if(Number.isInteger(a)&&Number.isInteger(b)&&b>0){const q=Math.floor(Math.abs(a)/b),r=Math.abs(a)%b;return (a<0?'−':'')+q+' R '+r;}}
-  return String(Math.round(v*1e6)/1e6);}
-function calcWire(){const i=$('cx');if(!i)return;i.oninput=()=>{const s=i.value.replace(/×/g,'*').replace(/÷/g,'/').replace(/\s/g,'');
-  if(!s){$('cxr').textContent='';return;}if(!/^[0-9.+\-*/()]+$/.test(s)){$('cxr').textContent='numbers and + − * / only';return;}
-  try{const v=calcVal(s);$('cxr').textContent=v?'= '+v:'';}catch(e){$('cxr').textContent='';}};}
+/* the value of what is typed, as (n/d)·π^k; null when it isn't one such number. Throws when something is missing */
+function cvEval(s){const g=(a,b)=>b?g(b,a%b):a,ab=x=>x<0n?-x:x,F=(n,d)=>{if(!d)throw 0;if(d<0n){n=-n;d=-d;}const k=g(ab(n),d)||1n;return [n/k,d/k];};
+  const ev=e=>{switch(e.t){case 'n':{const [a,b='']=e.v.split('.');return {0:F(BigInt((a||'0')+b),10n**BigInt(b.length))};}
+    case 'v':if(e.v!=='π')throw 0;return {1:[1n,1n]};
+    case '-':{const o=ev(e.b);for(const k in o)o[k]=[-o[k][0],o[k][1]];return o;}
+    case '+':{const o=ev(e.a),b=ev(e.b);for(const k in b)o[k]=o[k]?F(o[k][0]*b[k][1]+b[k][0]*o[k][1],o[k][1]*b[k][1]):b[k];return o;}
+    case '*':case '/':{const a=ev(e.t==='*'?e.a:e.n);let b=ev(e.t==='*'?e.b:e.d);if(e.t==='/'){const k=Object.keys(b).filter(k=>b[k][0]);if(k.length!==1)throw 0;b={[-k[0]]:F(b[k[0]][1],b[k[0]][0])};}
+      const o={};for(const i in a)for(const j in b){const k=+i+ +j,p=F(a[i][0]*b[j][0],a[i][1]*b[j][1]);o[k]=o[k]?F(o[k][0]*p[1]+p[0]*o[k][1],o[k][1]*p[1]):p;}return o;}}throw 0;};
+  const o=ev(GX.parse(s)),k=Object.keys(o).filter(k=>o[k][0]);return k.length>1?null:k.length?{k:+k[0],n:Number(o[k[0]][0]),d:Number(o[k[0]][1])}:{k:0,n:0,d:1};}
+/* that value as a simplified fraction: math, and plain text */
+const cvParts=v=>{const pi=k=>k>1?'π'+(k<4?'²³'[k-2]:'^'+k):k===1?'π':'',a=Math.abs(v.n),N=v.k>0?(a===1?'':a)+pi(v.k):String(a),D=v.k<0?(v.d===1?'':v.d)+pi(-v.k):v.d===1?'':String(v.d);return [v.n<0,N,D];};
+const cvH=v=>{const [m,N,D]=cvParts(v),s=x=>x.replace('²','<sup>2</sup>').replace('³','<sup>3</sup>');return (m?'−':'')+(D?fr(s(N),s(D)):s(N));};
+const cvT=v=>{const [m,N,D]=cvParts(v);return (m?'-':'')+N+(D?'/'+(/^(\d+|π)$/.test(D)?D:'('+D+')'):'');};
+/* the simplified value, when it isn't what is written already */
+const cvNew=w=>{let v;try{v=cvEval(w.s);}catch(e){return {bad:true};}return {v,sh:!!v&&cvT(v)!==w.v.replace(/^-\((.*)\)$/,'-$1')};};
+/* the buttons · 180/π and · π/180: they multiply everything after the last = */
+function cvMul(N,D){const R=XE.root;XE.pw=null;XE.sel=null;XE.buf='';let i=R.length;while(i>0&&!(R[i-1].t==='op'&&R[i-1].v==='='))i--;
+  XE.cur=R;const mk=c=>c==='π'?{t:'v',v:'π'}:{t:'num',v:c},empty=i===R.length;
+  if(R.slice(i+1).some(x=>x.t==='op'&&/[+\-]/.test(x.v))){const p={t:'par',in:R.splice(i),p:'',up:R};R.push(p);}
+  const f={t:'frac',n:[mk(N)],d:[mk(D)]};R.push({t:'op',v:'·'},f);xOwn(R,null);XE.pos=empty?i:R.length;}
 const R_CONV={
+  /* one box: the student types the number, multiplies it with a button if they like, and the simplified value is what counts */
   show(card){const I=CUR.inst=RU('inst',()=>convGen());const toRad=card.dir==='r';
     $('card').innerHTML=header(card)+`<div class="q">Convert to ${toRad?'radians':'degrees'}.</div>
-      <div class="t2row convrow"><span class="eqrow bl" style="font-size:30px;gap:8px">${M(toRad?degTxt(I.d):radHTML(...I.c))} <span class="m eqd">=</span></span><input id="a1" class="lbox t2in" autocomplete="off" autocapitalize="off" spellcheck="false">${toRad?'':'<span class="t2u deg">°</span>'}</div>
-      ${t2Inputs([]).trim()}
-      <div style="display:flex;justify-content:center;margin-top:10px">${calcHTML()}</div>${t2Ftr}`;calcWire();
-    t2Wire(()=>{const v=$('a1').value.trim();if(!v){$('a1').focus();return;}CUR.typed=v;const c=cmpA(parseS(v),toRad?{rad:I.c}:{deg:I.d});
-      if(c.same)finish(true,v);else if(c.val){CUR.noSched=true;finish(false,v);}else finish(false,v);});},
+      <div class="eqrow ctr tbx cvx">${M((toRad?degTxt(I.d):radHTML(...I.c))+' =')} ${tbBox('a1')}<span id="cvr" class="m"></span>${toRad?'':'<span class="m deg">°</span>'}${TBXIN}</div>
+      <div class="t2keys">${[['180','π'],['π','180']].map(([n,d])=>`<button class="key word cvb" data-cv="${n}/${d}"><span class="m">· ${fr(n,d)}</span></button>`).join('')}<button class="key word" data-xk="ch:π">π</button></div>
+      <div class="sm" style="text-align:center;margin:-2px 0 6px">You can type p for ${M('π')}. Type = for a new box.</div>${t2Ftr}`;
+    const show=()=>{const e=$('cvr');if(!e)return;const c=XE.root.length?cvNew(tbVal('a1')):{};e.innerHTML=c.sh?'= '+cvH(c.v):'';};
+    tbWire({a1:{steps:true}},()=>{if(!tbFull())return;const w=tbVal('a1'),c=cvNew(w);if(c.bad)return;/* something is still missing */
+      const v=c.v,all=tbTxt(tbStr(XE.root))+(c.sh?' = '+cvT(v):'');CUR.typed=all;CUR.cvy=M(xHTML(tbSeg(XE.root),false)+(c.sh?' = '+cvH(v):''));
+      const a=!v?{bad:true}:v.k===0?{deg:v.n/v.d}:v.k===1?{rad:[v.n,v.d]}:{bad:true},k=cmpA(a,toRad?{rad:I.c}:{deg:I.d});
+      if(k.same)finish(true,all);else{if(k.val)CUR.noSched=true;finish(false,all);}},show);
+    document.querySelectorAll('[data-cv]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{cvMul(...b.dataset.cv.split('/'));xPaint();$('xin').focus({preventScroll:true});};});},
   answer(card){const I=CUR.inst,toRad=card.dir==='r';
     return `${CUR.noSched?`<div class="msg t2warn">Right value, but answer in ${toRad?'radians':'degrees'}. This card will come back.</div>`:''}
       <div class="eqrow bl" style="font-size:26px">${M(degTxt(I.d)+' = '+radHTML(...I.c))}</div>
       <div class="msg">${M('π')} rad = 180°, so ${toRad?`multiply by ${M(fr('π','180°'))}`:`multiply by ${M(fr('180°','π'))}`}:</div>
       <div class="eqrow bl" style="font-size:24px">${M(toRad?degTxt(I.d)+' · '+fr('π','180°')+' <span style="white-space:nowrap">= '+(I.d<0?'<span class="op">−</span>':'')+fr(Math.abs(I.d)+'π','180')+'</span> <span style="white-space:nowrap">= '+radHTML(...I.c)+'</span>'
         :radHTML(...I.c)+' · '+fr('180°','π')+' = '+(I.c[0]<0?'<span class="op">−</span>':'')+(I.c[1]===1?Math.abs(I.c[0])+' · 180°':fr((Math.abs(I.c[0])===1?'':Math.abs(I.c[0])+' · ')+'180°',String(I.c[1])))+' = '+degTxt(I.d))}</div>`;},
-  okY(card){const I=CUR.inst,v=CUR.typed;return angNz(v)===angNz(card.dir==='r'?radTxt(...I.c):degTxt(I.d))?'':M(esc(v)+(card.dir==='r'||/°|[a-z]/i.test(v)?'':'°'));},
-  yours(){return esc(CUR.typed||'');}};
+  okY(){return '';},
+  yours(){return CUR.cvy||'';}};
 
 /* ---- 3. special angles (typed with the √ button, in the usual answer box) ---- */
 /* side lengths with hypotenuse 1 (filled in lazily: fr and RT are defined above) */
@@ -2311,24 +2342,25 @@ const R_SEG={
 /* period cards: an angle α on the unit circle; its terminal side turns a full circle (or half a circle), P moving with it */
 /* an arrowhead at the end of an arc; its tip is at angle a on radius r, sg = 1 counterclockwise, −1 clockwise. P(r, degrees) gives the point */
 function arcHead(P,r,a,sg,col,k=1){const b=a-sg*9*k*57.3/r,f=p=>p.map(v=>v.toFixed(1)).join(' ');return `<path d="M${f(P(r,a))} L${f(P(r+4.5*k,b))} L${f(P(r-4.5*k,b))}Z" fill="${col}"/>`;}
-function perFrame(half,turn){const c=140,R=100,a0=50,P=(r,d)=>pt(c,r,d),A=a0+turn;let s=`<svg viewBox="-36 10 352 262" style="width:100%;max-width:420px;display:block;margin:0 auto"><defs><filter id="lblbg" x="-0.04" y="-0.12" width="1.08" height="1.24"><feFlood style="flood-color:var(--card)" flood-opacity=".88"/><feComposite in="SourceGraphic"/></filter></defs>`;
-  s+=`<line x1="12" y1="${c}" x2="268" y2="${c}" stroke="${C2.mut}" stroke-width="1.3"/><path d="M268 ${c} l-8 -4 v8z" fill="${C2.mut}"/><line x1="${c}" y1="268" x2="${c}" y2="12" stroke="${C2.mut}" stroke-width="1.3"/><path d="M${c} 12 l-4 8 h8z" fill="${C2.mut}"/>`;
+function perFrame(half,turn){const c=140,R=112,a0=50,P=(r,d)=>pt(c,r,d),A=a0+turn,full=half?180:360;let s=`<svg viewBox="-16 8 352 264" style="width:100%;max-width:420px;display:block;margin:0 auto"><defs><filter id="lblbg" x="-0.04" y="-0.12" width="1.08" height="1.24"><feFlood style="flood-color:var(--card)" flood-opacity=".88"/><feComposite in="SourceGraphic"/></filter></defs>`;
+  s+=`<line x1="4" y1="${c}" x2="276" y2="${c}" stroke="${C2.mut}" stroke-width="1.3"/><path d="M276 ${c} l-8 -4 v8z" fill="${C2.mut}"/><line x1="${c}" y1="270" x2="${c}" y2="10" stroke="${C2.mut}" stroke-width="1.3"/><path d="M${c} 10 l-4 8 h8z" fill="${C2.mut}"/>`;
   s+=`<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="${C2.ink}" stroke-width="1.5"/>`;
   const [px,py]=P(R,A),[sx,sy]=P(R,a0);
   s+=`<line x1="${c}" y1="${c}" x2="${c+R}" y2="${c}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/><line x1="${c}" y1="${c}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}" stroke="${ANGC.side}" stroke-width="3.5" stroke-linecap="round"/>`;
   /* the original side stays; a purple side runs around the circle */
   if(Math.abs(turn)>.5)s+=`<line x1="${c}" y1="${c}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${ANGC.purple}" stroke-width="3" stroke-linecap="round"/>`;
-  /* the angle of the moving side: an arrow from the x-axis, a little wider with every turn, pointing the way it turns (Alina, Dec 24) */
-  if(Math.abs(turn)>.5){const rr=x=>60+Math.abs(x)/28,n=Math.max(2,Math.ceil(Math.abs(A)/4)),sg=turn>0?1:-1,hd=A*sg>14;let d='';
+  /* the turn itself: an arrow from the original terminal side to the moving one, white (dark on the light theme), because it isn't the angle (Alina, Dec 24) */
+  if(Math.abs(turn)>.5){const rr=x=>50+Math.abs(x-a0)/45,n=Math.max(2,Math.ceil(Math.abs(turn)/4)),sg=turn>0?1:-1,hd=Math.abs(turn)>14;let d='';
     /* the line ends inside the arrowhead, so its tip lies on the moving side */
-    const end=hd?A-sg*6:A;for(let i=0;i<=n;i++){const x=end*i/n,[u,v]=P(rr(x),x);d+=(i?'L':'M')+u.toFixed(1)+' '+v.toFixed(1);}
-    s+=`<path class="perarc" d="${d}" fill="none" stroke="${ANGC.purple}" stroke-width="2"/>`;if(hd)s+=arcHead(P,rr(A),A,sg,ANGC.purple);}
-  {let d='';for(let i=0;i<=12;i++){const [x,y]=P(30,a0*i/12);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}const [lx,ly]=P(44,a0/2);s+=`<path d="${d}" fill="none" stroke="${ANGC.green}" stroke-width="1.6"/><text x="${lx.toFixed(1)}" y="${(ly+5).toFixed(1)}" text-anchor="middle" font-size="15" font-style="italic" font-weight="bold" fill="${ANGC.green}" font-family="Times New Roman,serif">α</text>`;}
+    const end=hd?A-sg*6:A;for(let i=0;i<=n;i++){const x=a0+(end-a0)*i/n,[u,v]=P(rr(x),x);d+=(i?'L':'M')+u.toFixed(1)+' '+v.toFixed(1);}
+    s+=`<path class="perarc" d="${d}" fill="none" stroke="${C2.ink}" stroke-width="2"/>`;if(hd)s+=arcHead(P,rr(A),A,sg,C2.ink);}
+  {let d='';for(let i=0;i<=12;i++){const [x,y]=P(24,a0*i/12);d+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);}const [lx,ly]=P(37,a0/2);s+=`<path d="${d}" fill="none" stroke="${ANGC.green}" stroke-width="1.6"/><text x="${lx.toFixed(1)}" y="${(ly+5).toFixed(1)}" text-anchor="middle" font-size="15" font-style="italic" font-weight="bold" fill="${ANGC.green}" font-family="Times New Roman,serif">α</text>`;}
   const lab=(x,y,t,anc)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" font-size="16" font-weight="bold" fill="var(--accent)" font-family="Times New Roman,serif" filter="url(#lblbg)">${t}</text>`;
   s+=`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="4.5" fill="${C2.ink}"/>`+lab(sx+6,sy-8,'<tspan font-style="italic">P</tspan>(cos <tspan font-style="italic">α</tspan>, sin <tspan font-style="italic">α</tspan>)','start');
-  if(Math.abs(turn)>.5)s+=`<text x="-28" y="34" font-size="17" font-weight="bold" fill="${ANGC.purple}" font-family="Times New Roman,serif"><tspan font-style="italic">α</tspan> ${turn>0?'+':'−'} ${half?'π':'2π'}</text>`;
+  /* after the swing: the new angle's name, inside the angle */
+  if(Math.abs(turn)>=full){const [lx,ly]=P(86,half?a0+90:21);s+=`<text x="${lx.toFixed(1)}" y="${(ly+5).toFixed(1)}" text-anchor="middle" font-size="16" font-weight="bold" fill="${ANGC.purple}" font-family="Times New Roman,serif"><tspan font-style="italic">α</tspan> ${turn>0?'+':'−'} ${half?'π':'2π'}</text>`;}
   if(half&&Math.abs(turn)>=180){s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.purple}"/>`+lab(px-6,py+18,'(−cos <tspan font-style="italic">α</tspan>, −sin <tspan font-style="italic">α</tspan>)','end');}
-  else if(Math.abs(turn)>0&&Math.abs(turn)<(half?180:360))s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.purple}"/>`;
+  else if(Math.abs(turn)>0&&Math.abs(turn)<full)s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.purple}"/>`;
   return s+'</svg>';}
 function perAnim(half,dir,bx){dir=dir||1;const box=bx||document.querySelector('#card .perbox');if(!box)return;const end=(half?180:360)*dir,dur=half?1600:2600,t0=performance.now(),id=++ANGANIM;
   const step=t=>{if(id!==ANGANIM||!box.isConnected)return;const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;box.innerHTML=perFrame(half,end*e);if(k<1)requestAnimationFrame(step);else setTimeout(()=>{if(id===ANGANIM&&box.isConnected)perAnim(half,-dir,bx);},4000);}; /* both directions, taking turns (Dec 23) */
@@ -2340,9 +2372,9 @@ function perSVG(half){const W=200,c=100,R=70,a=50*Math.PI/180;const P=[c+R*Math.
     <circle cx="${P[0]}" cy="${P[1]}" r="4" fill="var(--ink)"/><text x="${P[0]+6}" y="${P[1]-6}" font-size="13" font-family="Times New Roman,serif"><tspan font-style="italic">P</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>)</text>
     ${half?`<circle cx="${Q[0]}" cy="${Q[1]}" r="4" fill="var(--warn)"/><text x="${Q[0]-6}" y="${Q[1]+16}" font-size="13" text-anchor="end" font-family="Times New Roman,serif" fill="var(--warn)">(−<tspan font-style="italic">x</tspan>, −<tspan font-style="italic">y</tspan>)</text>`:''}</svg>`;}
 const R_PER={
-  show(card){$('card').innerHTML=header(card)+`<div class="q">What is the period of ${M(card.f+' <i>x</i>')}?</div>${t2Inputs([{id:'a1',label:'Period ='}])}${t2Ftr}`;
+  show(card){$('card').innerHTML=header(card)+`<div class="q">What is the period of ${M(card.f+' <i>x</i>')}?</div><div class="eqrow bl tbx">${M('Period =')} ${tbBox('a1')}${TBXIN}</div>${tbPi()}${t2Ftr}`;
     const half=card.f==='tan'||card.f==='cot';
-    t2Wire(()=>{const v=$('a1').value.trim();if(!v){$('a1').focus();return;}CUR.typed=v;const c=cmpA(parseS(v),half?{rad:[1,1]}:{rad:[2,1]});finish(c.val,v);});},
+    tbWire({a1:{}},()=>{if(!tbFull())return;const {s,v}=tbVal('a1');CUR.typed=v;const c=cmpA(parseS(s),half?{rad:[1,1]}:{rad:[2,1]});finish(c.val,v);});},
   answer(card){const half=card.f==='tan'||card.f==='cot';
     if(half)return `<div class="t2remind">The period of sine and cosine is ${M('2π')}; the period of tangent and cotangent is ${M('π')}.</div><div class="eqrow" style="font-size:24px">Period = ${M('π (180°)')}</div><div class="eqrow" style="font-size:22px"><span class="m" style="white-space:nowrap">${card.f}(<i>α</i> + π) = ${card.f} <i>α</i></span><span style="margin-left:16px;white-space:nowrap">for every ${M('<i>α</i>')}</span></div>`;
     setTimeout(()=>perAnim(half),0);
@@ -2383,9 +2415,9 @@ const R_PERREF={
       const wasP=PREVIEW==='list';if(wasP&&RANDQ&&RANDQ.length){showCard(RANDQ.shift(),'list');return;}RANDQ=null;PREVIEW=false;if(wasP)showHome();else go();};},
   answer(){return perBigHTML();},yours(){return '';}};
 const R_PERBOTH={
-  show(card){const line=(t,id)=>`<div class="t2row perln"><label for="${id}">The period of ${t} is</label><span class="perin"><input id="${id}" class="lbox t2in" autocomplete="off" autocapitalize="off" spellcheck="false">.</span></div>`;
-    $('card').innerHTML=header(card)+`<div class="q">Fill in the periods.</div>${line('sine and cosine','a1')}${line('tangent and cotangent','a2')}${t2Inputs([])}${t2Ftr}`;
-    t2Wire(()=>{const v=['a1','a2'].map(i=>$(i).value.trim());if(!v[0]||!v[1]){$(v[0]?'a2':'a1').focus();return;}CUR.pv=v;CUR.pok=[cmpA(parseS(v[0]),{rad:[2,1]}).val,cmpA(parseS(v[1]),{rad:[1,1]}).val];
+  show(card){const line=(t,id)=>`<div>The period of ${t} <span class="perin">is ${tbBox(id)}.</span></div>`;
+    $('card').innerHTML=header(card)+`<div class="q">Fill in the periods.</div><div class="tbx pertx">${line('sine and cosine','a1')}${line('tangent and cotangent','a2')}${TBXIN}</div>${tbPi()}${t2Ftr}`;
+    tbWire({a1:{},a2:{}},()=>{if(!tbFull())return;const w=['a1','a2'].map(tbVal),v=w.map(x=>x.v);CUR.pv=v;CUR.pok=[cmpA(parseS(w[0].s),{rad:[2,1]}).val,cmpA(parseS(w[1].s),{rad:[1,1]}).val];
       finish(CUR.pok[0]&&CUR.pok[1],`sine and cosine ${v[0]} ; tangent and cotangent ${v[1]}`);});},
   answer(card){setTimeout(()=>{const b=$('perwhy');if(b)b.onclick=perWhy;},0);
     return PERY+`<div class="eqrow" style="margin:10px 0 4px"><button class="btn" id="perwhy" style="flex:none;min-width:120px">Why?</button></div>`;},
@@ -2427,6 +2459,24 @@ const R_RF={
   answer(card){const k=card.qk,I=CUR.inst,X=k===1?fr('π','2'):k===3?fr('3π','2'):RFA[k],A=M('<i>α</i>');
     return `<div class="eqrow ctr" style="font-size:26px;margin:4px 0">${M(I.L)}</div><div class="rfbox">${rfSVG(k,I,true,CUR.ray)}</div><div class="msg" style="text-align:center;text-align-last:center">${I.o===2?`Go ${A} from the ${M('<i>x</i>')}-axis, clockwise.`:`Go to ${M(X)}, then <span style="white-space:nowrap">${A} ${I.s>0?'more':'back'},</span> ${I.s>0?'counterclockwise':'clockwise'}.`}</div>`;},
   yours(){if(!CUR.ray)return '';const [x,s]=CUR.ray.split('/').map(Number);return M(rfName(x,s).replace('α','<i>α</i>'));}};
+
+/* ---- 8. tap the terminal side of an angle in radians (Alina, Dec 24): only the axes are shown ----
+   One card for each of the multiples of π, π/2, π/3 and π/4 (card.qd = the denominator) */
+const TSN={1:[1,2],2:[1,3],3:[1,2],4:[1,3]};
+function tsSVG(back,d,tap){const c=170,P=(r,a)=>pt(c,r,a),n=v=>v.toFixed(1),F='Times New Roman,serif',LEN=142,ln=(a,cls)=>{const [x,y]=P(LEN,a);return `<line x1="${c}" y1="${c}" x2="${n(x)}" y2="${n(y)}" class="${cls}"/>`;};
+  let s=`<svg class="rfs ts${back?' bk':''}" viewBox="0 0 340 340"><rect width="340" height="340" fill="transparent"/><g stroke="${C2.mut}" stroke-width="1.6"><line x1="10" y1="${c}" x2="328" y2="${c}"/><line x1="${c}" y1="330" x2="${c}" y2="12"/></g><path d="M332 ${c} l-9 -4 v8z M${c} 8 l-4 9 h8z" fill="${C2.mut}"/><text x="326" y="${c+17}" font-size="15" font-style="italic" fill="${C2.mut}" font-family="${F}" text-anchor="middle">x</text><text x="${c+12}" y="17" font-size="15" font-style="italic" fill="${C2.mut}" font-family="${F}" text-anchor="middle">y</text>`;
+  if(back){const sg=d<0?-1:1,rr=x=>42+Math.abs(x)/30,N=Math.ceil(Math.abs(d)/4),end=d-sg*7;let p='';for(let i=0;i<=N;i++){const x=end*i/N;p+=(i?'L':'M')+P(rr(x),x).map(n).join(' ');}
+    if(tap!=null)s+=ln(tap,'tsno');s+=ln(d,'tsok')+`<path d="${p}" fill="none" stroke="var(--good)" stroke-width="2.6"/>`+arcHead(P,rr(d),d,sg,'var(--good)',1.1);}
+  return s+'</svg>';}
+const R_TS={
+  show(card){const q=card.qd,I=CUR.inst=RU('inst',()=>{const s=kDim('sign',[1,1])?-1:1,n=s*pick1(TSN[q]);return {n,L:radHTML(n,q)};});
+    $('card').innerHTML=header(card)+`<div class="q rfq">The angle <span class="rfb">${M(I.L)}</span> is in standard position. Tap where its terminal side goes.</div><div class="rfbox">${tsSVG(false)}</div><div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
+    const sv=document.querySelector('#card .ts');sv.addEventListener('click',e=>{const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const w=p.matrixTransform(sv.getScreenCTM().inverse()),x=w.x-170,y=170-w.y;
+      if(Math.hypot(x,y)<18)return;/* right on the center: no direction yet */const a=(Math.atan2(y,x)*180/Math.PI+360)%360,d=180*I.n/q,off=Math.abs(((a-d)%360+540)%360-180);CUR.tapA=a;finish(off<=15,`asked ${radTxt(I.n,q)}, tapped at ${Math.round(a)}°`);});
+    $('idk').onclick=()=>finish(false,"(I don't know)");},
+  answer(card,ok){const q=card.qd,I=CUR.inst,d=180*I.n/q,u=180/q;
+    return `<div class="rfbox">${tsSVG(true,d,ok?null:CUR.tapA)}</div><div class="eqrow ctr tsl">${M(radHTML(1,q)+' = '+u+'°')}${I.n===1?'':`<span>, so</span> ${M(I.L+' = '+degTxt(d))}`}</div><div class="msg" style="text-align:center;text-align-last:center">Go ${Math.abs(d)}° ${d<0?'clockwise':'counterclockwise'}.</div>`;},
+  yours(){return '';}};
 
 /* ---- 6. signs in the quadrants ---- */
 const QN=['I','II','III','IV'],QS=[[1,1],[-1,1],[-1,-1],[1,-1]];
@@ -2488,6 +2538,7 @@ const R_SIDE={
 CARDS.push({id:'ANG-D',set:30,unit:'deg',R:R_ANG,sched:'ladder'},{id:'ANG-R',set:30,unit:'rad',R:R_ANG,sched:'ladder'});
 CARDS.push({id:'ANG-I',set:30,sd:'init',R:R_SIDE},{id:'ANG-T',set:30,sd:'term',R:R_SIDE});
 CARDS.push({id:'CONV-R',set:31,dir:'r',R:R_CONV},{id:'CONV-D',set:31,dir:'d',R:R_CONV});
+[1,2,3,4].forEach(q=>CARDS.push({id:'TS-'+q,set:31,qd:q,R:R_TS,tonly:true}));
 ['sin','cos','tan','cot'].forEach(f=>[30,45,60].forEach(d=>CARDS.push({id:`SP-${f.toUpperCase()}${d}`,set:32,xe:true,spec:{gen:spGen(f,d)}})));
 /* Dec 20: special right triangles first (groups A and B only). The ratio cards wait for them; group C keeps the ratio cards as before.
    45-45: hypotenuse 1, find the legs -> then the π/4 ratio cards.
@@ -3270,6 +3321,8 @@ CARDS.filter(c=>(c.cls==='P'&&(c.set===20||c.set===21)&&!/^(TR-|R-TAP)/.test(c.i
 ['R-TAP-RAD','R-TAP-IDX','L-TAP-B','L-TAP-E','L-TAP-A','D-MIX','D-RT1','D-RT2','SQD-1','SQD-2','T-NR','T-FSS','T-MSQ','T-MDS','L-UND-NB','L-CBX-F','L-CBX-B','SQ-EQ1','SQ-EQ2','SQ-SMALL','AV-GE','AV-LE','SP-A30'].forEach(id=>{if(byId(id))CARD_V[id]=(CARD_V[id]||0)+1;});
 /* Dec 24: the arrow on the turning angle, the two new period cards, the reduction formula cards */
 ['PER-SIN','PER-COS','PER-REF','PER-BOTH','RF-1','RF-2','RF-3','RF-4'].forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;});
+/* Dec 24, X: typed boxes like the exponent cards, conversions with one box, tap an angle in radians, sin² and cos² back */
+CARDS.filter(c=>/^(CONV|ANG|PER|TS|SP|R|L-DOM)-|^(SOH|T-INQ|ID-SIN2|ID-COS2)$/.test(c.id)&&!/^R-(TAP|SQA|HALF)/.test(c.id)&&(c.set<20||c.R||/^L-DOM/.test(c.id))).forEach(c=>{CARD_V[c.id]=(CARD_V[c.id]||0)+1;});
 const REFN=['REF-B','REF-I1','REF-I2','REF-X','REF-R','REF-L','REF-A','REF-C','REF-S','REF-U','REF-P','REF-G','REF-RF','REF-D','REF-T','REF-AV','REF-MO','REF-SF'];
 /* sections with no reference page (Alina, Dec 23) */
 const NOREF=['Signs and fractions','Reduction formulas'];
@@ -3306,7 +3359,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 24, 3:42 AM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 24, 10:35 AM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="lbox" placeholder="🔍 Find a card" autocomplete="off" style="width:150px;font:14px Nunito,sans-serif;padding:4px 8px"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${c.cls==='P'?shortId(c.id):c.id}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;

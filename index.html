@@ -173,6 +173,13 @@ i.v{font-style:italic;font-family:Georgia,serif;font-weight:700}
 @media (max-width:560px){ .opts{grid-template-columns:1fr} .opts.five{grid-template-columns:1fr 1fr} .term{font-size:32px} .def{font-size:20px} }
 .box{font:500 22px Nunito,sans-serif;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:center;width:120px}
 .box:focus{outline:none;border-color:var(--accent)}.box.wide{width:min(440px,70vw);text-align:left}.box.wbox{width:150px}.box.lbox{width:54px;font-size:26px;text-transform:uppercase}
+/* typed answers look like the ones in the exponent cards of the /9 app: big, blue, a thin border; the words in front too (Alina, Dec 24) */
+#card input.box{font:400 32px "Times New Roman",serif;color:var(--accent);caret-color:var(--accent);-webkit-text-fill-color:var(--accent);opacity:1;background:none;border:1px solid var(--line2,#a9b1c0);border-radius:6px;padding:4px 8px}
+#card input.box:focus{border-color:var(--accent)}#card input.box::placeholder{color:#98a1b0;-webkit-text-fill-color:#98a1b0;opacity:.7}
+#card input.box.right{border:2px solid var(--good);background:var(--good-soft)}#card input.box.wrong{border:2px solid var(--bad);background:var(--bad-soft)}
+#card input.box.wide,#card input.box.wbox{font-size:27px}#card input.box.wide::placeholder{font-size:21px}#card .inlsent .wbox{line-height:1.2}
+#card .numrow:not(.wrap):has(>input.box),#card .numsitem,#card .numsitem .nl,#card .numsitem .nu{font:400 32px "Times New Roman",serif;color:var(--accent)}#card .numsitem .nl{font-style:italic}#card .numrow .btn{font-family:Nunito,sans-serif}
+#card .numrow .fixed,#card .inlsent{font:400 27px/1.9 "Times New Roman",serif;color:var(--accent)}#card .sitem .nbox{width:78px;font-size:28px;padding:4px}#card .sitem .nu{font:400 28px "Times New Roman",serif;color:var(--accent)}#card .seqchip{font-size:26px}
 .k11{width:100%;height:auto;display:block;margin:4px auto;max-width:760px}
 .fadein{opacity:0;animation:k11fade .6s forwards}@keyframes k11fade{to{opacity:1}}
 .seqline{font-size:19px;text-align:center;margin:4px 0}
@@ -3455,7 +3462,7 @@ function srTyped(o){const nw=h=>h.replace(/<[^>]+>/g,'').length<=22?' style="whi
   const tbl=cell=>`<table class="srtbl">`+`<tr><th>Statement</th><th>Reason</th></tr>`+o.rows.map(r=>`<tr><td${nw(r[0])}>${r[0]}</td><td class="srph">${r[1]||'⋮'}</td></tr>`).join('')+`<tr><td${nw(o.last)}><b>${o.last}</b></td><td>${cell}</td></tr></table>`;
   const go=s=>{const el=$('ans');const t=el?el.value.trim():'';if(!t||s.answered)return;s.given=t;const r=o.ok(t);if(r&&typeof r==='object'){if(r.hint)s.hint=r.hint;answered(r.v==='yes');}else answered(!!r);};
   return {kind:'custom',q:o.q||'What is the <b>reason</b> for the last statement?',ansText:o.ans,
-    html:s=>(o.fig||'')+tbl(s.answered?`<b>${(s.given||'').replace(/</g,'&lt;')}</b>`:`<div style="display:flex;gap:6px;align-items:center"><input id="ans" class="box wide" style="flex:1;min-width:0;width:auto" type="text" autocomplete="off" placeholder="Type the reason"><button class="btn primary small" id="cstcheck">Check</button></div>`),
+    html:s=>(o.fig||'')+tbl(s.answered?`<b>${(s.given||'').replace(/</g,'&lt;')}</b>`:`<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center"><input id="ans" class="box wide" style="flex:1;min-width:min(150px,100%);width:auto" type="text" autocomplete="off" placeholder="Type the reason"><button class="btn primary small" id="cstcheck">Check</button></div>`),
     mount:(card,s)=>{if(s.answered||!$('cstcheck'))return;$('cstcheck').onclick=e=>{e.stopPropagation();go(s);};$('ans').onclick=e=>e.stopPropagation();setTimeout(()=>{try{$('ans').focus();}catch(_){}},50);},
     onEnter:s=>go(s),backFn:()=>(o.figBack||o.fig||'')+tbl(`<b>${o.ans}</b>`)+DEF(o.def,o.sm)+(o.note?`<div class="sm2" style="text-align:left;margin-top:8px">${o.note}</div>`:'')+(o.defNote?`<div class="sm2" style="text-align:left;margin-top:8px">Notice: we are not given that ${o.last}. But we are given a fact that <b>means</b> this: ${o.rows[0][0]}. In this case, we write "<b>${o.ans}</b>".</div>`:'')};}
 function srTrap(m){/* trapezoid ABCD, AB ∥ DC, angle B = m (shown), angle C unknown */
