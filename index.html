@@ -46,7 +46,7 @@ h1{font-size:28px;font-weight:700;margin:0 0 12px;letter-spacing:-.3px}
 .card.clickable{cursor:pointer}
 /* teacher view: who gets this card */
 .whog{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft,#e8eefc);border-radius:14px;padding:3px 12px;text-align:center;line-height:1.35;max-width:100%;order:99;margin:10px auto 12px}
-.tag{position:absolute;top:15px;left:18px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--accent)}
+.tag{position:absolute;top:15px;left:18px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);text-align:left;line-height:1.35}
 .opt{position:absolute;top:13px;right:16px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;
   background:var(--warn-soft);color:var(--warn);padding:3px 9px;border-radius:999px}
 .hint{position:absolute;bottom:12px;font-size:12px;color:var(--muted)}
@@ -284,7 +284,10 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 .rgrid{gap:6px}.rgrid .rcell{border:1.5px solid var(--line,#d9dde6);border-radius:10px;padding:5px 6px 6px;background:rgba(47,111,222,.035)}.rgrid:has(> .rcell:only-child) .rcell{border:none;background:none;padding:0}
 .rgrid{align-items:stretch}.rgrid .rcell{display:flex;flex-direction:column;justify-content:space-between}.rgrid .rcell .rcap{margin-top:auto;padding-top:4px}
 .sy.pe{vertical-align:baseline;width:.7em;height:.82em}
-.stmt{display:inline-block;max-width:100%}
+.stmt{display:inline-block;max-width:100%;white-space:nowrap}
+/* signs and line breaks in math: set in one place, mathFix() (the same rules as in 9/index.html) */
+.mo{display:inline-block;white-space:nowrap}.mo-b{margin:0 .24em}.mo-t{margin:0 .06em}.mo-d{margin:0 .1em}.mo-m{transform:scaleX(.86)}.mo-s{transform:scaleX(.62);margin:0 -.09em 0 -.08em}sup .mo-s{transform:scaleX(.7)}
+.mu{white-space:nowrap}.mu.mlong,.stmt.mlong{white-space:normal}.mbr{white-space:normal}
 .rcap,.rnote,.cststep{text-align:justify;text-align-last:left;hyphens:manual}
 .rgrid{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}.rgrid>.rcell{flex:1 1 calc(33.33% - 6px);min-width:0;box-sizing:border-box}.rgrid>.rcell.m{flex-basis:calc(50% - 6px)}.rgrid>.rcell.l,.rgrid.one>.rcell{flex-basis:100%}
 @media (max-width:620px){.rgrid>.rcell{flex-basis:calc(50% - 6px)}.rgrid>.rcell.m,.rgrid>.rcell.l{flex-basis:100%}}@media (max-width:400px){.rgrid>.rcell{flex-basis:100%}}
@@ -313,7 +316,11 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 .mstep.gold .mtag{background:#6b4a00;color:#ffe9a3}
 :root{--gold-soft:#e8c252}
 .mfill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(180deg,#fff3b0 0%,#f7d354 22%,#d4a017 50%,#b8860b 51%,#e8c252 78%,#fff0a8 100%);box-shadow:inset -2px 0 0 #8a6100}.mtxt{position:relative}#next.animwait{opacity:.45}.srtbl{width:100%;table-layout:fixed}.srtbl th:first-child{width:46%}.srtbl .srdots td{text-align:center;color:#8a90a0;line-height:1;padding:4px}#rvyes,#rvno{min-width:160px;white-space:nowrap;padding-left:22px;padding-right:22px}.lbox{display:inline-block;width:.66em;height:.86em;border:1.7px solid currentColor;border-radius:2px;margin:0 .09em;vertical-align:-.04em;box-sizing:border-box}.mfill{overflow:hidden;z-index:1}.mfx{position:absolute;left:0;top:0;bottom:0;padding:6px 10px;box-sizing:border-box;color:#3d2a00;white-space:nowrap;text-align:left;pointer-events:none}.mfx .mpsub{color:#3d2a00}
-.lefttag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:#fff3cd;color:#8a5a00;font-size:.78em;font-weight:700}.donebox.hardbox{background:#fff8e6;border-color:#f0c36d;color:#6b4a00}.leftpop .leftmsg{font-size:20px;line-height:1.5;margin:6px 4px 14px;color:#1f2937}.rstbtn{border:1px solid #d6dae3;background:#fff;color:#6b7280;border-radius:12px;font-size:13px;padding:1px 7px;margin-left:3px;cursor:pointer;line-height:1.4}.rstbtn:hover{color:#c2410c;border-color:#f0b48a}.rstbtn.ask{background:#fff1e6;color:#c2410c;border-color:#f0b48a;font-weight:700}</style>
+.lefttag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:#fff3cd;color:#8a5a00;font-size:.78em;font-weight:700}.donebox.hardbox{background:#fff8e6;border-color:#f0c36d;color:#6b4a00}.leftpop .leftmsg{font-size:20px;line-height:1.5;margin:6px 4px 14px;color:#1f2937}.rstbtn{border:1px solid #d6dae3;background:#fff;color:#6b7280;border-radius:12px;font-size:13px;padding:1px 7px;margin-left:3px;cursor:pointer;line-height:1.4}.rstbtn:hover{color:#c2410c;border-color:#f0b48a}.rstbtn.ask{background:#fff1e6;color:#c2410c;border-color:#f0b48a;font-weight:700}/* theory pages on a phone: everything inside the card */
+@media (max-width:480px){.thgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ref .thangt{font-size:13px}
+ .thcard:has(.ift){padding-left:14px;padding-right:14px}.thcard .ift,.thcard .ift.prop,.thcard .ift.crit{gap:10px 24px;width:100%}.thcard .ift .grp{font-size:12.5px;padding:3px 7px}.thcard .ift .res{font-size:13px}.thcard .ift .par{font-size:15px}
+ .thcard .ift-big{font-size:24px}.ift.prop .ift-big.t{margin-left:22px!important}.ift.crit .par{margin-left:80px!important}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -2022,7 +2029,7 @@ function zCtrl(){const id=k=>S_('Z-angles idea '+(k+1),Z_IDEAS[k],{self:true});c
 /* "What are Z-angles again?" viewer */
 function zAgain(){const box=$('zview');let k=0;const backs=Z_IDEAS.map(g=>{const c=g();return `<div class="zq">${c.front.replace(/<[^>]+>/g,'')}</div>`+c.back;});
   const show=()=>{box.innerHTML=`<div class="zcard">${symFix(backs[k])}<div class="zbtns"><button class="btn small" id="zprev" ${k?'':'disabled'}>← Back</button><span>${k+1} / ${backs.length}</span>${k<backs.length-1?'<button class="btn small" id="znext">Next →</button>':'<button class="btn primary small" id="zclose">Got it</button>'}</div><button class="zx" id="zx">✕</button></div>`;
-    box.style.display='flex';if($('zprev'))$('zprev').onclick=()=>{k--;show();};if($('znext'))$('znext').onclick=()=>{k++;show();};if($('zclose'))$('zclose').onclick=close;$('zx').onclick=close;};
+    box.style.display='flex';try{nbFix(box);mathFix(box.firstElementChild);}catch(_){}if($('zprev'))$('zprev').onclick=()=>{k--;show();};if($('znext'))$('znext').onclick=()=>{k++;show();};if($('zclose'))$('zclose').onclick=close;$('zx').onclick=close;};
   const close=()=>{box.style.display='none';box.innerHTML='';};box.onclick=e=>{if(e.target===box)close();};show();}
 
 /* =====================================================================
@@ -3086,7 +3093,7 @@ function cardHTML(s){
   if(s.idk)v=`<div class="verdict neutral">Here's the answer${ansTxt?': '+ansTxt:''}</div><div class="sm2">That's OK! We'll come back to this one.</div>`;
   else if(s.correct===null&&s.soft)v=`<div class="verdict neutral">You have the correct idea!</div><div class="sm2">${s.hint||''}</div>`;
   else if(s.correct===null)v=`<div class="verdict neutral">Here's the answer: ${ansTxt}</div><div class="sm2">${s.hint?s.hint+' ':''}We'll come back to this one.</div>`;
-  else v=s.correct?`<div class="verdict good">✓ Correct!</div>${s.hint?`<div class="missone">${s.hint}</div>`:''}`:`<div class="verdict bad">Not quite.${ansTxt?` The answer is ${ansTxt}.`:''}</div>${(()=>{const ww=inst.wrongWhy?inst.wrongWhy(s.sel||new Set()):'';const h=[s.hint,ww].filter(Boolean).join(' ');return h?`<div class="sm2">${h}</div>`:'';})()}`;
+  else v=s.correct?`<div class="verdict good">✓ Correct!</div>${s.hint?`<div class="missone">${s.hint}</div>`:''}`:`<div class="verdict bad">Not quite.${ansTxt?` The answer is ${ansTxt}.`:''}</div>${(()=>{const ww=typeof inst.wrongWhy==='function'?inst.wrongWhy(s.sel||new Set()):'';const h=[s.hint,ww].filter(Boolean).join(' ');return h?`<div class="sm2">${h}</div>`:'';})()}`;
   return tag+v+(inst.backFn?inst.backFn(s.sel||new Set(),s.gsel||[],s.r3||{},s):inst.back);
 }
 function formHref(question,msg){return REPORT_FORM_URL.replace('STUDENT',encodeURIComponent(PID)).replace('QUESTION',encodeURIComponent(question)).replace('MESSAGE',encodeURIComponent(msg));}
@@ -3116,7 +3123,7 @@ function paint(){
   if(!s.inst){const seen=slots.slice(0,i).some(x=>x.spec.id===s.spec.id);FIRST=step.topic==='Basics'&&!seen;try{s.inst=s.spec.gen();}finally{FIRST=false;}}
   const card=$('card');card.innerHTML=symFix(cardHTML(s));card.classList.toggle('clickable',s.inst.kind==='flip'||s.answered);
   if(face==='back')tAnimStart(card,.35);
-  try{nbFix(card);}catch(_){}
+  try{nbFix(card);mathFix(card);}catch(_){}tagFix(card);
   card.querySelectorAll('[data-mount]').forEach(el=>{const fn=window[el.dataset.mount];if(typeof fn==='function')try{fn(el,s);}catch(e){console.error(e);}});
   const q=cur(s);
   if(q.kind==='custom'&&q.mount&&face==='front')q.mount(card,s);
@@ -4040,7 +4047,7 @@ function thPaint(){if(!TH)return;const ov=$('thdeck');
   ov.innerHTML=`<div class="thbox ${isRef?'wide':''}"><div class="thhead"><span>📖 <b>Theory</b> · ${TH.name}</span><span class="thn">${TH.k+1} / ${TH.L.length}</span><button class="link" id="thx">✕ Close</button></div>
     <div class="card thcard ${isRef?'':'clickable'}" id="thcard">${isRef?'':whoLine(sp.id)}${symFix(body)}${isRef?'':`<div class="sm2 thhint">${TH.face==='front'?'tap the card to see the answer':'tap the card to see the question'}</div>`}<div class="thcode">${code}</div></div>
     <div class="thnav"><button class="btn" id="thprev" ${TH.k||prevLv?'':'disabled'}>← Back</button><button class="btn primary" id="thnext">Next →</button></div></div>`;
-  const c=$('thcard');if(TH.face==='back'||isRef)tAnimStart(c,.3);c.querySelectorAll('[data-mount]').forEach(el=>{const fn=window[el.dataset.mount];if(typeof fn==='function')try{fn(el,{});}catch(_){}});
+  const c=$('thcard');try{if(!isRef)nbFix(c);mathFix(c);}catch(_){}if(TH.face==='back'||isRef)tAnimStart(c,.3);c.querySelectorAll('[data-mount]').forEach(el=>{const fn=window[el.dataset.mount];if(typeof fn==='function')try{fn(el,{});}catch(_){}});
   c.onclick=isRef?null:()=>{TH.face=TH.face==='front'?'back':'front';thPaint();};
   $('thx').onclick=thClose;
   $('thprev').onclick=()=>{if(TH.k>0){TH.k--;TH.face='front';TH.inst=null;thPaint();}else if(prevLv)thOpen(prevLv.id,'last');};
@@ -4255,6 +4262,96 @@ function nbFix(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT
     while(k<kids.length){if(!isNo(kids[k])){k++;continue;}let j=k;while(isOp(kids[j+1])&&(isNo(kids[j+2])||(j+2>=kids.length||!isNo(kids[j+2]))&&false))j+=2;
       while(j+2<kids.length&&isOp(kids[j+1])&&isNo(kids[j+2]))j+=2;if(isOp(kids[j+1])&&!/[A-Za-z]/.test(kids[j+1].nodeValue)&&(!kids[j+2]||!isNo(kids[j+2]))&&/\d/.test(kids[j+1].nodeValue))j+=1;
       if(j>k){const sp=document.createElement('span');sp.className='stmt';kids[k].before(sp);for(let q=k;q<=j;q++)sp.appendChild(kids[q]);}k=j+1;}});}
+
+/* ===== one place for the look of all math (Alina, Dec 23) =====
+   mathFix(root) marks every operation (+ − · ÷ /) and every sign minus with its spacing class, keeps each expression or
+   statement in one piece, and lets only one that is longer than a full line break, before = or an operation outside
+   fractions, roots, powers, parentheses and bars. Safe to run again on the same card. */
+const MFSKIP='svg,input,textarea,select,style,script,.tag,.opt,.code,.thcode,.whog,.key,.hint,.thhint,.xbtn,.nt';
+const MFCTX='.m,.mu,.frac,.fr,.rad,.pg,.pgs,.lgarg,.xed,.ed,.no,.stmt,sup,sub';
+const MFREL='=≠≤≥<>≈≅~⇔→∈∪∩∥⊥';
+const mfWord=t=>/^(sin|cos|tan|cot|sec|csc|log|ln|or|and|so|if|for|then|is|when)$/.test(t);
+function mathFix(root){if(!root||!root.querySelectorAll)return;
+  root.querySelectorAll('.mbr').forEach(e=>e.remove());root.querySelectorAll('.mu.mlong,.stmt.mlong').forEach(e=>e.classList.remove('mlong'));
+  /* 1. the signs. st.p = what comes before: null (start), 'o' (operation, relation, open bracket), 'w' (word), 'x' (number, letter, closed bracket) */
+  const isOp=e=>/^\s*[+−·×÷\/±∓]\s*$/.test(e.textContent)&&!e.children.length&&(e.classList.contains('op')||e.classList.contains('mneg')||e.classList.contains('mo'));
+  const cls=(c,p)=>c==='·'||c==='×'?'mo mo-t':c==='÷'||c==='/'?'mo mo-d':p==='x'?'mo mo-b'+(c==='−'?' mo-m':''):c==='−'?'mo mo-s':'mo';
+  const mathEl=e=>e&&e.nodeType===1&&(/^(I|SUP|SUB)$/.test(e.tagName)||e.matches(MFCTX)||(e.firstChild&&e.children.length<3&&e.textContent.trim().length<8&&mathEl(e.firstElementChild)));
+  const nextMath=(n,rest)=>{const t=rest.replace(/^\s+/,'');if(t)return /^(\d|[(|√π∞[{−]|[a-zA-Zα-ω](?![a-zA-Z]))/.test(t);let s=n.nextSibling;while(s&&s.nodeType===3&&!s.nodeValue.trim())s=s.nextSibling;return !!s&&(s.nodeType===3?nextMath({nextSibling:null},s.nodeValue):mathEl(s)||isOp(s));};
+  const text=(n,st,ctx)=>{const s=n.nodeValue;if(!s.trim())return;const out=[];let buf='',i=0,hit=false;
+    while(i<s.length){const c=s[i];
+      if(/\s/.test(c)){buf+=c;i++;continue;}
+      if('+−·×÷±∓'.includes(c)){const after=s.slice(i+1),p=st.p;
+        /* outside a math box: only between or in front of math, so "3 due · 2 new" stays as it is */
+        const ok=ctx||(nextMath(n,after)&&(c==='−'?p==='x'||(!/^\s/.test(after)):p==='x'));
+        if(ok&&!(c==='−'&&p!=='x'&&!after.trim()&&!n.nextSibling&&!ctx)){hit=true;out.push(buf.replace(/\s+$/,p==='x'||(p===null&&!/[,;:]\s+$/.test(buf))?'':' '));buf='';out.push({c,k:cls(c,p)});st.p='o';i++;while(i<s.length&&/\s/.test(s[i]))i++;continue;}
+        buf+=c;st.p='o';i++;continue;}
+      if(c==='|'){if(st.p==='x'&&st.b){st.b--;st.p='x';}else{st.b=(st.b||0)+1;st.p=null;}buf+=c;i++;continue;}
+      if(MFREL.includes(c)||'√'.includes(c)){st.p='o';buf+=c;i++;continue;}
+      if('([{,;:⟨'.includes(c)){st.p=null;buf+=c;i++;continue;}
+      const w=s.slice(i).match(/^[a-zA-Z]+/);if(w){st.p=mfWord(w[0])||(!ctx&&w[0].length>1&&w[0]!==w[0].toUpperCase())?'w':'x';buf+=w[0];i+=w[0].length;continue;}
+      st.p=/[.!?]/.test(c)&&!ctx&&!/\d/.test(s[i+1]||'')?null:'x';buf+=c;i++;}
+    if(!hit)return;out.push(buf);
+    const f=document.createDocumentFragment();out.forEach(o=>{if(typeof o==='string'){if(o)f.appendChild(document.createTextNode(o));}else{const e=document.createElement('span');e.className=o.k;e.textContent=o.c;f.appendChild(e);}});n.replaceWith(f);};
+  const FRESH='sup,sub,.fn,.fd,.fr>span,.rb,.ridx,.lgarg,.xseg,.fi,.lss>*,.xslot';
+  const walk=(el,st,ctx)=>{[...el.childNodes].forEach(n=>{
+    if(n.nodeType===3){text(n,st,ctx);return;}if(n.nodeType!==1)return;
+    if(n.matches(MFSKIP)){if(n.matches('input,textarea'))st.p='x';return;}
+    if(isOp(n)){const c=n.textContent.trim(),pv=n.previousSibling,nx=n.nextSibling;n.className=cls(c,st.p);n.removeAttribute('style');if(n.textContent!==c)n.textContent=c;
+      if(pv&&pv.nodeType===3&&st.p!=='w'&&/\s$/.test(pv.nodeValue)&&(st.p==='x'||(st.p===null&&!/[,;:]\s+$/.test(pv.nodeValue))))pv.nodeValue=pv.nodeValue.replace(/\s+$/,'');
+      if(nx&&nx.nodeType===3&&/^\s/.test(nx.nodeValue))nx.nodeValue=nx.nodeValue.replace(/^\s+/,'');st.p='o';return;}
+    const c2=ctx||n.matches(MFCTX);
+    if(n.matches(FRESH)){walk(n,{p:null,b:0},true);if(!n.matches('sub'))st.p='x';return;}
+    if(n.matches('.frac,.fr,.rad,.pg,.lss')){walk(n,{p:null,b:0},true);st.p='x';return;}
+    if(n.matches('.lg')){walk(n,{p:'w',b:0},true);st.p='w';return;}
+    const d=/^(DIV|P|TD|TH|LI|TR|TABLE|UL|OL|BR|BUTTON|DETAILS|SUMMARY|H1|H2|H3|H4)$/.test(n.tagName)||n.matches('.drows>*');
+    if(d){walk(n,{p:null,b:0},c2);st.p=null;return;}walk(n,st,c2);});};
+  walk(root,{p:null,b:0},!!(root.closest&&root.closest(MFCTX)));
+  /* spaces left next to a sign that sits in its own piece */
+  root.querySelectorAll('.mo').forEach(e=>{const pv=e.previousSibling,nx=e.nextSibling;if(nx&&nx.nodeType===3&&/^\s+/.test(nx.nodeValue))nx.nodeValue=nx.nodeValue.replace(/^\s+/,'');
+    if(pv&&pv.nodeType===3&&/\s$/.test(pv.nodeValue)&&/mo-[btd]/.test(e.className))pv.nodeValue=pv.nodeValue.replace(/\s+$/,'');});
+  /* labels in drawings: a sign minus is short there too */
+  const sw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeValue.includes('−')&&n.parentElement.closest('svg text')?1:2});while(sw.nextNode()){const n=sw.currentNode,t=n.nodeValue,b=n.parentElement.closest('text').textContent;if(t.trim()!=='−'||b.trim()!=='−'){const v=t.replace(/(^|[(,;=|]\s*)−(?=\S|$)/g,(m,p,i)=>i===0&&!p&&!b.startsWith(t)?m:p+'-');if(v!==t)n.nodeValue=v;}}
+  /* 2. math written in a sentence: a whole expression or statement becomes one piece */
+  const inl=e=>e.nodeType===1&&!e.matches(MFSKIP)&&!/^(DIV|P|TD|TH|LI|TR|TABLE|TBODY|UL|OL|BR|BUTTON|DETAILS|SUMMARY|H1|H2|H3|H4|LABEL)$/.test(e.tagName)&&!/^(block|flex|grid|table|none)/.test(getComputedStyle(e).display);
+  const relT=t=>new RegExp('^['+MFREL+']$').test(t);
+  const group=el=>{if(el.matches&&(el.matches(MFSKIP)||el.closest(MFCTX)))return;
+    const kids=[...el.childNodes];kids.forEach(k=>{if(k.nodeType===1&&!k.matches(MFSKIP))group(k);});
+    if(!kids.some(k=>k.nodeType===3&&k.nodeValue.trim()||k.nodeType===1&&k.matches('.mo')))return;
+    if(/flex|grid/.test(getComputedStyle(el).display))return;
+    /* atoms: words and inline pieces; sp = a space before it */
+    const A=[];let sp=true;kids.forEach(k=>{if(k.nodeType===3){k.nodeValue.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){sp=true;A.push({t:w,s:1,of:k});return;}A.push({t:w,sp,of:k});sp=false;});}
+      else if(inl(k)){A.push({e:k,sp});sp=false;}else{A.push({x:k});sp=true;}});
+    const L=A.filter(a=>!a.s),txt=a=>a.e?a.e.textContent.trim():a.t||'';let any=false,run=null;const runs=[];
+    L.forEach((a,i)=>{if(a.x){run=null;return;}const pv=L[i-1],isR=relT(txt(a))||(a.e&&/^[=≠≤≥<>≈≅]/.test(txt(a)));
+      const join=run&&pv&&!pv.x&&(!a.sp||relT(txt(a))||relT(txt(pv))||new RegExp('['+MFREL+']$').test(txt(pv))||new RegExp('^['+MFREL+']').test(txt(a)));
+      if(join)run.push(a);else{run=[a];runs.push(run);}});
+    const need=runs.filter(r=>r.length>1&&r.some(a=>relT(txt(a))||(a.e&&(a.e.matches('.mo,.frac,.rad,.m,.mu,.pg,.no,.stmt')||a.e.querySelector('.mo,.frac,.rad,.m')))));if(!need.length)return;
+    kids.forEach(k=>{if(k.nodeType===3){const L_=A.filter(a=>a.of===k);if(L_.length<2){if(L_[0])L_[0].n=k;return;}L_.forEach(a=>{a.n=document.createTextNode(a.t);k.before(a.n);});k.remove();}});
+    need.forEach(r=>{const first=r[0].e||r[0].n,last=r[r.length-1].e||r[r.length-1].n,box=document.createElement('span');box.className='mu';first.before(box);for(let n=first;n;){const nx=n===last?null:n.nextSibling;box.appendChild(n);n=nx;}});};
+  group(root);
+  /* 3. longer than a full line: break before = first, then before + −, then before · */
+  const avail=u=>{let w=Infinity;for(let e=u.parentElement;e;e=e.parentElement){const s=getComputedStyle(e);if(!/^inline/.test(s.display)&&e.clientWidth)w=Math.min(w,e.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight));if(e===root||e.id==='card')break;}return w;};
+  /* the browser may cut one line into several boxes (→ in another font), so boxes that touch count as one */
+  const wide=(u,w)=>{let a=null;const r=[];[...u.getClientRects()].forEach(b=>{if(a&&Math.abs(b.left-a.r)<1.5&&b.top<a.b&&b.bottom>a.t){a.r=b.right;a.t=Math.min(a.t,b.top);a.b=Math.max(a.b,b.bottom);}else r.push(a={l:b.left,r:b.right,t:b.top,b:b.bottom});});return r.some(x=>x.r-x.l>w+3)||(!/^inline$/.test(getComputedStyle(u).display)&&u.scrollWidth>w+1);};
+  const spots=(u,kind)=>{const out=[];let d=0,bars=false;const go=(el,top)=>[...el.childNodes].forEach(n=>{
+      if(n.nodeType===3){const s=n.nodeValue;for(let i=0;i<s.length;i++){const c=s[i];if('([{'.includes(c))d++;else if(')]}'.includes(c))d--;else if(c==='|'){d+=bars?-1:1;bars=!bars;}else if(kind==='r'&&d===0&&'=≠≤≥≈≅⇔→∪'.includes(c)&&(i||out.length||n.previousSibling||el!==u))out.push([n,i]);else if(kind==='r'&&d===0&&c===','&&/\s/.test(s[i+1]||''))out.push([n,i+1]);}return;}
+      if(n.nodeType!==1||n.matches(MFSKIP))return;
+      if(n.matches('.mo')){if(d===0&&((kind==='b'&&n.matches('.mo-b'))||(kind==='t'&&n.matches('.mo-t,.mo-d'))))out.push([n,-1]);return;}
+      if(n.matches('.frac,.fr,.rad,.pg,sup,sub,.lgarg,.lg,.ubr'))return;go(n);});go(u);return out;};
+  const cut=(u,kind)=>spots(u,kind).reverse().forEach(([n,i])=>{const b=document.createElement('span');b.className='mbr';b.textContent='\u200b';if(i<0)n.before(b);else if(i===0)n.before(b);else{const t=n.splitText(i);t.before(b);}});
+  root.querySelectorAll('.m,.mu,.stmt,.xed:not(.steps),.xseg').forEach(u=>{if(u.closest('.tapx')||u.parentElement.closest('.m,.mu,.stmt,.xed:not(.steps)'))return;const w=avail(u);if(!isFinite(w)||!wide(u,w))return;
+    for(const k of ['r','b','t']){cut(u,k);if(!wide(u,w))return;}
+    if(!u.matches('.xed,.xseg'))u.classList.add('mlong');});}
+/* a long level name takes two lines on a phone: the card starts below it (Alina, Dec 23) */
+/* pieces drawn later (a hint, a next step, an animation) get the same signs and line breaks */
+{const c=$('card');if(c){const ob=new MutationObserver(()=>{try{mathFix(c);}catch(_){}ob.takeRecords();});ob.observe(c,{childList:true,subtree:true});}}
+addEventListener('resize',()=>{const c=$('card');if(c){try{mathFix(c);}catch(_){}tagFix(c);}});
+/* answer buttons in a row only as long as they fit: else two in a row, then a little smaller */
+function optsFit(card){card.querySelectorAll('.opts').forEach(e=>{const bs=[...e.querySelectorAll('.opt-btn')],wd=b=>{let w=0;const t=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);while(t.nextNode()){if(t.currentNode.parentElement.closest('.key,.xbtn,svg'))continue;const r=document.createRange();r.selectNodeContents(t.currentNode);w=Math.max(w,r.getBoundingClientRect().width);}return w;},over=()=>bs.some(b=>{const c=getComputedStyle(b);return wd(b)>b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight)+1||b.getBoundingClientRect().right>card.getBoundingClientRect().right-16;});
+  e.style.gridTemplateColumns='';bs.forEach(b=>b.style.fontSize='');if(e.closest('.figopts')||!over())return;e.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';if(over())bs.forEach(b=>b.style.fontSize='17px');});}
+function tagFix(card){card.style.paddingTop='';optsFit(card);const t=card.querySelector(':scope>.tag'),o=card.querySelector(':scope>.opt');if(!t)return;t.style.right=(o?o.offsetWidth+26:18)+'px';
+  const need=t.offsetTop+t.offsetHeight+12;if(need>parseFloat(getComputedStyle(card).paddingTop))card.style.paddingTop=need+'px';}
 
 /* ================= Theory pages, round 2: replacements for REF_PAGES ================= */
 /* big name on top, drawing, small explanation at the bottom; size follows the text like rCell */
