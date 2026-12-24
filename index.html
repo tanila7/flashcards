@@ -376,6 +376,22 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
    Little helpers
    ===================================================================== */
 const D2R=Math.PI/180;
+/* typed characters, before anything is checked (Alina, Dec 23: ½ was marked wrong; a Mac turns 1/2 into ½ by itself).
+   The same code is in both apps: ½ is 1/2, 1½ is 3/2, ² is ^2, long dashes and curly quotes become plain ones */
+const VULG={'½':[1,2],'⅓':[1,3],'⅔':[2,3],'¼':[1,4],'¾':[3,4],'⅕':[1,5],'⅖':[2,5],'⅗':[3,5],'⅘':[4,5],'⅙':[1,6],'⅚':[5,6],'⅐':[1,7],'⅛':[1,8],'⅜':[3,8],'⅝':[5,8],'⅞':[7,8],'⅑':[1,9],'⅒':[1,10]};
+const SUPC={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁿ':'n','⁻':'-','⁺':'+'};
+const VRE=new RegExp('['+Object.keys(VULG).join('')+']'),SRE=new RegExp('['+Object.keys(SUPC).join('')+']+','g');
+const plainTyped=s=>String(s).replace(new RegExp('(√|\\br)?(\\d*)\\s*('+VRE.source+')','g'),(m,r,w,c)=>{const [p,q]=VULG[c],f=(w?+w*q+p:p)+'/'+q;return r?r+'('+f+')':f;})
+  .replace(SRE,m=>'^'+[...m].map(c=>SUPC[c]).join('')).replace(/[⁄∕]/g,'/').replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
+const typedNum=s=>{s=plainTyped(s||'').trim().replace(',','.');const m=s.match(/^(-?\d+)\/([1-9]\d*)$/);return m?m[1]/m[2]:parseFloat(s);};
+const isTyped=e=>!!e&&e.tagName==='INPUT'&&(!e.type||e.type==='text')&&!/^(xin|codein|tsrch|ccname)$/.test(e.id);
+const fixTyped=i=>{const v=plainTyped(i.value);if(v===i.value)return;const p=i.selectionStart==null?v.length:plainTyped(i.value.slice(0,i.selectionStart)).length;i.value=v;try{i.setSelectionRange(p,p);}catch(e){}};
+document.addEventListener('input',e=>{if(!e.isComposing&&isTyped(e.target))fixTyped(e.target);},true);
+document.addEventListener('compositionend',e=>{if(isTyped(e.target))fixTyped(e.target);},true);
+/* once more right before a check, in case the browser changed the text without telling the page */
+['click','keydown'].forEach(n=>document.addEventListener(n,e=>{if(n==='click'||e.key==='Enter')document.querySelectorAll('input').forEach(i=>{if(isTyped(i))fixTyped(i);});},true));
+/* no autocorrect, spelling fixes or suggestions in answer boxes, where the browser allows it */
+document.addEventListener('focusin',e=>{const i=e.target;if(i&&i.tagName==='INPUT')[['autocomplete','off'],['autocorrect','off'],['autocapitalize',i.getAttribute('autocapitalize')||'off'],['spellcheck','false'],['writingsuggestions','false']].forEach(([k,v])=>i.setAttribute(k,v));},true);
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const rf=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -385,7 +401,11 @@ let KZ=null;const kwOf=d=>(KZ&&typeof ST!=='undefined'&&ST&&ST.kw&&ST.kw[KZ.id+'
 function kpick(d,arr){const u=[...new Set(arr)],W=kwOf(d),w=u.map(v=>arr.filter(x=>x===v).length*(W[v]==null?1:W[v]));let t=w.reduce((a,b)=>a+b,0)*Math.random(),k=0;for(;k<u.length-1;k++){t-=w[k];if(t<=0)break;}if(KZ)KZ.z[d]=u[k];return u[k];}
 /* yes/no with starting odds p */
 function kflip(d,p){const W=kwOf(d),y=p*(W.y==null?1:W.y),n=(1-p)*(W.n==null?1:W.n),r=Math.random()*(y+n)<y;if(KZ)KZ.z[d]=r?'y':'n';return r;}
-function kGen(spec){KZ={id:spec.id,z:{}};try{const o=spec.gen();if(o&&Object.keys(KZ.z).length)o.kz=KZ.z;return o;}finally{KZ=null;}}
+function kGen1(spec){KZ={id:spec.id,z:{}};try{const o=spec.gen();if(o&&Object.keys(KZ.z).length)o.kz=KZ.z;return o;}finally{KZ=null;}}
+/* never the same version twice in a row (Alina, Dec 23); the order of the answer buttons doesn't make it a new version. A card with one version stays as it is */
+const LASTG={};
+function kGen(spec){const key=o=>{const {kz,opts,ans,...r}=o||{};try{return JSON.stringify(r);}catch(e){return '';}};let o,k;
+  for(let j=0;j<12;j++){o=kGen1(spec);k=key(o);if(!k||k!==LASTG[spec.id])break;}LASTG[spec.id]=k;return o;}
 function kLearn(id,z,ok){ST.kw=ST.kw||{};Object.entries(z).forEach(([d,v])=>{const K=ST.kw[id+':'+d]=ST.kw[id+':'+d]||{w:{}},w=K.w[v]==null?1:K.w[v];K.w[v]=ok?Math.max(.15,w*.6):Math.min(3,w*2);K.t=Date.now();});}
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const LET='ABCDEFGHJKLMNPQRSTUVWXYZ'.split('');
@@ -3196,9 +3216,9 @@ function paint(){
   $('count').textContent=s.hi?'':s.rev?'Review card':`Card ${i+1}`;
 }
 function checkTyped(){const s=slots[i];if(!s||s.answered)return;const q=cur(s);const card=$('card');if(q.kind==='custom'){if(q.onEnter)q.onEnter(s);return;}
-  if(q.kind==='num'){if(s.stage===2)return;const v=parseFloat(($('ans').value||'').replace(',','.'));if(isNaN(v))return;s.given=v;const ok=Math.abs(v-s.inst.ans)<0.51;if(!ok&&s.inst.wrongHint)s.hint=s.inst.wrongHint(Math.round(v));answered(ok);}
+  if(q.kind==='num'){if(s.stage===2)return;const v=typedNum($('ans').value);if(isNaN(v))return;s.given=v;const ok=Math.abs(v-s.inst.ans)<0.51;if(!ok&&s.inst.wrongHint)s.hint=s.inst.wrongHint(Math.round(v));answered(ok);}
   else if(q.kind==='match'){const sel=[...$('card').querySelectorAll('.msel')];const fe=sel.find(x=>!x.value);if(fe){fe.focus();return;}s.mv=sel.map(x=>x.value);answered(s.mv.every((x,k)=>x===q.ans[k]));}
-  else if(q.kind==='nums'){const bx=[...card.querySelectorAll('.nbox')];const v=bx.map(x=>parseFloat((x.value||'').replace(',','.')));const firstEmpty=bx.find((x,k)=>isNaN(v[k]));if(firstEmpty){firstEmpty.focus();return;}s.nv=v;const nr=q.items.filter((it,k)=>Math.abs(v[k]-it.ans)<0.51).length;if(nr<q.items.length)s.hint=`You got ${nr} of ${q.items.length} right.`;answered(nr===q.items.length);}
+  else if(q.kind==='nums'){const bx=[...card.querySelectorAll('.nbox')];const v=bx.map(x=>typedNum(x.value));const firstEmpty=bx.find((x,k)=>isNaN(v[k]));if(firstEmpty){firstEmpty.focus();return;}s.nv=v;const nr=q.items.filter((it,k)=>Math.abs(v[k]-it.ans)<0.51).length;if(nr<q.items.length)s.hint=`You got ${nr} of ${q.items.length} right.`;answered(nr===q.items.length);}
   else if(q.kind==='text'){const t=$('ans').value.trim();if(!t)return;s.given=t;const r=q.check(t);const v=typeof r==='object'?r:RES(r?'yes':'no');if(v.v==='again'){let m=$('againmsg');if(!m){m=document.createElement('div');m.id='againmsg';m.className='missone';$('ans').closest('.numrow').after(m);}m.innerHTML=v.hint;$('ans').value='';$('ans').focus();return;}s.hint=v.hint;s.soft=v.v==='soft';answered(v.v==='yes'?true:v.v==='no'?false:null,v.v!=='yes'&&v.v!=='no');}
   else if(q.kind==='words'){const w=[...card.querySelectorAll('.wbox')].map(x=>x.value.trim());if(!w.some(Boolean))return;s.words=w;const r=q.check(w.map(norm).filter(Boolean));const v=typeof r==='object'?r:RES(r?'yes':'no');answered(v.v==='yes'?true:v.v==='no'?false:null,v.v!=='yes'&&v.v!=='no');}
 }
@@ -3234,7 +3254,7 @@ const LASTOPT=/^(other|(we )?can.t tell)$/i;
 function optOrder(opts,key){const plain=opts.map(o=>String(o).replace(/<[^>]*>/g,'').trim());if(plain.every(p=>/^\d+$/.test(p)))return opts.map((_,k)=>k);
   const last=opts.map((_,k)=>k).filter(k=>LASTOPT.test(plain[k])),rest=shuffle(opts.map((_,k)=>k).filter(k=>!last.includes(k)));return [...rest,...last];}
 const ccStripLite=h=>String(h).replace(/<[^>]+>/g,'');
-function seqSubmit(k){const s=slots[i];if(!s||s.answered)return;const q=cur(s);const bx=[...$('card').querySelectorAll('.sbox')];const v=bx.map(x=>parseFloat((x.value||'').replace(',','.')));const fe=bx.find((x,j)=>isNaN(v[j]));if(fe){fe.focus();return;}
+function seqSubmit(k){const s=slots[i];if(!s||s.answered)return;const q=cur(s);const bx=[...$('card').querySelectorAll('.sbox')];const v=bx.map(x=>typedNum(x.value));const fe=bx.find((x,j)=>isNaN(v[j]));if(fe){fe.focus();return;}
   s.nv=v;s.choice=k;const bad=q.items.filter((it,j)=>Math.abs(v[j]-it.ans)>=0.51).length;const ynOk=k===q.ans;
   if(bad||!ynOk)s.hint=(bad?`Your sequence has ${bad} mistake${bad>1?'s':''}. `:'Your sequence is right. ')+(ynOk?'Your Yes/No answer is right.':'Your Yes/No answer is not right.');answered(!bad&&ynOk);}
 function answer(k){const s=slots[i];if(!s||s.answered)return;if(s.pxLock)return;const q=cur(s);if(!q.opts||k>=q.opts.length)return;s.choice=k;const ok=k===q.ans||(q.alt||[]).includes(k);if(q.onPick)try{q.onPick(k);}catch(_){}if(!ok&&q.wrongWhy&&q.wrongWhy[k])s.hint=q.wrongWhy[k];answered(ok);}
