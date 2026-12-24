@@ -177,6 +177,8 @@ i.v{font-style:italic;font-family:Georgia,serif;font-weight:700}
 #card input.box{font:400 32px "Times New Roman",serif;color:var(--accent);caret-color:var(--accent);-webkit-text-fill-color:var(--accent);opacity:1;background:none;border:1px solid var(--line2,#a9b1c0);border-radius:6px;padding:4px 8px}
 #card input.box:focus{border-color:var(--accent)}#card input.box::placeholder{color:#98a1b0;-webkit-text-fill-color:#98a1b0;opacity:.7}
 #card input.box.right{border:2px solid var(--good);background:var(--good-soft)}#card input.box.wrong{border:2px solid var(--bad);background:var(--bad-soft)}
+#card .stp{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font:400 26px "Times New Roman",serif;color:var(--accent)}#card .stp input.box{font-size:26px;padding:4px 6px;min-width:0;text-align:center;border-color:var(--line)}#card .numrow:has(.stp) #ans{width:112px}#card .numsitem:has(.stp) .nbox{width:76px}#card .numrow:has(.stp),#card .numsitem:has(.stp){column-gap:6px}#card .numrow:has(.stp),#card .numsitem:has(.stp),#card .sitem:has(.stp){flex-wrap:wrap;justify-content:center}
+.stept{font-size:13px;line-height:1.35;color:var(--muted);text-align:center;margin:10px auto 2px;max-width:420px;text-wrap:balance}.eqkr{text-align:center;margin-top:8px}.eqk{display:none}@media(hover:none){.eqk{display:inline-block}}
 #card input.box.wide,#card input.box.wbox{font-size:27px}#card input.box.wide::placeholder{font-size:21px}#card .inlsent .wbox{line-height:1.2}
 #card .numrow:not(.wrap):has(>input.box),#card .numsitem,#card .numsitem .nl,#card .numsitem .nu{font:400 32px "Times New Roman",serif;color:var(--accent)}#card .numsitem .nl{font-style:italic}#card .numrow .btn{font-family:Nunito,sans-serif}
 #card .numrow .fixed,#card .inlsent{font:400 27px/1.9 "Times New Roman",serif;color:var(--accent)}#card .sitem .nbox{width:78px;font-size:28px;padding:4px}#card .sitem .nu{font:400 28px "Times New Roman",serif;color:var(--accent)}#card .seqchip{font-size:26px}
@@ -390,6 +392,18 @@ const SUPC={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','
 const VRE=new RegExp('['+Object.keys(VULG).join('')+']'),SRE=new RegExp('['+Object.keys(SUPC).join('')+']+','g');
 const plainTyped=s=>String(s).replace(new RegExp('(√|\\br)?(\\d*)\\s*('+VRE.source+')','g'),(m,r,w,c)=>{const [p,q]=VULG[c],f=(w?+w*q+p:p)+'/'+q;return r?r+'('+f+')':f;})
   .replace(SRE,m=>'^'+[...m].map(c=>SUPC[c]).join('')).replace(/[⁄∕]/g,'/').replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
+/* = in a number box opens the next box (Alina, Dec 24, rule 10). The box on the card is always the last one, the one that is graded;
+   the finished steps go in front of it. ⌫ in an empty box brings the step before it back */
+const STEPTIP='<div class="stept">Want to work it out step by step? Type = to get a new box. Only the last one counts.</div>',EQKEY='<button class="btn small eqk" type="button" title="New box">=</button>';
+const stepPrev=i=>{const p=i.previousElementSibling;return p&&p.classList.contains('stp')?p:null;};
+function stepBack(i){const p=stepPrev(i);if(!p)return false;i.value=p.querySelector('input').value;p.remove();return true;}
+function stepAdd(i,v){v=v.trim();if(!v)return;const d=document.createElement('span');d.className='stp';d.innerHTML='<input class="box stpi" type="text" autocomplete="off"> =';i.before(d);const x=d.querySelector('input');x.value=v;x.style.width=Math.max(3,v.length+1.6)*.52+'em';x.onclick=e=>e.stopPropagation();}
+function stepWire(card){let last=null;card.querySelectorAll('input.box[inputmode="decimal"]:not([disabled])').forEach(i=>{last=last||i;i.addEventListener('focus',()=>last=i);
+    i.addEventListener('input',()=>{if(!i.value.includes('='))return;const p=i.value.split('=');i.value=p.pop().trim();p.forEach(v=>stepAdd(i,v));});
+    i.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!i.value&&stepBack(i))e.preventDefault();});});
+  card.querySelectorAll('.eqk').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=e=>{e.stopPropagation();if(!last)return;stepAdd(last,last.value);last.value='';last.focus();};});}
+/* an empty last box: the last step that has something in it is the answer */
+const stepEnd=card=>card.querySelectorAll('input.box[inputmode="decimal"]:not([disabled])').forEach(i=>{if(!i.value.trim())stepBack(i);});
 const typedNum=s=>{s=plainTyped(s||'').trim().replace(',','.');const m=s.match(/^(-?\d+)\/([1-9]\d*)$/);return m?m[1]/m[2]:parseFloat(s);};
 const isTyped=e=>!!e&&e.tagName==='INPUT'&&(!e.type||e.type==='text')&&!/^(xin|codein|tsrch|ccname)$/.test(e.id);
 const fixTyped=i=>{const v=plainTyped(i.value);if(v===i.value)return;const p=i.selectionStart==null?v.length:plainTyped(i.value.slice(0,i.selectionStart)).length;i.value=v;try{i.setSelectionRange(p,p);}catch(e){}};
@@ -2372,7 +2386,7 @@ const corrPartsCard=()=>{const T=realTri();const [p1,p2]=pairPts(T,true);
   return {kind:'flip',front:TERMQ('What are corresponding parts of congruent triangles?'),
     back:DEF('Corresponding parts are the parts that match: they are in the same place in the two triangle sequences.',`For example, if ∠A matches ∠D, they are corresponding angles. Here, the two ${T.ang[0]}° angles are corresponding angles, and the two sides of ${T.side[0]} are corresponding sides.`)+SVGW(triSVG(p1,T)+triSVG(p2,T))};};
 /* are these congruent? same orientation (same) or rotated */
-function genIsCong(same,cong){const T=realTri();let T2=T,j=-1;if(!cong){const r=nearTri(T);T2=r.T;j=r.j;}
+function genIsCong(same,cong){const T=realTri();let T2=T,j=-1;if(!cong){const r=nearTri(T);if(!r)return genIsCong(same,cong);T2=r.T;j=r.j;}
   const r1=rf(-.45,.45),r2=same?r1:r1+rf(90,270)*D2R;const p1=placeTri(T.pts,r1,false,C1,1.5),p2=placeTri(T2.pts,r2,false,C2,1.5);
   const fig=SVGW(triSVG(p1,T)+triSVG(p2,T2));
   let why;if(cong)why=`Congruent! Both have the same 3 angles (${T.ang.join('°, ')}°) and the same 3 sides (${T.side.join(', ')}).`;
@@ -2437,7 +2451,7 @@ function walkCard(){const T=realTri();const r1=rf(-.4,.4),r2=r1+rf(90,270)*D2R;c
     back:svg+`<div class="fadein" style="animation-delay:${b+D}s">${DEF('Compare the circles: we met the same numbers in the <b>same order</b> around each triangle.','When triangles are congruent, we meet all the sides and angles in the same order if we walk around each triangle in the same direction. That order is the triangle\'s <b>sequence</b>.')}<div class="seqline">${seq} → …</div><div class="seqline">${seq} → …</div></div>`};}
 /* card: type the sequence of the left triangle; does the right one have the same sequence? */
 function genSeqCard(cong){const T=realTri();const start=(!cong||kflip('side',.5))?{t:'s',k:ri(0,2)}:{t:'a',k:ri(0,2)};
-  let T2=T;if(!cong){const r=nearTri(T,start.t==='s'?start.k:undefined);T2=r.T;}
+  let T2=T;if(!cong){const r=nearTri(T,start.t==='s'?start.k:undefined);if(!r)return genSeqCard(cong);T2=r.T;}
   const r1=rf(-.4,.4),r2=r1+rf(90,270)*D2R;const W1=P(225,235),W2=P(675,235);const p1=placeTri(T.pts,r1,false,W1,1.3),p2=placeTri(T2.pts,r2,false,W2,1.3);
   const seq=walkSeq(p1,T,start);const sv=seq[0].txt;
   /* the start measure in the right triangle (same value; for a not-congruent pair, the matching part) */
@@ -3086,11 +3100,11 @@ const cur=s=>s.stage===2?s.inst.then:s.inst;
 function frontHTML(s,q){
   let h=QF(s.stage===2&&typeof q.q==='string'?q.q.replace(/^((?:<div class="sym">[\s\S]*?<\/div>)?)Correct!/,'$1'+'<span style="color:var(--good);font-weight:800">Correct!</span>'):q.q)+(q.fig||(s.stage===2?s.inst.fig||'':''));const done=s.answered;
   if(s.wrongShow&&q.kind==='reveal'){const at=s.inst.opts[s.inst.ans];return `<div class="verdict ${s.wrongShow==='bad'?'bad':'neutral'}">${s.wrongShow==='bad'?'Not quite. The answer is '+at+'.':'Here\'s the answer: '+at}</div>`+(s.inst.fig||'')+`<div class="revealbox">${q.reason}</div>`;}
-  if(q.kind==='num'){const d=done||s.stage===2;h+=`<div class="numrow"><input id="ans" class="box" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${d?'disabled':''} value="${d?s.given:''}"> ${q.unit||''}${d?'':'<button class="btn primary small" id="check">Check</button>'}</div>`;}
+  if(q.kind==='num'){const d=done||s.stage===2;h+=`<div class="numrow"><input id="ans" class="box" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${d?'disabled':''} value="${d?s.given:''}"> ${q.unit||''}${d?'':EQKEY+'<button class="btn primary small" id="check">Check</button>'}</div>${d?'':STEPTIP}`;}
   else if(q.kind==='reveal'){h+=s.revealed?`<div class="revealbox">${q.reason}</div>${done?'':'<div class="numrow"><button class="btn got" id="rvyes">I knew it ✓</button><button class="btn miss" id="rvno">I didn\'t know</button></div>'}`:`<div class="numrow"><button class="btn primary" id="rvshow">Show answer</button></div>`;}
-  else if(q.kind==='seqyn'){const d=done;s.nv=s.nv||[];h+=`<div class="seqrow"><span class="seqchip">${q.start}</span>${q.items.map((it,k)=>{const v=s.nv[k];const c=d?(Math.abs(v-it.ans)<0.51?'right':'wrong'):'';return `<span class="sarr">→</span><span class="sitem"><input class="box nbox sbox ${c}" data-n="${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${d?'disabled':''} value="${d&&v!==undefined&&!isNaN(v)?v:''}">${it.unit?`<span class="nu">${it.unit}</span>`:''}</span>`;}).join('')}</div><div class="ask2">${q.q2}</div>${d?`<div class="ynres">You answered: <b>${s.choice===0?'Yes':'No'}</b></div>`:'<div class="numrow"><button class="btn" id="yn0">Yes</button><button class="btn" id="yn1">No</button></div>'}`;}
+  else if(q.kind==='seqyn'){const d=done;s.nv=s.nv||[];h+=`<div class="seqrow"><span class="seqchip">${q.start}</span>${q.items.map((it,k)=>{const v=s.nv[k];const c=d?(Math.abs(v-it.ans)<0.51?'right':'wrong'):'';return `<span class="sarr">→</span><span class="sitem"><input class="box nbox sbox ${c}" data-n="${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${d?'disabled':''} value="${d&&v!==undefined&&!isNaN(v)?v:''}">${it.unit?`<span class="nu">${it.unit}</span>`:''}</span>`;}).join('')}</div>${d?'':`<div class="eqkr">${EQKEY}</div>${STEPTIP}`}<div class="ask2">${q.q2}</div>${d?`<div class="ynres">You answered: <b>${s.choice===0?'Yes':'No'}</b></div>`:'<div class="numrow"><button class="btn" id="yn0">Yes</button><button class="btn" id="yn1">No</button></div>'}`;}
   else if(q.kind==='match'){const d=done;s.mv=s.mv||[];h+=`<div class="matchgrid">${q.left.map((l,k)=>{const v=s.mv[k]||'';const c=d?(v===q.ans[k]?'right':'wrong'):'';return `<div class="mrow"><span class="ml">${l}</span><select class="msel ${c}" data-n="${k}" ${d?'disabled':''}><option value="">choose…</option>${q.right.map(r=>`<option value="${r}" ${v===r?'selected':''}>${r}</option>`).join('')}</select></div>`;}).join('')}</div>${d?'':'<div class="numrow"><button class="btn primary small" id="check">Check</button></div>'}`;}
-  else if(q.kind==='nums'){const d=done;s.nv=s.nv||[];h+=`<div class="numsgrid">${q.items.map((it,k)=>{const v=s.nv[k];const c=d?(Math.abs(v-it.ans)<0.51?'right':'wrong'):'';return `<div class="numsitem"><span class="nl">${it.n} =</span><input class="box nbox ${c}" data-n="${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${d?'disabled':''} value="${d&&v!==undefined&&!isNaN(v)?v:''}"><span class="nu">${it.unit||''}</span></div>`;}).join('')}</div>${d?'':'<div class="numrow"><button class="btn primary small" id="check">Check</button></div>'}`;}
+  else if(q.kind==='nums'){const d=done;s.nv=s.nv||[];h+=`<div class="numsgrid">${q.items.map((it,k)=>{const v=s.nv[k];const c=d?(Math.abs(v-it.ans)<0.51?'right':'wrong'):'';return `<div class="numsitem"><span class="nl">${it.n} =</span><input class="box nbox ${c}" data-n="${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${d?'disabled':''} value="${d&&v!==undefined&&!isNaN(v)?v:''}"><span class="nu">${it.unit||''}</span></div>`;}).join('')}</div>${d?'':`<div class="numrow">${EQKEY}<button class="btn primary small" id="check">Check</button></div>${STEPTIP}`}`;}
   else if(q.kind==='custom'){h+=q.html(s);}
   else if(q.kind==='text'){h+=`<div class="numrow wrap"><input id="ans" class="box wide" type="text" autocomplete="off" placeholder="${q.ph||'Type what it means'}" ${done?'disabled':''} value="${done?(s.given||'').replace(/"/g,'&quot;'):''}">${done?'':'<button class="btn primary small" id="check">Check</button>'}</div>`;}
   else if(q.kind==='words'&&q.inline){let n=0;h+=`<div class="inlsent">${q.boxes.map(b=>b?`<span>${b} </span>`:`<input class="box wbox" data-n="${n++}" type="text" autocomplete="off" ${done?'disabled':''} value="${done?(s.words||[])[n-1]||'':''}">`).join('')}</div>${done?'':'<div class="numrow"><button class="btn primary small" id="check">Check</button></div>'}`;}
@@ -3197,6 +3211,7 @@ function paint(){
   if($('yn0')){$('yn0').onclick=e=>{e.stopPropagation();seqSubmit(0);};$('yn1').onclick=e=>{e.stopPropagation();seqSubmit(1);};}
   card.querySelectorAll('select').forEach(x=>{x.onclick=e=>e.stopPropagation();});
   card.querySelectorAll('input').forEach(inp=>{inp.onclick=e=>e.stopPropagation();});
+  if(face==='front'&&!s.answered)stepWire(card);
   const firstInp=card.querySelector('input:not([disabled])');if(firstInp&&!s.answered&&face==='front')setTimeout(()=>{try{firstInp.focus();}catch(e){}},30);
 
   if(q.kind==='zpairs'&&face==='front'&&!s.answered){s.zsel=s.zsel||null;
@@ -3227,7 +3242,7 @@ function paint(){
   $('zagain').style.display=ZAGAIN_ON&&step&&['cz','c5'].includes(step.id)&&!document.querySelector('#card .zinline')?'':'none';
   $('count').textContent=s.hi?'':s.rev?'Review card':`Card ${i+1}`;
 }
-function checkTyped(){const s=slots[i];if(!s||s.answered)return;const q=cur(s);const card=$('card');if(q.kind==='custom'){if(q.onEnter)q.onEnter(s);return;}
+function checkTyped(){const s=slots[i];if(!s||s.answered)return;stepEnd($('card'));const q=cur(s);const card=$('card');if(q.kind==='custom'){if(q.onEnter)q.onEnter(s);return;}
   if(q.kind==='num'){if(s.stage===2)return;const v=typedNum($('ans').value);if(isNaN(v))return;s.given=v;const ok=Math.abs(v-s.inst.ans)<0.51;if(!ok&&s.inst.wrongHint)s.hint=s.inst.wrongHint(Math.round(v));answered(ok);}
   else if(q.kind==='match'){const sel=[...$('card').querySelectorAll('.msel')];const fe=sel.find(x=>!x.value);if(fe){fe.focus();return;}s.mv=sel.map(x=>x.value);answered(s.mv.every((x,k)=>x===q.ans[k]));}
   else if(q.kind==='nums'){const bx=[...card.querySelectorAll('.nbox')];const v=bx.map(x=>typedNum(x.value));const firstEmpty=bx.find((x,k)=>isNaN(v[k]));if(firstEmpty){firstEmpty.focus();return;}s.nv=v;const nr=q.items.filter((it,k)=>Math.abs(v[k]-it.ans)<0.51).length;if(nr<q.items.length)s.hint=`You got ${nr} of ${q.items.length} right.`;answered(nr===q.items.length);}
@@ -3266,7 +3281,7 @@ const LASTOPT=/^(other|(we )?can.t tell)$/i;
 function optOrder(opts,key){const plain=opts.map(o=>String(o).replace(/<[^>]*>/g,'').trim());if(plain.every(p=>/^\d+$/.test(p)))return opts.map((_,k)=>k);
   const last=opts.map((_,k)=>k).filter(k=>LASTOPT.test(plain[k])),rest=shuffle(opts.map((_,k)=>k).filter(k=>!last.includes(k)));return [...rest,...last];}
 const ccStripLite=h=>String(h).replace(/<[^>]+>/g,'');
-function seqSubmit(k){const s=slots[i];if(!s||s.answered)return;const q=cur(s);const bx=[...$('card').querySelectorAll('.sbox')];const v=bx.map(x=>typedNum(x.value));const fe=bx.find((x,j)=>isNaN(v[j]));if(fe){fe.focus();return;}
+function seqSubmit(k){const s=slots[i];if(!s||s.answered)return;stepEnd($('card'));const q=cur(s);const bx=[...$('card').querySelectorAll('.sbox')];const v=bx.map(x=>typedNum(x.value));const fe=bx.find((x,j)=>isNaN(v[j]));if(fe){fe.focus();return;}
   s.nv=v;s.choice=k;const bad=q.items.filter((it,j)=>Math.abs(v[j]-it.ans)>=0.51).length;const ynOk=k===q.ans;
   if(bad||!ynOk)s.hint=(bad?`Your sequence has ${bad} mistake${bad>1?'s':''}. `:'Your sequence is right. ')+(ynOk?'Your Yes/No answer is right.':'Your Yes/No answer is not right.');answered(!bad&&ynOk);}
 function answer(k){const s=slots[i];if(!s||s.answered)return;if(s.pxLock)return;const q=cur(s);if(!q.opts||k>=q.opts.length)return;s.choice=k;const ok=k===q.ans||(q.alt||[]).includes(k);if(q.onPick)try{q.onPick(k);}catch(_){}if(!ok&&q.wrongWhy&&q.wrongWhy[k])s.hint=q.wrongWhy[k];answered(ok);}
