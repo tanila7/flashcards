@@ -463,10 +463,15 @@ const inSets=(sets,c)=>sets.includes(c.set)||(!!c.dom&&sets.includes(23));
 const NEW_PER_DAY=10;
 
 const MIN=60e3,HR=3600e3,DAY=86400e3;
-/* a day is exactly 24 hours: 1.5 days = 36 hours after the answer */
-function dayDue(days,now){return now+Math.round(days*DAY);}
-/* cards saved under the old rule came back at midnight: move them to last answer + exact days */
-function fix24(){let ch=false;Object.values(ST.cards).forEach(c=>{if(c&&c.mode==='grow'&&c.iv&&c.last&&c.due){const d=new Date(c.due);if(!d.getHours()&&!d.getMinutes()&&!d.getSeconds()&&!d.getMilliseconds()){c.due=dayDue(c.iv,c.last);ch=true;}}});return ch;}
+/* 72 hours or less: exact, 1.5 days = 36 hours after the answer. Over 72 hours an interval runs by the date (Alina, Dec 24): due at 0:00,
+   the student's time, at the start of the day on which it would run out */
+const midnight=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime();};
+function dayDue(days,now){if(days<=3)return now+Math.round(days*DAY);const d=new Date(now),n=Math.floor(days);d.setDate(d.getDate()+n);return midnight(d.getTime()+Math.round((days-n)*DAY));}
+/* the time since the last answer: over 72 hours it counts whole calendar days (Friday to Friday = 7) */
+function gapOf(a,b){const g=b-a;if(g<=3*DAY)return g;const x=new Date(a),y=new Date(b);return Math.round((Date.UTC(y.getFullYear(),y.getMonth(),y.getDate())-Date.UTC(x.getFullYear(),x.getMonth(),x.getDate()))/DAY)*DAY;}
+/* saved cards: over 72 hours moves to 0:00 of the due day; 72 hours or less that came back at midnight (the rule before Dec 22) moves to last answer + exact days */
+function fix24(){let ch=false;Object.values(ST.cards).forEach(c=>{if(!c||c.mode!=='grow'||!c.iv||!c.last||!c.due)return;const at=midnight(c.due)===c.due;if(c.iv>3?at:!at)return;
+    const e=dayDue(c.iv,c.last),d=c.iv>3&&Math.abs(e-c.due)>2*DAY?midnight(c.due):e;if(d!==c.due){c.due=d;ch=true;}});return ch;}
 function grow(c,iv,now){c.mode='grow';c.iv=iv;c.due=dayDue(iv,now);}
 /* ===== spacing rules (Dec 22; all cards here: Trig, Pre-Calc, Algebra I) =====
    right the first time: 1 day, 2 days, 3 days, then x1.5 each time
@@ -478,7 +483,7 @@ function grow(c,iv,now){c.mode='grow';c.iv=iv;c.due=dayDue(iv,now);}
    wrong when the interval was 2 days or more: after the repeats, 1 min and 5 min, then half of the old interval (at least 1 day);
      missing it again there adds one more step
    every right answer: the next interval is never shorter than 1.5 x the time since the last answer;
-     more than 24 hours that way leaves the ladder
+     more than 24 hours that way leaves the ladder; times over 72 hours count in calendar days (gapOf, dayDue)
    gate cards: passed on a right answer that makes 3+ in a row and comes card.gate+ days after the previous right answer
    streak cards: retired after card.streak right answers in a row
    saved in a card: mode new / lad / lapse / grow / done, cur = interval on the ladder (ms), iv = interval in days (grow), base and k = old
@@ -486,7 +491,7 @@ function grow(c,iv,now){c.mode='grow';c.iv=iv;c.due=dayDue(iv,now);}
      v = the time of the answer this was saved for (see upCards), li = the same step on the ladder used before Dec 22 (only for a page opened before the update) */
 const STEPS=[1*MIN,5*MIN,10*MIN,30*MIN,1*HR,2*HR,12*HR,24*HR],MISS_NEW=5,MISS_MAX=3,MISS_WAIT=5*MIN,GAPX=1.5;
 function schedule(c,ok,now,card){
-  const fresh=!c.mode||c.mode==='new',gap=fresh||!c.last?0:now-c.last,never=(c.n||0)===(c.w||0);
+  const fresh=!c.mode||c.mode==='new',gap=fresh||!c.last?0:gapOf(c.last,now),never=(c.n||0)===(c.w||0);
   /* an extra showing (answered right with a small slip, see CUR.flag): a right answer changes nothing else */
   /* answered before it was due: only in the sections that keep going */
   const early=!fresh&&!c.again&&c.mode!=='done'&&c.due!=null&&c.due>now;
@@ -500,7 +505,7 @@ function schedule(c,ok,now,card){
   if(ok&&card.set===37&&c.st>=3)c.op=1;
   if(ok&&card.streak&&c.st>=card.streak){c.mode='done';c.due=null;return;}
   if(card.gate){const prev=c.prevOk;if(ok)c.prevOk=now;
-    if(ok&&c.st>=3&&prev&&now-prev>=card.gate*DAY){c.pass=now;c.mode='done';c.due=null;(card.unlocks||[]).forEach(id=>{ST.cards[id]={mode:'new',last:now};});return;}}
+    if(ok&&c.st>=3&&prev&&gapOf(prev,now)>=card.gate*DAY){c.pass=now;c.mode='done';c.due=null;(card.unlocks||[]).forEach(id=>{ST.cards[id]={mode:'new',last:now};});return;}}
   if(!ok){
     if(!c.run){/* the first miss of a run decides the kind of repeats */
       if(c.mode==='grow'&&c.iv>=2){c.mode='lapse';c.base=c.iv;c.k=2;}
@@ -3583,7 +3588,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 24, 1:57 PM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 24, 2:42 PM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
