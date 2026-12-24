@@ -122,7 +122,10 @@ h1{font-size:28px;font-weight:700;margin:0 0 12px;letter-spacing:-.3px}
 ol.steps{text-align:left;margin:6px 0 0;padding-left:22px;line-height:1.5}ol.steps li{margin:3px 0}
 .ssa1{animation:ssaA 4s infinite}.ssa2{animation:ssaB 4s infinite}
 @keyframes ssaA{0%,42%{opacity:1}50%,92%{opacity:.07}100%{opacity:1}}@keyframes ssaB{0%,42%{opacity:.07}50%,92%{opacity:1}100%{opacity:.07}}
-#flip.idk{border-style:dashed;color:var(--muted)}
+/* I don't know and Check look like buttons: a darker lower edge that goes down when pressed (Alina, Dec 24) */
+#flip.idk{background:#dbe4f3;border:1px solid #a9bbdb;color:#1e3a6e;box-shadow:0 4px 0 #a9bbdb;margin-bottom:4px}#card .btn.primary{box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 65%,#000);margin-bottom:4px}
+#flip.idk:active,#card .btn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+@media (prefers-color-scheme:dark){#flip.idk{background:#2b3a57;border-color:#4a6192;color:#dbe6ff;box-shadow:0 4px 0 #16213a}}
 .code{position:absolute;right:12px;bottom:8px;font-size:11px;color:var(--muted);opacity:.7;letter-spacing:.3px;pointer-events:none}
 .ruleline{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.45}
 .hintbox{margin-top:10px;font-size:15px;color:var(--accent);text-align:left;line-height:1.5}
@@ -239,6 +242,8 @@ body.ccmode #banner,body.ccmode #who,body.ccmode #skipt,body.ccmode #share,body.
 .mstep.locked{opacity:.5;cursor:not-allowed}.mapfoot{margin-top:8px;font-size:13px;color:var(--muted)}.champ{font-weight:700;color:var(--good)}
 .banner{background:var(--warn-soft);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:14px}
 .askrow{align-items:center;justify-content:center;font-weight:600}.askrow span{margin-right:6px}
+/* one box for all sentences of a back (alignBack) */.tjp{width:auto!important}
+.tj{text-align:justify!important;text-align-last:left;text-wrap:wrap;hyphens:manual;margin-left:auto;margin-right:auto;max-width:100%}.tj.tjm,.tj.tjl{text-align:left!important}
 .def,.q,.explain,.revealbox,.missone,.hintbox{width:fit-content;max-width:min(560px,100%);margin-left:auto;margin-right:auto;text-align:justify;text-align-last:left;hyphens:manual}
 .verdict.neutral{color:var(--accent)}.sm2{font-size:15px;color:var(--muted);margin-bottom:6px}
 .twolab{font-weight:600;margin:10px 0 4px;width:100%;max-width:560px;text-align:left}
@@ -394,11 +399,11 @@ const plainTyped=s=>String(s).replace(new RegExp('(√|\\br)?(\\d*)\\s*('+VRE.so
   .replace(SRE,m=>'^'+[...m].map(c=>SUPC[c]).join('')).replace(/[⁄∕]/g,'/').replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"');
 /* = in a number box opens the next box (Alina, Dec 24, rule 10). The box on the card is always the last one, the one that is graded;
    the finished steps go in front of it. ⌫ in an empty box brings the step before it back */
-const STEPTIP='<div class="stept">Want to work it out step by step? Type = to get a new box. Only the last one counts.</div>',EQKEY='<button class="btn small eqk" type="button" title="New box">=</button>';
+const STEPTIP='<div class="stept">Want to work it out step by step? Fill in the box, then type = to get a new one. Only your final answer in the last box counts.</div>',EQKEY='<button class="btn small eqk" type="button" title="New box">=</button>';
 const stepPrev=i=>{const p=i.previousElementSibling;return p&&p.classList.contains('stp')?p:null;};
 function stepBack(i){const p=stepPrev(i);if(!p)return false;i.value=p.querySelector('input').value;p.remove();return true;}
 function stepAdd(i,v){v=v.trim();if(!v)return;const d=document.createElement('span');d.className='stp';d.innerHTML='<input class="box stpi" type="text" autocomplete="off"> =';i.before(d);const x=d.querySelector('input');x.value=v;x.style.width=Math.max(3,v.length+1.6)*.52+'em';x.onclick=e=>e.stopPropagation();}
-function stepWire(card){let last=null;card.querySelectorAll('input.box[inputmode="decimal"]:not([disabled])').forEach(i=>{last=last||i;i.addEventListener('focus',()=>last=i);
+function stepWire(card){const tip=card.querySelector('.stept'),qs=card.querySelectorAll('.q');/* the hint stands right under the question (Alina, Dec 24) */if(tip&&qs.length)qs[qs.length-1].after(tip);let last=null;card.querySelectorAll('input.box[inputmode="decimal"]:not([disabled])').forEach(i=>{last=last||i;i.addEventListener('focus',()=>last=i);
     i.addEventListener('input',()=>{if(!i.value.includes('='))return;const p=i.value.split('=');i.value=p.pop().trim();p.forEach(v=>stepAdd(i,v));});
     i.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!i.value&&stepBack(i))e.preventDefault();});});
   card.querySelectorAll('.eqk').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=e=>{e.stopPropagation();if(!last)return;stepAdd(last,last.value);last.value='';last.focus();};});}
@@ -3191,7 +3196,7 @@ function paint(){
   if(!s.inst){const seen=slots.slice(0,i).some(x=>x.spec.id===s.spec.id);FIRST=step.topic==='Basics'&&!seen;try{s.inst=kGen(s.spec);}finally{FIRST=false;}}
   const card=$('card');card.innerHTML=symFix(cardHTML(s));card.classList.toggle('clickable',s.inst.kind==='flip'||s.answered);
   if(face==='back')tAnimStart(card,.35);
-  try{nbFix(card);mathFix(card);}catch(_){}tagFix(card);
+  try{nbFix(card);mathFix(card);alignBack();}catch(_){}tagFix(card);
   card.querySelectorAll('[data-mount]').forEach(el=>{const fn=window[el.dataset.mount];if(typeof fn==='function')try{fn(el,s);}catch(e){console.error(e);}});
   const q=cur(s);
   if(q.kind==='custom'&&q.mount&&face==='front')q.mount(card,s);
@@ -3242,6 +3247,24 @@ function paint(){
   $('zagain').style.display=ZAGAIN_ON&&step&&['cz','c5'].includes(step.id)&&!document.querySelector('#card .zinline')?'':'none';
   $('count').textContent=s.hi?'':s.rev?'Review card':`Card ${i+1}`;
 }
+/* text on the backs (Alina, Dec 24; the same rule as in 9/index.html): all sentences of a side share one box, as wide as its longest line, in the
+   middle of the card; lines are justified, the last one starts at the left. Colored boxes, formulas, pictures, tables and buttons stay as they are */
+const TJNOT='table,svg,button,input,ul,ol,.fig,.eqrow,.verdict,.tag,.code,.whog,.hint,.numrow,.opts,.tj',TJBLK=e=>!/^(inline|contents|none)/.test(getComputedStyle(e).display);
+function alignBack(){const K=$('card');if(!K||face!=='back')return;const T=[],MATH='.mm,.mlong,.nb0',words=n=>n.nodeType===3?/[A-Za-z]{2,}/.test(n.nodeValue):n.nodeType===1&&n.tagName!=='svg'&&[...n.childNodes].some(words);
+  const walk=el=>{let run=[];const put=()=>{const txt=run.map(n=>n.textContent).join('');if(run.some(words)&&txt.trim().split(/\s+/).length>3){const d=document.createElement('div');d.className='tj';run[0].before(d);run.forEach(n=>d.appendChild(n));T.push(d);}run=[];};
+    [...el.childNodes].forEach(n=>{if(n.nodeType===1&&n.classList.contains('tj')){put();T.push(n);}else if(n.nodeType===1&&n.tagName==='BR')put();else if(n.nodeType===1&&(n.matches(TJNOT)||TJBLK(n)&&!n.querySelector)){put();}
+      else if(n.nodeType===1&&TJBLK(n)&&!/inline/.test(getComputedStyle(n).display)){put();if(ok(n))walk(n);}else if(n.nodeType!==8)run.push(n);});put();};
+  const ok=e=>{const c=getComputedStyle(e);return !e.matches(TJNOT)&&c.display==='block'&&/^rgba\(0, 0, 0, 0\)$|^transparent$/.test(c.backgroundColor)&&c.borderTopWidth==='0px';};
+  K.querySelectorAll('.def,.explain,.missone,.hintbox,.sm2,.sm').forEach(e=>{if(!/^That's OK!/.test(e.textContent)&&!e.closest('svg,table,.tj')&&!e.parentElement.closest('.def,.explain,.missone,.hintbox,.sm2,.sm')&&ok(e))walk(e);});
+  const V=T.filter(d=>d.isConnected&&d.parentNode.offsetWidth);if(!V.length)return;const c=getComputedStyle(K),max=K.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);let W=0;
+  V.forEach(d=>{let a=d.parentElement;while(a&&a!==K){a.classList.add('tjp');a=a.parentElement;}d.style.width=Math.min(max,560)+'px';d.classList.add('tjm');});
+  V.forEach(d=>{const r=document.createRange();r.selectNodeContents(d);const l=d.getBoundingClientRect().left,N=[];
+    [...r.getClientRects()].filter(b=>b.width>1&&b.height>1).sort((a,b)=>a.bottom-b.bottom).forEach(b=>{W=Math.max(W,b.right-l);const y=(b.top+b.bottom)/2,L=N.find(q=>y>q.t&&y<q.b);if(L){L.r=Math.max(L.r,b.right-l);L.t=Math.min(L.t,b.top);L.b=Math.max(L.b,b.bottom);}else N.push({t:b.top,b:b.bottom,r:b.right-l});});
+    const w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())for(const m of x.nodeValue.matchAll(/ /g)){r.setStart(x,m.index);r.setEnd(x,m.index+1);const b=r.getBoundingClientRect(),y=(b.top+b.bottom)/2,L=N.find(q=>y>q.t&&y<q.b);if(L&&b.width)L.n=(L.n||0)+1;}
+    d.lns=N.sort((a,b)=>a.t-b.t).slice(0,-1);});
+  /* a line that would get holes between its words (over 10 px more a space): that text stays left-aligned */
+  V.forEach(d=>{d.classList.remove('tjm');d.classList.toggle('tjl',d.lns.some(q=>W-q.r>10*(q.n||1)));d.style.width=Math.min(max,Math.ceil(W+.5))+'px';});}
+if(document.fonts)document.fonts.ready.then(alignBack);addEventListener('resize',()=>{try{alignBack();}catch(_){}});
 function checkTyped(){const s=slots[i];if(!s||s.answered)return;stepEnd($('card'));const q=cur(s);const card=$('card');if(q.kind==='custom'){if(q.onEnter)q.onEnter(s);return;}
   if(q.kind==='num'){if(s.stage===2)return;const v=typedNum($('ans').value);if(isNaN(v))return;s.given=v;const ok=Math.abs(v-s.inst.ans)<0.51;if(!ok&&s.inst.wrongHint)s.hint=s.inst.wrongHint(Math.round(v));answered(ok);}
   else if(q.kind==='match'){const sel=[...$('card').querySelectorAll('.msel')];const fe=sel.find(x=>!x.value);if(fe){fe.focus();return;}s.mv=sel.map(x=>x.value);answered(s.mv.every((x,k)=>x===q.ans[k]));}

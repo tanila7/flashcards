@@ -45,6 +45,7 @@ h1{font-size:26px;font-weight:700;margin:0 0 8px}
 .cid{position:absolute;top:14px;right:18px;font-size:12px;color:var(--muted)}
 /* teacher view: who gets this card */
 .whog{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 12px;text-align:center;line-height:1.35;max-width:100%;margin-top:2px}
+.relb{font:800 12px Nunito,sans-serif;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:3px 11px;margin:2px 0 2px 4px;cursor:pointer}.relb[data-rel=undo],.relb[data-rel=no]{background:none;color:var(--accent);border:1px solid var(--accent);padding:2px 9px}@media (prefers-color-scheme:dark){.relb{color:#12151c}}
 .q{font-size:21px;font-weight:700;text-align:justify;text-align-last:center;max-width:560px}
 .m{font-family:"Times New Roman",Times,serif;font-style:normal;color:var(--accent);font-size:1.15em}
 .m i{font-style:italic}
@@ -81,6 +82,16 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .pw{display:inline-block;vertical-align:super;font-size:.6em;min-width:14px;min-height:18px;line-height:18px;text-align:center;border-radius:4px;cursor:pointer;margin:0 1px}
 .pw.empty{border:1.5px dashed var(--muted);opacity:.7}
 .pw.cur{outline:2px solid var(--accent);opacity:1}
+.icol{display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:baseline;gap:5px 9px;font-size:26px;margin:4px 0}.icol .icl{text-align:right}.icol .icr{text-align:left}.icol .m,.icp .m{font-size:1em!important;color:var(--ink)}.icp{font-size:24px}
+.icol .iadd,.icol .iadd .m,.icol .iadd .m i{color:#e8590c;font-family:Georgia,serif;font-style:italic;font-weight:700}.icol .iadd{font-size:.82em}.icol .ihr{grid-column:1/-1;border-top:1.5px solid var(--muted);height:0}
+.t7c{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;width:min(560px,calc(100vw - 58px));margin:0 auto}.t7col{min-width:0;display:flex;flex-direction:column;align-items:center}.t7col+.t7col{border-left:1px solid var(--line);padding-left:10px}.t7h{font:700 14px Nunito,sans-serif;color:var(--muted);text-align:center;text-align-last:center;white-space:nowrap}
+.nums9,.nums5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(340px,100%);margin:10px auto}.nums5{display:flex;width:min(460px,100%);gap:8px;align-items:center}.btn.numb{font:26px 'Times New Roman',serif;color:var(--accent);padding:12px 4px;text-align:center}.nums5 .numb{min-width:0;padding:10px 0}
+span.numb{cursor:default}.btn.numb.pyes{background:#ffd84d;border-color:#e0a800;color:#3d2a00;font-size:42px;font-weight:700;flex:1.5;padding:8px 4px}.btn.numb.pno{border-color:var(--bad);color:var(--bad)}
+.swp{position:relative;width:220px;height:160px;margin:0 auto;font:44px 'Times New Roman',serif;color:var(--ink)}.swp span{position:absolute;transform:translate(-50%,-50%);line-height:1}
+.swp .sk{left:60px;top:36px}.swp .se{left:118px;top:65px}.swp .sl{left:60px;top:65px;width:64px;height:2px;background:currentColor}.swp .sx{left:60px;top:95px;font-style:italic;color:var(--accent);animation:swa 5s ease-in-out infinite}.swp .s3{left:172px;top:65px;color:#e8590c;animation:swb 5s ease-in-out infinite}
+@keyframes swa{0%,30%{left:60px;top:95px}40%{left:118px;top:136px}50%,80%{left:172px;top:65px}90%{left:118px;top:136px}100%{left:60px;top:95px}}
+@keyframes swb{0%,30%{left:172px;top:65px}40%{left:118px;top:96px}50%,80%{left:60px;top:95px}90%{left:118px;top:96px}100%{left:172px;top:65px}}
+.swpr{display:none;gap:36px;justify-content:center;font-size:28px;margin:8px 0}@media (prefers-reduced-motion:reduce){.swp{display:none}.swpr{display:flex}}
 /* ===== signs in every display of math (Alina, Dec 23): normal space around + and − as operations, a small one around · ÷ / and a sign minus =====
    the classes are put in by mathFix(), so a card only has to write the sign itself */
 .mo{padding:0;display:inline-block;white-space:nowrap}
@@ -98,6 +109,8 @@ sup .mo-b{margin:0 .14em}
 /* worked math on the backs: one line of work per row */
 .msg .wk{display:block;text-align:center;margin:5px 0;line-height:1.5}
 .msg .wk:has(sup .sfr){margin:12px 0}.msg .wk:has(.pgs+sup>.sfr){margin-top:24px}
+/* one box for all sentences of a back (alignBack) */
+.tj{text-align:justify;text-align-last:left;text-wrap:wrap;hyphens:manual;margin:0 auto;max-width:100%}.tj.tjm,.tj.tjl{text-align:left}
 /* red boxes around a common factor */
 .rbx{display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:start;align-items:baseline;gap:7px 8px;margin:8px 0;font-size:24px;line-height:1.35}.rbx.rbf{align-items:center}
 .rbx .m,.pc .msg .rbx .m{color:var(--ink);font-size:1em}
@@ -116,9 +129,9 @@ sup .mo-b{margin:0 .14em}
 /* a card opened from the "new" list (teacher view) */
 .newl{font:800 13px Nunito,sans-serif;color:#7a5a00;background:#fff1c2;border-radius:999px;padding:2px 12px;margin-top:2px}
 /* working lines: every line is a typing box; the last one may be the "x =" answer line */
-.xrows{position:relative;width:100%;font-size:21px}.mlr{display:flex;justify-content:center;align-items:center;gap:8px;margin:6px 0;position:relative;max-width:100%}
+.xrows{position:relative;width:100%;font-size:32px}.mlr{display:flex;justify-content:center;align-items:center;gap:8px;margin:6px 0;position:relative;max-width:100%}
 .mlr .xed.slim{min-width:150px;min-height:1.75em;text-align:center;font-size:1em;font-family:'Times New Roman',serif;padding:.28em 8px .2em;box-sizing:border-box}.mlr.mla{margin-top:12px}
-.mlr.mla .xed.slim{border-width:2px;min-width:110px;background:color-mix(in srgb,var(--accent) 7%,transparent)}.mlx{font-size:1.1em}.mla .mlx .m{white-space:nowrap}
+.mlr.mla .xed.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;min-width:0}.mlr.mla .xsp{white-space:nowrap}.mlr.mla .xed.slim{border-width:2px;min-width:110px;background:color-mix(in srgb,var(--accent) 7%,transparent)}.mlx{font-size:1em}.mla .mlx .m{font-size:1em}.mla .mlx .m{white-space:nowrap}
 .mlr>.dnl{border:1px solid var(--line,#ccc);background:none;border-radius:6px;padding:3px 7px;font:16px sans-serif;color:var(--muted);cursor:pointer;flex:none;margin-right:-42px}
 .mlkeys{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:4px}.xrel{white-space:pre}.xwd{font-style:normal}.mlk{min-width:40px;font:22px 'Times New Roman',serif}
 .mpart{cursor:pointer;border-radius:6px;display:inline-block}.mpart:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}.mpart.on{background:color-mix(in srgb,var(--accent) 25%,transparent);outline:2px solid var(--accent)}.mopw{padding:0}.mbad{color:#c0392b;text-decoration:underline}#misyes.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,transparent)}
@@ -127,6 +140,11 @@ sup .mo-b{margin:0 .14em}
 .btn:focus{outline:none}
 .lbox.cur{border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:not(.small):is(#idk,#chk),.key[data-xw]{border-width:1.5px 1.5px 4px}
+#idk{background:#dbe4f3;border-color:#a9bbdb;color:#1e3a6e}#chk{border-color:#2f6fde #2f6fde #1d4aa0}
+.key.word[data-xw]{background:#7c3aed;border-color:#5b21b6;color:#fff}.key[data-xw] .mi2{color:#ede4ff}.key[data-xw]:hover{border-color:#5b21b6}
+#idk:active,#chk:active,.key[data-xw]:active{transform:translateY(3px);border-bottom-width:1.5px;margin-bottom:2.5px}
+@media (prefers-color-scheme:dark){#chk{background:#2f6fde;border-color:#2f6fde #2f6fde #1d4aa0;color:#fff}}
 .btn.small{flex:none;padding:7px 12px;font-size:14px}
 .verdict{font-size:22px;font-weight:900}
 .verdict.ok{color:var(--good)}.verdict.no{color:var(--bad)}
@@ -182,12 +200,15 @@ sup .mo-b{margin:0 .14em}
 .big{font-size:44px}
 .tlist{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
 .chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:5px 12px;font:600 13px Nunito,sans-serif;cursor:pointer}
+.tsin{width:150px;font:14px Nunito,sans-serif;padding:4px 10px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);outline:none}.tsin:focus{border-color:var(--accent)}
 #codebox{position:fixed;inset:0;background:var(--bg);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
 .codecard{background:var(--card);border-radius:22px;padding:28px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.12)}
 .codecard input{margin:6px 0 12px;width:100%;text-align:center;font-size:20px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
 .codecard .btn{width:100%}.codemsg{color:var(--warn);margin-top:10px;min-height:20px}
 .sm{font-size:13px;color:var(--muted)}
-.mapbox .sbtn{margin-top:2px}.mapbox.mP .sbtn{background:var(--mc);border-color:var(--mc)}
+/* the practice buttons on top of the home page (Alina, Dec 24) */
+.prow{display:flex;gap:8px}.prow .sbtn{padding:12px 6px;color:#fff;border-color:transparent}.prow .sbtn[disabled]{opacity:.45;cursor:default}
+.sbtn.sA{background:#0f8b8d}.sbtn.sT{background:#2f6fde}.sbtn.sP{background:#7b4fd6}@media(max-width:520px){.prow .sbtn{font-size:15px;line-height:1.2}}
 .xpar{cursor:text}
 /* skinny small parentheses, like the big ones */
 .pgs{position:relative}.pgs>.xpar.sk{color:transparent}
@@ -206,12 +227,12 @@ sup .mo-b{margin:0 .14em}
 .angrp{display:block;margin:2px auto 6px;font-size:13px;padding:4px 12px;min-width:0}
 /* every typed answer looks like the exponent cards: big, blue, a thin border (Alina, Dec 24). The boxes inside a triangle keep their size */
 .xed{color:var(--accent)}
-#card .lbox{color:var(--accent);caret-color:var(--accent);background:none;border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);border-radius:6px;font-family:"Times New Roman",serif;outline:none}
-#card .lbox:not(.spx){font-size:34px}#card .lbox:focus,#card .lbox.cur{border-color:var(--accent)}#card .lbox::placeholder{color:var(--muted);opacity:.55}
+#card .lbox{color:var(--accent);caret-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);border-radius:6px;font-family:"Times New Roman",serif;outline:none}
+#card .lbox:not(.spx){font-size:34px}#card .lbox:focus,#card .lbox.cur{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}#card .lbox::placeholder{color:var(--muted);opacity:.55}
 #card .spx{background:var(--card)}#card .spxr{color:var(--accent)}
 .iinr{font-size:19px}#card .iinr .lbox{font-size:26px;height:44px;width:min(300px,68vw)}#card .iinr .lbox::placeholder{font-size:21px}
 .tbx{position:relative}.xed.slim.tb{box-sizing:border-box}.xed.slim.tb:empty{min-height:1.5em}.cvx .deg{margin-left:-5px}.tbx .m{white-space:nowrap}
-.cvx{row-gap:8px}.cvx #cvr:empty{display:none}.cvx .xed.steps .xseg{padding:.12em .2em}.key.cvb{color:var(--accent);font:24px "Times New Roman",serif;padding:4px 12px}.key.cvb .m{white-space:nowrap}
+.cvx{row-gap:8px}.cvx .xed.steps .xseg{padding:.12em .2em}
 .pertx{font:27px/1.55 "Times New Roman",serif;color:var(--accent);text-align:center}.pertx .xed{font-size:1em;min-width:1.6em;vertical-align:baseline;text-align:center}.pertx .perin{white-space:nowrap}
 /* angle cards: front and back keep every part in the same place; flipping only adds things */
 #card.ang .q,#card.ang .verdict{height:28px;margin:0;gap:8px;white-space:nowrap;display:flex;align-items:center;justify-content:center;text-align:center}
@@ -244,7 +265,7 @@ sup .mo-b{margin:0 .14em}
 .q.rfq{display:block;text-align:center;text-align-last:center}.rfb{display:inline-block;white-space:nowrap;font-size:1.25em;margin:4px 0 0 4px;vertical-align:middle}
 /* the period explanation */
 .perbig{font:500 17px/1.5 Nunito,sans-serif;color:var(--ink);text-align:left;width:100%}.perbig p{margin:12px 0}.perclk{margin:6px 0}
-#whybox{position:fixed;inset:0;z-index:900;overflow:auto;background:rgba(20,22,30,.55);padding:16px 12px}.t2remind>div{text-wrap:balance}#whybox .xclose{top:10px;right:12px}#whybox .pwc{position:relative;max-width:560px;margin:0 auto;box-sizing:border-box;padding-top:44px}
+.t2remind .m{color:#1d4ed8}.xseg:empty::before,.xed.slim.tb:empty::before{content:'\200b'}.cvd .xsp:last-child::after{content:'°';margin-left:3px;align-self:flex-start}.t2remind.pery{padding:9px 4px;font-size:min(17px,3.7vw);white-space:nowrap;max-width:100%}#whybox{position:fixed;inset:0;z-index:900;overflow:auto;background:rgba(20,22,30,.55);padding:16px 12px}.t2remind>div{text-wrap:balance}#whybox .xclose{top:10px;right:12px}#whybox .pwc{position:relative;max-width:560px;margin:0 auto;box-sizing:border-box;padding-top:44px}
 .t2remind{background:#ffe9a8;color:#5a3d00;border:2px solid #e0a800;border-radius:12px;padding:10px 14px;font:800 17px Nunito,sans-serif;text-align:center;margin:6px 0}
 .tprev>summary{list-style:none;display:inline-block;cursor:pointer}.tprev>summary::-webkit-details-marker{display:none}
 .tnav{display:flex;gap:10px;justify-content:space-between;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}.tnav .btn{flex:none;font-size:14px;padding:6px 14px}
@@ -259,7 +280,13 @@ sup .mo-b{margin:0 .14em}
 .xidx.cur{outline:2px solid var(--accent);outline-offset:1px}
 .cbanim{display:inline-block;animation:cbfade 8s linear infinite}.cbanim .cbh{color:var(--accent);font-weight:bold}
 .cbf{display:inline-block;white-space:nowrap;overflow:hidden;vertical-align:bottom;width:var(--w,3.2em);outline:2px solid transparent;outline-offset:1px;border-radius:5px;animation:cbdrop 8s infinite}
-.cbanim.rev,.cbanim.rev .cbf{animation-direction:reverse}.cbanim.rev,.cbanim.rev .cbf{animation-delay:-3.6s} /* reversed: start near the moving part, not after 4 s of nothing (L-CBP-B) */
+/* L-CBP-B (Dec 24): it moves after 0.7 s, the finished product stays for 4.5 s, no other pause is longer than 0.7 s */
+.cbanim.rev{animation:cbfade2 8.8s linear infinite}.cbanim.rev .cbf{animation:cbrise 8.8s infinite}
+@keyframes cbfade2{0%{opacity:0}3%,97%{opacity:1}100%{opacity:0}}
+@keyframes cbrise{0%,8%{width:0;opacity:0;transform:translateY(16px);outline-color:transparent;animation-timing-function:ease-in-out}
+  19.8%{width:var(--w,3.2em);opacity:0;transform:translateY(16px);outline-color:var(--accent);animation-timing-function:ease-out}
+  30.7%,38%{width:var(--w,3.2em);opacity:1;transform:none;outline-color:var(--accent)}
+  45.2%,100%{width:var(--w,3.2em);opacity:1;transform:none;outline-color:transparent}}
 /* L-CBP-F (Dec 23): on the top line, once: the middle part is framed, drops below the line and stays there; the gap closes */
 .cbw{position:relative;display:inline-block;vertical-align:bottom}
 .cbw .cbf{animation:cbonce 3.4s .8s both}
@@ -287,14 +314,14 @@ sup .mo-b{margin:0 .14em}
 .xed{min-width:180px;min-height:70px;justify-content:center;font-style:normal}
 .xed.on{border-color:var(--accent)}
 .xed.steps{border:0!important;outline:0!important;background:none!important;box-shadow:none!important;min-height:0;flex-wrap:wrap;row-gap:6px}
-.xed.steps .xsp{display:inline-flex;align-items:baseline;max-width:100%}.xed.steps .xseg{display:inline-block;text-align:center;min-width:1.6em;min-height:1.6em;padding:.25em .35em;border:1.5px solid color-mix(in srgb,var(--muted) 55%,transparent);border-radius:8px;justify-content:center}
-.xed.steps.on .xseg:last-child{border-color:var(--accent)}
+.xed.steps .xsp{display:inline-flex;align-items:baseline;max-width:100%}.xed.steps .xseg{display:inline-block;text-align:center;min-width:1.6em;min-height:1.6em;padding:.25em .35em;border:1.5px solid color-mix(in srgb,var(--muted) 55%,transparent);border-radius:8px;justify-content:center;background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.xed.steps.on .xsp:last-child .xseg{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .xed.steps .xeq{padding:0 .3em}.tmeq{white-space:pre}
 .stept{text-align:center;margin:2px auto 8px;max-width:420px;text-wrap:balance}.eqk{display:none}@media(hover:none){.eqk{display:inline-block}}
 .perl{white-space:nowrap;gap:0!important;flex-wrap:nowrap!important}.perl .m{font-size:1em!important}#card .perl{font-size:min(30px,7vw)}#card .perl .xed{font-size:1em}.perl .perall{margin-left:.45em;font-size:.72em}#card .perl .perall .m{font-size:1.3em!important}.perl .xed{margin:0 3px}
 #card.ang .angans.long{display:block;white-space:normal}#card.ang .angans.long .p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 7px;margin:6px 0}#card.ang .angans .xed.steps{padding:0!important;justify-content:center;max-width:100%}#card.ang .angans .xseg{white-space:nowrap;min-width:62px;padding:.22em 5px .1em;min-height:0}#card.ang .angans.long .xseg{min-width:44px}
 .t3w+.spnote{margin-top:14px}div:has(>.t3w)+.spnote{margin-top:12px}
-.t3w .t3b{position:absolute;min-width:34px;font-size:19px}.t3w .t3b .xseg{min-width:1.7em!important;padding:.12em .25em!important;background:var(--card)}.t3w .t3o{flex-direction:column;align-items:flex-end}
+.t3w .t3b{position:absolute;min-width:34px;font-size:19px}.t3w .t3b .xseg{min-width:1.7em!important;padding:.12em .25em!important;background:color-mix(in srgb,var(--accent) 7%,var(--card))}.t3w .t3o{flex-direction:column;align-items:flex-end}
 .eqrow .xed{font-size:1.15em}
 /* Pre-Calc cards: bigger letters, exponents kept at the old size */
 .eqrow.bl .m,.eqrow.ctr .m,.eqrow.bl .xed,.eqrow.ctr .xed{font-size:1.45em}
@@ -308,16 +335,17 @@ sup .mo-b{margin:0 .14em}
 .pg{position:relative;display:inline-block;padding:0 .3em;vertical-align:baseline}.pg>.frac{margin:0 1px}
 .pg>.bpar{position:absolute;top:0;height:100%;width:.26em;fill:none;stroke:currentColor;stroke-width:1.6px;overflow:visible}.pg>.po{left:0}.pg>.pc2{right:0}
 .pc .pg+sup{font-size:.6em}
+.pc .msg .wk .m sup:not(sup sup){font-size:max(15px,.48em);vertical-align:.62em}
 .lgarg .frac{font-size:.75em}
 .pc .xpw{display:inline-block;margin-left:1px;padding:0 1px;border-radius:3px;position:static}
 .xi{display:inline}
 .eqrow.bl .xwrap{display:inline-block;vertical-align:baseline}
-.xed.slim{display:inline-block;min-width:.8em;min-height:0;padding:.3em 3px 1px;border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);border-radius:6px;background:none;line-height:1.15;white-space:nowrap}
-.xed.slim.on{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.xed.slim{display:inline-block;min-width:.8em;min-height:0;padding:.3em 3px 1px;border:1px solid color-mix(in srgb,var(--muted) 55%,transparent);border-radius:6px;background:color-mix(in srgb,var(--accent) 7%,transparent);line-height:1.15;white-space:nowrap}
+.xed.slim.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .xed.bare{display:inline-block;border:0;background:none;min-width:0;min-height:0;padding:.3em 1px 0;box-shadow:none;line-height:1.15}
-.xed.bare .xpw{border:1px solid color-mix(in srgb,var(--muted) 45%,transparent);min-width:.9em;min-height:.8em;text-align:center}
+.xed.bare .xpw{border:1px solid color-mix(in srgb,var(--muted) 55%,transparent);background:color-mix(in srgb,var(--accent) 7%,transparent);min-width:.9em;min-height:.8em;text-align:center}
 .xed.bare .xpw.cur{outline:none}
-.xed.bare.on .xpw{border-color:color-mix(in srgb,var(--accent) 60%,transparent)}
+.xed.bare.on .xpw{border-color:var(--accent)}
 .xed i{font-style:italic}
 .xin{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0;margin:0;pointer-events:none;caret-color:transparent}
 .xpw{display:inline-block;font-size:.6em;margin-left:1px;padding:0 1px;border-radius:3px;vertical-align:.85em;line-height:1;position:static}
@@ -379,7 +407,7 @@ let PID='',TEACHER=false,GRP='A',CLS='T';
 const V7=(()=>{try{return new URLSearchParams(location.search).get('v')==='7';}catch(e){return false;}})();
 
 /* ===== cards ===== */
-const SETS={30:'Angles',31:'Radians and degrees',32:'Special angles',33:'Unit circle segments',34:'Periods',35:'Signs',36:'Reduction formulas',20:'Exponent rules',21:'Radicals',22:'Logarithms',23:'Domain',24:'Tricky from Algebra II',25:'Absolute value',26:'Monomials',27:'Signs and fractions',0:'Memorize',5:'Sides of a right triangle',1:'Ratios in a right triangle',2:'In terms of sin and cos',3:'Main identity',7:'tan and cot',6:'sin² and cos²',4:'tan² + 1 and 1 + cot²'};
+const SETS={30:'Angles',31:'Radians and degrees',32:'Special angles',33:'Unit circle segments',34:'Periods',35:'Signs',36:'Reduction formulas',20:'Exponent rules',21:'Radicals',22:'Logarithms',23:'Domain',24:'Tricky from Algebra II',25:'Absolute value',26:'Monomials',27:'Signs and fractions',37:'Powers',38:'Squares',39:'Prime numbers',0:'Memorize',5:'Sides of a right triangle',1:'Ratios in a right triangle',2:'In terms of sin and cos',3:'Main identity',7:'tan and cot',6:'sin² and cos²',4:'tan² + 1 and 1 + cot²'};
 const CARDS=[
   {id:'SOH',set:0,streak:5},
   /* Dec 20: group A only: tap a leg / the hypotenuse, no angle marked */
@@ -422,9 +450,12 @@ function whoGets(c){
   {const g=list(WHOP.filter(p=>p.CLS.includes('T')&&(c.cls||'T')==='T'&&fits(c,p)),p=>p.GRP);
     if(g.length){const lk=c.gate0?g.filter(x=>x!=='C'):[];out.push('Trig: '+g.join(', ')+(lk.length?` (${lk.join(', ')}: after ${shortId(c.gate0)})`:''));}}
   const w=out.join(' · ')||'no group';
-  return c.tonly?(c.hold?'On hold, not released · for ':'Not released yet · for ')+w:w;}
+  return c.tonly?(c.hold?'On hold, not released · for ':'Not released yet · for ')+w:c.relB?'Released · for '+w:w;}
 const LEVELS=[{name:'Definitions',sets:[0,5,1],map:'Trig'},{name:'Basic identities',sets:[2,7],map:'Trig'},{name:'Main trig identity',sets:[3,6,4],map:'Trig'},{name:'Exponent rules',sets:[20],map:'Pre-Calc'},{name:'Radicals',sets:[21],map:'Pre-Calc'},{name:'Logarithms',sets:[22],map:'Pre-Calc'},
-  {name:'General and reference angles',sets:[30],map:'Trig'},{name:'Radians and degrees',sets:[31],map:'Trig'},{name:'Special angles',sets:[32],map:'Trig'},{name:'Unit circle',sets:[33],map:'Trig'},{name:'Periods',sets:[34],map:'Trig'},{name:'Signs of trig functions',sets:[35],map:'Trig'},{name:'Reduction formulas',sets:[36],map:'Trig'},{name:'Domain',sets:[23],map:'Pre-Calc'},{name:'Tricky from Algebra II',sets:[24],map:'Pre-Calc'},{name:'Absolute value',sets:[25],map:'Pre-Calc'},{name:'Monomials',sets:[26],map:'Pre-Calc'},{name:'Signs and fractions',sets:[27],map:'Pre-Calc'}];
+  {name:'General and reference angles',sets:[30],map:'Trig'},{name:'Radians and degrees',sets:[31],map:'Trig'},{name:'Special angles',sets:[32],map:'Trig'},{name:'Unit circle',sets:[33],map:'Trig'},{name:'Periods',sets:[34],map:'Trig'},{name:'Signs of trig functions',sets:[35],map:'Trig'},{name:'Reduction formulas',sets:[36],map:'Trig'},{name:'Domain',sets:[23],map:'Pre-Calc'},{name:'Tricky from Algebra II',sets:[24],map:'Pre-Calc'},{name:'Absolute value',sets:[25],map:'Pre-Calc'},{name:'Monomials',sets:[26],map:'Pre-Calc'},{name:'Signs and fractions',sets:[27],map:'Pre-Calc'},
+  {name:'Powers',sets:[37],map:'Pre-Calc'},{name:'Squares',sets:[38],map:'Pre-Calc'},{name:'Prime numbers',sets:[39],map:'Pre-Calc'}];
+/* these sections, opened from the map, keep going until the student quits: cards come whether they are due or not (Alina, Dec 24) */
+const KEEPS=[37,38,39],keepOn=()=>!!FOCUS&&KEEPS.includes(FOCUS[0]);
 const levelOf=card=>LEVELS.find(l=>l.sets.includes(card.set));
 /* The Domain section is a second door (Alina, Dec 23): a domain card (dom:true) lives in its own section, Radicals or Logarithms,
    and shows in Domain too. It is one card with one schedule, so totals count it once. Set 23 has no cards of its own */
@@ -438,7 +469,9 @@ function dayDue(days,now){return now+Math.round(days*DAY);}
 function fix24(){let ch=false;Object.values(ST.cards).forEach(c=>{if(c&&c.mode==='grow'&&c.iv&&c.last&&c.due){const d=new Date(c.due);if(!d.getHours()&&!d.getMinutes()&&!d.getSeconds()&&!d.getMilliseconds()){c.due=dayDue(c.iv,c.last);ch=true;}}});return ch;}
 function grow(c,iv,now){c.mode='grow';c.iv=iv;c.due=dayDue(iv,now);}
 /* ===== spacing rules (Dec 22; all cards here: Trig, Pre-Calc, Algebra I) =====
-   right the first time: 1 day, 2 days, 3 days, then x1.5 each time (angle cards, sched 'ladder', start on the ladder instead)
+   right the first time: 1 day, 2 days, 3 days, then x1.5 each time
+   angle cards (sched 'once'; Alina, Dec 24): no ladder. The first right answer after a miss ends it for the session:
+     1 day, or half of the old interval if that is longer, then 2 days, 3 days, x1.5
    wrong: the same card again right away, until it is right or missed 5 times in a row (3 if it has ever been answered right);
      then it comes back after 5 minutes with a fresh count
    right after a miss: the ladder STEPS, one step per right answer, then 2 days and x1.5 again
@@ -455,28 +488,35 @@ const STEPS=[1*MIN,5*MIN,10*MIN,30*MIN,1*HR,2*HR,12*HR,24*HR],MISS_NEW=5,MISS_MA
 function schedule(c,ok,now,card){
   const fresh=!c.mode||c.mode==='new',gap=fresh||!c.last?0:now-c.last,never=(c.n||0)===(c.w||0);
   /* an extra showing (answered right with a small slip, see CUR.flag): a right answer changes nothing else */
+  /* answered before it was due: only in the sections that keep going */
+  const early=!fresh&&!c.again&&c.mode!=='done'&&c.due!=null&&c.due>now;
   const extra=!fresh&&c.rep&&c.rep<=now&&!(c.mode!=='done'&&c.due!=null&&c.due<=now);delete c.rep;
   c.n=(c.n||0)+1;c.last=c.v=now;if(!ok)c.w=(c.w||0)+1;
   if(ok&&CUR&&CUR.flag)c.rep=now+3*MIN; /* a 2 on a square root or an exponent 1: shown once more after 3 minutes */
   if(ok&&extra)return;
   if(card.streak||card.gate||card.runTrack)c.st=ok?(c.st||0)+1:0;
   if(ok){c.run=0;delete c.again;}
+  /* Powers: three right in a row open the next power, for good */
+  if(ok&&card.set===37&&c.st>=3)c.op=1;
   if(ok&&card.streak&&c.st>=card.streak){c.mode='done';c.due=null;return;}
   if(card.gate){const prev=c.prevOk;if(ok)c.prevOk=now;
     if(ok&&c.st>=3&&prev&&now-prev>=card.gate*DAY){c.pass=now;c.mode='done';c.due=null;(card.unlocks||[]).forEach(id=>{ST.cards[id]={mode:'new',last:now};});return;}}
   if(!ok){
     if(!c.run){/* the first miss of a run decides the kind of repeats */
-      if(c.mode==='grow'&&c.iv>=2&&card.sched!=='ladder'){c.mode='lapse';c.base=c.iv;c.k=2;}
+      if(c.mode==='grow'&&c.iv>=2){c.mode='lapse';c.base=c.iv;c.k=2;}
       else if(c.mode==='lapse')c.k=Math.min((c.k||2)+1,STEPS.length);
       else c.mode='lad';}
     c.cur=0;c.li=0;c.run=(c.run||0)+1;
     if(c.run<(never?MISS_NEW:MISS_MAX)){c.again=true;c.due=now;}else{c.run=0;delete c.again;c.due=now+MISS_WAIT;}
     return;}
+  /* Prime numbers: two cards in a session, every session (sessions at least 12 hours apart), so no growing intervals */
+  if(card.sched==='pair'){delete c.cur;delete c.li;delete c.base;delete c.k;c.mode='grow';c.iv=.5;if(!early){c.two=c.two?0:1;c.due=c.two?now:now+12*HR;}return;}
+  /* early and right: the interval stays, but it is never shorter than 1.5 x the time since the last answer */
+  if(early&&KEEPS.includes(card.set)){const g=GAPX*gap;if(c.mode==='grow')grow(c,Math.max(c.iv,Math.round(g/DAY*100)/100),now);else c.due=now+Math.round(Math.max(c.cur||STEPS[0],g));return;}
   /* right: the step by the rules, or a number of days */
-  if(fresh&&card.sched==='ladder'){c.mode='lad';c.cur=0;}
-  const lad=c.mode==='lad'||c.mode==='lapse';
+  const once=card.sched==='once',lad=!once&&(c.mode==='lad'||c.mode==='lapse');
   const step=lad?STEPS.slice(0,c.mode==='lapse'?c.k||2:STEPS.length).find(x=>x>(c.cur||0)):0;
-  const days=c.mode==='lad'?2:c.mode==='lapse'?Math.max(1,c.base/2):c.mode==='grow'?(c.iv<1?1:c.iv<2?2:c.iv*1.5):1;
+  const days=c.mode==='lad'?(once?1:2):c.mode==='lapse'?Math.max(1,c.base/2):c.mode==='grow'?(c.iv<1?1:c.iv<2?2:c.iv*1.5):1;
   const next=Math.max(step||days*DAY,GAPX*gap);
   if(step&&next<=DAY){c.cur=next;c.li=OLDLAD.filter(x=>x<=next).length-1;c.due=now+Math.round(next);return;}
   delete c.cur;delete c.li;delete c.base;delete c.k;grow(c,Math.round(next/DAY*100)/100,now);}
@@ -535,7 +575,9 @@ let CLOUD_READY=false,CLOUD_T=null,CLOUD_LAST='';
 function cloudPost(o,fail){if(!SAVE_URL)return;const body=JSON.stringify({code:PID,...o});
   try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<60000}).then(()=>{},()=>{fail&&fail();});}catch(_){fail&&fail();}}
 function cloudSave(now){if(!SAVE_URL||!CLOUD_READY)return;if(!TEACHER)try{rptSnap();}catch(e){}clearTimeout(CLOUD_T);
-  const go=()=>{const s=JSON.stringify(ST);if(s===CLOUD_LAST)return;CLOUD_LAST=s;cloudPost({type:'save',done:learnedCount(),data:s,mid:summary()},()=>{CLOUD_LAST='';});};
+  const go=()=>{const s=JSON.stringify(ST);if(s===CLOUD_LAST)return;CLOUD_LAST=s;const put=d=>cloudPost({type:'save',done:learnedCount(),data:d,mid:summary()},()=>{CLOUD_LAST='';});
+    /* teacher: another device may have released a card since this page was opened, so look first and keep the newest list */
+    if(TEACHER&&document.visibilityState!=='hidden')relGet().then(relMerge).catch(()=>{}).then(()=>{ST.rel=REL;put(JSON.stringify(ST));});else put(s);};
   if(now)go();else CLOUD_T=setTimeout(go,3000);}
 /* answers log: kept in this browser until the spreadsheet script takes it, so rows from a device that is
    offline (or on a network that blocks script.google.com) are sent later instead of being lost when the tab closes */
@@ -562,6 +604,7 @@ function cloudMerge(R){if(!R||!R.cards)return false;let ch=false;
   if(R.sess){const m={};(ST.sess||[]).forEach(x=>m[x.id]=x);R.sess.forEach(x=>{const l=m[x.id];if(!l||x.end>l.end){m[x.id]=x;ch=true;}});ST.sess=Object.values(m).sort((a,b)=>a.id-b.id).slice(-60);}
   if(R.kw){ST.kw=ST.kw||{};Object.entries(R.kw).forEach(([id,x])=>{if(x&&(!ST.kw[id]||(x.t||0)>(ST.kw[id].t||0))){ST.kw[id]=x;ch=true;}});} /* weights of the kinds of one card */
   if(R.seenk){ST.seenk=ST.seenk||{};Object.entries(R.seenk).forEach(([id,x])=>{const y=ST.seenk[id];if(!x||!x.k)return;if(!y||x.v>y.v){ST.seenk[id]=x;ch=true;}else if(x.v===y.v)x.k.forEach(k=>{if(!y.k.includes(k)){y.k.push(k);ch=true;}});});}
+  if(TEACHER&&R.rel&&relMerge(R.rel)){ST.rel=REL;ch=true;}
   if(R.monw&&(!ST.monw||(R.monw.t||0)>(ST.monw.t||0))){ST.monw=R.monw;ch=true;} /* Is it a monomial? weights */
   if(fix24())ch=true;if(upCards())ch=true;return ch;}
 function cloudLoad(done){if(!SAVE_URL){CLOUD_READY=true;done();return;}let fin=false;const end=()=>{if(fin)return;fin=true;CLOUD_READY=true;done();};
@@ -620,7 +663,11 @@ function nextCard0(){const now=Date.now();const PL=()=>POOL().filter(c=>!TSKIP.h
   /* a tapped topic: its due cards, then the same subject's other topics, then the other subject */
   if(FOCUS){const f=due.filter(c=>inSets(FOCUS,c));if(f.length)return pickApart(f);
     /* then the tapped section's new cards, before other sections */
-    const nf=PL().filter(c=>inSets(FOCUS,c)&&cs(c.id).mode==='new'&&reqOK(c));if(nf.length)return pickApart(nf);}
+    const nf=PL().filter(c=>inSets(FOCUS,c)&&cs(c.id).mode==='new'&&reqOK(c));if(nf.length)return pickApart(nf);
+    /* a section that keeps going: any of its cards, the ones answered longest ago first */
+    if(keepOn()){const any=()=>PL().filter(c=>inSets(FOCUS,c)&&cs(c.id).mode!=='new').sort((a,b)=>(ST.cards[a.id].last||0)-(ST.cards[b.id].last||0));let L=any();
+      if(!L.length){MYC().forEach(c=>{if(inSets(FOCUS,c))TSKIP.delete(c.id);});L=PL().filter(c=>inSets(FOCUS,c)&&reqOK(c));}
+      if(L.length)return pickApart(L.slice(0,Math.ceil(L.length/2)));}}
   /* the subject being practiced (from the subject button, or from the tapped section): its due cards, then its new cards; only then the other subject */
   const SUBJ_=FCLS||(FOCUS?((CARDS.find(c=>inSets(FOCUS,c))||{}).cls||'T'):null);
   const freshAll=PL().filter(c=>cs(c.id).mode==='new'&&reqOK(c));
@@ -758,7 +805,7 @@ function shortId(id){if(SHORTK[id])return SHORTK[id];const m=id.match(/^(.+)-([F
 /* a card opened from the "new" list says why it is there; a card with several kinds shows which kind this one is (teacher view; Alina, Dec 23) */
 const newLabel=card=>TEACHER&&CUR&&CUR.card===card&&CUR.fromNew?`<div class="newl">${card.tonly&&!CUR.wasSeen?'New card':'Updated card'}</div>`:'';
 const kindCode=card=>TEACHER&&card.kinds&&CUR&&CUR.card===card&&CUR.inst&&CUR.inst.kind!=null?card.kinds[CUR.inst.kind]:'';
-function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${kindCode(card)||shortId(card.id)}</div>${newLabel(card)}${TEACHER?`<div class="whog">${esc(whoGets(card))}</div>`:''}`;}
+function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${kindCode(card)||shortId(card.id)}</div>${newLabel(card)}${TEACHER?`<div class="whog" data-id="${card.id}">${relLine(card)}</div>`:''}`;}
 function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();return;}REFK=-1;if(!preview&&FORCE){if(card.id===FORCE.id)FORCE=null;else FORCE.n--;}$('card').classList.remove('plain','ang','bk-ok','bk-no');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);if(!preview){SEEN1.add(card.id);twTouch(card.id);}CUR={card,fromNew:!preview&&CHG.includes(card.id),T:null,typed:'',t0:Date.now(),made:{},kept:!preview&&ST.kept&&ST.kept[card.id]||null};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;CUR.wasSeen=!!((ST.seenv||{})[card.id]||(ST.cards[card.id]||{}).n);
   const el=$('card');
   if(card.R){CUR.noSched=false;card.R.show(card);return;}
@@ -806,12 +853,19 @@ function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();retu
   const fcols=fns.length<=4?fns.length:(innerWidth<520?3:6);let fgrid='';for(let i=0;i<fns.length;i+=fcols){const g=fns.slice(i,i+fcols);
     fgrid+=g.map(f=>`<button class="key" data-xk="fn:${f}:">${M(fnH(f))}</button>`).join('')+g.map(f=>`<button class="key" data-xk="fn:${f}:2">${M(fnH(f,'2'))}</button>`).join('');}
   const q=card.set===2?(card.f==='sec'||card.f==='csc'?'':`Express ${M(fnH(card.f))} in terms of ${M(fnH('sin'))} and ${M(fnH('cos'))}.`):
-    card.set===3?'Write the main trigonometric identity.':card.set===7?`Write an identity that connects ${M(fnH('tan'))} and ${M(fnH('cot'))}.`:card.id==='ID-SIN2'?`Write in terms of ${M('cos')}.`:card.id==='ID-COS2'?`Write in terms of ${M('sin')}.`:`Finish the formula.`;
+    card.set===3?'Write the main trigonometric identity.':card.set===7?`Write an identity that connects ${M(fnH('tan'))} and ${M(fnH('cot'))}.`:'Knowing the main trigonometric identity, finish the formula.';
+  /* sin², cos², tan² + 1, 1 + cot²: a line to write the main identity on, if they like; it is never graded (Alina, Dec 24) */
+  const help=card.set===6||card.set===4;
   const lead=card.set===2?M(fnH(card.f))+' <span class="m eqd">=</span>':card.set===6?M(fnH(card.f,'2'))+' <span class="m eqd">=</span>':card.set===4?M(idLeft(card.f))+' <span class="m eqd">=</span>':'';
-  el.innerHTML=header(card)+`${q?`<div class="q">${q}</div>`:""}<div class="eqrow bl">${lead}
-      <div class="xwrap"><div class="ed xed slim${XE.steps?' steps':''}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
-    ${XE.steps?`<div class="sm stept">${STEPTIP}</div>`:''}<div class="keys fgrid" id="keys" style="grid-template-columns:repeat(${fcols},minmax(0,1fr))">${fgrid}</div>${XE.steps?`<div style="text-align:center;margin-top:8px">${EQKEY}</div>`:''}
+  el.innerHTML=header(card)+`${q?`<div class="q">${q}</div>`:""}${XE.steps?`<div class="sm stept">${STEPTIP}</div>`:''}${help?`<div class="tbx idh"><div class="sm">It helps to write the main identity first:</div><div class="eqrow bl">${tbBox('h')}</div><div class="eqrow bl">${lead} ${tbBox('a1')}</div>${TBXIN}</div>`:`<div class="eqrow bl">${lead}
+      <div class="xwrap"><div class="ed xed slim${XE.steps?' steps':''}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>`}
+    <div class="keys fgrid" id="keys" style="grid-template-columns:repeat(${fcols},minmax(0,1fr))">${fgrid}</div>${XE.steps?`<div style="text-align:center;margin-top:8px">${EQKEY}</div>`:''}
     <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
+  if(help){
+    /* the helper line counts for nothing; when it isn't the main identity, the back shows the right one next to it */
+    const read=()=>{const X=CUR.mb.rows;XE=X.h;const t=XE.root.length?xTrigStr():'';CUR.hlp=t&&!checkMain(t)&&!trigOk(byId('ID-MAIN'),t)?xHTML(XE.root,false):'';XE=X.a1;};
+    tbWire({h:{trig:fns,conv:false},a1:{trig:fns,conv:false,steps:true}},()=>{if(!CUR.mb.rows.a1.root.length){tbGo('a1');$('xin').focus({preventScroll:true});return;}read();const s=xTrigStr();finish(checkEd(card,s),s);});
+    $('idk').onclick=()=>{read();finish(false,"(I don't know)");};tbGo('a1');return;}
   xPaint();xBind();
   $('chk').onclick=()=>{if(!XE.root.length){$('xin').focus();return;}const s=xTrigStr();finish(checkEd(card,s),s);};
   $('idk').onclick=()=>finish(false,"(I don't know)");}
@@ -908,10 +962,12 @@ function finish(ok,typed){const card=CUR.card,el=$('card');CUR.fin=true;CUR.okNo
     if(!ok||otherForm(card)){const S=xside(card),yv=typed==="(I don't know)"?'<span style="font:700 20px Nunito,sans-serif;color:var(--muted)">I don\'t know</span>':CUR.word?'<span>'+M(S.L)+' '+WD('→ mission impossible')+'</span>':S.ask?'<span>'+S.ask+' of '+M(S.L)+': '+xYours(card)+'</span>':M(S.L+XEQ)+xYours(card);
       const k=body.indexOf('</div>')+6;
       /* the correct answer and the student's answer side by side (theirs in red); explanations below */
-      {const y2=typed==="(I don't know)"?yv:CUR.word?WD('mission impossible'):M(xYours(card));
-       body=`<div class="cy2"><div><div class="cylab">Correct:</div>${body.slice(0,k).replace('font-size:30px','font-size:24px')}</div><div><div class="cylab">Yours:${ok?YOK:''}</div><div class="eqrow bl cyr${ok?' yok':''}"${(k=>k>12?` style="font-size:${Math.min(21,Math.floor(2900/(k*1.1))/10)}px!important"`:'')(Math.max(0,...(String(CUR.lastS||'').match(/\d+/g)||[]).map(x=>x.length)))/* a very long number: smaller, so it fits */}>${y2}</div></div></div>${body.slice(k)}`;}}}
+      {const y2=typed==="(I don't know)"?yv:CUR.word?WD('mission impossible'):S.topL?M(S.askEq+' = ')+M(xYours(card)):M(xYours(card));
+       body=`<div class="cy2"><div><div class="cylab">Correct:</div>${body.slice(0,k).replace('font-size:30px','font-size:24px')}</div><div><div class="cylab">Yours:${ok?YOK:''}</div><div class="eqrow bl cyr${ok?' yok':''}"${(k=>k>12?` style="font-size:${Math.min(21,Math.floor(2900/(k*1.1))/10)}px!important"`:'')(Math.max(0,...(String(CUR.lastS||'').match(/\d+/g)||[]).map(x=>x.length)))/* a very long number: smaller, so it fits */}>${y2}</div></div></div>${body.slice(k)}`;}}
+    if(xside(card).topL)body=`<div class="eqrow bl" style="font-size:24px">${M(xside(card).L)}</div>`+body;}
   else if(XE&&XE.trig&&(!ok||otherForm(card))){const A=answerHTML(card),k=A.indexOf('</div>')+6;body=`<div class="cy2"><div><div class="cylab">Correct:</div>${A.slice(0,k)}</div><div><div class="cylab">Yours:${ok?YOK:''}</div><div class="eqrow bl cyr${ok?' yok':''}">${typed==="(I don't know)"?'<span style="font:700 20px Nunito,sans-serif;color:var(--muted)">I don\'t know</span>':xYours(card)}</div></div></div>${A.slice(k)}`;}
   else body=answerHTML(card);
+  if(CUR.hlp)body=`<div class="cy2 hlpb"><div><div class="cylab">Main identity:</div><div class="eqrow bl">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</div></div><div><div class="cylab">Yours:</div><div class="eqrow bl cyr">${M(CUR.hlp)}</div></div></div>`+body;
   const yours=ok||typed==="(I don't know)"||card.set===5||card.cls==='P'||card.xe||(XE&&XE.trig)||(card.id==='SOH'&&/[a-z]/i.test(typed||''))||(card.R&&!card.R.yours(card))?'':`<div class="yours">Your answer: ${card.set===1||card.set===0?esc(typed):card.R?card.R.yours(card):xYours(card)}</div>`;
   const dotNote=((card.cls==='P'||card.xe)&&ok?xNote():'')+(card.xe?spNote(card):'');
   const sc=!PREVIEW&&card.streak?ST.cards[card.id]:null;const streak=sc?(sc.mode==='done'?`<div class="yours">🏁 ${card.streak} in a row — you won't see this card again!</div>`:ok?`<div class="yours">${sc.st} of ${card.streak} in a row</div>`:''):'';
@@ -951,7 +1007,10 @@ const XRULES=[
    b:{q:'',v:2,L:XP('a','m+n'),R:XP('a','m')+XP('a','n'),A:['a^{m}a^{n}','a^{n}a^{m}']}},
   {k:'QUOT',
    f:{q:`Write as a power of ${XA}.`,L:fr(XP('a','m'),XP('a','n')),R:XP('a','m-n'),A:['a^{m-n}'],tmpl:TPOW,v:2},
-   b:{q:'',v:2,L:XP('a','m-n'),R:fr(XP('a','m'),XP('a','n')),A:['(a^{m})/(a^{n})']}},
+   b:{q:'',v:2,L:XP('a','m-n'),R:fr(XP('a','m'),XP('a','n')),A:['(a^{m})/(a^{n})']},
+   /* half the time n is on top (Alina, Dec 24) */
+   gen:d=>()=>{const [m,n]=Math.random()<.5?['m','n']:['n','m'],T=fr(XP('a',m),XP('a',n)),D=XP('a',m+'-'+n),r=XRULES.find(x=>x.k==='QUOT')[d],w={note:xWork('QUOT',d),bad:XYEL};
+     return d==='f'?{...r,...w,L:T,R:D,A:[`a^{${m}-${n}}`]}:{...r,...w,L:D,R:T,A:[`(a^{${m}})/(a^{${n}})`]};}},
   {k:'POW',
    f:{q:`Write as a power of ${XA}.`,L:XPAR(XP('a','m'),'n'),R:XP('a','mn'),A:['a^{mn}'],tmpl:TPOW,v:2},
    b:{q:'',L:XP('a','mn'),R:XPAR(XP('a','m'),'n'),A:['[a^{m}]^{n}','[a^{n}]^{m}']}},
@@ -966,7 +1025,7 @@ const XRULES=[
    b:{q:`Write as one power.`,L:fr(XP('a','n'),XP('b','n')),R:XPAR(fr('<i>a</i>','<i>b</i>'),'n'),A:['[(a)/(b)]^{n}']}},
   {k:'NEG',
    f:{q:`Write with a positive power.`,v:2,L:XP('a','-n'),R:fr('1',XP('a','n')),A:['(1)/(a^{n})','[(1)/(a)]^{n}']},
-   b:{q:`Write with a negative power.`,L:fr('1',XP('a','n')),R:XP('a','-n'),A:['a^{-n}'],tmpl:TPOW,v:2}},
+   b:{q:`Write as a power of ${XA}.`,L:fr('1',XP('a','n')),R:XP('a','-n'),A:['a^{-n}'],tmpl:TPOW,v:2}},
   {k:'INV',
    f:{q:`Write without an exponent.`,v:2,L:XPAR(fr('<i>a</i>','<i>b</i>'),'-1'),R:fr('<i>b</i>','<i>a</i>'),A:['(b)/(a)']},
    b:{q:`Write as a power of ${XAB}.`,L:fr('<i>b</i>','<i>a</i>'),R:XPAR(fr('<i>a</i>','<i>b</i>'),'-1'),A:['[(a)/(b)]^{-1}']}},
@@ -991,7 +1050,6 @@ const XWORK=(()=>{const A='<i>a</i>',B='<i>b</i>',AB=fr(A,B),P=x=>'('+x+')',n=vi
   return {PROD:[XP('a','3')+'·'+XP('a','2'),P(REP(A,3))+'·'+P(REP(A,2)),XP('a','5')],
     QUOT:[fr(XP('a','5'),XP('a','2')),fr(Array(5).fill(A).join('·'),REP(A,2)),REP(A,3),XP('a','3')],
     POW:[XPAR(XP('a','3'),'2'),XP('a','3')+'·'+XP('a','3'),P(REP(A,3))+'·'+P(REP(A,3)),XP('a','6')],
-    ZERO:[XP('a','0'),XP('a','1−1'),fr(A,A),'1'],
     PRODP:[XPAR(A+B,'3'),REP(A+B,3),P(REP(A,3))+P(REP(B,3)),XP('a','3')+XP('b','3')],
     QUOTP:[XPAR(AB,'3'),REP(AB,3),fr(REP(A,3),REP(B,3)),fr(XP('a','3'),XP('b','3'))],
     NEG:[A+SUP('−'+n),A+SUP('0−'+n),fr(XP('a','0'),XP('a','n')),fr('1',XP('a','n'))],
@@ -1000,7 +1058,7 @@ const XWORK=(()=>{const A='<i>a</i>',B='<i>b</i>',AB=fr(A,B),P=x=>'('+x+')',n=vi
 /* the yellow reminder: only after a wrong answer (Alina, Dec 23) */
 const XYEL='<div class="t2remind">Exponentiation is repeated multiplication.</div>';
 const xWork=(k,d)=>WK(EQS(d==='b'?[...XWORK[k]].reverse():XWORK[k]));
-XRULES.forEach(r=>['f','b'].forEach(d=>CARDS.push({id:'X-'+r.k+'-'+d.toUpperCase(),set:20,cls:'P',spec:{...r[d],note:xWork(r.k,d),...(/^(PROD|QUOT|POW|PRODP|QUOTP)$/.test(r.k)?{bad:XYEL,v:(r[d].v||1)+1}:{})}})));
+XRULES.forEach(r=>['f','b'].forEach(d=>CARDS.push({id:'X-'+r.k+'-'+d.toUpperCase(),set:20,cls:'P',spec:{...(r.gen?{gen:r.gen(d)}:{}),...r[d],note:r.k==='ZERO'?'':xWork(r.k,d)/* a⁰ = 1 needs no explanation (Alina, Dec 24) */,...(/^(PROD|QUOT|POW|PRODP|QUOTP)$/.test(r.k)?{bad:XYEL,v:(r[d].v||1)+1}:{})}})));
 
 const A_=vi('a'),B_=vi('b'),H12=SUP(XE_('1/2'));
 /* why a^(m/n), a^½, a^⅓, √(ab), √(a/b) and √(a²) are what they are: raise both forms to the same power */
@@ -1010,6 +1068,8 @@ const RWORK={RAT:{f:WK(EQS([XP('a','m/n'),A_+SUP(vi('m')+'·'+XE_('1/n')),XPAR(X
   SQP:WK(EQS([XPAR(RT('',A_)+'·'+RT('',B_),'2'),XPAR(RT('',A_),'2')+'·'+XPAR(RT('',B_),'2'),A_+B_])),
   SQQ:WK(EQS([XPAR(fr(RT('',A_),RT('',B_)),'2'),fr(XPAR(RT('',A_),'2'),XPAR(RT('',B_),'2')),fr(A_,B_)])),
   SQA:{f:WK(EQS([RT('','3'+SUP('2')),RT('','9'),'3','|3|']),EQS([RT('','(−3)'+SUP('2')),RT('','9'),'3','|−3|'])),b:WK(EQS([RT('',XP('a','2')),'|'+A_+'|',A_]))}};
+/* on backs and the reference page (Alina, Dec 24): for a ≥ 0, b ≥ 0 only */
+const condB=c=>[C_SQ,C_SQQ,C_A].includes(c)?`for ${c} only`:c;
 const C_SQ='<i>a</i> ≥ 0, <i>b</i> ≥ 0',C_SQQ='<i>a</i> ≥ 0, <i>b</i> > 0',C_A='<i>a</i> ≥ 0';
 /* √a² = |a|, and, once the card is off the ladder (then for good, even after a miss), three more versions as often as √a²:
    a number, a number times a letter, a letter ± a number (Alina, Dec 22) */
@@ -1104,6 +1164,9 @@ addP({id:'L-CBR',set:22,spec:{q:`Write in terms of ${M(LG(vi('a'),vi('b')))}.`,L
 addP({id:'L-CBS',set:22,spec:{q:'Write with a single variable in the base.',L:LG(vi('ab'),vi('b')),R:fr('1',LG(vi('b'),vi('ab'))),A:['(1)/(log_{b}(ab))','(1)/(log_{b}(ba))','(1)/(log_{b}([ab]))','(1)/(log_{b}([ba]))'],note:`Swap the base and the argument: ${M(LG(vi('a'),vi('b'))+' = '+fr('1',LG(vi('b'),vi('a'))))}`}});
 /* traps: the answer is "can't be simplified" */
 /* cmp: a similar expression that does simplify, shown only after a wrong answer (Alina, Dec 22). A back never says what the answer is not. */
+const SPLITR='The splitting rule only works for multiplication and division.';
+/* the same sentences on every back (Alina, Dec 24) */
+const YB=t=>`<div class="t2remind">${t}</div>`,YNEG=YB('The square root of a negative number is undefined.'),YZERO=YB("We don't divide by zero.");
 const TRAP=(id,set,L,note,cmp)=>addP({id,set,spec:{gen:()=>{const o=pm();return {q:'Simplify.',L:L(o),R:WD("can't be simplified"),A:['cant'],note:note(o),cmp:cmp?cmp(o):''};}}});
 addP({id:'TR-LSQ',set:22,spec:{q:'Simplify.',L:`<span class="lg">log<span class="lss"><span>2</span><span>${vi('b')}</span></span></span><span class="lgarg">${vi('a')}</span>`,R:WD("can't be simplified"),A:['cant'],note:"The square of a logarithm can't be simplified and is treated as is."}});
 TRAP('TR-LARG',22,o=>LG(vi('b'),`(${vi('a')} ${o} ${vi('c')})`),o=>`There is no rule for the logarithm of a ${o==='+'?'sum':'difference'}.`,
@@ -1112,9 +1175,9 @@ TRAP('TR-LBASE',22,o=>LG(`${vi('a')}${o==='+'?'+':'−'}${vi('b')}`,vi('c')),o=>
 TRAP('TR-LPROD',22,o=>LG(vi('b'),vi('a'))+' · '+LG(vi('b'),vi('c')),o=>`A <b class="hl">product</b> of logs with the <b class="hl">same base</b> doesn't simplify.`,
   o=>LG(vi('b'),vi('a'))+' + '+LG(vi('b'),vi('c'))+XEQ+LG(vi('b'),`(${vi('a')}${vi('c')})`));
 byId('TR-LPROD').hold=true; /* Alina, Dec 22: not in the next release; stays teacher-only until she asks for it */
-TRAP('TR-RSQ',21,o=>RT('',`${XP('a','2')} + ${XP('b','2')}`),o=>'There is no rule for the square root of a sum.',o=>RT('',XP('a','2')+XP('b','2'))+XEQ+'|<i>ab</i>|');
-TRAP('TR-RS',21,o=>RT('',`${vi('a')} ${o} ${vi('b')}`),o=>`There is no rule for the square root of a ${o==='+'?'sum':'difference'}.`,o=>RT('','<i>ab</i>')+XEQ+RT('','<i>a</i>')+' · '+RT('','<i>b</i>')+' <span class="xcond">('+C_SQ+')</span>');
-TRAP('TR-PW',20,o=>`(${vi('a')} ${o} ${vi('b')})<sup><i>m</i></sup>`,o=>'There is a formula for expanding this, but no way to simplify it.',o=>XPAR('<i>ab</i>','m')+XEQ+XP('a','m')+XP('b','m'));
+TRAP('TR-RSQ',21,o=>RT('',`${XP('a','2')} + ${XP('b','2')}`),o=>'There is no rule for the square root of a sum. '+SPLITR,o=>RT('',XP('a','2')+XP('b','2'))+XEQ+RT('',XP('a','2'))+' · '+RT('',XP('b','2')));
+TRAP('TR-RS',21,o=>RT('',`${vi('a')} ${o} ${vi('b')}`),o=>`There is no rule for the square root of a ${o==='+'?'sum':'difference'}. ${SPLITR}`,o=>RT('','<i>ab</i>')+XEQ+RT('','<i>a</i>')+' · '+RT('','<i>b</i>')+' <span class="xcond">'+condB(C_SQ)+'</span>');
+TRAP('TR-PW',20,o=>`(${vi('a')} ${o} ${vi('b')})<sup><i>m</i></sup>`,o=>'There is a formula for expanding this, but no way to simplify it. '+SPLITR,o=>XPAR('<i>ab</i>','m')+XEQ+XP('a','m')+XP('b','m'));
 /* what is the base? (log = base 10, ln = base e) */
 function baseArg(){const r=[.1,.3,.5,.65,.8,.95][kDim('arg',[.2,.2,.2,.1,.2,.1])];const P=a=>a[Math.floor(Math.random()*a.length)];
   if(r<.2)return P(['<i>e</i>','<i>e</i><sup>2</sup>','<i>e</i><sup>3</sup>',fr('1','<i>e</i>')]);
@@ -1149,7 +1212,7 @@ const X_=vi('x'),xm=a=>a===0?X_:a>0?`${X_} − ${a}`:`${X_} + ${-a}`,mx=a=>`${a}
 /* each condition: f(x) op 0, with a readable form */
 const DC=(f,op,txt,why)=>({f,op,txt,why});
 /* a root in a denominator: two statements or one, both are right (Alina, Dec 23) */
-const denTxt=h=>`${h} ≥ 0 and ${h} ≠ 0, so ${h} > 0`;
+const denTxt=h=>`${h} ≥ 0 and ${h} ≠ 0<br>${h} > 0`;
 const BRACE=`<svg class="brsvg" viewBox="0 0 12 100" preserveAspectRatio="none"><path d="M11 1 C5 1 6.5 49 1 50 C6.5 51 5 99 11 99" fill="none" stroke="var(--accent)" stroke-width="2.4" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>`;
 function domGen(){const P=a=>a[Math.floor(Math.random()*a.length)],a=rnd(1,9),b=rnd(1,9),c=rnd(2,7),B=P(['2','3','5']);
   const T=[
@@ -1218,9 +1281,11 @@ const R_DOM={
     const marks=vals.map((v,k)=>{const good=ok||(I.C.length===1?pts.every(x=>domIn(I.C,x)===domT(P[k],x)):pts.every(x=>!domIn(I.C,x)||domT(P[k],x)));return `<div class="${good?'dok':'dbad'}">${v} ${good?'✓':'✗'}</div>`;}).join('');
     const cs=I.C.map(c=>`<div class="dcond"><span style="font:20px 'Times New Roman',serif">${c.txt}${(c.steps||[]).map(t=>`<br>${t}`).join('')}</span>${c.why?`<span class="sm dwhy">(${c.why})</span>`:''}</div>`).join('');
     /* a right answer shows here only if it is written differently from the conditions above */
-    const nz=mCanon,shown=I.C.flatMap(c=>[...c.txt.split(/, so | and /),...(c.steps||[])]).map(nz);
+    const nz=mCanon,shown=I.C.flatMap(c=>[...c.txt.split(/<br>| and /),...(c.steps||[])]).map(nz);
     const showY=vals.length&&!(ok&&vals.every(v=>nz(v).split(/,|and/).every(h=>shown.includes(h))));
-    return `<div class="eqrow bl" style="font-size:22px">${M(I.L)}</div>${I.C.length<2?`<div class="dplain">${cs}</div>`:`<div class="dbr">${BRACE}<div class="drows">${cs}</div></div>`}
+    /* 7th grade: yellow boxes, and the inequality solved line by line */
+    const Y=card.id==='SQD-1'?YNEG:card.id==='SQD-2'?YNEG+YZERO:'';
+    return `<div class="eqrow bl" style="font-size:22px">${M(I.L)}</div>${Y}${I.say?`<div class="msg">${I.say}</div>`:''}${I.col&&card.alg1?I.col:I.C.length<2?`<div class="dplain">${cs}</div>`:`<div class="dbr">${BRACE}<div class="drows">${cs}</div></div>`}
       ${showY?`<div class="cylab">Yours:</div>${vals.length>1?`<div class="dbr">${BRACE}<div class="drows">${marks}</div></div>`:`<div class="drows" style="align-items:center">${marks}</div>`}`:''}`;},
   yours(){return '';}};
 addP({id:'D-MIX',set:22,dom:true,R:R_DOM,spec:{}}); /* one card, a random version each time (Dec 22: was D-MIX-1..3) */
@@ -1233,7 +1298,7 @@ function domRefHTML(){const L=vi('x');
 /* ===== Tricky from Algebra II (set 24) ===== */
 const sgnN=n=>n<0?`− ${-n}`:`+ ${n}`,xlin=k=>k===0?'x':k>0?`x-${k}`:`x+${-k}`,xlinH=k=>k===0?X_:k>0?`${X_} − ${k}`:`${X_} + ${-k}`;
 /* factoring quadratic trinomials */
-addP({id:'T-FQ',set:24,pgroups:'A',spec:{v:2,gen:()=>{let r1,r2;do{r1=rnd(-7,7);r2=rnd(-7,7);}while(!r1||!r2||r1===-r2||r1===r2);const B=-(r1+r2),C=r1*r2;
+addP({id:'T-FQ',set:24,spec:{v:2,gen:()=>{let r1,r2;do{r1=rnd(-7,7);r2=rnd(-7,7);}while(!r1||!r2||r1===-r2||r1===r2);const B=-(r1+r2),C=r1*r2;
   const L=`${XP('x','2')} ${B?sgnN(B).replace(/ 1$/,' ')+(B===1||B===-1?'':'')+X_:''} ${sgnN(C)}`.replace(/\s+/g,' ').replace(/([+−]) 1(<i>)/,'$1 $2');
   const f1=xlin(r1),f2=xlin(r2);return {q:'Factor.',L,R:`(${xlinH(r1)})(${xlinH(r2)})`,A:[`[${f1}][${f2}]`,`[${f2}][${f1}]`],note:(()=>{const p=-r1,q=-r2,t=(c,v)=>(c<0?' − ':' + ')+(v&&Math.abs(c)===1?'':Math.abs(c))+v;const F=`(${xlinH(r1)})`;
     return WK(`${nP(p)}·${nP(q)} = ${nH(C)}, ${nH(p)}${t(q,'')} = ${nH(B)}`)+RBX([L,`${XP('x','2')}${t(p,X_)}${t(q,X_)}${t(C,'')}`,`${X_}·${RB(F)}${t(q,'')}·${RB(F)}`,RBD,`${RB(F)}·(${xlinH(r2)})`,`${F}(${xlinH(r2)})`]);})()};}}});
@@ -1303,7 +1368,7 @@ const R_INEQ={show(card){const I=CUR.inst=RU('inst',ineqGen);CUR.pf=I.pts.map(()
       <div style="text-align:center">${ineqSVG(I,CUR.pf,CUR.sn,true)}</div>
       <div class="eqrow bl iinr">${M(X_+' ∈')} <input class="lbox" id="iin" autocomplete="off" autocapitalize="off" spellcheck="false" style="text-align:left;font-style:normal" placeholder="(−∞, 1] ∪ {2} ∪ [5, ∞)"></div>
       <div class="t2keys" style="margin-top:4px">${['∪','−∞','∞','(',')','[',']','{','}',','].map(o=>`<button class="key" data-iop="${o}" style="min-width:38px;font:20px 'Times New Roman',serif">${o}</button>`).join('')}</div>
-      <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;wire();};
+      <div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;wire();addTNav();};
     const wire=()=>{document.querySelectorAll('[data-pt]').forEach(g=>g.onclick=()=>{const k=+g.dataset.pt;CUR.pf[k]=!CUR.pf[k];const v=$('iin').value;draw();$('iin').value=v;});
       document.querySelectorAll('[data-iv]').forEach(g=>g.onclick=e=>{const k=+g.dataset.iv;/* above the line: +, below: − (Dec 19) */const sv=g.ownerSVGElement,pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const y=pt.matrixTransform(sv.getScreenCTM().inverse()).y;CUR.sn[k]=y<60?1:-1;const v=$('iin').value;draw();$('iin').value=v;});
       /* ∪ ∞ −∞ ( ) [ ] { } buttons: the sign goes in where the cursor is */
@@ -1361,6 +1426,8 @@ addP({id:'T-BRACE',set:24,alg1:true,only73:true,R:{show(card){const o=RU('bo',()
   answer(){return `<div class="dbr" style="font:22px 'Times New Roman',serif">${BRACE}<div class="drows"><div><i>x</i> > 2</div><div><i>x</i> ≠ 5</div></div></div><div class="eqrow bl" style="font:700 18px Nunito,sans-serif">${BRQ[0]}.</div>${CUR.bk?`<div class="cylab">Yours:</div><div class="eqrow bl dbad" style="font:700 17px Nunito,sans-serif">${BRQ[CUR.bk]}</div>`:''}<div class="msg">A brace is a system: every statement in it must be true at the same time.</div>`;},yours(){return '';}},spec:{}});
 function trickRefHTML(){return `<div class="eqs"><div class="bl">${M('(<i>a</i> ± <i>b</i>)<sup>2</sup> = <i>a</i><sup>2</sup> ± 2<i>ab</i> + <i>b</i><sup>2</sup>')}</div><div class="bl">${M('<i>a</i><sup>2</sup> − <i>b</i><sup>2</sup> = (<i>a</i> − <i>b</i>)(<i>a</i> + <i>b</i>)')}</div>
   <div class="bl">${M('<i>a</i><sup>3</sup> ± <i>b</i><sup>3</sup> = (<i>a</i> ± <i>b</i>)(<i>a</i><sup>2</sup> ∓ <i>ab</i> + <i>b</i><sup>2</sup>)')}</div><div class="bl">${M('<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>')} <span style="font:16px Nunito">can't be factored</span></div>
+  <div class="bl">${M('|'+X_+'| = |−'+X_+'|')}</div><div class="msg">Absolute value is distance to zero, so it is the same for opposite numbers.</div>
+  <div class="bl">${M('3'+XP('x','2')+vi('y')+XP('z','4'))} <span style="font:16px Nunito,sans-serif">has degree 2 + 1 + 4 = 7</span></div>
   <div class="msg">Degree of a monomial: add the powers of the variables. Degree of a polynomial: the highest degree of its monomials. Homogeneous: all monomials have the same degree.</div></div>`;}
 const lDom=(L,C)=>()=>({q:`What is the domain of ${M(L)}?`,L,C});
 CARDS.push({id:'L-DOM-X',set:22,dom:true,cls:'P',R:R_DOM,dgen:lDom(LG(X_,vi('a')),[DC(x=>x,'>',`${X_} > 0`,'log base'),DC(x=>x-1,'≠',`${X_} ≠ 1`,'log base')]),spec:{v:2}});
@@ -1376,11 +1443,11 @@ function negGen(k,par){return ()=>{let p,q;
   const Lfix=par&&q===1?`(−${p})<sup>${k}</sup>`:L;
   const P=p**k,Q=q**k;const neg=par?(k%2===1):true;const val=k===0?(neg?'-1':'1'):(neg?'-':'')+(Q===1?String(P):`(${P})/(${Q})`);
   const Rh=k===0?(neg?'−1':'1'):(neg?'−':'')+(Q===1?String(P):fr(String(P),String(Q)));
-  /* zero power: remind that b⁰ = 1 (Alina) */
-  const nb=par?(q===1?`(−${p})`:XPG('−'+num,'')):num,one=fr(par?'−'+num:num,par?'−'+num:num);
-  const note=k===0?WK(EQS(par?[Lfix,q===1?`(−${p})`+SUP('1−1'):XPG('−'+num,SUP('1−1')),q===1?one:nb+' ÷ '+nb,'1']:[Lfix,'−'+(q===1?num:XPG(num,''))+SUP('1−1'),q===1?'−'+one:'−'+XPG(num+' ÷ '+num,''),'−1']))
+  /* a power of zero: straight to the value (Alina, Dec 24) */
+  const nb=par?(q===1?`(−${p})`:XPG('−'+num,'')):num;
+  const note=k===0?''
     :WK(EQS([Lfix,par?REP(nb,k):'−'+(q===1?'('+REP(num,k)+')':XPG(REP(num,k),'')),Rh]));
-  return {q:'',L:Lfix,R:Rh,A:[val],note};};}
+  return {q:'Simplify.',L:Lfix,R:Rh,A:[val],note};};}
 [[2,0,'S2'],[2,1,'P2'],[3,0,'S3'],[3,1,'P3'],[0,0,'S0'],[0,1,'P0']].forEach(([k,par,id])=>CARDS.push({id:'N-'+id,set:20,cls:'P',pgroups:'A',spec:{v:2,gen:negGen(k,par)}}));
 
 /* ----- typing box -----
@@ -1389,7 +1456,7 @@ function negGen(k,par){return ()=>{let p,q;
    √ button: a root with a small index square; "log" (typed or button): base square, then the argument. */
 /* = opens the next answer box on every card with a typed math answer; only the last box counts (Alina, Dec 24, rule 10).
    Not where = is part of the answer (equations, domains, inequalities). STEPTIP is the hint on the front, EQKEY the = button on phones */
-const STEPTIP='Want to work it out step by step? Type = to get a new box. Only the last one counts.';
+const STEPTIP='Want to work it out step by step? Fill in the box, then type = to get a new one. Only your final answer in the last box counts.';
 const EQKEY='<button class="key word eqk" data-xk="ch:=" title="New box">=</button>';
 let XE=null,XFL={};
 /* answers with a part already written, a^[ ] or √[ ]: = adds the same thing again with an empty box; ⌫ in the empty one takes it away */
@@ -1482,6 +1549,7 @@ function xType0(ch){
     else if(XE.buf&&XE.buf!=='!'&&ch!=='='){const b=XE.buf;XE.buf='';[...b].forEach(c=>xIns({t:'v',v:c}));}
     XE.wd='';if(ch==='!'){XE.buf='!';return;}
     const dom=XE.lines==='dom';
+    if(ch==='='&&XE.steps){const l=XE.root[XE.root.length-1];if(!l||(l.t==='op'&&l.v==='='))return;mlTop();XE.pos=XE.root.length;/* x = 3 or x = 5: after a letter that starts the answer it is just a sign */xIns(/(^|or |,)\s*x$/.test(xStr(XE.root))?{t:'op',v:'=',pl:1}:{t:'op',v:'='});return;}
     if('=<>≤≥≠,;'.includes(ch)||(dom&&'()[]{}∞∪∈'.includes(ch))||(!dom&&'{}'.includes(ch))){if((ch==='('||ch===')')&&(XE.pw||XE.cur.up)){if(ch===')'){XE.pw=null;}else return;}
       const l=XE.cur===XE.root&&!XE.pw&&XE.root[XE.pos-1],two={'<=':'≤','>=':'≥','<>':'≠','=<':'≤','=>':'≥','!=':'≠'}[(XE.buf||(l&&l.t==='op'?l.v:''))+ch];
       if(two){if(!XE.buf){l.v=two;return;}ch=two;}put(ch);return;}
@@ -1641,7 +1709,7 @@ function xHTML(L,caret){const reg=XREG;const lid=reg?reg.L.push(L)-1:0;
     return '';};
   /* step cards: each = starts a new box */
   const seg=(XE.steps||(XE.tm&&!XE.expOnly))&&L===XE.root;
-  let h=seg?'<span class="xsp"><span class="xseg">':'';L.forEach((it,i)=>{if(isCur&&XE.pos===i)h+=car();if(seg&&it.t==='op'&&it.v==='='){h+=`</span></span><span class="xsp"><span class="xi xeq"${reg?` data-l="${lid}" data-i="${i}"`:''}> = </span><span class="xseg">`;return;}h+=`<span class="xi${SL&&i>=SL.a&&i<SL.b?' xsel':''}"${reg?` data-l="${lid}" data-i="${i}"`:''}>${item(it)}</span>`;});
+  let h=seg?'<span class="xsp"><span class="xseg">':'';L.forEach((it,i)=>{if(isCur&&XE.pos===i)h+=car();if(seg&&it.t==='op'&&it.v==='='&&!it.pl){h+=`</span></span><span class="xsp"><span class="xi xeq"${reg?` data-l="${lid}" data-i="${i}"`:''}> = </span><span class="xseg">`;return;}h+=`<span class="xi${SL&&i>=SL.a&&i<SL.b?' xsel':''}"${reg?` data-l="${lid}" data-i="${i}"`:''}>${item(it)}</span>`;});
   if(isCur&&XE.pos===L.length)h+=car();return h+(seg?'</span></span>':'');}
 const xNormExp=e=>{e=e.replace(/\s/g,'').replace(/−/g,'-');if(e==='1'){XFL.one=true;return '';}if(/^[mn]+$/.test(e))return e.split('').sort().join('');
   const m=e.match(/^([mn])\+([mn])$/);if(m)return [m[1],m[2]].sort().join('+');return e;};
@@ -1657,23 +1725,31 @@ function xStr(L){return L.map(it=>{
 /* ===== several lines, each one typed in the same box as a main answer (Alina, Dec 23) =====
    CUR.ml = {rows: the typing state of each line, act: the line being typed, ans: true when the last line is the "x =" answer line, kind: 'eq' or 'dom'} */
 function mlRow(kind){const sv=XE;xNew(null,false,'abcdefghjklmnpqstuvwxyz',false);Object.assign(XE,{lines:kind,anyPow:true,numPow:true,dec:true,negPow:false,sumOut:false,words:kind==='dom'?{or:' or ',and:' and ',infinity:'∞',inf:'∞',u:'∪'}:{or:' or ',and:' and '}});const r=XE;XE=sv;return r;}
-function mlInit(kind,ans){CUR.ml={kind,ans,act:0,rows:Array.from({length:ans?2:1},()=>mlRow(kind))};XE=CUR.ml.rows[0];}
+function mlInit(kind,ans){CUR.ml={kind,ans,act:ans?1:0,rows:Array.from({length:ans?2:1},()=>mlRow(kind))};XE=CUR.ml.rows[CUR.ml.act];
+  /* the "x =" line: = opens the next box there, and the cursor starts in it (Alina, Dec 24); in the lines above, = is just a sign */
+  if(ans)XE.steps=true;}
 const mlTop=()=>{XE.pw=null;XE.ri=null;while(XE.cur.up){const o=XE.cur.up;XE.cur=o.up;XE.pos=o.up.indexOf(o)+1;}};
 function mlHTML(){return `<div class="xrows"><div id="xrl"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div>`;}
 function mlDraw(){const br=document.querySelector('#card .mldbr');if(br)br.classList.toggle('one',CUR.ml.rows.length<2);const m=CUR.ml,L=m.rows.length,lw=m.ans?L-2:L-1,on=document.activeElement===$('xin');
-  $('xrl').innerHTML=m.rows.map((r,k)=>`<div class="mlr${m.ans&&k===L-1?' mla':''}" data-row="${k}">${m.ans&&k===L-1?`<span class="mlx">${M(X_+' =')}</span>`:''}<div class="ed xed slim${k===m.act&&on?' on':''}"${k===m.act?' id="xed"':''}></div>${k===lw?'<button class="dnl" id="dadd" title="New line" aria-label="New line">↵</button>':''}</div>`).join('');
+  $('xrl').innerHTML=m.rows.map((r,k)=>`<div class="mlr${m.ans&&k===L-1?' mla':''}" data-row="${k}">${m.ans&&k===L-1?`<span class="mlx">${M(X_+' =')}</span>`:''}<div class="ed xed slim${r.steps?' steps':''}${k===m.act&&on?' on':''}"${k===m.act?' id="xed"':''}></div>${k===lw?'<button class="dnl" id="dadd" title="New line" aria-label="New line">↵</button>':''}</div>`).join('');
   const act=m.rows[m.act];document.querySelectorAll('#xrl .xed').forEach((e,k)=>{if(k!==m.act){XE=m.rows[k];e.innerHTML=xHTML(XE.root,false);}});XE=act;xPaint();
   const xi=$('xin'),r=$('xed').parentNode;xi.style.top=(r.offsetTop+r.offsetHeight/2)+'px';
   const b=$('dadd');b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{mlAdd(lw+1);$('xin').focus({preventScroll:true});};fitMath($('xrl'));}
 function mlGo(k){const m=CUR.ml;XE.buf='';XE.pw=null;XE.ri=null;XE.sel=null;m.act=k;XE=m.rows[k];XE.pw=null;XE.ri=null;XE.cur=XE.root;XE.pos=XE.root.length;mlDraw();}
 function mlAdd(k){const m=CUR.ml;m.rows.splice(k,0,mlRow(m.kind));if(m.act>=k)m.act++;mlGo(k);}
+/* a line longer than the card gets smaller letters */
+function mlFit(){const X=$('xrl');if(!X)return;const K=$('card'),kc=getComputedStyle(K),w=K.clientWidth-parseFloat(kc.paddingLeft)-parseFloat(kc.paddingRight)-(document.querySelector('#card .mldbr')?26:0);X.querySelectorAll('.mlr').forEach(r=>{const e=r.querySelector('.xed'),x=r.querySelector('.mlx');let z=32;r.style.fontSize='';
+  while(z>17&&Math.max(e.offsetWidth,...[...e.querySelectorAll('.xsp')].map(q=>q.scrollWidth+4))+(x?x.offsetWidth+8:0)>w-(r.querySelector('.dnl')?44:0))r.style.fontSize=(--z)+'px';});}
 /* ⌫ in an empty line takes the line away */
 function mlDel(){const m=CUR&&CUR.ml;if(!m||XE.root.length||XE.buf||(m.ans&&m.act===m.rows.length-1)||m.rows.length<=(m.ans?2:1))return false;const k=m.act;m.rows.splice(k,1);m.act=Math.max(0,k-1);XE=m.rows[m.act];mlGo(m.act);return true;}
 function mlEnter(){const m=CUR.ml,L=m.rows.length;if(m.ans){if(m.act===L-1)$('chk').click();else if(!XE.root.length)mlGo(L-1);else mlAdd(m.act+1);}
   else if(m.act===L-1&&XE.root.length)mlAdd(L);else $('chk').click();}
 /* a typed line as plain text, for the log */
 const xTxt=s=>{let t=s.replace(/\^\{([^{}]*)\}/g,(m,e)=>/^\w+$/.test(e)?'^'+e:'^('+e+')').replace(/r\{\}/g,'√').replace(/\*/g,'·');for(let k=0;k<3;k++)t=t.replace(/\((-?[\w^]+)\)\/\((-?[\w^]+)\)/g,'$1/$2');return t.replace(/\[/g,'(').replace(/\]/g,')').replace(/\s+/g,' ').trim();};
-const mlRead=()=>{const m=CUR.ml,sv=XE;const o=m.rows.map(r=>{XE=r;XFL={};return {s:xStr(r.root),h:r.root.length?M(xHTML(r.root,false)):'',n:r.root.length};});XE=sv;return o;};
+const mlRead=()=>{const m=CUR.ml,sv=XE;const o=m.rows.map(r=>{XE=r;XFL={};let L=r.root;const all=xStr(L);
+    /* the last box; "3 = x" typed there: the box before it */
+    if(r.steps){L=tbSeg(r.root);if(xStr(L)==='x'){const k=r.root.lastIndexOf(r.root.filter(i=>i.t==='op'&&i.v==='=').pop());if(k>0)L=tbSeg(r.root.slice(0,k));}}
+    return {s:xStr(L),all,h:L.length?M(xHTML(L,false)):'',n:r.root.length};});XE=sv;return o;};
 /* the buttons under the lines: they type into the line with the cursor */
 const RADICON='<svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><path d="M2 12 L5.5 10 L9.5 19 L14 3 H28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="7" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg>',
   FRICON='<svg viewBox="0 0 22 24" width="22" height="24" style="display:block"><path d="M2 12 H20" stroke="currentColor" stroke-width="1.6"/><rect x="6.5" y="1.5" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/><rect x="6.5" y="14.5" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg>';
@@ -1769,10 +1845,10 @@ GX.eq=(a,b)=>{const p=GX.ex(a),q=GX.ex(b);if(p&&q)return p[0]===q[0]&&p[1]===q[1
 const gTop=x=>x.t==='-'?gTop(x.b):x,gLogs=x=>{const o=[];GX.has(x,y=>{if(y.t==='l')o.push(y);return false;});return o;},gNegE=x=>GX.has(x,y=>y.t==='^'&&(GX.neg(y.e)||(GX.ex(y.e)||[0n])[0]<0n));
 const GFORM=[
   [/^Write with a positive power/,(x)=>GX.has(x,y=>y.t==='^')&&!gNegE(x)],
-  [/^Write with a negative power/,(x)=>gNegE(x)&&gTop(x).t==='^'],
   [/^Write without an exponent/,x=>!GX.has(x,y=>y.t==='^')],
   [/^Write as one power/,x=>gTop(x).t==='^'],
-  [/^Write( 1)? as a power of/,(x,S)=>GX.has(x,y=>y.t==='^')&&(!S.tmpl&&S.want0.t==='^'?GX.has(x,y=>y.t==='^'&&GX.can(y.b)===GX.can(S.want0.b)):true)],
+  /* 1/a^n as a power of a: only the negative power */
+  [/^Write( 1)? as a power of/,(x,S)=>GX.has(x,y=>y.t==='^')&&(!(S.want0.t==='^'&&gNegE(S.want0)&&S.want0.b.t!=='/')||(gNegE(x)&&gTop(x).t==='^'))&&(!S.tmpl&&S.want0.t==='^'?GX.has(x,y=>y.t==='^'&&GX.can(y.b)===GX.can(S.want0.b)):true)],
   [/^Write as a root/,x=>GX.has(x,y=>y.t==='r')&&!GX.has(x,y=>y.t==='^'&&y.e.t==='/')],
   [/^Write as (one|a) square root/,x=>x.t==='r'],
   [/^Write as a single root or a power/,x=>['r','^'].includes(x.t)],
@@ -1818,7 +1894,7 @@ function xCheck(card){XFL={};const s=xStr(lastSeg());/* step cards: only the las
   return {ok,dot,idx2:!!XFL.idx2,one:!!XFL.one,par1:!!XFL.par1,s};}
 /* the typed trig answer, with a · between two functions written next to each other (tan α cot α = tan α · cot α) */
 const xTrigStr=()=>xStr(lastSeg()).replace(/a(?=(sin|cos|tan|cot|sec|csc))/g,'a*');
-function xPaint(){const b=$('xed');if(!b)return;XREG={L:[],I:[]};b.innerHTML=xHTML(XE.root,true)||'<span class="caret xc"></span>';b._reg=XREG;XREG=null;fitMath(b);if(CUR&&CUR.mb&&CUR.mb.after)CUR.mb.after();}
+function xPaint(){const b=$('xed');if(!b)return;XREG={L:[],I:[]};b.innerHTML=xHTML(XE.root,true)||'<span class="caret xc"></span>';b._reg=XREG;XREG=null;fitMath(b);if(CUR&&CUR.ml)mlFit();if(CUR&&CUR.mb&&CUR.mb.after)CUR.mb.after();}
 /* a click only moves the cursor, to exactly where it was clicked */
 function xClick(e){const b=$('xed'),reg=b&&b._reg;if(!XE||!reg)return;XE.buf='';const t=e.target;
   const half=(el)=>{const r=el.getBoundingClientRect();return e.clientX<r.left+r.width/2;};
@@ -1909,10 +1985,9 @@ function xTip(card){const S=xside(card);return (isSteps(card)||S.tmpl)&&S.sub!==
 const MIBTN='<button class="key word" data-xw="cant">mission impossible<span class="mi2">undefined, no solution, etc.</span></button>';
 function xCardHTML(card){const S=xside(card);
   const btns=`${(card.set===21||card.set===32||card.spec.rad)&&(!S.tmpl||S.tmpl===TFRAC)?'<span class="rcol"><button class="key word" data-xk="rad" title="Root"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><path d="M2 12 L5.5 10 L9.5 19 L14 3 H28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="7" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button><span class="rhint">type r for √</span></span>':''}${(card.set===22||S.log)&&!S.tmpl?'<button class="key word" data-xk="log">log</button>':''}${(S.pow||card.spec.pow||S.numPow||card.spec.numPow)&&!S.tmpl?'<span class="rcol"><button class="key word" data-xk="pow" title="Power"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><text x="3" y="19" font-size="16" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><rect x="15" y="2" width="11" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button><span class="rhint">or type ^</span></span>':''}`;
-  return header(card)+`${S.q?`<div class="q">${S.q}</div>`:''}${S.sub?`<div class="sm" style="text-align:center">${S.sub}</div>`:''}${S.pic&&!S.picLast?`<div style="text-align:center">${S.pic}</div>`:''}
+  return header(card)+`${S.q?`<div class="q">${S.q}</div>`:''}${S.sub?`<div class="sm${S.sub===STEPTIP?' stept':''}" style="text-align:center">${S.sub}</div>`:''}${xTip(card)?`<div class="sm stept">${xTip(card)}</div>`:''}${S.pic&&!S.picLast?`<div style="text-align:center">${S.pic}</div>`:''}
     ${S.askEq?`<div class="eqrow bl">${M(S.L)}</div><div class="eqrow bl">${M(S.askEq)} <span class="eqg"><span class="m eqd">=</span>`:S.ask?`<div class="eqrow bl">${M(S.L)}</div><div class="eqrow bl"><span style="font:700 20px Nunito,sans-serif">${S.ask}:</span>`:S.eq?`<div class="eqrow bl">${M(S.L)}</div><div class="eqrow bl">`:`<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M(S.L)} <span class="eqg"><span class="m${/class="frac"/.test(S.L+S.R)?'':' eqd'}">=</span>`}
       <div class="xwrap"><div class="ed xed ${S.tmpl===TPOW?'bare':'slim'}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div>${S.askEq||!(S.ask||S.eq)?'</span>':''}</div>
-    ${xTip(card)?`<div class="sm stept">${xTip(card)}</div>`:''}
     ${S.cond?`<div class="xcond">${S.cond}</div>`:''}
     <div style="display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap">${btns}${isSteps(card)||S.tmpl?EQKEY:''}${card.cls==='P'&&!S.tmpl&&!S.eq?MIBTN:''}</div>
     ${S.pic&&S.picLast?`<div style="text-align:center;margin-top:10px">${S.pic}</div>`:''}
@@ -1936,11 +2011,13 @@ function xShow(card){if(card.spec.gen)CUR.inst=RU('inst',()=>card.spec.gen());co
     const r=xCheck(card);CUR.dot=r.dot;CUR.lastS=r.s;CUR.flag=r.ok&&(r.idx2||r.one||r.par1)?(r.idx2?'idx2':r.one?'one':'par1'):'';finish(r.ok,r.s);};
   document.querySelectorAll('[data-xw]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{const w=b.dataset.xw;CUR.word='mission impossible';CUR.lastS=w;finish((S.A||[]).includes(w),CUR.word);};});
   $('idk').onclick=()=>finish(false,"(I don't know)");}
+/* the typed answer is exactly the mistake the numbers tempt them into */
+const trapHit=S=>{try{return S.traps.some(t=>GX.eq(GX.parse(String(CUR.lastS)),GX.parse(String(t))));}catch(e){return false;}};
 function xAnswerHTML(card){const S=xside(card);if(S.back){setTimeout(()=>document.querySelectorAll('.cbf').forEach(f=>{f.style.animation='none';f.style.width='auto';const w=f.getBoundingClientRect().width;f.style.width='';f.style.setProperty('--w',w+'px');f.style.animation='';}),0);return S.back(card);}
   if(S.ask)return `<div class="eqrow bl" style="font-size:22px"><span>${S.ask} of ${M(S.L)}: ${M(S.R)}</span></div>${S.note?`<div class="msg">${S.note}</div>`:''}`;
-  if(S.A&&(S.A[0]==='undefined'||S.A[0]==='cant'))return `<div class="eqrow bl"><span>${M(S.L)} ${WD(S.A[0]==='undefined'?'is undefined.':'→ mission impossible')}</span></div>${S.note?`<div class="msg">${S.note}</div>`:''}${S.cmp&&!CUR.okNow?`<div class="msg cmp">Compare to:<div>${M(S.cmp)}</div></div>`:''}`;
+  if(S.A&&(S.A[0]==='undefined'||S.A[0]==='cant'))return `<div class="eqrow bl"><span>${M(S.L)} ${WD(S.A[0]==='undefined'?'is undefined.':'→ mission impossible')}</span></div>${S.yel||''}${S.note?`<div class="msg">${S.note}</div>`:''}${S.cmp&&!CUR.okNow?`<div class="msg cmp">Compare to:<div>${M(S.cmp)}</div></div>`:''}`;
   if(S.eq)return `<div class="eqrow bl">${M(S.L.replace(' = ',XEQ))} <span class="m" style="margin:0 10px">⇔</span> ${M(S.R.replace(' = ',XEQ))}</div>${S.cond?`<div class="xcond">${S.cond}</div>`:''}`; /* the conditions on the back too (EQB, Dec 19) */
-  return `<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M(S.L+(/class="frac"/.test(S.L+S.R)?' = ':XEQ)+S.R)}</div>${S.cond?`<div class="xcond">${S.cond}</div>`:''}${S.rule?`<div class="msg">It is the rule ${M(S.rule.replace(' = ',XEQ))} read backwards.</div>`:''}${S.bad&&!CUR.okNow?S.bad:''}${S.note?`<div class="msg">${S.note}</div>`:''}`;}
+  return `<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M(S.L+(/class="frac"/.test(S.L+S.R)?' = ':XEQ)+S.R)}</div>${S.cond?`<div class="xcond">${condB(S.cond)}</div>`:''}${S.rule?`<div class="msg">It is the rule ${M(S.rule.replace(' = ',XEQ))} read backwards.</div>`:''}${S.bad&&!CUR.okNow?S.bad:''}${S.traps&&!CUR.okNow&&trapHit(S)?YB(S.yel):''}${S.note?`<div class="msg">${S.note}</div>`:''}`;}
 function xYours(card){if(CUR&&CUR.word)return esc(CUR.word);if(XE&&XE.trig)return M(xHTML(lastSeg(),false))||'(empty)';const S=xside(card);
   /* only the last box that has something in it */
   return M(xHTML(lastSeg(),false))||'(empty)';}
@@ -1949,12 +2026,12 @@ function xNote(){const n=[];if(CUR.dot)n.push("next time you don't need the mult
   return n.length?`<div class="msg">Correct — but ${n.join(', and ')}.</div>`:'';}
 /* reference pages */
 function xRefHTML(set){if(set===22)return logRefHTML();
-  if(set===21){const one=(id,fr_)=>{const c=byId(id);return `<div class="bl${fr_?' ldef':''}">${M(c.spec.L+XEQ+c.spec.R)}${c.spec.cond?`<div class="xcond">${c.spec.cond}</div>`:''}</div>`;};
+  if(set===21){const one=(id,fr_)=>{const c=byId(id);return `<div class="bl${fr_?' ldef':''}">${M(c.spec.L+XEQ+c.spec.R)}${c.spec.cond?`<div class="xcond">${condB(c.spec.cond)}</div>`:''}</div>`;};
     if(CLS==='X')return `<div class="eqs">${one('R-HALF-F')}${one('R-SQA-F')}${one('R-SQP-F')}${one('R-SQQ-F')}</div>`;
     return `<div class="eqs"><div class="rref2"><div>${one('R-RAT-F',1)}${one('R-HALF-F')}${one('R-THIRD-F')}</div><div>${one('R-SQA-F',1)}${one('R-SQP-F')}${one('R-SQQ-F')}</div></div><div class="msg" style="margin:0">All exponent rules apply to radicals written as powers.</div></div>`;}
   if(set===20){const G=[['Same base',['X-PROD-F','X-QUOT-F','X-POW-F']],['Same exponent',['X-PRODP-F','X-QUOTP-F']],['Negative exponent',['X-NEG-F','X-INV-F','X-NEGQ-F']],['',['X-ZERO-F']]];
     return `<div class="eqs">${G.map(([h,ids])=>(h?`<div class="refsec">${h}</div>`:'<div class="refsec"></div>')+ids.map(id=>{const c=byId(id);return `<div class="bl">${M(c.spec.L+XEQ+c.spec.R)}</div>`;}).join('')).join('')}</div>`;}const C=CARDS.filter(c=>c.set===set&&!c.spec.dom&&!c.spec.gen&&!c.spec.eq&&!/-B$/.test(c.id)&&!(c.spec.A&&['undefined','cant'].includes(c.spec.A[0])));
-  return `<div class="eqs">${C.map(c=>`<div class="bl">${M(c.spec.L+XEQ+c.spec.R)}${c.spec.cond?`<div class="xcond">${c.spec.cond}</div>`:''}</div>`).join('')}</div>`;}
+  return `<div class="eqs">${C.map(c=>`<div class="bl">${M(c.spec.L+XEQ+c.spec.R)}${c.spec.cond?`<div class="xcond">${condB(c.spec.cond)}</div>`:''}</div>`).join('')}</div>`;}
 /* logarithms reference: the definition (with its conditions), small facts that follow from it, then the rules; the two change-of-base forms braced together */
 function logRefHTML(){const b=vi('b'),a=vi('a'),c=vi('c'),m=vi('m'),n=vi('n'),E=(L,R)=>M(L+XEQ+R);
   /* in sections (Alina, Dec 19): the definition framed; product/quotient under one brace; powers; change of base; basic facts */
@@ -2074,13 +2151,13 @@ const TBXIN='<input id="xin" class="xin" type="text" autocomplete="off" autocapi
 const tbPi=x=>`<div class="t2keys"><button class="key word" data-xk="ch:π">π</button>${x||''}<span class="sm">You can type p for ${M('π')}.</span></div>`,tbTip=`<div class="sm stept">${STEPTIP}</div>`;
 /* boxes: {id: options}; none = the box also takes the word none, steps = typing = starts a new box */
 function tbWire(boxes,onCheck,after){const rows={};for(const [id,o] of Object.entries(boxes)){xNew(null);Object.assign(XE,{conv:true},o);rows[id]=XE;}
-  CUR.mb={rows,act:null,after};document.querySelectorAll('#card [data-bx]').forEach(e=>{if(boxes[e.dataset.bx].steps)e.classList.add('steps');});tbGo(Object.keys(boxes)[0]);xBind();
+  CUR.mb={rows,act:null,after};document.querySelectorAll('#card [data-bx]').forEach(e=>{if(boxes[e.dataset.bx].steps)e.classList.add('steps');XE=rows[e.dataset.bx];e.innerHTML=xHTML(XE.root,false);});tbGo(Object.keys(boxes)[0]);xBind();
   document.querySelectorAll('#card [data-tbnone]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{tbGo(b.dataset.tbnone);XE.root.length=0;XE.cur=XE.root;XE.pos=0;xType('n');xPaint();$('xin').focus({preventScroll:true});};});
   $('chk').onclick=onCheck;$('idk').onclick=()=>finish(false,"(I don't know)");}
 function tbGo(id){const m=CUR.mb,o=$('xed'),on=o&&o.classList.contains('on');if(o){XE.sel=null;o.removeAttribute('id');o.classList.remove('on');o.innerHTML=xHTML(XE.root,false);o._reg=null;fitMath(o);}
   m.act=id;XE=m.rows[id];XE.pw=null;XE.sel=null;XE.cur=XE.root;XE.pos=XE.root.length;const n=document.querySelector(`#card [data-bx="${id}"]`);n.id='xed';if(on)n.classList.add('on');xPaint();}
 /* what is in a box: the last part after = that isn't empty. s: as the math readers take it; v: as plain text */
-const tbSeg=L=>{let g=[],last=[];L.forEach(i=>{if(i.t==='op'&&i.v==='='){if(g.length)last=g;g=[];}else g.push(i);});return g.length?g:last;};
+const tbSeg=L=>{let g=[],last=[];L.forEach(i=>{if(i.t==='op'&&i.v==='='&&!i.pl){if(g.length)last=g;g=[];}else g.push(i);});return g.length?g:last;};
 const tbStr=L=>xStr(L).replace(/\[/g,'(').replace(/\]/g,')');
 const tbTxt=s=>s.replace(/\((-?(?:[\d.]*π|[\d.]+))\)(?=\/)/g,'$1').replace(/\/\(([\d.]+|π)\)/g,'/$1').replace(/\*/g,'·').replace(/=/g,' = ');
 const tbVal=id=>{const s=tbStr(tbSeg(CUR.mb.rows[id].root));return {s,v:tbTxt(s)};};
@@ -2113,8 +2190,8 @@ const angNz=v=>unitA(v).s.replace(/[\s°()]/g,'').replace(/[−–]/g,'-').repla
 const R_ANG={
   show(card){const I=CUR.inst=RU('inst',()=>angGen(card.unit));saveStore();const U=card.unit==='deg'?'°':'radians';$('card').classList.add('ang');
     const bx=(id,lab)=>`<div class="p"><label for="${id}">${lab}</label>${tbBox(id)}<span class="pu">${U}</span></div>`;
-    $('card').innerHTML=header(card)+`<div class="q">Find the angle and its reference angle.</div>
-      <div class="angans${card.unit==='rad'?' rad':''}">${bx('a1','Angle =')}${bx('a2','Reference angle =')}${TBXIN}</div>${angFront(I.th,angLab(I))}<div class="angmid"><div class="t2keys">${card.unit==='rad'?'<button class="key word" data-xk="ch:π">π</button>':''}<button class="key word" data-tbnone="a2" title="No reference angle">none</button>${EQKEY}${card.unit==='rad'?`<span class="sm">You can type p for ${M('π')}. Expressions like 3p − p/7 are accepted.</span>`:''}</div>${tbTip}</div>${t2Ftr}`;angFrontWire(I.th,angLab(I));
+    $('card').innerHTML=header(card)+`<div class="q">Find the angle and its reference angle.</div>${tbTip}
+      <div class="angans${card.unit==='rad'?' rad':''}">${bx('a1','Angle =')}${bx('a2','Reference angle =')}${TBXIN}</div><div class="angmid"><div class="t2keys">${card.unit==='rad'?'<button class="key word" data-xk="ch:π">π</button>':''}<button class="key word" data-tbnone="a2" title="No reference angle">none</button>${EQKEY}${card.unit==='rad'?`<span class="sm">You can type p for ${M('π')}. Expressions like 3p − p/7 are accepted.</span>`:''}</div></div>${angFront(I.th,angLab(I))}${t2Ftr}`;angFrontWire(I.th,angLab(I));
     tbWire({a1:{steps:true},a2:{steps:true,none:true}},()=>{if(!tbFull())return;const w1=tbVal('a1'),w2=tbVal('a2'),v1=w1.v,v2=w2.v;
       const t1=I.unit==='deg'?{deg:I.th}:{rad:I.c},t2=I.r==null?{none:true}:I.unit==='deg'?{deg:I.r}:{rad:I.r};
       const c1=cmpA(parseAx(w1.s),t1),c2=cmpA(parseAx(w2.s),t2);CUR.typed=v1+' ; '+v2;CUR.angY=[c1.same?'':v1,c2.same?'':v2];
@@ -2143,32 +2220,18 @@ function cvEval(s){const g=(a,b)=>b?g(b,a%b):a,ab=x=>x<0n?-x:x,F=(n,d)=>{if(!d)t
     case '*':case '/':{const a=ev(e.t==='*'?e.a:e.n);let b=ev(e.t==='*'?e.b:e.d);if(e.t==='/'){const k=Object.keys(b).filter(k=>b[k][0]);if(k.length!==1)throw 0;b={[-k[0]]:F(b[k[0]][1],b[k[0]][0])};}
       const o={};for(const i in a)for(const j in b){const k=+i+ +j,p=F(a[i][0]*b[j][0],a[i][1]*b[j][1]);o[k]=o[k]?F(o[k][0]*p[1]+p[0]*o[k][1],o[k][1]*p[1]):p;}return o;}}throw 0;};
   const o=ev(GX.parse(s)),k=Object.keys(o).filter(k=>o[k][0]);return k.length>1?null:k.length?{k:+k[0],n:Number(o[k[0]][0]),d:Number(o[k[0]][1])}:{k:0,n:0,d:1};}
-/* that value as a simplified fraction: math, and plain text */
-const cvParts=v=>{const pi=k=>k>1?'π'+(k<4?'²³'[k-2]:'^'+k):k===1?'π':'',a=Math.abs(v.n),N=v.k>0?(a===1?'':a)+pi(v.k):String(a),D=v.k<0?(v.d===1?'':v.d)+pi(-v.k):v.d===1?'':String(v.d);return [v.n<0,N,D];};
-const cvH=v=>{const [m,N,D]=cvParts(v),s=x=>x.replace('²','<sup>2</sup>').replace('³','<sup>3</sup>');return (m?'−':'')+(D?fr(s(N),s(D)):s(N));};
-const cvT=v=>{const [m,N,D]=cvParts(v);return (m?'-':'')+N+(D?'/'+(/^(\d+|π)$/.test(D)?D:'('+D+')'):'');};
-/* the simplified value, when it isn't what is written already */
-const cvNew=w=>{let v;try{v=cvEval(w.s);}catch(e){return {bad:true};}return {v,sh:!!v&&cvT(v)!==w.v.replace(/^-\((.*)\)$/,'-$1')};};
-/* the buttons · 180/π and · π/180: they multiply everything after the last = */
-function cvMul(N,D){const R=XE.root;XE.pw=null;XE.sel=null;XE.buf='';let i=R.length;while(i>0&&!(R[i-1].t==='op'&&R[i-1].v==='='))i--;
-  XE.cur=R;const mk=c=>c==='π'?{t:'v',v:'π'}:{t:'num',v:c},empty=i===R.length;
-  if(R.slice(i+1).some(x=>x.t==='op'&&/[+\-]/.test(x.v))){const p={t:'par',in:R.splice(i),p:'',up:R};R.push(p);}
-  const f={t:'frac',n:[mk(N)],d:[mk(D)]};R.push({t:'op',v:'·'},f);xOwn(R,null);XE.pos=empty?i:R.length;}
 const R_CONV={
-  /* one box: the student types the number, multiplies it with a button if they like, and the simplified value is what counts */
+  /* the student multiplies and simplifies; = opens the next box, and the last box has to be simplified (Alina, Dec 24). No key or text may hint at 180 */
   show(card){const I=CUR.inst=RU('inst',()=>convGen());const toRad=card.dir==='r';
-    $('card').innerHTML=header(card)+`<div class="q">Convert to ${toRad?'radians':'degrees'}.</div>
-      <div class="eqrow ctr tbx cvx">${M((toRad?degTxt(I.d):radHTML(...I.c))+' =')} ${tbBox('a1')}<span id="cvr" class="m"></span>${toRad?'':'<span class="m deg">°</span>'}${TBXIN}</div>
-      <div class="t2keys">${[['180','π'],['π','180']].map(([n,d])=>`<button class="key word cvb" data-cv="${n}/${d}"><span class="m">· ${fr(n,d)}</span></button>`).join('')}<button class="key word" data-xk="ch:π">π</button>${EQKEY}</div>
-      <div class="sm stept">You can type p for ${M('π')}. ${STEPTIP}</div>${t2Ftr}`;
-    const show=()=>{const e=$('cvr');if(!e)return;const c=XE.root.length?cvNew(tbVal('a1')):{};e.innerHTML=c.sh?'= '+cvH(c.v):'';};
-    tbWire({a1:{steps:true}},()=>{if(!tbFull())return;const w=tbVal('a1'),c=cvNew(w);if(c.bad)return;/* something is still missing */
-      const v=c.v,all=tbTxt(tbStr(XE.root))+(c.sh?' = '+cvT(v):'');CUR.typed=all;CUR.cvy=M(xHTML(tbSeg(XE.root),false)+(c.sh?' = '+cvH(v):''));
+    $('card').innerHTML=header(card)+`<div class="q">Convert to ${toRad?'radians':'degrees'}.</div>${tbTip}
+      <div class="eqrow ctr tbx cvx${toRad?'':' cvd'}">${M((toRad?degTxt(I.d):radHTML(...I.c))+' =')} ${tbBox('a1')}${TBXIN}</div>
+      ${tbPi(EQKEY)}${t2Ftr}`;
+    tbWire({a1:{steps:true}},()=>{if(!tbFull())return;const w=tbVal('a1');let v,todo;try{v=cvEval(w.s);todo=GX.todo(GX.parse(w.s)).length;}catch(e){return;}/* something is still missing */
+      const all=tbTxt(tbStr(XE.root));CUR.typed=all;CUR.cvy=M(xHTML(tbSeg(XE.root),false));
       const a=!v?{bad:true}:v.k===0?{deg:v.n/v.d}:v.k===1?{rad:[v.n,v.d]}:{bad:true},k=cmpA(a,toRad?{rad:I.c}:{deg:I.d});
-      if(k.same)finish(true,all);else{if(k.val)CUR.noSched=true;finish(false,all);}},show);
-    document.querySelectorAll('[data-cv]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{cvMul(...b.dataset.cv.split('/'));xPaint();$('xin').focus({preventScroll:true});};});},
+      CUR.cvs=k.same&&!!todo;if(k.same&&!todo)finish(true,all);else{if(k.val&&!k.same)CUR.noSched=true;finish(false,all);}});},
   answer(card){const I=CUR.inst,toRad=card.dir==='r';
-    return `${CUR.noSched?`<div class="msg t2warn">Right value, but answer in ${toRad?'radians':'degrees'}. This card will come back.</div>`:''}
+    return `${CUR.noSched?`<div class="msg t2warn">Right value, but answer in ${toRad?'radians':'degrees'}. This card will come back.</div>`:''}${CUR.cvs?'<div class="t2remind">Right value, but simplify it.</div>':''}
       <div class="eqrow bl" style="font-size:26px">${M(degTxt(I.d)+' = '+radHTML(...I.c))}</div>
       <div class="msg">${M('π')} rad = 180°, so ${toRad?`multiply by ${M(fr('π','180°'))}`:`multiply by ${M(fr('180°','π'))}`}:</div>
       <div class="eqrow bl" style="font-size:24px">${M(toRad?degTxt(I.d)+' · '+fr('π','180°')+' <span style="white-space:nowrap">= '+(I.d<0?'<span class="op">−</span>':'')+fr(Math.abs(I.d)+'π','180')+'</span> <span style="white-space:nowrap">= '+radHTML(...I.c)+'</span>'
@@ -2242,7 +2305,7 @@ function tri3Pic(unit){const d=30,leg=[1,Math.sqrt(3)],sc=Math.min(150/leg[0],21
   const C=[30,175],B=[30+leg[1]*sc,175],A=[30,175-leg[0]*sc],P=44;
   const box=(x,y,tr,id)=>`<span class="ed xed slim tb t3b ${id}" data-bx="${id}" style="left:${x+P}px;top:${y-spY0(d)}px;transform:${tr}"></span>`;
   const L=Math.hypot(B[0]-A[0],B[1]-A[1]),nx=(A[1]-B[1])/L*-1,ny=(B[0]-A[0])/L*-1,mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;
-  return `<div class="spwrap t3w" style="padding-left:${P}px;padding-right:24px">${spTri(d,unit,null)}${TBXIN}${box(C[0]-7,(C[1]+A[1])/2,'translate(-100%,-50%)','t3o')}${box((C[0]+B[0])/2,C[1]+5,'translate(-50%,0)','t3a')}<span class="spl m" style="left:${mx+nx*16+P}px;top:${my+ny*16-spY0(d)}px;color:var(--warn)">1</span></div>`;}
+  return `<div class="spwrap t3w" style="padding-left:${P}px;padding-right:24px">${spTri(d,unit,null)}${TBXIN}${box(C[0]-7,(C[1]+A[1])/2,'translate(-100%,-50%)','t3o')}${box((C[0]+B[0])/2,C[1]+5,'translate(-50%,0)','t3a')}<span class="spl m" style="left:${mx+nx*16+P}px;top:${my+ny*16-spY0(d)}px;color:var(--accent)">1</span></div>`;}
 const T3N=v=>String(v||'').replace(/[\s*]/g,'').replace(/sqrt|r/gi,'√').replace(/^\((\d+)\)\/\((\d+)\)$/,'$1/$2');
 /* any other way to write the same length: (1/2)√3, 3/(2√3) */
 function t3ok(v,want){try{let t=String(v).replace(/\s/g,'').replace(/sqrt|r/gi,'√').replace(/[×·]/g,'*').replace(/÷/g,'/');t=t.replace(/√(\d+(?:\.\d+)?)/g,'r{}[$1]').replace(/√\(([^()]*)\)/g,'r{}[$1]');const x=GX.parse(t);return GX.eq(x,GX.parse(want))&&!GX.todo(x).length;}catch(e){return false;}}
@@ -2251,9 +2314,9 @@ const T3OK={o:['1/2','0.5','.5'],a:['√3/2','(√3)/2','√(3)/2','√(3)/(2)',
 const t3T=s=>s.replace(/r\{\}\[\[([^\[\]]*)\]\]/g,'r{}[$1]').replace(/r\{\}\[([^\[\]]*)\]/g,(m,x)=>/^[\d.]+$/.test(x)?'√'+x:'√('+x+')').replace(/\*/g,'·').replace(/\[/g,'(').replace(/\]/g,')').replace(/(^|[^√])\((√?[\d.]+)\)/g,'$1$2').replace(/(^|[^√])\((√?[\d.]+)\)/g,'$1$2');
 const R_TRI3={
   show(card){const I=CUR.inst=RU('inst',()=>({unit:kDim('unit',[1,1])?'rad':'deg'}));saveStore();
-    $('card').innerHTML=header(card)+`<div class="q">The hypotenuse is 1. Find the lengths of both legs.</div>
+    $('card').innerHTML=header(card)+`<div class="q">The hypotenuse is 1. Find the lengths of both legs.</div>${tbTip}
       <div style="text-align:center">${tri3Pic(I.unit)}</div><div class="spnote">Type the lengths in the boxes on the legs.</div>
-      ${tbTip}<div style="display:flex;justify-content:center;align-items:center;gap:8px;margin:6px 0"><span class="rcol"><button class="key word" data-xk="rad" title="Root">${RADICON}</button><span class="rhint">type r for √</span></span>${EQKEY}</div>${t2Ftr}`;LASTSPX=null;
+      <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin:6px 0"><span class="rcol"><button class="key word" data-xk="rad" title="Root">${RADICON}</button><span class="rhint">type r for √</span></span>${EQKEY}</div>${t2Ftr}`;LASTSPX=null;
     const o={conv:false,flat:true,rad1:true,steps:true};
     tbWire({t3o:o,t3a:o},()=>{if(!tbFull())return;const [o,a]=['t3o','t3a'].map(k=>t3T(xStr(tbSeg(CUR.mb.rows[k].root))));
       CUR.typed='short leg '+o+' ; long leg '+a;finish((T3OK.o.includes(T3N(o))||t3ok(o,'(1)/(2)'))&&(T3OK.a.includes(T3N(a))||t3ok(a,'(r{}[3])/(2)')),CUR.typed);});},
@@ -2402,7 +2465,7 @@ function perFrame(half,turn){const c=140,R=112,a0=50,P=(r,d)=>pt(c,r,d),A=a0+tur
   else if(Math.abs(turn)>0&&Math.abs(turn)<full)s+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${ANGC.purple}"/>`;
   return s+'</svg>';}
 function perAnim(half,dir,bx){dir=dir||1;const box=bx||document.querySelector('#card .perbox');if(!box)return;const end=(half?180:360)*dir,dur=half?1600:2600,t0=performance.now(),id=++ANGANIM;
-  const step=t=>{if(id!==ANGANIM||!box.isConnected)return;const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;box.innerHTML=perFrame(half,end*e);if(k<1)requestAnimationFrame(step);else setTimeout(()=>{if(id===ANGANIM&&box.isConnected)perAnim(half,-dir,bx);},4000);}; /* both directions, taking turns (Dec 23) */
+  const step=t=>{if(id!==ANGANIM||!box.isConnected)return;const k=Math.min(1,(t-t0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;box.innerHTML=perFrame(half,end*e);if(k<1)requestAnimationFrame(step);else setTimeout(()=>{if(id===ANGANIM&&box.isConnected)perAnim(half,-dir,bx);},1200);} /* + 0.3 s before the next swing = 1.5 s (Dec 24) */; /* both directions, taking turns (Dec 23) */
   box.innerHTML=perFrame(half,0);setTimeout(()=>requestAnimationFrame(step),300);}
 function perSVG(half){const W=200,c=100,R=70,a=50*Math.PI/180;const P=[c+R*Math.cos(a),c-R*Math.sin(a)],Q=half?[c-R*Math.cos(a),c+R*Math.sin(a)]:P;
   return `<svg viewBox="0 0 ${W} ${W}" width="${W}" height="${W}">${axesSVG(W,c,R+18)}<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
@@ -2422,14 +2485,14 @@ const R_PER={
       /* another multiple of the period: the line is true, but it isn't the period */
       const h=!a||a.bad||a.none?0:a.rad?a.rad[0]/a.rad[1]:a.deg/180,k=h/(half?1:2);CUR.perk=!c.val&&k!==0&&Number.isInteger(k);finish(c.val,v);});},
   answer(card){const half=card.f==='tan'||card.f==='cot',P=half?'π':'2π';if(!half)setTimeout(()=>perAnim(false),0);
-    return `${CUR.perk?`<div class="t2remind">That's true, but the period is the smallest positive number that works: ${M(P)}.</div>`:''}<div class="t2remind">The period of sine and cosine is ${M('2π')}; the period of tangent and cotangent is ${M('π')}.</div>
+    return `${CUR.perk?`<div class="t2remind">That's true, but the period is the smallest positive number that works: ${M(P)}.</div>`:''}${PERY}
       ${perLine(card.f,`<span class="m">${P}</span>`)}<div class="eqrow" style="font-size:24px">Period = ${M(`${P} (${half?'180°':'360°'})`)}</div>${half?'':`<div class="perbox"></div>
       <div class="msg">After a full turn (${M('2π')}) in either direction, the terminal side of the angle is the same, so all trig values repeat.</div>`}${perMore()}`;},
   okY(card){const half=card.f==='tan'||card.f==='cot';return (half?['π','180']:['2π','360']).includes(angNz(CUR.typed))?'':M(esc(CUR.typed||''));},
   yours(){return esc(CUR.typed||'');}};
 
 /* the big explanation of periods (Alina, Dec 24): the first card of the section, the "Detailed explanation" of the other period cards, and the reference page */
-const PERY=`<div class="t2remind"><div>The period of sine and cosine is ${M('2π')}.</div><div>The period of tangent and cotangent is ${M('π')}.</div></div>`;
+const PERY=`<div class="t2remind pery"><div>The period of sine and cosine is ${M('2π')}.</div><div>The period of tangent and cotangent is ${M('π')}.</div></div>`;
 const perBigHTML=()=>`<div class="perbig">${PERY}
   <p><b>What is the period of a function?</b> Think of a clock. Every 24 hours, the same time of day comes around again. On a clock with hands, it happens even more often: every 12 hours, the hands are back in the same place.</p>
   <div class="perclk"></div>
@@ -2444,7 +2507,7 @@ function clockSVG(h){const I='var(--ink)',A='var(--accent)',P=(r,d)=>{const [x,y
   for(let k=1;k<=12;k++){const [x,y]=P(61,90-30*k);s+=`<text x="${x}" y="${+y+5}" text-anchor="middle" font-size="14" font-weight="600" font-family="Nunito,sans-serif" fill="${I}">${k}</text>`;}
   s+=hand(33,90-30*h,I,5)+hand(50,90-360*h,A,3)+`<circle cx="85" cy="85" r="4" fill="${I}"/>`;const l=h<=3?'3:00':h>=15?'12 hours later: 3:00 again':'';
   return s+`<text x="85" y="184" text-anchor="middle" font-size="14" font-weight="700" font-family="Nunito,sans-serif" fill="${A}">${l}</text></svg>`;}
-function clockAnim(box){if(!box)return;box.innerHTML=clockSVG(3);setTimeout(()=>{const t0=performance.now();const st=n=>{if(!box.isConnected)return;const k=Math.min(1,Math.max(0,(n-t0)/5000)),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;box.innerHTML=clockSVG(3+12*e);if(k<1)requestAnimationFrame(st);else setTimeout(()=>box.isConnected&&clockAnim(box),2000);};requestAnimationFrame(st);},2000);}
+function clockAnim(box,again){if(!box)return;box.innerHTML=clockSVG(3);setTimeout(()=>{const t0=performance.now();const st=n=>{if(!box.isConnected)return;const k=Math.min(1,Math.max(0,(n-t0)/5000)),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;box.innerHTML=clockSVG(3+12*e);if(k<1)requestAnimationFrame(st);else setTimeout(()=>box.isConnected&&clockAnim(box,true),2000);};requestAnimationFrame(st);},again?0:2000);} /* 2 s between two rounds */
 const perBigRun=root=>{if(!root)return;clockAnim(root.querySelector('.perclk'));perAnim(false,1,root.querySelector('.perbox'));};
 /* "Detailed explanation": the big card over the page; ✕, Esc or a tap next to it closes it */
 function perWhy(){if($('whybox'))return;const d=document.createElement('div');d.id='whybox';d.innerHTML=`<div class="card pwc"><button class="xclose" title="Close">✕</button>${perBigHTML()}<div class="ftr"><button class="btn primary" style="flex:1">Close</button></div></div>`;document.body.appendChild(d);
@@ -2459,14 +2522,16 @@ const R_PERREF={
       else if(canReset()&&CARD_V[card.id]){seenNow(card);saveStore();}
       const wasP=PREVIEW==='list';if(wasP&&RANDQ&&RANDQ.length){nextInQ();return;}RANDQ=null;PREVIEW=false;if(wasP)showHome();else go();};},
   answer(){return perBigHTML();},yours(){return '';}};
+const PBN=['sine and cosine','tangent and cotangent'];
 const R_PERBOTH={
-  show(card){const line=(t,id)=>`<div>The period of ${t} <span class="perin">is ${tbBox(id)}.</span></div>`;
-    $('card').innerHTML=header(card)+`<div class="q">Fill in the periods.</div><div class="tbx pertx">${line('sine and cosine','a1')}${line('tangent and cotangent','a2')}${TBXIN}</div>${tbTip}${tbPi(EQKEY)}${t2Ftr}`;
-    tbWire({a1:{steps:true},a2:{steps:true}},()=>{if(!tbFull())return;const w=['a1','a2'].map(tbVal),v=w.map(x=>x.v);CUR.pv=v;CUR.pok=[cmpA(parseS(w[0].s),{rad:[2,1]}).val,cmpA(parseS(w[1].s),{rad:[1,1]}).val];
-      finish(CUR.pok[0]&&CUR.pok[1],`sine and cosine ${v[0]} ; tangent and cotangent ${v[1]}`);});},
+  /* the two lines in random order; the back keeps the order of the front (Alina, Dec 24). z: any order may come twice in a row */
+  show(card){const I=CUR.inst=RU('inst',()=>({ord:Math.random()<.5?[0,1]:[1,0],z:Math.random()}));saveStore();const line=k=>`<div>The period of ${PBN[k]} <span class="perin">is ${tbBox('a'+(k+1))}.</span></div>`;
+    $('card').innerHTML=header(card)+`<div class="q">Fill in the periods.</div><div class="tbx pertx">${I.ord.map(line).join('')}${TBXIN}</div>${tbPi()}${t2Ftr}`;
+    tbWire(Object.fromEntries(I.ord.map(k=>['a'+(k+1),{}])),()=>{if(!tbFull())return;const w=['a1','a2'].map(tbVal),v=w.map(x=>x.v);CUR.pv=v;CUR.pok=[cmpA(parseS(w[0].s),{rad:[2,1]}).val,cmpA(parseS(w[1].s),{rad:[1,1]}).val];
+      finish(CUR.pok[0]&&CUR.pok[1],I.ord.map(k=>PBN[k]+' '+v[k]).join(' ; '));});},
   answer(card){return PERY+perMore();},
-  okY(){const v=CUR.pv||[];return ['2π','360'].includes(angNz(v[0]||''))&&['π','180'].includes(angNz(v[1]||''))?'':v.map(x=>M(esc(x))).join('<span style="width:24px"></span>');},
-  yours(){const v=CUR.pv;return v?`sine and cosine ${esc(v[0])} ${CUR.pok[0]?'✓':'✗'}, tangent and cotangent ${esc(v[1])} ${CUR.pok[1]?'✓':'✗'}`:'';}};
+  okY(){const v=CUR.pv||[];return ['2π','360'].includes(angNz(v[0]||''))&&['π','180'].includes(angNz(v[1]||''))?'':CUR.inst.ord.map(k=>M(esc(v[k]))).join('<span style="width:24px"></span>');},
+  yours(){const v=CUR.pv;return v?CUR.inst.ord.map(k=>`${PBN[k]} ${esc(v[k])} ${CUR.pok[k]?'✓':'✗'}`).join(', '):'';}};
 
 /* ---- 7. reduction formulas: tap the terminal side (Alina, Dec 24) ----
    α and the 7 sides that are the same α away from an axis. One card for each multiple of π/2; 2π also has plain −α.
@@ -2579,8 +2644,8 @@ const R_SIDE={
   yours(){return esc(CUR.typed||'');}};
 
 /* cards */
-CARDS.push({id:'ANG-D',set:30,unit:'deg',R:R_ANG,sched:'ladder'},{id:'ANG-R',set:30,unit:'rad',R:R_ANG,sched:'ladder'});
-CARDS.push({id:'ANG-I',set:30,sd:'init',R:R_SIDE},{id:'ANG-T',set:30,sd:'term',R:R_SIDE});
+CARDS.push({id:'ANG-D',set:30,unit:'deg',R:R_ANG,sched:'once'},{id:'ANG-R',set:30,unit:'rad',R:R_ANG,sched:'once'});
+CARDS.push({id:'ANG-I',set:30,sd:'init',R:R_SIDE,sched:'once'},{id:'ANG-T',set:30,sd:'term',R:R_SIDE,sched:'once'});
 CARDS.push({id:'CONV-R',set:31,dir:'r',R:R_CONV},{id:'CONV-D',set:31,dir:'d',R:R_CONV});
 [1,2,3,4].forEach(q=>CARDS.push({id:'TS-'+q,set:31,qd:q,R:R_TS,tonly:true}));
 ['sin','cos','tan','cot'].forEach(f=>[30,45,60].forEach(d=>CARDS.push({id:`SP-${f.toUpperCase()}${d}`,set:32,xe:true,spec:{gen:spGen(f,d)}})));
@@ -2611,7 +2676,7 @@ function astcGrid(sel,back){const Q=[1,0,2,3];/* screen order: II I / III IV */
   return `<div class="astc">${Q.map(q=>`<div class="aq"><div class="an">${QN[q]}</div><div class="ac"><div class="acf">${ASTC_F.map(o=>w(q,o)).join('')}</div><div class="acw">${w(q,'all')}${w(q,'none')}</div></div></div>`).join('')}</div>`;}
 const astcKey=a=>[...a].sort().join(',');
 const R_ASTC={
-  show(card){CUR.sel=[[],[],[],[]];const draw=()=>{const m=$('astcm')?$('astcm').innerHTML:'';$('card').innerHTML=header(card)+`<div class="q" style="text-align:center;text-align-last:center">Using <b>All Students Take Calculus</b>, tap what is positive in each quadrant.</div>${astcGrid(CUR.sel)}<div class="msg" id="astcm" style="min-height:0">${m}</div>${t2Ftr}`;wire();};
+  show(card){CUR.sel=[[],[],[],[]];const draw=()=>{const m=$('astcm')?$('astcm').innerHTML:'';$('card').innerHTML=header(card)+`<div class="q" style="text-align:center;text-align-last:center">Using <b>All Students Take Calculus</b>, tap what is positive in each quadrant.</div>${astcGrid(CUR.sel)}<div class="msg" id="astcm" style="min-height:0">${m}</div>${t2Ftr}`;wire();addTNav();};
     const wire=()=>{document.querySelectorAll('.ach').forEach(b=>b.onclick=()=>{const q=+b.dataset.q,o=b.dataset.o;let a=CUR.sel[q];
         if(o==='all')a=ASTC_F.every(f=>a.includes(f))?[]:[...ASTC_F];else if(o==='none')a=a.includes('none')?[]:['none'];
         else a=a.includes(o)?a.filter(v=>v!==o):a.filter(v=>v!=='none').concat(o);CUR.sel[q]=a;if($('astcm'))$('astcm').innerHTML='';draw();});
@@ -2749,7 +2814,7 @@ function mathFix(root){if(!root||!root.querySelectorAll)return;
     if(!u.matches('.xed,.xseg'))u.classList.add('mwrap');});}
 function fitMath(root){if(!root)return;mathFix(root);
   /* red box steps: a long line makes them all smaller, so they fit on a phone */
-  root.querySelectorAll('.rbx').forEach(e=>{const K=e.closest('.card'),cs=K&&getComputedStyle(K),w=K?K.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight):0;if(!(w>0)||!e.offsetWidth)return;const wide=()=>{const B=[...e.querySelectorAll('.rbe,.rbl')].map(x=>x.getBoundingClientRect());return Math.max(...B.map(b=>b.right))-Math.min(...B.map(b=>b.left))>w;};
+  root.querySelectorAll('.rbx').forEach(e=>{const K=e.closest('.t7col')||e.closest('.card'),cs=K&&getComputedStyle(K),w=K?K.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight):0;if(!(w>0)||!e.offsetWidth)return;const wide=()=>{const B=[...e.querySelectorAll('.rbe,.rbl')].map(x=>x.getBoundingClientRect());return Math.max(...B.map(b=>b.right))-Math.min(...B.map(b=>b.left))>w;};
     let z=24;e.style.fontSize=z+'px';while(z>15&&wide())e.style.fontSize=(--z)+'px';
     e.querySelectorAll('.rbq>span').forEach(q=>{let y=17;q.style.fontSize='';while(y>12&&q.offsetWidth>w)q.style.fontSize=(--y)+'px';});});
   /* "tap the base" cards: a long number makes the whole line smaller, so it fits on a phone */
@@ -2778,9 +2843,24 @@ function fitMath(root){if(!root)return;mathFix(root);
   root.querySelectorAll('sup').forEach(sp=>{const f=sp.querySelector(':scope>.sfr');if(!f)return;const prev=sp.previousSibling;if(!prev||(prev.nodeType===1&&prev.classList.contains('pg')))return;
     sp.style.position='relative';sp.style.top='0px';const bi=inkOf(prev),si=inkOf(sp);if(!isFinite(bi.top)||!isFinite(si.bot))return;
     const want=bi.top+0.1*(si.bot-si.top);sp.style.top=(want-si.bot)+'px';});}
+/* text on the backs (Alina, Dec 24): all sentences of a side share one box, as wide as its longest line, in the middle of the card; the lines are
+   justified and the last one starts at the left. Yellow boxes, formulas on their own line, pictures and buttons stay centered. Fronts stay as they are */
+const TJNOT='.wk,.rbx,.t7c,.eqrow,.t2remind,.xcond,.cmp,.icol,.eqs,.swp,svg,button';
+function alignBack(){const K=$('card');if(!K||!(K.classList.contains('bk-ok')||K.classList.contains('bk-no')))return;const T=[],words=n=>{if(n.nodeType===3)return /[A-Za-z]{2}/.test(n.nodeValue);return n.nodeType===1&&!n.matches('.m,.mu,.mo')&&[...n.childNodes].some(words);};
+  const walk=el=>{let run=[];const put=()=>{if(run.some(words)){const d=document.createElement('div');d.className='tj';run[0].before(d);run.forEach(n=>d.appendChild(n));T.push(d);}run=[];};
+    [...el.childNodes].forEach(n=>{if(n.nodeType===1&&(n.matches(TJNOT)||/^(DIV|P)$/.test(n.tagName))){put();if(n.classList.contains('tj'))T.push(n);else if(!n.matches(TJNOT))walk(n);}else run.push(n);});put();};
+  K.querySelectorAll('.msg,.perbig>p').forEach(e=>{if(!e.closest('.cmp,.t2remind,.tj')&&e.id!=='dmsg')walk(e);});const V=T.filter(d=>d.parentNode.offsetWidth);if(!V.length)return;
+  const cs=getComputedStyle(K),max=K.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);let W=0;
+  V.forEach(d=>{const m=Math.min(max,d.closest('.perbig')?620:480);d.style.width=m+'px';d.classList.add('tjm');});
+  V.forEach(d=>{const r=document.createRange();r.selectNodeContents(d);const l=d.getBoundingClientRect().left,N=[];
+    [...r.getClientRects()].filter(b=>b.width>1&&b.height>1).sort((a,b)=>a.bottom-b.bottom).forEach(b=>{W=Math.max(W,b.right-l);const y=(b.top+b.bottom)/2,L=N.find(q=>y>q.t&&y<q.b);if(L){L.r=Math.max(L.r,b.right-l);L.t=Math.min(L.t,b.top);L.b=Math.max(L.b,b.bottom);}else N.push({t:b.top,b:b.bottom,r:b.right-l});});
+    const w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())for(const m of x.nodeValue.matchAll(/ /g)){r.setStart(x,m.index);r.setEnd(x,m.index+1);const b=r.getBoundingClientRect(),y=(b.top+b.bottom)/2,L=N.find(q=>y>q.t&&y<q.b);if(L&&b.width)L.n=(L.n||0)+1;}
+    d.lns=N.sort((a,b)=>a.t-b.t).slice(0,-1);});
+  /* a line that would get holes between its words (over 10 px more a space): that text stays left-aligned */
+  V.forEach(d=>{d.classList.remove('tjm');d.classList.toggle('tjl',d.lns.some(q=>W-q.r>10*(q.n||1)));d.style.width=Math.min(max,Math.ceil(W+.5))+'px';});}
 /* anything painted into the card gets the same look, also parts redrawn later; typing in the answer box repaints only the box */
-{const mfOb=new MutationObserver(L=>{if(L.every(m=>m.target.closest&&m.target.closest('.xed')))return;fitMath($('card'));mfOb.takeRecords();});mfOb.observe($('card'),{childList:true,subtree:true});}
-document.fonts&&document.fonts.ready.then(()=>fitMath($('card')));addEventListener('resize',()=>fitMath($('card')));
+{const mfOb=new MutationObserver(L=>{if(L.every(m=>m.target.closest&&m.target.closest('.xed')))return;fitMath($('card'));alignBack();mfOb.takeRecords();});mfOb.observe($('card'),{childList:true,subtree:true});}
+document.fonts&&document.fonts.ready.then(()=>{fitMath($('card'));alignBack();});addEventListener('resize',()=>{fitMath($('card'));alignBack();});
 /* ===== teacher view: Back and Skip (nothing is saved) ===== */
 const THIST=[];let TBACK=false;
 function addTNav(){if(!TEACHER||!CUR||!CUR.card||$('tnav'))return;const el=$('card');
@@ -2806,7 +2886,7 @@ function verCheck(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})
 new MutationObserver(()=>{const c=$('card');if(c&&!c.querySelector('.verdict'))c.classList.remove('bk-ok','bk-no');}).observe($('card'),{childList:true});
 function showUpdate(){$('card').innerHTML=`<div class="tag">Update</div><div style="font:700 20px Nunito,sans-serif;margin:18px 0 8px;text-align:center">There's a new version of the app.</div><div class="msg">Your progress is saved.</div><div class="ftr"><button class="btn primary" id="upd" style="flex:1">Tap to refresh</button></div>`;
   $('upd').onclick=()=>{try{saveStore();}catch(e){}setTimeout(()=>location.reload(),300);};}
-verCheck();setInterval(verCheck,180000);
+verCheck();setInterval(()=>{verCheck();relLoad();},180000);
 /* a card taller than the screen opens at its top, front and back (Alina, Dec 19) */
 function cardTop(){const k=$('card');if(!k)return;const r=k.getBoundingClientRect();if(r.top<0||(r.bottom>innerHeight&&r.height>innerHeight-20))window.scrollBy(0,r.top-6);}
 {const sc=showCard,fi=finish;showCard=function(){const r=sc.apply(this,arguments);requestAnimationFrame(()=>setTimeout(cardTop,30));return r;};finish=function(){const r=fi.apply(this,arguments);requestAnimationFrame(()=>setTimeout(cardTop,30));return r;};}
@@ -2845,18 +2925,19 @@ function keepCard(card){if(!CUR||CUR.card!==card||CUR.fin||PREVIEW)return;ST.kep
 function leaveCard(){if(!CUR||!CUR.card||CUR.fin||PREVIEW||TEACHER)return;const card=CUR.card;FORCE={id:card.id,n:Math.floor(Math.random()*10)};const same=!!(ST.kept&&ST.kept[card.id]);
   ST.left=(ST.left||0)+1;try{saveStore();}catch(e){}
   clogAdd({q:card.id,t:Date.now(),level:logLevel(card),card:card.id,res:'left',typed:same?'(left the card; same one comes back)':'(left the card; new version comes back)',sec:Math.round(Math.min(8000,Math.max(0,Date.now()-(CUR.t0||Date.now())))/100)/10});}
-function showHome(msg){leaveCard();REPEAT=null;if(UPDATE&&!TEACHER){showUpdate();return;}/* new messages are checked on the map too, at most once a minute */if(Date.now()-LASTMSG>60000){LASTMSG=Date.now();showMsgs(()=>{if(!CUR)showHome(msg);},true);}clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');el.classList.remove('pc');
+function showHome(msg){leaveCard();REPEAT=null;if(keepOn()){FOCUS=null;FCLS=null;}if(UPDATE&&!TEACHER){showUpdate();return;}/* new messages are checked on the map too, at most once a minute */if(Date.now()-LASTMSG>60000){LASTMSG=Date.now();showMsgs(()=>{if(!CUR)showHome(msg);},true);}clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');el.classList.remove('pc');
   const avail=availFor(null);
   el.innerHTML=`<div class="home">${msg?`<div style="text-align:center"><div class="big">🎉</div><div class="q" style="text-align:center;text-align-last:center;max-width:none">${msg}</div></div>`:''}
+    <div class="prow">${CLS==='TP'?`<button class="btn primary sbtn sA" id="practice" ${avail?'':'disabled'}>${avail?'Practice all':'All done for now'}</button>`:''}${['Trig','Pre-Calc'].filter(mp=>LEVELS.some(L=>L.map===mp&&lvlInfo(L,now).n)).map(mp=>{const sub=mp==='Trig'?'T':'P',ok=availFor(sub);
+      return `<button class="btn primary sbtn s${sub}" data-subj="${sub}" ${ok?'':'disabled'}>${ok?'Practice'+(CLS==='X'?'':' '+mp.replace('-','‑')):(CLS==='X'?'All':mp+': all')+' done for now'}</button>`;}).join('')}</div>
+    ${avail?'':`<div class="msg" style="text-align:center;align-self:center">${nextMsg()}</div>`}
     ${['Trig','Pre-Calc'].map(mp=>{const ks0=LEVELS.map((L,k)=>k).filter(k=>LEVELS[k].map===mp&&lvlInfo(LEVELS[k],now).n);if(!ks0.length)return '';const ks=LEVELS.map((L,k)=>k).filter(k=>LEVELS[k].map===mp&&(ks0.includes(k)||LEVELS[k].soon));
       const C=MYC().filter(c=>LEVELS.some(L=>L.map===mp&&inSets(L.sets,c)));const lr=C.filter(c=>{const x=ST.cards[c.id];return x&&(x.mode==='grow'||x.mode==='done');}).length;
       return `<div class="mapbox ${mp==='Trig'?'mT':'mP'}"><div class="maphd"><span>${CLS==='X'?'Algebra I':mp}</span><span class="mlrn">Learned ${lr} / ${C.length}</span></div>`+ks.map(k=>{const L=LEVELS[k];if(L.soon)return `<div class="lvl soon"><span class="nm">${L.name}</span><span class="st">Coming soon</span></div>`;const I=lvlInfo(L,now);const hd='';const green=!I.due&&!I.nw;const open=true;
       const st=green?'✓ All caught up':[I.due?I.due+' due':'',I.nw?I.nw+' new':''].filter(Boolean).join(' · ');
       return hd+`<div class="lvl${green?' green':''}${open?' open':''}" data-lv="${k}" data-due="${I.due?1:0}" title="${I.due?'Practice':'Open the reference page'}"><span class="nm">${L.name}${MYC().some(c=>inSets(L.sets,c)&&changed(c))?' <span class="newtag">new</span>':''}</span>
         <span class="dots">${I.dots.map(d=>`<i class="${d}"></i>`).join('')}</span><span class="st">${st}</span>${canReset()?`<button class="rnav" data-rs="${k}" title="Reset this level">↺</button>`:''}</div>`;}).join('')+
-        (()=>{const sub=mp==='Trig'?'T':'P',ok=availFor(sub);return `<button class="btn primary sbtn" data-subj="${sub}" ${ok?'':'disabled style="opacity:.45;cursor:default"'}>${ok?'Practice'+(CLS==='X'?'':' '+mp):(CLS==='X'?'':mp+': ')+'all done for now'}</button>`;})()+'</div>';}).join('')}
-    ${CLS==='TP'?`<button class="btn primary" id="practice" ${avail?'':'disabled style="opacity:.45;cursor:default"'}>${avail?'Practice all':'All done for now'}</button>`:''}
-    ${avail?'':`<div class="msg" style="text-align:center">${nextMsg()}</div>`}
+        '</div>';}).join('')}
     ${canReset()?'<button class="btn" id="rsall" style="color:var(--bad);flex:none">↺ Reset all</button>':''}</div>`;
   el.querySelectorAll('[data-rs]').forEach(b=>b.onclick=e=>{e.stopPropagation();const L=LEVELS[+b.dataset.rs];askInline(b,'Reset?',()=>resetCards(CARDS.filter(c=>inSets(L.sets,c)).map(c=>c.id)));});
   if($('rsall'))$('rsall').onclick=()=>askInline($('rsall'),'Reset everything?',()=>resetCards((V7?MYC():CARDS).map(c=>c.id)));
@@ -2866,6 +2947,7 @@ function showHome(msg){leaveCard();REPEAT=null;if(UPDATE&&!TEACHER){showUpdate()
     CHG=[];
     /* a card the student left in this section comes back right away when the section is tapped */
     if(FORCE&&byId(FORCE.id)&&inSets(L.sets,byId(FORCE.id)))FORCE=null;
+    if(KEEPS.includes(L.sets[0])){if(FORCE&&!inSets(L.sets,byId(FORCE.id)))FORCE=null;SUBJ=null;FOCUS=L.sets;FCLS=fc;AUTO=true;go();return;}
     if(d.dataset.due==='1'){SUBJ=null;FOCUS=L.sets;FCLS=fc;const nc=nextCard();if(nc&&inSets(L.sets,nc)){AUTO=true;go();return;}FOCUS=null;}if(NOREF.includes(L.name)){showHome();return;}showRef(+d.dataset.lv);});
   if(avail&&$('practice'))$('practice').onclick=()=>{CHG=[];SUBJ=null;FOCUS=null;FCLS=null;AUTO=true;go();};
   el.querySelectorAll('[data-subj]').forEach(b=>b.onclick=()=>{if(b.disabled)return;CHG=[];SUBJ=b.dataset.subj;FOCUS=null;FCLS=null;AUTO=true;go();});
@@ -3024,8 +3106,8 @@ xnKinds('XN-NEG-F',20,{
  'XN-NEG-1F':()=>{const b=R7(XNB),n=rnd(2,9);return {q:'Write with a positive power.',L:XP(b,String(-n)),R:fr('1',XP(b,String(n))),pow:true,A:[],want:`(1)/(${b}^{${n}})`,form:/^(\(1\)\/\([a-z]\^\{\d+\}\)|\[\(1\)\/\([a-z]\)\]\^\{\d+\})$/,note:WK(EQS(negWork(vi(b),n)))};},
  'XN-NEG-3F':()=>{const b=NEG7()?-rnd(2,5):rnd(2,7),n=rnd(8,12);return {q:'Write with a positive power.',L:nbH(b)+supH(-n),R:fr('1',nbH(b)+supH(n)),numPow:true,A:[],want:`(1)/(${nbS(b)}^{${n}})`,form:/^\(1\)\/\((\d+|\[-\d+\])\^\{\d+\}\)$/,alt:fRecip(b),note:WK(EQS(negWork(nbH(b),n)))};}});
 xnKinds('XN-NEG-B',20,{
- 'XN-NEG-1B':()=>{const b=R7(XNB),n=rnd(2,9);return {q:'Write with a negative power.',L:fr('1',XP(b,String(n))),R:XP(b,String(-n)),pow:true,A:[],want:`${b}^{${-n}}`,form:/^[a-z]\^\{-\d+\}$/,note:WK(EQS(negWork(vi(b),n).reverse()))};},
- 'XN-NEG-3B':()=>{const b=NEG7()?-rnd(2,5):rnd(2,7),n=rnd(8,12);return {q:'Write with a negative power.',L:fr('1',nbH(b)+supH(n)),R:nbH(b)+supH(-n),numPow:true,autoPow:1,A:[],want:`${nbS(b)}^{${-n}}`,form:/^(\d+|\[-\d+\])\^\{-\d+\}$/,note:WK(EQS(negWork(nbH(b),n).reverse()))};}});
+ 'XN-NEG-1B':()=>{const b=R7(XNB),n=rnd(2,9);return {q:`Write as a power of ${M(vi(b))}.`,L:fr('1',XP(b,String(n))),R:XP(b,String(-n)),pow:true,A:[],want:`${b}^{${-n}}`,form:/^[a-z]\^\{-\d+\}$/,note:WK(EQS(negWork(vi(b),n).reverse()))};},
+ 'XN-NEG-3B':()=>{const b=NEG7()?-rnd(2,5):rnd(2,7),n=rnd(8,12);return {q:`Write as a power of ${M(b<0?'−'+-b:String(b))}.`,L:fr('1',nbH(b)+supH(n)),R:nbH(b)+supH(-n),numPow:true,autoPow:1,A:[],want:`${nbS(b)}^{${-n}}`,form:/^(\d+|\[-\d+\])\^\{-\d+\}$/,note:WK(EQS(negWork(nbH(b),n).reverse()))};}});
 /* (a/b)⁻¹ with numbers; decimals accepted */
 xnCard('XN-INV-3',20,()=>{let a,b;do{a=rnd(1,9);b=rnd(2,9);}while(a===b||gcd(a,b)!==1);const ng=NEG7();const sg=ng?'−':'',Q=fr(String(a),String(b)),L=XPAR(sg+Q,'-1'),R=sg+(a===1?String(b):fr(String(b),String(a)));
   return {q:'Write without an exponent.',L,R,dec:true,A:[],want:`${ng?'-':''}(${b})/(${a})`,form:/^-?(\(\d+\)\/\(\d+\)|\d+(\.\d+)?|\[-?\(\d+\)\/\(\d+\)\])$/,note:WK(EQS([L,'1 ÷ '+(ng?XPG('−'+Q,''):Q),R]))};});
@@ -3034,23 +3116,25 @@ xnCard('XN-NEGQ-3',20,()=>{let a,b;do{a=rnd(2,9);b=rnd(2,9);}while(a===b||gcd(a,
   return {q:'Write with a positive power.',L,R,numPow:true,A:[],want:`[${ng?'-':''}(${b})/(${a})]^{${n}}`,note:WK(EQS([L,fr('1',XPAR(m+fr(String(a),String(b)),String(n))),R])),
     form:/^(\[-?\(-?\d+\)\/\(\d+\)\]\^\{\d+\}|-?\(\[?-?\d+\]?\^\{\d+\}\)\/\(\d+\^\{\d+\}\))$/};});
 /* exponent traps (Algebra I) */
-xnCard('XE-AXX',20,()=>{const A=rnd(2,9),v=R7(['x','a','b','y']);return {q:'Simplify.',L:fr(A+vi(v),vi(v)),R:String(A),pow:true,A:[],want:String(A),form:/^\d+$/,cond:`${vi(v)} ≠ 0`,note:WK(`${fr(A+vi(v),vi(v))} = ${A} · ${XP(v,'1−1')} = ${A} · ${XP(v,'0')} = ${A} · 1 = ${A}`)};},{only7:true});
+xnCard('XE-AXX',20,()=>{const A=rnd(2,9),v=R7(['x','a','b','y']);return {q:'Simplify.',L:fr(A+vi(v),vi(v)),R:String(A),pow:true,A:[],want:String(A),form:/^\d+$/,cond:`${vi(v)} ≠ 0`,note:WK(`${fr(A+vi(v),vi(v))} = ${A} · ${XP(v,'1−1')} = ${A} · ${XP(v,'0')} = ${A}`)};},{only7:true});
 xnCard('XE-DIVN',20,()=>{const n=rnd(2,9),v=R7(['x','a','b','y']);return {q:'Simplify.',L:fr(XP(v,String(n)),XP(v,String(n))),R:'1',pow:true,A:[],want:'1',form:/^1$/,cond:`${vi(v)} ≠ 0`,note:WK(`${fr(XP(v,String(n)),XP(v,String(n)))} = ${XP(v,n+'−'+n)} = ${XP(v,'0')} = 1`)};},{only7:true});
-xnCard('XE-SUBN',20,()=>{const n=rnd(2,9),v=R7(['x','a','b','y']);return {q:'Simplify.',L:XP(v,String(n))+' − '+XP(v,String(n)),R:'0',pow:true,A:[],want:'0',form:/^0$/,note:(()=>{const P=XP(v,String(n)),F=RB(P);return RBX([`${P} − ${P}`,`1·${F} − 1·${F}`,RBQ([1,1],'minus'),RBD,`(1 − 1)·${F}`,`0·${F}`,'0']);})()};},{only7:true});
+xnCard('XE-SUBN',20,()=>{const n=rnd(2,9),v=R7(['x','a','b','y']);return {q:'Simplify.',L:XP(v,String(n))+' − '+XP(v,String(n)),R:'0',pow:true,A:[],want:'0',form:/^0$/,note:`A number minus itself is zero, just like ${M('5 − 5 = 0')} and ${M('100 − 100 = 0')}.`};},{only7:true});
 
 /* -------- square roots (Algebra I) -------- */
 const RTx=neg=>RT('',neg?'−'+X_:X_);
-const sqBack=(I)=>()=>`<div class="eqrow bl" style="font-size:24px">${M(I.L)}</div><div class="msg">${I.why}</div>`;
+/* the equation on top (topL), then the answer, then the work (Alina, Dec 24) */
+const sqBack=(I)=>()=>`<div class="eqrow bl" style="font-size:24px">${I.A[0]==='cant'?NOSOLH:M(X_+' = '+I.R)}</div>${I.yel||''}${I.why?`<div class="msg">${I.why}</div>`:''}`;
+const NOSOLH='<b style="font:800 20px Nunito,sans-serif;color:var(--accent)">no solution</b>';
 function sqEqGen(kind){const neg=kind===2?true:kind===1?false:kDim('sign',[1,1])===1;
   const k=kind===3?-R7([4,9,100,2,3,5,7,10]):kind===4?0:R7([4,9,100,4,9,100,2,3,5,6,7,8,10,11,12,16,20,25,30]);
   const L=RTx(neg)+' = '+(k<0?'−'+(-k):k);
-  if(k<0)return {q:'Solve for x.',askEq:vi('x'),L,R:'',A:['cant'],why:WK(`${RTx(neg)} ≥ 0 > −${-k}`)};
-  const x=neg?-(k*k):k*k;const I={q:'Solve for x.',askEq:vi('x'),L,R:String(x).replace('-','−'),A:[],want:String(x),form:/^-?\d+$/,
+  if(k<0)return {q:'Solve for x.',askEq:vi('x'),L,R:'',A:['cant'],topL:true,yel:YB('A square root is always non‑negative.')};
+  const x=neg?-(k*k):k*k;const I={q:'Solve for x.',askEq:vi('x'),topL:true,L,R:String(x).replace('-','−'),A:[],want:String(x),form:/^-?\d+$/,
     why:WK(`${neg?'−'+X_:X_} = ${k}<sup>2</sup> = ${k*k}`,neg?`${X_} = ${k?'−':''}${k*k}`:'')};I.check=vcheck(I);I.back=sqBack(I);return I;}
 [1,2,3,4].forEach(k=>add7({id:'SQ-EQ'+k,set:21,spec:{gen:()=>{const I=sqEqGen(k);if(I.A[0]==='cant')I.back=sqBack(I);return I;}}}));
 add7({id:'SQ-NEG',set:21,spec:{gen:()=>{const t=R7([['1'],['4'],['9'],['16'],['25'],['36'],['49'],['64'],['81'],['100'],['1','4'],['1','9'],['4','9'],['9','16'],['1','16'],['25','36']].filter((f=>x=>(x.length>1)===f)(kDim('frac',[10,6])===1)));
-  const r=t.map(x=>Math.sqrt(x)),H=t.length>1?fr(t[0],t[1]):t[0],h=t.length>1?fr(r[0],r[1]):r[0],p=x=>XPG(x,SUP('2'));
-  return {q:'Simplify.',L:RT('','−'+H),R:WD('undefined'),A:['cant'],note:WK(`${t.length>1?p(h):h+SUP('2')} = ${H}`,`${p('−'+h)} = ${H}`)};}}});
+  const H=t.length>1?fr(t[0],t[1]):t[0];
+  return {q:'Simplify.',L:RT('','−'+H),R:WD('undefined'),A:['cant'],yel:YNEG};}}});
 add7({id:'SQ-ZERO',set:21,spec:{q:'Simplify.',L:RT('','0'),R:'0',A:['0'],note:WK(`${RT('','0')} = ${RT('','0'+SUP('2'))} = 0`)}});
 add7({id:'SQ-SMALL',set:21,spec:{gen:()=>{const t=kDim('frac',[3,7])===1?(()=>{for(;;){const a=rnd(1,7),b=rnd(2,7);if(gcd(a,b)===1)return [a*a,b*b];}})():[rnd(2,12)**2,1];const [p,q]=t,rp=Math.sqrt(p),rq=Math.sqrt(q);
   const I={q:'Simplify.',L:RT('',q===1?String(p):fr(String(p),String(q))),R:q===1?String(rp):fr(String(rp),String(rq)),A:[],want:q===1?String(rp):`(${rp})/(${rq})`,form:/^(\d+|\(\d+\)\/\(\d+\))$/,
@@ -3070,10 +3154,17 @@ const lin=(A,B,neg)=>{const ax=(A===1?'':A)+X_;return neg?(B?`${B} − ${ax}`:`�
 /* the same condition solved for x: 3x + 5 ≥ 0, 3x ≥ −5, x ≥ −5/3; 5 − 3x ≥ 0, 5 ≥ 3x, x ≤ 5/3 */
 function domSteps(A,B,neg,op){const ax=(A===1?'':A)+X_,N=neg?B:-B,g=Math.abs(gcd(N,A))||1,p=N/g,q=A/g,v=(p<0?'−':'')+(q===1?String(Math.abs(p)):fr(String(Math.abs(p)),String(q))),o2=neg?{'≥':'≤','>':'<'}[op]:op,L=[];
   if(B&&!(A===1&&!neg))L.push(neg?`${B} ${op} ${ax}`:`${ax} ${op} ${nH(N)}`);if(!(B===0&&A===1&&!neg))L.push(`${X_} ${o2} ${v}`);return L;}
+/* the same, for 7_2 and 7_3 (Alina, Dec 24): what is added to both sides stands under both sides, and x always ends up with a positive number
+   in front. No dividing and no turning the sign around. pre: a line above the column */
+function ineqCol(A,B,neg,op,pre){const ax=(A===1?'':A)+X_,g=(B?Math.abs(gcd(B,A)):A)||1,o2={'≥':'≤','>':'<','≤':'≥','<':'>'}[op],V=n=>{const q=A/g,p=Math.abs(n)/g;return (n<0?'−':'')+(q===1?String(p):fr(String(p),String(q)));};
+  const row=(l,o,r,c)=>`<span class="icl">${M(l)}</span><span>${M(o)}</span><span class="icr">${M(r)}</span>`,add=h=>`<span class="icl iadd">${M(h)}</span><span></span><span class="icr iadd">${M(h)}</span><i class="ihr"></i>`,L=[];
+  if(neg){L.push(row(B?`${B} − ${ax}`:'−'+ax,op,'0'),add('+'+ax),row(String(B),op,ax));if(A>1)L.push(row(B?V(B):'0',op,X_));L.push(row(X_,o2,B?V(B):'0'));}
+  else{L.push(row(lin(A,B,false),op,'0'));if(B)L.push(add((B>0?'−':'+')+Math.abs(B)),row(ax,op,nH(-B)));if(A>1)L.push(row(X_,op,B?V(-B):'0'));}
+  return `${pre?`<div class="eqrow bl icp">${M(pre)}</div>`:''}<div class="icol">${L.join('')}</div>`;}
 function rootDomGen(den){const A=den?1:rnd(1,9);const t=kDim('form',[1,1,1,1]);let B=rnd(1,9),neg=false;
   if(t===1)B=-B;else if(t===2)neg=true;else if(t===3){B=0;neg=Math.random()<.5;}
   const f=neg?x=>B-A*x:x=>A*x+B,inner=lin(A,B,neg),op=den?'>':'≥';
-  return {L:den?fr('1',RT('',inner)):RT('',inner),C:[{...DC(f,op,den?denTxt(inner):`${inner} ${op} 0`,''),steps:domSteps(A,B,neg,op)}]};}
+  return {L:den?fr('1',RT('',inner)):RT('',inner),C:[{...DC(f,op,den?denTxt(inner):`${inner} ${op} 0`,''),steps:domSteps(A,B,neg,op)}],col:ineqCol(A,B,neg,op,den?`${inner} ≥ 0 and ${inner} ≠ 0`:'')};}
 /* a simple prompt (Alina, Dec 21) */
 const simpleDom=den=>()=>{const I=rootDomGen(den);I.q=R7([`What is the domain of ${M(I.L)}?`,`For which values of ${X_} is ${M(I.L)} defined?`,`For which values of ${X_} does ${M(I.L)} make sense?`]);return I;};
 add7({id:'SQD-1',set:21,dom:true,R:R_DOM,oneIneq:true,dgen:simpleDom(false),spec:{}});
@@ -3098,18 +3189,20 @@ const lineNorm=v=>v.toLowerCase().replace(/[−–—]/g,'-').replace(/\s+/g,' '
 const LINEKEYS={pow:'<svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><text x="3" y="19" font-size="16" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><rect x="15" y="2" width="11" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg>'};
 const R_LINES={
   show(card){const I=CUR.inst=RU('inst',card.spec.gen);mlInit('eq',true);
-    $('card').innerHTML=header(card)+`<div class="q">${I.q}</div><div class="eqrow ${/class="frac"/.test(I.L)?'ctr':'bl'}" style="font-size:26px">${M(I.L)}</div>
+    $('card').innerHTML=header(card)+`<div class="q">${I.q}</div><div class="sm stept">${STEPTIP}</div><div class="eqrow ${/class="frac"/.test(I.L)?'ctr':'bl'}" style="font-size:26px">${M(I.L)}</div>
       ${mlHTML()}
-      <div class="sm" style="text-align:center">You can show your work on the lines above. Only the ${M(X_+' =')} line is checked.</div>
       <div class="mlkeys">${mlKeys(I.keys)}${MIBTN}</div>
       <div class="msg" id="dmsg" style="min-height:0"></div><div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
     mlDraw();xBind();const say=t=>{$('dmsg').innerHTML=`<b style="color:var(--warn)">${t}</b>`;};
     $('chk').onclick=()=>{const L=mlRead(),a=L[L.length-1];if(!a.n){mlGo(L.length-1);$('xin').focus({preventScroll:true});say(`Write your answer in the ${M(X_+' =')} line.`);return;}
-      const g=I.grade(a.s);if(g==null){say(I.none!=null?'Write the answers with a comma or "or" between them.':'Write what '+M(X_)+' equals.');return;}
-      CUR.lnH=a.h;finish(g,L.map(r=>xTxt(r.s)).map((t,k)=>k===L.length-1?'x = '+t.replace(/^x ?= ?/,''):t).filter(Boolean).join('; '));};
+      let g=I.grade(a.s);/* two answers written out, x = 3 or x = −7: the whole line */if(!g&&a.all!==a.s&&/ or |,/.test(a.all)&&I.grade(a.all))g=true;if(g==null){say(I.none!=null?'Write the answers with a comma or "or" between them.':'Write what '+M(X_)+' equals.');return;}
+      CUR.lnH=a.h;finish(g,L.map(r=>xTxt(r.s)).map((t,k)=>k===L.length-1?'x = '+xTxt(L[k].all).replace(/^x ?= ?/,''):t).filter(Boolean).join('; '));};
     document.querySelector('#card [data-xw]').onclick=()=>{CUR.lnH='mission impossible';finish(!!I.none,CUR.lnH);};document.querySelector('#card [data-xw]').onpointerdown=e=>e.preventDefault();
     $('idk').onclick=()=>{CUR.lnH='';finish(false,"(I don't know)");};},
-  answer(card){const I=CUR.inst;return `<div class="eqrow ${/class="frac"/.test(I.L)?'ctr':'bl'}" style="font-size:24px">${M(I.L)}</div><div class="msg">${I.work}</div>${CUR.lnH&&(!CUR.okNow||CUR.simp)?`<div class="cylab">Yours:${CUR.okNow?YOK:''}</div><div class="eqrow bl" style="font-size:20px">${CUR.lnH==='mission impossible'?CUR.lnH:/^<span class="m">(<[^>]+>)*x/.test(CUR.lnH)?CUR.lnH:M(X_+' =')+' '+CUR.lnH}</div>`:''}`;},
+  answer(card){const I=CUR.inst,yv=()=>CUR.lnH==='mission impossible'?CUR.lnH:/^<span class="m">(<[^>]+>)*x/.test(CUR.lnH)?CUR.lnH:M(X_+' =')+' '+CUR.lnH,top=I.noTop?'':`<div class="eqrow ${/class="frac"/.test(I.L)?'ctr':'bl'}" style="font-size:24px">${M(I.L)}</div>`;
+    /* no solution: the same back as SQ-EQ */
+    if(I.none)return top+(CUR.okNow?`<div class="eqrow">${NOSOLH}</div>`:`<div class="cy2"><div><div class="cylab">Correct:</div><div class="eqrow bl">${NOSOLH}</div></div><div><div class="cylab">Yours:</div><div class="eqrow bl cyr">${CUR.lnH?yv():'<span style="font:700 20px Nunito,sans-serif;color:var(--muted)">I don\'t know</span>'}</div></div></div>`)+YB('An absolute value is always non‑negative.');
+    return `${top}${I.pic||''}<div class="msg">${I.work}</div>${CUR.lnH&&(!CUR.okNow||CUR.simp)?`<div class="cylab">Yours:${CUR.okNow?YOK:''}</div><div class="eqrow bl" style="font-size:20px">${yv()}</div>`:''}`;},
   yours(){return '';}};
 /* "there is no answer", said any way */
 const NOSOL=/^(missionimpossible|impossible|imposible|no|none|nothing|nosol\w*|noanswers?|norealsol\w*|dne|doesnotexist|doesntexist|undefined|notpossible|cant\w*|empty\w*|never|∅)$/;
@@ -3124,27 +3217,44 @@ const oneAns=x=>s=>{const L=lineSols(s);if(L==='none')return false;if(!L)return 
 const avGen=negB=>()=>{const A=R7([1,2,-1,-2]),B=negB?-rnd(1,10):rnd(1,10),a=-A+B,b=-A-B,H=n=>nH(n);
   return {q:`Solve for ${X_}.`,L:`|${xm(-A)}| = ${H(B)}`,keys:['|','=','-','/','or'],none:B<0,
     grade:s=>{const L=lineSols(s);if(L==='none')return B<0;if(!L||(B>0&&L.length===1&&/\d[+-]\d/.test(s)))return null;return B>0&&L.length===2&&!L.some(z=>z.bad||z.red)&&((isQ(L[0],a)&&isQ(L[1],b))||(isQ(L[0],b)&&isQ(L[1],a)));},
-    work:B<0?`An absolute value is never negative, so there is no solution: <b>mission impossible</b>.`:WK(`${xm(-A)} = ${B} <span class="mor">or</span> ${xm(-A)} = −${B}`,`${X_} = ${H(a)} <span class="mor">or</span> ${X_} = ${H(b)}`)};};
+    work:B<0?'':WK(`${xm(-A)} = ${B} <span class="mor">or</span> ${xm(-A)} = −${B}`,`${X_} = ${H(a)} <span class="mor">or</span> ${X_} = ${H(b)}`)};};
 /* ===== new /7 cards (Alina, Dec 19): teacher-only drafts ===== */
 const G71=['1','1A','1B','1C'],G72=['2A','2B','2C'],G73=['3A','3B','3C'];
 const nH=n=>n<0?'−'+(-n):String(n),nP=n=>n<0?'(−'+(-n)+')':String(n);
-/* 7_2: canceling a factor of the whole top: (3√6 + 6)/6 = (√6 + 2)/2, (4x + 8)/4 = x + 2 */
-add7({id:'T7-CAN',set:27,g7:G72,spec:{rad:true,gen:()=>{const v=R7(['a','x','y']),t=kDim('form',[1,1]);
-  if(!t){const k=rnd(2,6),m=rnd(1,9);const I={q:'Simplify.',L:fr(k+vi(v)+' + '+k*m,String(k)),R:vi(v)+' + '+m,A:[],want:`${v}+${m}`,form:/^([a-z]\+\d+|\d+\+[a-z])$/,
-      note:RBX([fr(k+vi(v)+' + '+k*m,String(k)),fr(`${RB(k)}·${vi(v)} + ${RB(k)}·${m}`,String(k)),RBD,fr(`${RB(k)}·(${vi(v)} + ${m})`,String(k)),vi(v)+' + '+m],true)};I.check=vcheck(I);return I;}
-  const [g,n]=R7([[3,6],[2,5],[3,2],[2,3],[2,7],[3,5]]),b1=rnd(1,4),c1=rnd(2,4);const a=g,b=g*b1,c=g*c1;
-  const I={q:'Simplify.',L:fr(a+RT('',String(n))+' + '+b,String(c)),R:fr(RT('',String(n))+' + '+b1,String(c1)),A:[],want:`(r{}[${n}]+${b1})/(${c1})`,form:/^\(.+\)\/\(\d+\)$/,extra:t=>t.endsWith(`/(${c1})`),
-    note:RBX([fr(a+RT('',String(n))+' + '+b,String(c)),fr(`${RB(g)}·${RT('',String(n))} + ${RB(g)}·${b1}`,g+'·'+c1),RBD,fr(`${RB(g)}·(${RT('',String(n))} + ${b1})`,g+'·'+c1),fr(RT('',String(n))+' + '+b1,String(c1))],true)};I.check=vcheck(I);return I;}}});
-/* 7_1: signs and the order of operations */
-add7({id:'T7-SGN',set:27,g7:G71,spec:{gen:()=>{const r=()=>rnd(2,19),f=1+kDim('form',[1,1,1,1]);let L,v,note;
-  if(f===1){const a=-r(),b=r(),c=r();L=`${nH(a)} − ${b} + ${c}`;v=a-b+c;note=`From left to right: ${nH(a)} − ${b} = ${nH(a-b)}, then ${nH(a-b)} + ${c} = ${nH(v)}.`;}
-  else if(f===2){const a=r(),b=rnd(2,6),c=rnd(2,6);L=`${a} − ${b} · ${c}`;v=a-b*c;note=`Multiply first: ${b} · ${c} = ${b*c}, then ${a} − ${b*c} = ${nH(v)}.`;}
-  else if(f===3){const a=r(),b=rnd(2,6),c=rnd(2,6);L=`−${a} + ${b} · (−${c})`;v=-a-b*c;note=`Multiply first: ${b} · (−${c}) = −${b*c}, then −${a} − ${b*c} = ${nH(v)}.`;}
-  else{const a=r(),b=r(),c=r();L=`${a} − (−${b}) − ${c}`;v=a+b-c;note=`Minus a negative is plus: ${a} + ${b} − ${c} = ${nH(v)}.`;}
-  const I={q:'Calculate.',L,R:nH(v),A:[],want:String(v),form:/^-?\d+$/,note};I.check=vcheck(I);return I;}}});
+/* 7_2: canceling a factor of the whole top: (3√6 + 6)/6 = (√6 + 2)/2, (4x + 8)/4 = x + 2.
+   The back shows both ways next to each other (Alina, Dec 24). traps: the bottom, or a factor of it, canceled with only one of the two terms */
+const T7COL=(sp,rb)=>`<div class="t7c"><div class="t7col"><div class="t7h">Split it</div>${RBX(sp,true)}</div><div class="t7col"><div class="t7h">Distributive property</div>${RBX(rb,true)}</div></div>`;
+const canTraps=(a,A,b,B,c)=>{const o=[];for(let f=2;f<=c;f++)if(c%f===0){const w=(x,y)=>`(${x}${A}+${y}${B})/(${c/f})`;if(a%f===0)o.push(w(a/f,b));if(b%f===0)o.push(w(a,b/f));}return o;};
+add7({id:'T7-CAN',set:27,g7:G72,spec:{rad:true,gen:()=>{const v=R7(['a','x','y']),t=kDim('form',[1,1]),YC='We can only reduce when there is nothing but multiplication on top.';
+  if(!t){const k=rnd(2,6),m=rnd(1,9),kv=k+vi(v),L=fr(kv+' + '+k*m,String(k)),R=vi(v)+' + '+m;const I={q:'Simplify.',L,R,A:[],want:`${v}+${m}`,form:/^([a-z]\+\d+|\d+\+[a-z])$/,traps:canTraps(k,v,k*m,'',k),yel:YC,
+      note:T7COL([L,fr(kv,String(k))+' + '+fr(String(k*m),String(k)),R],[L,fr(`${RB(k)}·${vi(v)} + ${RB(k)}·${m}`,String(k)),fr(`${RB(k)}·(${vi(v)} + ${m})`,String(k)),R])};I.check=vcheck(I);return I;}
+  const [g,n]=R7([[3,6],[2,5],[3,2],[2,3],[2,7],[3,5]]),b1=rnd(1,4),c1=rnd(2,4);const a=g,b=g*b1,c=g*c1,rt=RT('',String(n)),h=gcd(b1,c1),p=b1/h,q=c1/h;
+  const L=fr(a+rt+' + '+b,String(c)),R=fr(rt+' + '+b1,String(c1)),s2=`(r{}[${n}])/(${c1})`,sb=q===1?String(p):`(${p})/(${q})`,rS=`(1)/(${c1})r{}[${n}]`;
+  /* √7/4 + 1/2 is as simple as (√7 + 2)/4: right too */
+  const two=[`${s2}+${sb}`,`${sb}+${s2}`,`${rS}+${sb}`,`${sb}+${rS}`],one=/^\(.+\)\/\(\d+\)$/;
+  const I={q:'Simplify.',L,R,A:[],want:`(r{}[${n}]+${b1})/(${c1})`,form:one,alt:/\+/,extra:t=>two.includes(t)||(one.test(t)&&t.endsWith(`/(${c1})`)),traps:canTraps(a,`r{}[${n}]`,b,'',c),yel:YC,
+    note:T7COL([L,fr(a+rt,String(c))+' + '+fr(String(b),String(c)),fr(rt,String(c1))+' + '+(q===1?p:fr(String(p),String(q))),R],[L,fr(`${RB(g)}·${rt} + ${RB(g)}·${b1}`,g+'·'+c1),fr(`${RB(g)}·(${rt} + ${b1})`,g+'·'+c1),R])};I.check=vcheck(I);return I;}}});
+/* 7_1: signs and the order of operations, with numbers that tempt them (Alina, Dec 24): two numbers that make 10 or 20 the wrong way.
+   Adding: the two have different signs, a third number stands next to them or between them. Order of operations: the pair is first, times comes after it */
+function sgnAdd(neg,neg3){for(;;){const T=10*rnd(1,2),a=rnd(2,T-2),b=T-a,m=rnd(2,19);if(a===b||a===10||m%10===0||[a,b].some(x=>(m+x)%10===0||m===x))continue;
+    const t=Math.random()<.5?[a,-b]:[-a,b];t.splice(rnd(0,2),0,Math.random()<.5?m:-m);const v=t[0]+t[1]+t[2],mid=t[0]+t[1];if(!v||!mid||(v<0)!==neg||(!neg&&neg3&&mid>0))continue;
+    /* − (−b) for one of the numbers that are added, now and then */
+    const pk=Math.random()<.3?t.findIndex((x,k)=>k&&x>0):-1,L=t.map((x,k)=>k===0?nH(x):k===pk?` − (−${x})`:` ${x>0?'+':'−'} ${Math.abs(x)}`).join('');
+    /* the trap: the pair added up as if the signs were the same */
+    const traps=[t[0]<0?-1:1,1,-1].map(s=>s*T+t.reduce((x,y)=>x+y,0)-(t.filter(x=>Math.abs(x)===a||Math.abs(x)===b).reduce((x,y)=>x+y,0)));
+    return {L,v,traps,work:[L,...(pk>=0?[t.map((x,k)=>k===0?nH(x):` ${x>0?'+':'−'} ${Math.abs(x)}`).join('')]:[]),`${nH(mid)} ${t[2]>0?'+':'−'} ${Math.abs(t[2])}`,nH(v)],yel:'The signs are different, so subtract.'};}}
+/* -a + b·(-c) is always negative and a + b·(-c) mostly, so the other two are negative one time in four: about half in all */
+function sgnMul(){const f=kDim('order',[1,1,1,1]),neg=Math.random()<.25;for(;;){const T=10*rnd(1,2),b=rnd(2,9),c=rnd(2,9),a=f===1?T-b:T+b;if(b===c||a<2)continue;
+    const A=f>1?-a:a,B=f===0?-b:b,C=f===1||f===2?-c:c,v=A+B*C;if(!v||(v<0)!==neg&&(f===0||f===3))continue;
+    const CH=C<0?`(${nH(C)})`:String(C),L=`${nH(A)} ${B<0?'−':'+'} ${b} · ${CH}`,p=B*C;
+    return {L,v,traps:[(A+B)*C],work:[L,`${nH(A)} ${p<0?'−':'+'} ${Math.abs(p)}`,nH(v)],yel:'Multiply first.'};}}
+add7({id:'T7-SGN',set:27,g7:G71,spec:{gen:()=>{const f=kDim('kind',[1,1]),neg=Math.random()<.5,X=f?sgnMul():sgnAdd(neg,Math.random()<.6);
+  const I={q:'Calculate.',L:X.L,R:nH(X.v),A:[],want:String(X.v),form:/^-?\d+$/,traps:X.traps.filter(t=>t!==X.v),yel:X.yel,note:WK(EQS(X.work))};I.check=vcheck(I);return I;}}});
+/* k/x = m ↔ k/m = x: the bottom and the result trade places, back and forth (Alina, Dec 24) */
+const swapHTML=(k,m)=>`<div class="swp" aria-label="${k}/x = ${m}, ${k}/${m} = x"><span class="sk">${k}</span><span class="sl"></span><span class="se">=</span><span class="sx">x</span><span class="s3">${m}</span></div><div class="swpr">${M(fr(String(k),X_)+' = '+m)}${M(fr(String(k),String(m))+' = '+X_)}</div>`;
 /* 7_1: k/x = m */
 add7({id:'T7-DIVX',set:27,g7:G71,R:R_LINES,spec:{gen:()=>{const x=rnd(2,9),m=rnd(2,9),k=x*m,dv=kDim('form',[1,1],true);/* 42/x = 6 or 42 ÷ x = 6 (Alina, Dec 23) */
-  return {q:`Solve for ${X_}.`,L:(dv?k+' ÷ '+X_:fr(String(k),X_))+' = '+m,keys:['=','/','pow'],grade:oneAns(x),work:WK(X_+' = '+(dv?k+' ÷ '+m:fr(String(k),String(m)))+' = '+x)};}}});
+  return {q:`Solve for ${X_}.`,L:(dv?k+' ÷ '+X_:fr(String(k),X_))+' = '+m,keys:['=','/','pow'],grade:oneAns(x),noTop:!dv,pic:swapHTML(k,m),work:WK(X_+' = '+fr(String(k),String(m))+' = '+x)};}}});
 /* 7_1: by what number do we multiply … to get 1? */
 add7({id:'T7-RECX',set:27,g7:G71,spec:{gen:()=>{const t=1+kDim('form',[1,1,1]);let E,R_,want,form;
   if(t===1){const v=R7(['x','a','y']);E=vi(v);R_=fr('1',vi(v));want=`(1)/(${v})`;form=/^\(1\)\/\([a-z]\)$/;}
@@ -3165,17 +3275,18 @@ add7({id:'T7-RT',set:21,g7:G72,spec:{rad:true,gen:()=>{const n=R7([2,3,5,6,7]),t
     note:WK(EQS(['('+cH+' + '+r+') · '+r,cH+' · '+r+' + '+r+' · '+r,cH+r+' + '+n]))};I.check=vcheck(I);return I;}}});
 /* exponential equations with a common base (7_2, 7_3, Pre-Calc group A): first true or false, then solve */
 function exPair(){const B=R7([2,3,5]),mx=B===2?6:B===3?4:3;let p,q;do{p=rnd(1,mx);q=rnd(1,mx);}while(p===q);return {B,p,q,N1:B**p,N2:B**q};}
+const tfClaim=I=>`<div class="eqrow bl" style="font-size:22px"><span>means that ${M(I.claim)}</span></div>`;
 const R_TF={show(card){const I=CUR.inst=RU('inst',card.spec.gen);
-    $('card').innerHTML=header(card)+`<div class="q">True or false?</div><div class="eqrow bl" style="font-size:30px">${M(I.L)}</div><div class="eqrow bl" style="font-size:22px">so ${M(I.claim)}</div>
+    $('card').innerHTML=header(card)+`<div class="q">True or false?</div><div class="eqrow bl" style="font-size:30px">${M(I.L)}</div>${tfClaim(I)}
       <div class="t2keys"><button class="btn primary" style="flex:none" data-tf="1">True</button><button class="btn primary" style="flex:none" data-tf="0">False</button></div><div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
     document.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>finish((b.dataset.tf==='1')===I.ok,b.dataset.tf==='1'?'True':'False'));$('idk').onclick=()=>finish(false,"(I don't know)");},
-  answer(card){const I=CUR.inst;return `<div class="eqrow" style="font-size:24px"><b>${I.ok?'True':'False'}</b></div><div class="msg">${I.why}</div>`;},
+  answer(card){const I=CUR.inst;return `<div class="eqrow bl" style="font-size:30px">${M(I.L)}</div>${tfClaim(I)}<div class="eqrow" style="font-size:24px"><b>${I.ok?'True':'False'}</b></div>${I.why?`<div class="msg">${I.why}</div>`:''}`;},
   yours(){return esc(CUR.typed||'');}};
 const exE=(c,s)=>(c===1?'':c)+'x'+(s?(s>0?'+'+s:'−'+(-s)):''),exH=(N,c,s)=>N+`<sup>${XE_(exE(c,s).replace('−','-'))}</sup>`;
 /* her words for these backs (Alina, Dec 23) */
 const SAMEB='<div style="margin-bottom:4px">Convert to the same base first:</div>';
 function exTF(){const P=exPair(),s=R7([0,-1,-2,1,2,3]),same=kDim('same',[.6,.4])===1;
-  if(same){const B=P.B,c1=rnd(2,4),s2=rnd(1,5);return {L:exH(B,c1,0)+' = '+exH(B,1,s2),claim:exE(c1,0)+' = '+exE(1,s2).replace('+',' + '),ok:true,why:WK(exH(B,c1,0)+' = '+exH(B,1,s2),exE(c1,0).replace('x',X_)+' = '+exE(1,s2).replace('x',X_))};}
+  if(same){const B=P.B,c1=rnd(2,4),s2=rnd(1,5);return {L:exH(B,c1,0)+' = '+exH(B,1,s2),claim:exE(c1,0)+' = '+exE(1,s2).replace('+',' + '),ok:true,why:''/* the same base already: the equation and the claim above are the work */};}
   const {B,p,q,N1,N2}=P;const L=exH(N1,1,0)+' = '+exH(N2,1,s),claim='<i>x</i> = '+exE(1,s).replace('x','<i>x</i>').replace(/([+−])/,' $1 ');
   const c=(k,e)=>k===1?e:`${k}(${e})`,X1=exE(1,s).replace('x','<i>x</i>'),px=(p===1?'':p)+'<i>x</i>';
   const BS=(p,c)=>p>1?XPG(B+supH(p),`<sup>${c}</sup>`):B+`<sup>${c}</sup>`;
@@ -3205,7 +3316,8 @@ function avExpGen(){const neg=kDim('neg',[.4,.6])===1,t=kDim('form',[2,2,1]);let
 add7({id:'AV-EXP',set:25,only73:true,spec:{gen:avExpGen,rad:true}});
 /* when is |x − a| = x − a (or a − x)? (7_3) */
 const avIneq=up=>()=>{const a=rnd(1,10)*R7([1,1,-1]),mxa=a<0?`−${X_} − ${-a}`:mx(a);const L=up?`|${xm(a)}| = ${xm(a)}`:`|${xm(a)}| = ${mxa}`;
-  return {q:`When is ${M(L)} true? Write the condition.`,L,C:[DC(x=>x-a,up?'≥':'≤',`${xm(a)} ${up?'≥':'≤'} 0, so ${X_} ${up?'≥':'≤'} ${nH(a)}`,up?'the expression inside is positive or zero':'the expression inside is negative or zero')]};};
+  return {q:`When is ${M(L)} true? Write the condition.`,L,C:[DC(x=>x-a,up?'≥':'≤',`${xm(a)} ${up?'≥':'≤'} 0<br>${X_} ${up?'≥':'≤'} ${nH(a)}`,'')],col:ineqCol(1,-a,false,up?'≥':'≤'),
+    say:up?'The absolute value of a number is the number itself only when it is positive or zero, so:':'The absolute value of a number is its opposite only when it is negative or zero, so:'};};
 add7({id:'AV-GE',set:25,only73:true,R:R_DOM,oneIneq:true,dgen:avIneq(true),spec:{}});
 add7({id:'AV-LE',set:25,only73:true,R:R_DOM,oneIneq:true,dgen:avIneq(false),spec:{}});
 
@@ -3250,13 +3362,11 @@ function monoMake(plain){let m,s;do{m=mono7(plain);s=monoSimp(m);}while(monoBad(
 const STEPQ=STEPTIP;
 const MSTD=/^-?(\d+|\(-?\d+\)\/\(\d+\)|\[\(-?\d+\)\/\(\d+\)\])?([a-z](\^\{\d+\})?)*$|^-?\(-?\d*([a-z](\^\{\d+\})?)+\)\/\(\d+\)$/;
 const stdOK=s2=>{if(!MSTD.test(s2))return false;const L=s2.match(/[a-z]/g)||[];if(new Set(L).size!==L.length)return false;if(L.join('')!==[...L].sort().join(''))return false;/* standard form: variables in ABC order (Alina) */if(/\^\{0\}/.test(s2))return false;if(/^-?1[a-z]/.test(s2))return false;return true;};
-/* a zero power in the monomial: remind that b⁰ = 1 (Alina) */
-const Z0=m=>/\^\{0\}/.test(monoStr(m))?'<br>Remember: '+M(XP('b','0')+' = 1')+' (any base except 0).':'';
 /* degree: Algebra I and (Dec 22) all Pre-Calc groups; the other monomial cards are Algebra I only */
 addP({id:'MON-DEG',alg1:true,set:26,spec:{gen:()=>{const {m,s}=monoMake(kDim('num',[7,1])===1);
-  return {q:'What is the degree of this monomial?',ask:'Degree',L:monoHTML(m),R:String(s.deg),A:[String(s.deg)],note:'Add the powers of all the variables (after removing parentheses). A variable with no power written has power 1; numbers don\'t count.'+Z0(m)};}}});
+  return {q:'What is the degree of this monomial?',ask:'Degree',L:monoHTML(m),R:String(s.deg),A:[String(s.deg)],note:'Add the powers of all the variables (after removing parentheses). A variable with no power written has power 1; numbers don\'t count.'};}}});
 add7({id:'MON-STD',set:26,spec:{gen:()=>{const {m,s}=monoMake(false);
-  const I={q:'Write in standard form.',sub:STEPQ,steps:true,L:monoHTML(m),R:s.H,pow:true,A:[],want:monoStr(m),form:/./,extra:stdOK,note:'Standard form: the number first, then each variable once with its power, variables in ABC order.'+Z0(m)};I.check=vcheck(I);return I;}}});
+  const I={q:'Write in standard form.',sub:STEPQ,steps:true,L:monoHTML(m),R:s.H,pow:true,A:[],want:monoStr(m),form:/./,extra:stdOK,note:'Standard form: the number first, then each variable once with its power, variables in ABC order.'};I.check=vcheck(I);return I;}}});
 /* write as a square of a monomial */
 add7({id:'MON-SQ',set:26,spec:{gen:()=>{let k,p=1,q=1;if(!kDim('frac',[.8,.2])){k=rnd(1,13);p=k;}else{do{p=rnd(1,10);q=rnd(2,10);}while(gcd(p,q)!==1);}
   const vs=['x','y','z','a','b','c'].sort(()=>Math.random()-.5).slice(0,2).sort();const es=vs.map(()=>2*rnd(1,4));
@@ -3268,7 +3378,7 @@ add7({id:'MON-SQ',set:26,spec:{gen:()=>{let k,p=1,q=1;if(!kDim('frac',[.8,.2])){
 /* reference pages */
 /* (√n)²: 30% a number under 10, 10% a negative one (undefined), 30% a fraction and 30% a number that are perfect squares */
 {const c={id:'RS-4',set:21,alg1:true,from72:new Date(2027,0,15).getTime(),spec:{gen:()=>{const z=[.05,.2,.5,.9][kDim('form',[.1,.3,.3,.3])];const sq=h=>XPAR(RT('',h),'2');
-  const zn=rnd(1,9);if(z<.1)return {q:'Simplify.',L:sq('−'+zn),R:WD('undefined'),A:['cant'],note:WK(`${XP('x','2')} ≥ 0 > −${zn}`)};
+  const zn=rnd(1,9);if(z<.1)return {q:'Simplify.',L:sq('−'+zn),R:WD('undefined'),A:['cant'],yel:YNEG};
   let p=0,q=1;if(z<.4)p=rnd(1,9);else if(z<.7)p=rnd(4,13)**2;else{do{p=rnd(1,9);q=rnd(2,10);}while(p===q||gcd(p,q)!==1);p*=p;q*=q;}
   const I={q:'Simplify.',L:sq(q===1?String(p):fr(String(p),String(q))),R:q===1?String(p):fr(String(p),String(q)),A:[],want:q===1?String(p):`(${p})/(${q})`,form:/^(\d+|\(\d+\)\/\(\d+\))$/,
     note:WK((()=>{const H=q===1?String(p):fr(String(p),String(q)),r=Math.sqrt(p),t=Math.sqrt(q),L=sq(H);return Number.isInteger(r)?EQS([L,q===1?r+SUP('2'):XPAR(fr(String(r),String(t)),'2'),H]):EQS([L,RT('',H)+'·'+RT('',H),RT('',H+SUP('2')),H]);})())};I.check=vcheck(I);return I;}}};addP(c);}
@@ -3346,6 +3456,35 @@ function monoRefHTML(){return `<div class="eqs"><div class="msg" style="margin:0
   <div class="msg" style="margin:0"><b>Standard form</b>: the number first, then each variable once with its power, variables in ABC order.</div>
   <div class="bl">${M('3'+vi('y')+' · '+XPG('2'+XP('x','3'),'<sup>2</sup>')+' · '+vi('x'))} = ${M('12'+XP('x','7')+vi('y'))}</div></div>`;}
 
+/* -------- Powers, Squares, Prime numbers (Alina, Dec 24): all of Algebra I and Pre-Calc -------- */
+/* 2³ to 2¹⁰, 3³ to 3⁵, 5³, 5⁴, 6³, 7³: one card and one schedule each. need = the power before it, which has to be right 3 times in a row first (op) */
+[[2,3,10],[3,3,5],[5,3,4],[6,3,3],[7,3,3]].forEach(([b,lo,hi])=>{for(let e=lo;e<=hi;e++){const pr=`PB-${b}-${e-1}`,L=b+supH(e),v=String(b**e);
+  addP({id:`PB-${b}-${e}`,set:37,alg1:true,runTrack:true,...(e>lo?{need:pr,req:()=>!!(ST.cards[pr]&&ST.cards[pr].op)}:{}),spec:{q:'',L,R:v,A:[v],note:WK(EQS([L,b+supH(e-1)+'·'+b,b**(e-1)+'·'+b,v]))}});}});
+/* 11² and 12² are typed; 13 to 19 (Pre-Calc also 21 to 29): "289 is the square of what number?" with nine buttons. The code shows the square, never the answer.
+   New ones come in order, smallest first */
+const R_SQN={
+  show(card){const n=card.sn,d=n>20?20:10;$('card').innerHTML=header(card)+`<div class="q">${M(String(n*n))} is the square of what number?</div>
+      <div class="nums9">${[1,2,3,4,5,6,7,8,9].map(k=>`<button class="btn numb" data-n="${d+k}">${d+k}</button>`).join('')}</div><div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
+    document.querySelectorAll('.numb').forEach(b=>b.onclick=()=>{CUR.pk=+b.dataset.n;finish(CUR.pk===n,b.dataset.n);});$('idk').onclick=()=>finish(false,"(I don't know)");},
+  answer(card,ok){const n=card.sn,p=CUR.pk,sq=k=>k+supH(2);
+    return `<div class="eqrow bl" style="font-size:30px">${M(sq(n)+' = '+n*n)}</div>${!ok&&p&&(p*p)%10!==(n*n)%10?YB(`Look at the last digit: ${M(sq(p))} ends in ${p*p%10}, but ${M(String(n*n))} ends in ${n*n%10}.`):''}`;},
+  yours(){return esc(CUR.typed||'');}};
+{let pr='';[11,12,13,14,15,16,17,18,19,21,22,23,24,25,26,27,28,29].forEach(n=>{const id='SN-'+(n<13?n:n*n),v=String(n*n);
+  addP({id,set:38,sn:n,...(n<20?{alg1:true}:{}),...(pr?{req:pr}:{}),...(n<13?{spec:{q:'',L:n+supH(2),R:v,A:[v],note:''}}:{R:R_SQN,spec:{}})});pr=id;});}
+/* "Which number is prime?": five buttons, one prime; bigger primes a little more often, never the same prime twice in a row */
+const PRM=[2,3,5,7,11,13,17,19,23,29,31,37];let LASTPN=0;
+function primeGen(){const last=LASTPN||cs('PN').lp||0,p=PRM[kDim('p',PRM.map(x=>x===last?0:x<10?1:1.5))],N=[];
+  while(N.length<4){const x=rnd(4,39);if(!PRM.includes(x)&&!N.includes(x))N.push(x);}N.splice(rnd(0,4),0,p);return {p,N};}
+const prSplit=n=>{let d=2;while(n%d)d++;return `${n} = ${d}·${n/d}`;};
+const R_PRIME={
+  show(card){const I=CUR.inst=RU('inst',primeGen);LASTPN=I.p;
+    $('card').innerHTML=header(card)+`<div class="q">Which number is prime?</div><div class="nums5">${I.N.map(n=>`<button class="btn numb" data-n="${n}">${n}</button>`).join('')}</div><div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
+    const go_=(ok,t)=>{if(!PREVIEW)cs(card.id).lp=I.p;finish(ok,t);};
+    document.querySelectorAll('.numb').forEach(b=>b.onclick=()=>{CUR.pk=+b.dataset.n;go_(CUR.pk===I.p,b.dataset.n);});$('idk').onclick=()=>go_(false,"(I don't know)");},
+  answer(card,ok){const I=CUR.inst;return `<div class="nums5">${I.N.map(n=>`<span class="btn numb${n===I.p?' pyes':n===CUR.pk?' pno':''}">${n}</span>`).join('')}</div>${CUR.pk&&!ok?`<div class="eqrow bl" style="font-size:22px">${M(prSplit(CUR.pk))}</div>`:''}`;},
+  yours(){return '';}};
+addP({id:'PN',set:39,alg1:true,sched:'pair',R:R_PRIME,spec:{}});
+
 CARDS.filter(c=>c.cls==='P').forEach(c=>{CARD_V[c.id]=c.spec.v||1;});
 /* Dec 22 batch: cards whose own front or back changed (the button label, the schedule and "Yours" on right answers are everywhere) */
 ['D-MIX','T-INQ','D-RT1','D-RT2','SQD-1','SQD-2','AV-GE','AV-LE','AV-EQ','AV-NEG','AV-EXP','TR-PW','TR-RSQ','TR-RS','TR-LARG','TR-LPROD','TR-LSQ','TR-LBASE','L-WB-LOG','L-WB-LN','XE-AXX',
@@ -3377,9 +3516,40 @@ CARDS.filter(c=>/^(CONV|ANG|PER|TS|SP|R|L-DOM)-|^(SOH|T-INQ|ID-SIN2|ID-COS2)$/.t
 ['SOH','SP-S30','SP-L45',...['SIN','COS','TAN','COT'].flatMap(f=>[30,45,60].map(d=>'SP-'+f+d)),'L-DOM-X','L-DOM-B','D-MIX','D-RT1','D-RT2','SQD-1','SQD-2','AV-GE','AV-LE','T-BRACE','XS-SUM','SQ-ADD','T-FX','T-FQ','T-MSQ','XE-SUBN','T7-CAN'].forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;});
 /* Dec 24, Z: = opens the next box on every card (only cards whose answer box itself changed count as updated), periods, prompts of sin² and cos² */
 ['ANG-D','ANG-R','SP-A30','ID-SIN2','ID-COS2','PER-BOTH',...['SIN','COS','TAN','COT'].flatMap(f=>['PER-'+f,'PER2-'+f])].forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;});
+/* Dec 24, AA: only cards whose own question, box or back changed. The new hint, the alignment of the backs and the look of the buttons don't count */
+['ID-SIN2','ID-COS2','ID-TAN','ID-COT','SP-A30','CONV-R','CONV-D','PER-BOTH',...['SIN','COS','TAN','COT'].flatMap(f=>['PER-'+f,'PER2-'+f]),'N-S2','N-P2','N-S3','N-P3','N-S0','N-P0','X-ZERO-F','X-ZERO-B','X-QUOT-F','X-QUOT-B','X-NEG-B','XN-NEG-B','XE-AXX','XE-SUBN',
+  'MON-DEG','MON-STD','T7-EXTF','T7-EXEQ','T7-DIVX','T7-CAN','T7-SGN','AV-EQ','AV-NEG','AV-GE','AV-LE','SQD-1','SQD-2','D-RT2','D-MIX','TR-PW','TR-RSQ','TR-RS','R-SQP-F','R-SQP-B','R-SQQ-F','R-SQQ-B','R-SQA-B','L-CBP-B','RS-4','SQ-NEG','SQ-EQ1','SQ-EQ2','SQ-EQ3','SQ-EQ4'].forEach(id=>{if(byId(id))CARD_V[id]=(CARD_V[id]||0)+1;});
+/* ===== the "Release" button (Alina, Dec 24) =====
+   A draft (tonly) that the teacher releases from its card goes to exactly the groups in its line, without a new build.
+   REL = {card id: {on, t}}, the newest t counts. It is part of the teacher's own saved progress (ST.rel, code teacher-trig), which every app can read,
+   so the spreadsheet script and its tabs stay as they are. Each device keeps the last list it has seen, so a released card never disappears offline.
+   At each build, released cards also get tonly off in this file */
+CARDS.forEach(c=>{c.draft=!!c.tonly;});
+let REL={};try{REL=JSON.parse(localStorage.getItem('fc_released'))||{};}catch(e){}
+function relApply(){WHOP=null;CARDS.forEach(c=>{if(!c.draft)return;const r=REL[c.id];c.relB=!!(r&&r.on);c.tonly=!c.relB;});}
+/* only cards that exist and are drafts here */
+function relMerge(R){let ch=false;if(R&&typeof R==='object')Object.entries(R).forEach(([id,r])=>{const c=byId(id);if(!c||!c.draft||!r||typeof r.t!=='number'||r.t>Date.now()+DAY)return;const o=REL[id];if(!o||r.t>o.t){REL[id]={on:r.on?1:0,t:r.t};ch=true;}});
+  if(ch){try{localStorage.setItem('fc_released',JSON.stringify(REL));}catch(e){}relApply();}return ch;}
+relMerge({});relApply();
+const relGet=()=>fetch(SAVE_URL+'?code=teacher-trig').then(r=>r.json()).then(j=>j&&j.ok&&j.data?(JSON.parse(j.data)||{}).rel||{}:{});
+function relLoad(){if(!SAVE_URL||TEACHER||!PID)return;relGet().then(R=>{if(!relMerge(R))return;paintStats();if(!CUR&&$('card').querySelector('.home'))showHome();}).catch(()=>{});}
+/* drafts that this card waits for */
+function relNeeds(c){const o=[];let x=c;for(let k=0;k<30;k++){const id=x.need||(typeof x.req==='string'?x.req:'');x=id&&byId(id);if(!x)break;if(x.tonly)o.push(x.id);}return o;}
+const relLine=c=>{const t=esc(whoGets(c));if(!c.draft||/no group$/.test(t))return t;return `${t} <button class="relb" data-rel="${c.relB?'undo':'ask'}" data-id="${c.id}">${c.relB?'Undo':'Release'}</button>`;};
+function relSet(ids,on){const t=Date.now();const R={};ids.forEach(id=>R[id]={on:on?1:0,t});relMerge(R);ST.rel=REL;saveStore();cloudSave(true);teacherBar();paintStats();
+  /* did it arrive? if not, once more, then say so */
+  if(!SAVE_URL)return;const ok=S=>ids.every(id=>S[id]&&S[id].t>=t),again=n=>setTimeout(()=>relGet().catch(()=>({})).then(S=>{if(ok(S))return;if(n){CLOUD_LAST='';cloudSave(true);again(n-1);return;}
+    document.querySelectorAll('.whog').forEach(w=>{if(ids.includes(w.dataset.id))w.insertAdjacentHTML('beforeend',' <b style="color:var(--bad)">Not saved online yet. Check the internet and try again.</b>');});}),5000);again(1);}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.relb');if(!b||!TEACHER)return;e.preventDefault();e.stopPropagation();const c=byId(b.dataset.id),w=b.closest('.whog');if(!c||!w)return;
+  const paint=()=>{w.innerHTML=relLine(c);},k=b.dataset.rel;
+  if(k==='undo'){relSet([c.id],false);paint();return;}if(k==='no'){paint();return;}
+  const need=relNeeds(c);
+  if(k==='ask'&&need.length){const N=need.map(id=>esc(shortId(id))).join(', '),q=(r,t)=>`<button class="relb" data-rel="${r}" data-id="${c.id}">${t}</button>`;
+    w.innerHTML=`${esc(shortId(c.id))} waits for ${N}, not released yet. ${q('all',need.length===1?'Release both':`Release all ${need.length+1}`)} ${q('one','Only this one')} ${q('no','Cancel')}`;return;}
+  relSet(k==='all'?[...need,c.id]:[c.id],true);paint();},true);
 const REFN=['REF-B','REF-I1','REF-I2','REF-X','REF-R','REF-L','REF-A','REF-C','REF-S','REF-U','REF-P','REF-G','REF-RF','REF-D','REF-T','REF-AV','REF-MO','REF-SF'];
 /* sections with no reference page (Alina, Dec 23) */
-const NOREF=['Signs and fractions','Reduction formulas'];
+const NOREF=['Signs and fractions','Reduction formulas','Powers','Squares','Prime numbers'];
 const refOpen=k=>{const L=LEVELS[k];return L&&!NOREF.includes(L.name)&&lvlInfo(L,Date.now()).n>0&&lvlInfo(L,Date.now()).due===0;};
 const refStep=(k,d)=>{for(let x=k+d;x>=0&&x<LEVELS.length;x+=d)if(refOpen(x))return x;return -1;};
 let REFK=-1;
@@ -3413,9 +3583,9 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 24, 11:28 AM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 24, 1:57 PM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
-  $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="lbox" placeholder="🔍 Find a card" autocomplete="off" style="width:150px;font:14px Nunito,sans-serif;padding:4px 8px"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
+  $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
   $('tbar').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{clearInterval(WAIT_T);b.closest('details').open=false;RANDQ=null;if(b.dataset.kd){KF.id=b.dataset.p;KF.k=+b.dataset.kd;}showCard(byId(b.dataset.p),'list');});
   $('treset').onclick=()=>askInline($('treset'),'Reset everything?',()=>resetCards(CARDS.map(c=>c.id)));
@@ -3445,9 +3615,11 @@ const CODEKEY='trig_code';
 function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(code)]||'A');CLS=TEACHER?(V7?'X':'TP'):(CODE_C[hc(code)]||'T');PGRP=TEACHER?'A':(CODE_PG[hc(code)]||'');G7=TEACHER?'':(CODE_7[hc(code)]||'');
   {const c=byId('R-HALF-F');if(c)c.spec.q=CLS==='X'?'':'Write as a root.';} /* SRF: no prompt for Algebra I (Alina) */
   if(CLS==='X'){const c=byId('T-BRACE');c.set=21;c.dom=true;} /* Algebra I has no "Tricky" section: the brace card sits with the domain cards SQD-1 and SQD-2 (Alina, Dec 24) */
+  /* Pre-Calc has no "Monomials" or "Absolute value" section: their cards are in "Tricky from Algebra II" (Alina, Dec 24) */
+  else['MON-DEG','AV-S'].forEach(id=>{byId(id).set=24;});
   if(CLS==='X')LEVELS[4].name='Square root'; /* Algebra I calls the Radicals section "Square root" */
   {const t=CLS==='X'?'Algebra I Flashcards':CLS==='P'?'Pre-Calc Flashcards':CLS==='TP'?'Trig & Pre-Calc Flashcards':'Trig Flashcards';document.querySelector('h1').textContent=t;document.title=t;}$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
-  loadStore();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showMsgs(()=>{if(!CUR)showHome();});});oneWindow();
+  loadStore();if(TEACHER){relMerge(ST.rel);ST.rel=REL;}else relLoad();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showMsgs(()=>{if(!CUR)showHome();});});oneWindow();
 }
 /* canCancel: opened by "Change code" — the current code stays until a new valid one is entered */
 function askCode(msg,canCancel){$('codebox').style.display='flex';$('codemsg').textContent=msg||'';const i=$('codein');i.value='';i.focus();
