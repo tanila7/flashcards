@@ -56,7 +56,7 @@ svg.tri{width:100%;max-width:340px;height:auto}
 .frac>.fn{padding:0 3px 0;line-height:1.05}.frac .fi{display:inline-block;vertical-align:baseline;line-height:1}.frac>.fd{padding:0 3px 0;line-height:1.05;border-top:2px solid currentColor}
 /* the tight spacing (letters measured to sit close to the bar) only where the parts are wrapped for measuring */
 .frac>.fn:has(>.fi),.frac>.fd:has(>.fi){line-height:0}
-.frac>.fn,.frac>.fd{align-self:stretch;text-align:center}
+.frac>.fn,.frac>.fd{align-self:stretch;text-align:center;text-align-last:center;text-justify:none}
 .lbox{width:54px;height:50px;font:italic 30px "Times New Roman",serif;text-align:center;border:2px solid var(--line);border-radius:10px;
   background:var(--bg);color:var(--ink);outline:none}
 .lbox:focus{border-color:var(--accent)}
@@ -226,12 +226,10 @@ sup .mo-b{margin:0 .14em}
 .spxr{position:absolute;align-items:center;justify-content:center;pointer-events:none;font-size:18px;color:var(--ink);box-sizing:border-box}.spxr .rad>.rs{stroke-width:1.6px}.spxr .frac{font-size:.9em}
 .spl .rad>.rs{stroke-width:2.6px}.spl .rb{padding:.2em 2px 0 3px}
 .spwrap{position:relative;display:inline-block;padding-bottom:22px}.spnote{font-size:13px;color:var(--muted);text-align:center;margin:0 0 2px}.spx{position:absolute;width:34px;height:30px;font:18px 'Times New Roman',serif;padding:0 2px;border-radius:7px}
-.sohl{display:flex;align-items:baseline;justify-content:center;gap:10px;font:900 30px Nunito,sans-serif}.sohk{font:700 14px Nunito,sans-serif;color:var(--muted);width:62px;text-align:right}
 .xpw.xsel{background:#bcd3fb;border-radius:3px}/* the answer box shows its cursor only while it is the active box */
 .ed.xed:not(.on) .caret{visibility:hidden}
 .xi.xsel{background:#bcd3fb;border-radius:3px}
 .keys.fgrid{display:grid;gap:8px;max-width:560px;margin-left:auto;margin-right:auto}.keys.fgrid .key{min-width:0;width:100%}
-.cylab{font:700 14px Nunito,sans-serif;color:var(--muted);text-align:left;margin:10px 0 -4px}.eqrow.cyours{color:var(--ink)}
 .angrp{display:block;margin:2px auto 6px;font-size:13px;padding:4px 12px;min-width:0}
 /* every typed answer looks like the exponent cards: big, blue, a thin border (Alina, Dec 24). The boxes inside a triangle keep their size */
 .xed{color:var(--accent)}
@@ -252,7 +250,6 @@ sup .mo-b{margin:0 .14em}
 #card.ang .angval small{font:700 12px Nunito,sans-serif;color:var(--bad)}
 #card.ang .angmid{min-height:44px;gap:2px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #card.ang .angmid .t2keys{margin:0;gap:6px;row-gap:2px}#card.ang .angmid .t2keys .sm{font-size:12px;line-height:1.25}#card.ang .ftr{margin-top:4px}#card.ang .angmid .msg{margin:0;font-size:14px;text-align:center}
-#card.ang .yours{display:none}
 .t2keys{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
 .t2warn{background:color-mix(in srgb,var(--warn) 18%,transparent);border-radius:10px;padding:8px 12px;font-weight:700}
 /* the quadrant's ASTC letter blinks 3 times on SG backs (Dec 23) */
@@ -265,6 +262,8 @@ sup .mo-b{margin:0 .14em}
 .rfs line.side{stroke:var(--fs);stroke-width:2.6;stroke-linecap:round}.rfs .arc{fill:none;stroke:var(--fa);stroke-width:1.2}.rfs .ray text{fill:var(--fa);font-size:16px}.rfs .side,.rfs .arc,.rfs .ray text{transition:stroke .15s,stroke-width .15s,fill .15s}
 .rfs .rfi,.rfs .me line.side{stroke:var(--accent);stroke-width:4.6;stroke-linecap:round}.rfs .me .arc{stroke:var(--accent);stroke-width:2.2}.rfs .me text{fill:var(--accent);font-size:19px;font-weight:bold}
 .rfs .hit{fill:transparent;cursor:pointer}
+.lgn{margin-left:.14em}
+.ts:not(.bk){cursor:pointer}.ts .tsin{stroke:var(--ink);stroke-width:5;stroke-linecap:round}.ts .up line.side{stroke:var(--fa);stroke-width:4.6}.ts .up .tsin{stroke-width:7}.ts .on line.side,.ts .on .tsin{stroke:var(--accent);stroke-width:5}
 .rfs .ray.up:not(.me) line.side{stroke:var(--ink);stroke-width:4.2}.rfs .ray.up:not(.me) .arc{stroke:var(--ink);stroke-width:2}.rfs .ray.up:not(.me) text{fill:var(--ink)}.rfs .me.up line.side{stroke-width:7}
 @media (hover:hover){.rfs:not(.bk) .ray:hover:not(.me) line.side{stroke:var(--ink);stroke-width:4.2}.rfs:not(.bk) .ray:hover:not(.me) .arc{stroke:var(--ink);stroke-width:2}.rfs:not(.bk) .ray:hover:not(.me) text{fill:var(--ink)}.rfs:not(.bk) .me:hover line.side{stroke-width:7}}
 .rfs .ok line.side,.rfs .me.ok line.side{stroke:var(--good);stroke-width:5.4}.rfs .ok .arc,.rfs .me.ok .arc{stroke:var(--good);stroke-width:2.6}.rfs .ok text,.rfs .me.ok text{fill:var(--good);font-size:19px;font-weight:bold}
@@ -345,7 +344,17 @@ sup .mo-b{margin:0 .14em}
 /* Pre-Calc cards: bigger letters, exponents kept at the old size */
 .eqrow.bl .m,.eqrow.ctr .m,.eqrow.bl .xed,.eqrow.ctr .xed{font-size:1.45em}
 .eqrow.bl{align-items:baseline;text-align:center}
-.cy2 .cylab{margin-bottom:5px}.cyr.yok,.cyr.yok .m{color:var(--accent)!important}
+/* the correct answer in the exact middle, the student's one small on its right; under it when there is no room (cyFit; Alina, Dec 24) */
+.cy3{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);width:100%;align-items:start}
+.cyc{grid-column:2;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}.cyc>*{max-width:100%}
+.cyy{grid-column:3;justify-self:start;width:max-content;max-width:100%;box-sizing:border-box;padding:3px 0 0 12px;text-align:center}
+.cy3.mz .cyy{max-width:none;white-space:nowrap}
+.cy3.und .cyc,.cy3.und .cyy{grid-column:1/-1;justify-self:center}.cy3.und .cyy{padding:8px 0 0}
+.cylab{font:800 20px/1.2 Nunito,sans-serif;color:var(--good);text-align:center;text-align-last:center}.cyy .cylab{font-size:16px;margin-bottom:4px}
+.cyr{font:16px/1.25 "Times New Roman",serif}.cyr .m{font-size:1em}.cyr b{font-size:1em!important}
+.cyy .cylab,.cyr,.cyr .m,.cyr b,.cyr i{color:var(--bad)!important}.cyy.yok .cylab,.cyy.yok .cyr,.cyy.yok .cyr .m,.cyy.yok .cyr b,.cyy.yok .cyr i,.cyr .dok,.cyr .dok .m,.cyr .dok i{color:var(--good)!important}
+.cyr .m sup{font-size:max(11px,.62em)}.cyr .drows{align-items:center;gap:2px;font-size:1em}.cyr .dbr{margin:0 auto;font-size:1em;padding-left:14px}.cyr .dbr .drows{align-items:flex-start}.cyr .dbr .brsvg{width:9px}
+.verdict.nt{color:var(--ink)}.card.bk-nt{border:3px solid var(--line)}
 .eqrow.ctr .xwrap{display:inline-block}
 .eqd{position:relative;top:.12em}
 /* Pre-Calc: exponents about half the size of the base; their bottom just below the top of a small letter */
@@ -537,10 +546,15 @@ function schedule(c,ok,now,card){
   /* answered before it was due: only in the sections that keep going */
   const early=!fresh&&!c.again&&c.mode!=='done'&&c.due!=null&&c.due>now;
   const extra=!fresh&&c.rep&&c.rep<=now&&!(c.mode!=='done'&&c.due!=null&&c.due<=now);delete c.rep;
-  c.n=(c.n||0)+1;c.last=c.v=now;if(!ok)c.w=(c.w||0)+1;
+  const was=c.last;c.n=(c.n||0)+1;c.last=c.v=now;if(!ok)c.w=(c.w||0)+1;
   if(ok&&CUR&&CUR.flag)c.rep=now+3*MIN; /* a 2 on a square root or an exponent 1: shown once more after 3 minutes */
   if(ok&&extra)return;
-  if(card.streak||card.gate||card.runTrack)c.st=ok?(c.st||0)+1:0;
+  if(card.gate2&&c.prevOk==null&&c.mode==='grow'&&c.last){/* answers from before Dec 24 weren't counted: the last one was right */c.st=c.w?1:c.n-1;c.prevOk=was;}
+  if(card.streak||card.gate||card.gate2||card.runTrack)c.st=ok?(c.st||0)+1:0;
+  /* the period cards: the same gate opens the PER2 cards, but the card itself goes on */
+  if(card.gate2&&ok){const prev=c.prevOk;c.prevOk=now;if(c.st>=3&&prev&&gapOf(prev,now)>=card.gate2*DAY)c.pass=c.pass||now;}
+  /* squares, Algebra I: one right answer on the very first try, or two in a row after a mistake, opens the next one, for good (Alina, Dec 24) */
+  if(ok&&card.set===38&&(c.n===1||c.st>=2))c.op=1;
   if(ok){c.run=0;delete c.again;}
   /* Powers: three right in a row open the next power, for good */
   if(ok&&card.set===37&&c.st>=3)c.op=1;
@@ -617,6 +631,7 @@ function sessRec(card,ok,now,t0){const k=subjOf(card);ST.sess=ST.sess||[];let s=
   const st=Math.min(now,Math.max(t0||now,RESUME||0));
   if(!s||st-s.end>10*MIN){s={id:st,start:st,end:st};ST.sess.push(s);if(ST.sess.length>60)ST.sess.splice(0,ST.sess.length-60);}
   const from=Math.max(s.end,st);
+  if(ok==null){/* "I don't know" where there is no rule: not an answer in the report, only the time goes on */if(s[k])s[k].e=now;s.end=now;s.todo=todoNow(now);return;}
   const x=s[k]||(s[k]={n:0,ok:0,ms:0,u:[],s:from});if(x.s==null)x.s=from;x.n++;if(ok)x.ok++;x.ms+=Math.min(5*MIN,Math.max(0,now-from));x.e=now;if(!x.u.includes(card.id))x.u.push(card.id);
   s.end=now;s.todo=todoNow(now);}
 function rptSnap(){const r={};MYC().forEach(c=>{const k=subjOf(c),o=r[k]||(r[k]={d:[],nw:0,sec:{}}),x=ST.cards[c.id];
@@ -865,7 +880,7 @@ const kindCode=card=>TEACHER&&card.kinds&&CUR&&CUR.card===card&&CUR.inst&&CUR.in
 function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${kindCode(card)||shortId(card.id)}</div>${newLabel(card)}${TEACHER?`<div class="whog" data-id="${kindCode(card)||card.id}">${relLine(card,kindCode(card))}</div>`:''}`;}
 /* a version left on screen before its kind stopped being this student's: a new one is made */
 const keptOK=card=>{const v=card.kinds&&ST.kept[card.id]&&ST.kept[card.id].inst&&ST.kept[card.id].inst.v;return !v||(v.kind!=null&&kOn(card).includes(v.kind));};
-function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();return;}REFK=-1;if(!preview&&FORCE){if(card.id===FORCE.id)FORCE=null;else FORCE.n--;}$('card').classList.remove('plain','ang','bk-ok','bk-no');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);if(!preview){SEEN1.add(card.id);twTouch(card.id);}CUR={card,fromNew:!preview&&CHG.includes(card.id),T:null,typed:'',t0:Date.now(),made:{},kept:!preview&&ST.kept&&keptOK(card)&&ST.kept[card.id]||null};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;CUR.wasSeen=!!((ST.seenv||{})[card.id]||(ST.cards[card.id]||{}).n);
+function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();return;}REFK=-1;if(!preview&&FORCE){if(card.id===FORCE.id)FORCE=null;else FORCE.n--;}$('card').classList.remove('plain','ang','bk-ok','bk-no','bk-nt');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);if(!preview){SEEN1.add(card.id);twTouch(card.id);}CUR={card,fromNew:!preview&&CHG.includes(card.id),T:null,typed:'',t0:Date.now(),made:{},kept:!preview&&ST.kept&&keptOK(card)&&ST.kept[card.id]||null};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;CUR.wasSeen=!!((ST.seenv||{})[card.id]||(ST.cards[card.id]||{}).n);
   const el=$('card');
   if(card.R){CUR.noSched=false;card.R.show(card);return;}
   if(card.cls==='P'||card.xe){xShow(card);return;}
@@ -988,21 +1003,32 @@ function otherForm(card){if(!XE||CUR.word)return false;const y=mCanon(xYours(car
   if(XE.trig){const d=document.createElement('div');d.innerHTML=answerHTML(card);const L=[...d.querySelectorAll('.m')].slice(0,card.set===7?undefined:1).map(e=>mCanon(e.innerHTML));
     return !L.some(t=>t===y||t.split('=').includes(y)||t.slice(t.indexOf('=')+1)===y);}
   const S=xside(card);return !((S.A&&S.A.includes('cant'))||!S.R)&&mCanon(S.R)!==y;}
-const YOK=' <b class="dok">✓</b>';
-function finish(ok,typed){const card=CUR.card,el=$('card');CUR.fin=true;CUR.okNow=!!ok;if(!PREVIEW){twTouch();if(ST.kept)delete ST.kept[card.id];if(sqOn()&&card.set===38)sqCount(card,ok);}
-  if(!PREVIEW&&!CUR.noSched){const now=Date.now();const s=cs(card.id);const dueB=dueCount(now);/* from the "new" list, a card that isn't due keeps its schedule (Alina, Dec 23) */const early=CUR.fromNew&&s.mode!=='new'&&!s.again&&!isDue(s,now);if(!early){if(s.mode==='new'){const k=todayKey();ST.intro[k]=(ST.intro[k]||0)+1;}schedule(s,ok,now,card);REPEAT=s.again?card.id:null;}if(card.kinds&&CUR.inst&&CUR.inst.kind!=null)kLearn(card.id,CUR.inst.kind,ok);if(CUR.kz)Object.entries(CUR.kz).forEach(([d,k])=>kLearn(card.id+':'+d,k,ok));if(!TEACHER)sessRec(card,ok,now,CUR.t0);if(CARD_V[card.id])seenNow(card);saveStore();
-    clogAdd({q:card.set===1||card.set===5?`${card.f||card.side} (${CUR.T.side.CA},${CUR.T.side.CB},${CUR.T.side.AB})`:card.id,t:now,level:logLevel(card),card:card.id,res:ok?'right':'wrong',typed,
+/* the correct answer C (html) with the student's answer Y next to it (Alina, Dec 24). Without Y (right, or "I don't know") only C.
+   cyC takes Y from CUR.cyY, which finish() fills before a card builds its back */
+const cyBox=(C,Y,ok,lab)=>!Y?C:`<div class="cy3"><div class="cyc"><div class="cylab">${lab||'Correct:'}</div>${C}</div>${cyY(Y,ok)}</div>`,cyY=(Y,ok)=>`<div class="cyy${ok?' yok':''}"><div class="cylab">Yours:</div><div class="cyr">${Y}</div></div>`;
+const cyC=C=>cyBox(C,CUR.cyY,CUR.okNow),cyU=()=>CUR.cyY?`<div class="cy3 und" data-und="1">${cyY(CUR.cyY,CUR.okNow)}</div>`:'';
+/* beside the correct answer if it fits in what is left of the row (letters 16 px, down to 13), else under it */
+function cyFit(root){root.querySelectorAll('.cy3').forEach(e=>{const y=e.querySelector(':scope>.cyy'),c=e.querySelector(':scope>.cyc');if(!y||!e.clientWidth)return;const r=y.querySelector('.cyr'),l=y.querySelector('.cylab'),set=z=>{r.style.fontSize=l.style.fontSize=z+'px';},W=e.clientWidth;
+    if(c&&!e.dataset.und){e.classList.remove('und');e.classList.add('mz');const side=(W-c.offsetWidth)/2;let z=16;set(z);while(z>13&&y.offsetWidth>side)set(--z);const fits=y.offsetWidth<=side;e.classList.remove('mz');if(fits)return;e.classList.add('und');}
+    set(16);e.classList.add('mz');let z=16;while(z>13&&y.offsetWidth>W)set(--z);l.style.fontSize='16px';if(y.offsetWidth>W)y.classList.add('wr');e.classList.remove('mz');});}
+/* cards whose answer is that there is no rule: "I don't know" isn't a mistake there (Alina, Dec 24). Not the undefined ones (LU-, SQ-N) */
+const NORULE={'TR-LARG':1,'TR-LBASE':1,'TR-LSQ':1,'TR-LPROD':1,'TR-RS':1,'TR-RSQ':1,'TR-PW':1,'T-FSS':2};
+/* it isn't right either: no repeat at once, back the next day, and the interval stays as it was */
+function idkLater(s,now){if(s.mode==='new'){s.mode='lad';s.cur=12*HR;s.li=3;}delete s.again;delete s.rep;s.run=0;s.idk=(s.idk||0)+1;s.last=s.v=now;s.due=s.mode==='grow'&&s.iv>3?midnight(now+DAY):now+DAY;}
+function finish(ok,typed){const card=CUR.card,el=$('card'),idk=typed==="(I don't know)",nt=idk&&!ok&&!!NORULE[card.id];CUR.fin=true;CUR.okNow=!!ok;if(!PREVIEW){twTouch();if(ST.kept)delete ST.kept[card.id];if(sqOn()&&card.set===38)sqCount(card,ok);}
+  if(!PREVIEW&&!CUR.noSched){const now=Date.now();const s=cs(card.id);const dueB=dueCount(now);/* from the "new" list, a card that isn't due keeps its schedule (Alina, Dec 23) */const early=CUR.fromNew&&s.mode!=='new'&&!s.again&&!isDue(s,now);if(!early){if(s.mode==='new'){const k=todayKey();ST.intro[k]=(ST.intro[k]||0)+1;}if(nt)idkLater(s,now);else schedule(s,ok,now,card);REPEAT=s.again?card.id:null;}if(nt){}else if(card.kinds&&CUR.inst&&CUR.inst.kind!=null)kLearn(card.id,CUR.inst.kind,ok);if(CUR.kz&&!nt)Object.entries(CUR.kz).forEach(([d,k])=>kLearn(card.id+':'+d,k,ok));if(!TEACHER)sessRec(card,nt?null:ok,now,CUR.t0);if(CARD_V[card.id])seenNow(card);saveStore();
+    clogAdd({q:card.set===1||card.set===5?`${card.f||card.side} (${CUR.T.side.CA},${CUR.T.side.CB},${CUR.T.side.AB})`:card.id,t:now,level:logLevel(card),card:card.id,res:nt?"I don't know":ok?'right':'wrong',typed,
       /* for the parents' daily report: seconds on this card (at most 8), due cards before and after this answer */
       sec:Math.round(Math.min(8000,Math.max(0,now-(CUR.t0||now)))/100)/10,dueB,dueA:dueCount(now)});}
   /* opened from the teacher bar: an answer takes the card off the "updated" list too; the schedule and progress stay as they are (Alina, Dec 24) */
   if(PREVIEW&&canReset()&&!CUR.noSched&&CARD_V[card.id]){seenNow(card);saveStore();}
   let body='';
   const WORD={opp:'opposite',adj:'adjacent',hyp:'hypotenuse'};
-  /* SOH CAH TOA answered wrong: the student's letters under the right ones, wrong letters in red */
-  const sohYours=()=>{if(typed==="(I don't know)")return '';const R='SOHCAHTOA',v=String(typed||'').toUpperCase().replace(/[^A-Z]/g,'');if(!v)return '';const n=Math.max(R.length,v.length);let h='';
-    for(let i=0;i<n;i++){if(i&&i%3===0)h+=' ';const c=v[i]||'_';h+=`<span style="color:var(${c===R[i]?'--good':'--bad'})">${esc(c)}</span>`;}
-    return `<div class="sohl"><span class="sohk">Yours:</span><b>${h}</b></div>`;};
-  if(card.set===0)body=ok||!sohYours()?`<b style="font:900 30px Nunito,sans-serif;color:var(--accent)">SOH CAH TOA</b>`:`<div class="sohl"><span class="sohk">Correct:</span><b style="color:var(--accent)">SOH CAH TOA</b></div>${sohYours()}`;
+  /* SOH CAH TOA answered wrong: the student's letters, wrong ones in red */
+  const sohYours=()=>{if(idk)return '';const R='SOHCAHTOA',v=String(typed||'').toUpperCase().replace(/[^A-Z]/g,'');if(!v)return '';const n=Math.max(R.length,v.length);let h='';
+    for(let i=0;i<n;i++){if(i&&i%3===0)h+=' ';const c=v[i]||'_';h+=`<span class="${c===R[i]?'dok':'dbad'}">${esc(c)}</span>`;}
+    return `<b style="font-family:Nunito,sans-serif">${h}</b>`;};
+  if(card.set===0)body=cyBox(`<b style="font:900 30px Nunito,sans-serif;color:var(--accent)">SOH CAH TOA</b>`,ok?'':sohYours()||(idk?'':esc(typed)),ok);
   if(card.set===0)body+=`
     <div class="eqrow" style="font-size:22px">${M(fnH('sin'))} = ${fr('opposite','hypotenuse')}</div><div class="eqrow" style="font-size:22px;margin-top:-4px">${M(fnH('cos'))} = ${fr('adjacent','hypotenuse')}</div><div class="eqrow" style="font-size:22px;margin-top:-4px">${M(fnH('tan'))} = ${fr('opposite','adjacent')}</div>`;
   else if(card.set===5&&card.side==='leg'){const T=CUR.T;const hi={CA:'var(--good)',CB:'var(--good)'};if(CUR.tapped==='AB')hi.AB='var(--bad)';
@@ -1011,29 +1037,23 @@ function finish(ok,typed){const card=CUR.card,el=$('card');CUR.fin=true;CUR.okNo
     body=`<div class="t2remind">${card.side==='hyp'?"The hypotenuse is the side opposite the right angle (it doesn't touch it).":'Legs touch the right angle.'}</div>`+triSVG(T,hi)+`<div class="msg">${card.side==='hyp'&&T.noAng?'The <b>hypotenuse</b> is the side across from the right angle.':card.side==='hyp'?`The hypotenuse is <b class="v">${T.side.AB}</b>: the side across from the right angle.`:
       `The leg ${card.side==='opp'?'opposite':'adjacent to'} ${M('<i>'+T.g+'</i>')} is <b class="v">${T.side[T[card.side]]}</b>.`}</div>`;}
   else if(card.set===1){const T=CUR.T,[a,b]=RATIO[card.f];const hi={};hi[T[a]]='var(--accent)';hi[T[b]]='var(--warn)';
-    body=triSVG(T,hi)+`<div class="eqrow">${M(fnH(card.f,'',T.g))} = <span class="frac" style="font-size:1.15em"><span class="fn v" style="color:var(--accent);font-weight:bold">${T.side[T[a]]}</span><span class="fd v" style="color:var(--warn);font-weight:bold">${T.side[T[b]]}</span></span></div>
+    body=triSVG(T,hi)+cyBox(`<div class="eqrow">${M(fnH(card.f,'',T.g))} = <span class="frac" style="font-size:1.15em"><span class="fn v" style="color:var(--accent);font-weight:bold">${T.side[T[a]]}</span><span class="fd v" style="color:var(--warn);font-weight:bold">${T.side[T[b]]}</span></span></div>`,ok||idk?'':(m=>m?M(fr(esc(m[1]),esc(m[2]))):esc(typed))(String(typed).match(/^([^/]+)\/([^/]+)$/)),ok)+`
       <div class="msg">${({sin:'SOH: ',cos:'CAH: ',tan:'TOA: '})[card.f]||''}${M(fnH(card.f,'',T.g))} = <span style="color:var(--accent)">${WORD[a]}</span> / <span style="color:var(--warn)">${WORD[b]}</span></div>`;}
-  else if(card.R){body=card.R.answer(card,ok);const y=ok&&card.R.okY?card.R.okY(card):'';
-    if(y)body+=`<div class="cylab">Yours:${YOK}</div><div class="eqrow bl" style="font-size:20px">${y}</div>`;}
+  else if(card.R){CUR.cyY=idk?'':ok?(card.R.okY?card.R.okY(card):''):card.R.yours(card)||'';body=card.R.answer(card,ok);}
   else if(card.cls==='P'||card.xe){body=xAnswerHTML(card);
-    /* wrong answer: the right one and the student's one, both big, one under the other */
-    /* right, but written differently than on the back: the student's one next to it too, with a ✓ */
-    if(!ok||otherForm(card)){const S=xside(card),yv=typed==="(I don't know)"?'<span style="font:700 20px Nunito,sans-serif;color:var(--muted)">I don\'t know</span>':CUR.word?'<span>'+M(S.L)+' '+WD('→ mission impossible')+'</span>':S.ask?'<span>'+S.ask+' of '+M(S.L)+': '+xYours(card)+'</span>':M(S.L+XEQ)+xYours(card);
-      const k=body.indexOf('</div>')+6;
-      /* the correct answer and the student's answer side by side (theirs in red); explanations below */
-      {const y2=typed==="(I don't know)"?yv:CUR.word?WD('mission impossible'):S.topL?M(S.askEq+' = ')+M(xYours(card)):M(xYours(card));
-       body=`<div class="cy2"><div><div class="cylab">Correct:</div>${body.slice(0,k).replace('font-size:30px','font-size:24px')}</div><div><div class="cylab">Yours:${ok?YOK:''}</div><div class="eqrow bl cyr${ok?' yok':''}"${(k=>k>12?` style="font-size:${Math.min(21,Math.floor(2900/(k*1.1))/10)}px!important"`:'')(Math.max(0,...(String(CUR.lastS||'').match(/\d+/g)||[]).map(x=>x.length)))/* a very long number: smaller, so it fits */}>${y2}</div></div></div>${body.slice(k)}`;}}
+    /* wrong, or right but written differently than on the back: the student's answer next to the right one; explanations below */
+    if(!idk&&(!ok||otherForm(card))){const S=xside(card),k=body.indexOf('</div>')+6;
+      body=cyBox(body.slice(0,k),CUR.word?WD('mission impossible'):S.topL?M(S.askEq+' = ')+M(xYours(card)):M(xYours(card)),ok)+body.slice(k);}
     if(xside(card).topL)body=`<div class="eqrow bl" style="font-size:24px">${M(xside(card).L)}</div>`+body;}
-  else if(XE&&XE.trig&&(!ok||otherForm(card))){const A=answerHTML(card),k=A.indexOf('</div>')+6;body=`<div class="cy2"><div><div class="cylab">Correct:</div>${A.slice(0,k)}</div><div><div class="cylab">Yours:${ok?YOK:''}</div><div class="eqrow bl cyr${ok?' yok':''}">${typed==="(I don't know)"?'<span style="font:700 20px Nunito,sans-serif;color:var(--muted)">I don\'t know</span>':xYours(card)}</div></div></div>${A.slice(k)}`;}
+  else if(XE&&XE.trig&&!idk&&(!ok||otherForm(card))){const A=answerHTML(card),k=A.indexOf('</div>')+6;body=cyBox(A.slice(0,k),xYours(card),ok)+A.slice(k);}
   else body=answerHTML(card);
-  if(CUR.hlp)body=`<div class="cy2 hlpb"><div><div class="cylab">Main identity:</div><div class="eqrow bl">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</div></div><div><div class="cylab">Yours:</div><div class="eqrow bl cyr">${M(CUR.hlp)}</div></div></div>`+body;
-  const yours=ok||typed==="(I don't know)"||card.set===5||card.cls==='P'||card.xe||(XE&&XE.trig)||(card.id==='SOH'&&/[a-z]/i.test(typed||''))||(card.R&&!card.R.yours(card))?'':`<div class="yours">Your answer: ${card.set===1||card.set===0?esc(typed):card.R?card.R.yours(card):xYours(card)}</div>`;
+  if(CUR.hlp)body=cyBox(`<div class="eqrow bl">${M(fnH('sin','2')+' + '+fnH('cos','2')+' = 1')}</div>`,M(CUR.hlp),false,'Main identity:')+body;
   const dotNote=((card.cls==='P'||card.xe)&&ok?xNote():'')+(card.xe?spNote(card):'');
   const sc=!PREVIEW&&card.streak?ST.cards[card.id]:null;const streak=sc?(sc.mode==='done'?`<div class="yours">🏁 ${card.streak} in a row — you won't see this card again!</div>`:ok?`<div class="yours">${sc.st} of ${card.streak} in a row</div>`:''):'';
   ED=null;XE=null;
-  el.innerHTML=header(card)+`<div class="verdict ${ok?'ok':'no'}">${card.R&&card.R.verdict?card.R.verdict(card,ok):ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div class="t2remind" style="margin:4px 0 10px">Tangent and cotangent are reciprocals.</div>':''}${inAbsNote(ok)}${plainNote(ok)}${simpNote(ok)}${dotNote}${yours}${streak}${body}
+  el.innerHTML=header(card)+`<div class="verdict ${nt?'nt':ok?'ok':'no'}">${nt?(NORULE[card.id]===2?"This one can't be factored":'There is no rule for this one'):card.R&&card.R.verdict?card.R.verdict(card,ok):ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div class="t2remind" style="margin:4px 0 10px">Tangent and cotangent are reciprocals.</div>':''}${inAbsNote(ok)}${plainNote(ok)}${simpNote(ok)}${dotNote}${streak}${body}
     <div class="ftr"><button class="btn primary" id="nx">${PREVIEW==='list'?(RANDQ?'Done':'Close preview'):'Next'}</button></div>`;
-  el.classList.add(ok?'bk-ok':'bk-no');el.insertAdjacentHTML('beforeend',`<div class="bkflash" style="color:var(--${ok?'good':'bad'})">${ok?'✓':'✗'}</div>`);
+  el.classList.add(nt?'bk-nt':ok?'bk-ok':'bk-no');if(!nt)el.insertAdjacentHTML('beforeend',`<div class="bkflash" style="color:var(--${ok?'good':'bad'})">${ok?'✓':'✗'}</div>`);
   if(PREVIEW==='list'&&RANDQ&&RANDQ.length)$('nx').textContent=`Next ${RANDN}card (${RANDQ.length} left)`;
   $('nx').onclick=()=>{const wasP=PREVIEW==='list';if(wasP&&RANDQ){if(RANDQ.length)nextInQ();else endQ();return;}RANDQ=null;PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
 
@@ -1189,10 +1209,11 @@ const R_PER2={show(card){const f=card.f,P=f==='tan'||f==='cot'?'π':'2π',forms=
     $('card').innerHTML=header(card)+`<div class="eqrow bl" style="font-size:28px"><span class="m" style="white-space:nowrap">${f}(${g.form}) =</span></div>
       <div class="chs" style="flex-direction:row;flex-wrap:wrap;justify-content:center">${['sin','cos','tan','cot'].map(h=>`<button class="btn chb" style="width:auto;min-width:72px;padding:10px 12px;white-space:nowrap" data-h="${h}"><span class="m" style="font-size:22px">${h} <i>α</i></span></button>`).join('')}</div>`;
     document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{CUR.ph=b.dataset.h;finish(CUR.ph===f,CUR.ph+' α');});},
-  answer(card){const f=card.f,g=CUR.inst,P=f==='tan'||f==='cot'?'π':'2π';return `<div class="eqrow bl" style="font-size:26px"><span class="m" style="white-space:nowrap">${f}(${g.form}) = ${f} <i>α</i></span></div>${CUR.ph&&CUR.ph!==f?`<div class="cylab">Yours:</div><div class="eqrow bl dbad"><span class="m">${CUR.ph} <i>α</i></span></div>`:''}<div class="msg">The period of ${M(f)} is ${M(P)}: adding or subtracting it doesn't change the value.</div>${P==='2π'?`<div class="msg">After a full turn (${M('2π')}) in either direction, the terminal side of the angle is the same, so all trig values repeat.</div>`:''}${perMore()}`;},yours(){return '';}};
+  answer(card){const f=card.f,g=CUR.inst,P=f==='tan'||f==='cot'?'π':'2π';return `${cyBox(`<div class="eqrow bl" style="font-size:26px"><span class="m" style="white-space:nowrap">${f}(${g.form}) = ${f} <i>α</i></span></div>`,CUR.ph&&CUR.ph!==f?M(CUR.ph+' <i>α</i>'):'',false)}${YB(`The period of ${M(f)} is ${M(P)}.`)}<div class="msg">Adding or subtracting ${M(P)} doesn't change the value.</div>${P==='2π'?`<div class="msg">After a full turn (${M('2π')}) in either direction, the terminal side of the angle is the same, so all trig values repeat.</div>`:''}${perMore()}`;},yours(){return '';}};
 ['sin','cos','tan','cot'].forEach(f=>{const c={id:'PER2-'+f.toUpperCase(),set:34,f,R:R_PER2,tonly:true};CARDS.push(c);});
 /* ===== new log cards (Dec 16 draft; teacher-only until released) ===== */
-const LGB=(arg,nm)=>`<span class="lg">${nm||'log'}</span><span class="lgarg">(${arg})</span>`;
+/* parentheses only where the argument needs them: a sum, a difference, a negative number, a product (Alina, Dec 24) */
+const LGB=(arg,nm)=>`<span class="lg">${nm||'log'}</span><span class="lgarg lgn">${/[+·]|[−-]/.test(arg.replace(/<svg.*?<\/svg>/g,'').replace(/<[^>]*>/g,''))&&!/^<span class="(frac|rad)/.test(arg)?`(${arg})`:arg}</span>`;
 const pm=()=>Math.random()<.5?'+':'−';
 const NEWP=[];const WD=t=>`<span style="font-family:Nunito,sans-serif;font-style:normal;font-size:.8em;white-space:nowrap">${t}</span>`;const addP=c=>{c.cls='P';c.tonly=true;CARDS.push(c);NEWP.push(c.id);};
 /* undefined logs */
@@ -1249,7 +1270,7 @@ function baseArg(){const r=[.1,.3,.5,.65,.8,.95][kDim('arg',[.2,.2,.2,.1,.2,.1])
   if(r<.7)return RT('',String(P([2,3,5,7,10])));
   if(r<.9)return P(['2.5','0.5','1.5',fr('1','2'),fr('3','4'),fr('2','3')]);
   return String(rnd(2,29));}
-['log','ln'].forEach(nm=>addP({id:'L-WB-'+nm.toUpperCase(),set:22,pgroups:'A',spec:{v:3,gen:()=>{const b=nm==='log'?'10':'e';
+['log','ln'].forEach(nm=>addP({id:'L-WB-'+nm.toUpperCase(),set:22,pgroups:'AB',spec:{v:3,gen:()=>{const b=nm==='log'?'10':'e';
   const L=LGB(baseArg(),nm),R=nm==='log'?'10':vi('e');
   return {q:'What is the <b>base</b> of this logarithm?',ask:'Base',L,R,A:[b],back:()=>`<div class="eqrow bl" style="font-size:20px">The base of ${M(L)} is ${M(R)}.</div><div class="msg">${nm==='log'?'"log" with no base means base 10.':'"ln" means base <i>e</i>.'}</div>`,note:nm==='log'?'"log" with no base means base 10.':'"ln" means base <i>e</i>.'};}}}));
 /* √(something squared): the answer must be simplified (no absolute value left). π versions 4 times rarer. */
@@ -1355,8 +1376,8 @@ const R_DOM={
     const showY=vals.length&&!(ok&&vals.every(v=>nz(v).split(/,|and/).every(h=>shown.includes(h))));
     /* 7th grade: yellow boxes, and the inequality solved line by line */
     const Y=card.id==='SQD-1'?YNEG:card.id==='SQD-2'?YNEG+YZERO:'';
-    return `<div class="eqrow bl" style="font-size:22px">${M(I.L)}</div>${Y}${I.two?I.two:I.say?`<div class="msg">${I.say}</div>`:''}${I.two?'':I.col&&card.alg1?I.col:I.C.length<2?`<div class="dplain">${cs}</div>`:`<div class="dbr">${BRACE}<div class="drows">${cs}</div></div>`}
-      ${showY?`<div class="cylab">Yours:</div>${vals.length>1?`<div class="dbr">${BRACE}<div class="drows">${marks}</div></div>`:`<div class="drows" style="align-items:center">${marks}</div>`}`:''}`;},
+    return `<div class="eqrow bl" style="font-size:22px">${M(I.L)}</div>${Y}${!I.two&&I.say?`<div class="msg">${I.say}</div>`:''}${I.two&&!showY?I.two:cyBox(I.two?`<div class="eqrow bl" style="font-size:22px">${M(I.C[0].txt.split('<br>').pop())}</div>`:I.col&&card.alg1?I.col:I.C.length<2?`<div class="dplain">${cs}</div>`:`<div class="dbr">${BRACE}<div class="drows">${cs}</div></div>`,
+      !showY?'':vals.length>1?`<div class="dbr">${BRACE}<div class="drows">${marks}</div></div>`:`<div class="drows">${marks}</div>`,ok)}${I.two&&showY?I.two:''}`;},
   yours(){return '';}};
 /* the last line of a solve card, solved: x ≥ 2, 2 ≤ x, [2, ∞); x − 2 ≥ 0 isn't there yet */
 const xSolved=s=>{const t=s.toLowerCase().replace(/\s/g,''),n='-?[\\d.()\\[\\]/-]+';return !t.replace(/^x∈/,'').includes('x')||new RegExp(`^(x[≥≤<>]${n}|${n}[≥≤<>]x)$`).test(t);};
@@ -1471,7 +1492,7 @@ const R_INEQ={show(card){const I=CUR.inst=RU('inst',ineqGen);CUR.pf=I.pts.map(()
       $('iin').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('chk').click();}};$('idk').onclick=()=>{CUR.it='';finish(false,"(I don't know)");};};
     draw();},
   answer(card){const I=CUR.inst;return `<div class="eqrow bl" style="font-size:22px">${M(I.L)}</div><div style="text-align:center">${ineqSVG(I,I.filled,I.ivs,false)}</div>
-    <div class="eqrow bl" style="font-size:20px">${M(X_+' ∈ '+I.ans)}</div>${CUR.it&&ineqNorm(CUR.it)!==ineqNorm(I.ans)?`<div class="cylab">Yours:${CUR.okNow?YOK:''}</div><div class="eqrow bl" style="font-size:18px">${esc(CUR.it)}</div>`:''}
+    ${cyBox(`<div class="eqrow bl" style="font-size:20px">${M(X_+' ∈ '+I.ans)}</div>`,CUR.it&&ineqNorm(CUR.it)!==ineqNorm(I.ans)?esc(CUR.it):'',CUR.okNow)}
     <div class="msg">${I.dv!=null?`${M(I.dv)} makes the denominator 0, so it is open. The other points are solutions (the inequality includes = 0).`:'All three points are solutions (the inequality includes = 0).'} ${M(I.a)} is the square's zero: ${I.ge?`it sits inside an interval that doesn't work, so it is a <b>single point</b> of the answer`:`it is outside the interval from ${I.b} to ${I.c}, so it is added as a <b>single point</b>`}. The snake doesn't change sides at ${M(I.a)}.</div>`;},yours(){return '';}};
 function ineqSVG(I,pf,sn,live){const W=320,H=110,y0=60,xs=k=>40+k*(W-80)/(I.pts.length-1);let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:380px">`;
   s+=`<line x1="6" y1="${y0}" x2="${W-6}" y2="${y0}" stroke="var(--muted)" stroke-width="1.5"/><path d="M${W-6} ${y0} l-8 -4 v8z" fill="var(--muted)"/>`;
@@ -1507,7 +1528,7 @@ const R_TAP={show(card){const I=CUR.inst=RU('inst',()=>tapGen(card.part));
     $('idk').onclick=()=>{CUR.tapP='';finish(false,"(I don't know)");};fitMath($('card'));},
   answer(card){const I=CUR.inst,hi={[card.part]:'ok'};if(CUR.tapP&&CUR.tapP!==card.part)hi[CUR.tapP]='no';
     /* the same picture with every part labeled (Alina, Dec 23) */
-    return `<div class="eqrow bl tapx tlabs" style="font-size:46px">${tapHTML(I,hi,true)}</div>`;},
+    return `<div class="eqrow bl tapx tlabs" style="font-size:46px">${tapHTML(I,hi,true)}</div>${cyU()}`;},
   yours(){return esc(CUR.typed||'');}};
 [['R-TAP-RAD',21,'rad'],['R-TAP-IDX',21,'idx'],['L-TAP-B',22,'base'],['L-TAP-E',22,'exp'],['L-TAP-A',22,'arg']].forEach(([id,set,part])=>addP({id,set,part,R:R_TAP,spec:{}})); /* one card, a random version each time (Dec 22: was T-INQ1..3) */
 /* what does the brace mean? */
@@ -1516,7 +1537,7 @@ addP({id:'T-BRACE',set:24,alg1:true,only73:true,R:{show(card){const o=RU('bo',()
     $('card').innerHTML=header(card)+`<div class="q">What does the brace mean?</div><div class="dbr" style="font:22px 'Times New Roman',serif">${BRACE}<div class="drows"><div><i>x</i> > 2</div><div><i>x</i> ≠ 5</div></div></div>
       <div class="chs">${o.map(k=>`<button class="btn chb" data-k="${k}">${BRQ[k]}</button>`).join('')}</div>`;
     document.querySelectorAll('.chb').forEach(b=>b.onclick=()=>{CUR.bk=+b.dataset.k;finish(CUR.bk===0,BRQ[CUR.bk]);});},
-  answer(){return `<div class="dbr" style="font:22px 'Times New Roman',serif">${BRACE}<div class="drows"><div><i>x</i> > 2</div><div><i>x</i> ≠ 5</div></div></div><div class="eqrow bl" style="font:700 18px Nunito,sans-serif">${BRQ[0]}.</div>${CUR.bk?`<div class="cylab">Yours:</div><div class="eqrow bl dbad" style="font:700 17px Nunito,sans-serif">${BRQ[CUR.bk]}</div>`:''}<div class="msg">A brace is a system: every statement in it must be true at the same time.</div>`;},yours(){return '';}},spec:{}});
+  answer(){return `<div class="dbr" style="font:22px 'Times New Roman',serif">${BRACE}<div class="drows"><div><i>x</i> > 2</div><div><i>x</i> ≠ 5</div></div></div>${cyBox(`<div class="eqrow bl" style="font:700 18px Nunito,sans-serif;text-align:center">${BRQ[0]}.</div>`,CUR.bk?`<span style="font-family:Nunito,sans-serif">${BRQ[CUR.bk]}</span>`:'',false)}<div class="msg">A brace is a system: every statement in it must be true at the same time.</div>`;},yours(){return '';}},spec:{}});
 function trickRefHTML(){return `<div class="eqs"><div class="bl">${M('(<i>a</i> ± <i>b</i>)<sup>2</sup> = <i>a</i><sup>2</sup> ± 2<i>ab</i> + <i>b</i><sup>2</sup>')}</div><div class="bl">${M('<i>a</i><sup>2</sup> − <i>b</i><sup>2</sup> = (<i>a</i> − <i>b</i>)(<i>a</i> + <i>b</i>)')}</div>
   <div class="bl">${M('<i>a</i><sup>3</sup> ± <i>b</i><sup>3</sup> = (<i>a</i> ± <i>b</i>)(<i>a</i><sup>2</sup> ∓ <i>ab</i> + <i>b</i><sup>2</sup>)')}</div><div class="bl">${M('<i>a</i><sup>2</sup> + <i>b</i><sup>2</sup>')} <span style="font:16px Nunito">can't be factored</span></div>
   <div class="bl">${M('|'+X_+'| = |−'+X_+'|')}</div><div class="msg">Absolute value is distance to zero, so it is the same for opposite numbers.</div>
@@ -1659,11 +1680,16 @@ function xType0(ch){
   if(XE.pw&&!XE.pw.p&&!XE.pwCaret&&!XE.trig&&!XE.expOnly&&(ch==='+'||(ch==='-'&&XE.sumOut)))XE.pw=null;
   if(XE.pw&&!XE.trig&&!XE.expOnly&&(ch==='('||ch===')')){const p=XE.pw.p,op=(p.match(/\(/g)||[]).length-(p.match(/\)/g)||[]).length;
     /* ^( … ): the parentheses only show what goes in the power; after a sign they are part of it: 3−(−5) */
-    if(ch==='('&&!p&&XE.pwCaret){XE.pwWrap=XE.pw;return;}
-    if(ch==='('&&/[+\-(]$/.test(p)){xPwType('(');return;}
+    if(ch==='('&&!p&&(XE.pwCaret||XE.fracPow)&&XE.pwWrap!==XE.pw){XE.pwCaret=true;XE.pwWrap=XE.pw;return;}
+    if(ch==='('&&!p&&XE.pwWrap===XE.pw){xPwType('(');return;}
+    if(ch==='('&&/[+\-(\/]$/.test(p)){xPwType('(');return;}
     if(ch===')'&&op>0){xPwType(')');return;}
-    if(ch===')'&&XE.pwWrap===XE.pw){XE.pwWrap=null;xAfter(XE.pw);XE.pw=null;return;}}
+    if(ch===')'&&XE.pwWrap===XE.pw){XE.pwWrap=null;XE.pwEnd=XE.pw;xAfter(XE.pw);XE.pw=null;return;}}
+  /* x^(5−7)/ on a card with fractions in its powers: the difference goes on top in the power, not the whole power */
+  {const w=XE.pwEnd;XE.pwEnd=null;if(w&&ch==='/'&&XE.fracPow&&!XE.pw&&XE.cur[XE.pos-1]===w&&/.[+-]/.test(w.p)&&!w.p.includes('/')){w.p='('+w.p+')/';xPwIn(w);return;}}
   if(XE.anyPow&&XE.pw&&/^[+\-=)\]]$/.test(ch)&&!(ch==='-'&&!XE.pw.p&&(!XE.pwAuto||XE.negPow)))XE.pw=null; /* a minus at the start of a power is part of it, but after a letter whose power box opened by itself it is a minus sign (a − b), unless the card's answer has a negative power (Dec 23) */
+  /* the power is already a fraction, 5/6: the next "/" goes under the whole power, x^(5/6) / x^(7/6) */
+  if(XE.anyPow&&XE.pw&&ch==='/'&&XE.pw.p&&XE.pp===XE.pw.p.length&&/\/([^+\-\/]|\(.*\))+$/.test(XE.pw.p))xLeave();
   if(XE.anyPow&&XE.pw&&ch==='/'&&XE.pw.p){xPwType('/');return;} /* a fraction in the power: x^3/4 */
   /* trig cards: sin, cos… typed letter by letter; ^ opens the power of the function before the cursor; the power takes digits only */
   if(XE.trig){
@@ -1782,6 +1808,10 @@ function xBack(){if(!XE)return;if(xDelSel())return;if(XE.tm&&tmDel())return;if(X
   if(!L.length)removeO();else{XE.cur=P;XE.pos=i;}}
 /* drawing: every list, item and power character carries its place, so a click can put the cursor exactly there */
 let XREG=null;
+/* a power like 5-7/6 or (m+n)/2: its terms, split at the + and − outside parentheses (a sign at the start or after ( / + − belongs to its number) */
+function xpTerms(p){const o=[];let d=0,a=0;for(let j=0;j<p.length;j++){const c=p[j];if(c==='(')d++;else if(c===')')d--;else if(!d&&j&&/[+-]/.test(c)&&!/[+\-\/(]/.test(p[j-1])){o.push([a,j]);a=j;}}o.push([a,p.length]);return o;}
+const xpSlash=(p,a,b)=>{let d=0;for(let j=a;j<b;j++){if(p[j]==='(')d++;else if(p[j]===')')d--;else if(p[j]==='/'&&d<=0)return j;}return -1;};
+const xpClose=(p,a)=>{let d=0;for(let j=a;j<p.length;j++){if(p[j]==='(')d++;else if(p[j]===')'&&!--d)return j;}return -1;};
 function xHTML(L,caret){const reg=XREG;const lid=reg?reg.L.push(L)-1:0;
   const isCur=caret&&XE.cur===L&&!XE.pw&&!XE.ri&&!XE.sel;const SL=caret&&XE.sel&&XE.sel.L===L?XE.sel:null;
   const car=()=>`${XE.buf?`<span class="xbuf">${XE.buf}</span>`:''}<span class="caret xc"></span>`;
@@ -1789,8 +1819,13 @@ function xHTML(L,caret){const reg=XREG;const lid=reg?reg.L.push(L)-1:0;
     return cur?'':`<span class="xslot${cls?' '+cls:''}"${reg?` data-l="${reg.L.indexOf(K)}"`:''}></span>`;};
   const pwHTML=(it,hi)=>{const cur=caret&&XE.pw===it;if(!it.p&&!cur)return '';const iid=reg?reg.I.push(it)-1:0;
     const cr='<span class="caret xc"></span>',p=it.p,k=p.indexOf('/');
-    const chs=(a,b)=>{let h='';for(let j=a;j<b;j++){if(cur&&XE.pp===j)h+=cr;const c=p[j];h+=`<span data-pc="${j}">${c==='-'?'−':/[a-z]/.test(c)?`<i>${c}</i>`:esc(c)}</span>`;}if(cur&&XE.pp===b&&(b===p.length||k===b))h+=cr;return h;};
-    const body=k>=0?`<span class="frac sfr"><span class="fn"><span class="fi">${chs(0,k)||'&nbsp;'}</span></span><span class="fd"><span class="fi">${chs(k+1,p.length)||(cur&&XE.pp>k?'':'&nbsp;')}</span></span></span>`:chs(0,p.length);
+    /* a "/" takes only the last term: 5 − 7/6 (Alina, Dec 24); (5−7)/6 has the whole difference on top, and the parentheses don't show */
+    const at=j=>cur&&XE.pp===j?cr:'',ch=(j,hid)=>{const c=p[j];return at(j)+(hid?'':`<span data-pc="${j}">${c==='-'?'−':/[a-z]/.test(c)?`<i>${c}</i>`:esc(c)}</span>`);};
+    const part=(a,b)=>{const w=p[a]==='('&&xpClose(p,a)===b-1&&b-a>2;let h='';for(let j=a;j<b;j++)h+=ch(j,w&&(j===a||j===b-1));return h;};
+    let wf=false;/* the cursor at the end of a fraction stays in its bottom part */
+    const body=k<0?part0(0,p.length):xpTerms(p).map(([a,b])=>{const sg=a>0?(wf&&at(a)?ch(a).slice(cr.length):ch(a)):'',a0=a>0?a+1:a,q=xpSlash(p,a0,b);wf=q>=0;if(q<0)return sg+part0(a0,b);
+      return sg+`<span class="frac sfr"><span class="fn"><span class="fi">${(part(a0,q)+at(q))||'&nbsp;'}</span></span><span class="fd"><span class="fi">${part(q+1,b)+at(b)||'&nbsp;'}</span></span></span>`;}).join('');
+    function part0(a,b){let h='';for(let j=a;j<b;j++)h+=ch(j);return h+(b===p.length?at(b):'');}
     return `<sup class="xpw${p?'':' empty'}${cur?' cur':''}${hi?' hi':''}${cur&&XE.selP?' xsel':''}" data-pw="${iid}">${body}</sup>`;};
   const item=it=>{
     if(it.t==='v'&&it.v==='π')return 'π';if(it.t==='b'||it.t==='v')return `<i>${it.v}</i>${it.t==='b'?pwHTML(it):''}`;
@@ -2112,7 +2147,7 @@ function spxWire(){LASTSPX=null;document.querySelectorAll('.spx').forEach(i=>{fi
   $('xed')&&$('xed').parentNode.addEventListener('pointerdown',()=>LASTSPX=null);}
 function blinkCond(){const e=document.querySelector('#card .xcond.cbl');if(!e)return;e.style.animation='none';void e.offsetWidth;e.style.animation='';e.scrollIntoView({block:'nearest'});
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){e.style.color='var(--accent)';setTimeout(()=>{e.style.color='';},3000);}}
-function xShow(card){if(card.spec.gen)CUR.inst=RU('inst',()=>card.spec.gen());const S=xside(card);xNew(S.tmpl,S.flat,S.expL,S.rad1);XE.slashOut=!!S.slashOut;XE.anyPow=!!(S.pow||card.spec.pow);XE.negPow=JSON.stringify((card.spec.gen?CUR.inst&&[CUR.inst.A,CUR.inst.want]:S.A)||'').includes('^{-');XE.numPow=!!(S.numPow||card.spec.numPow);{const T=[].concat(S.want||[],S.A||[],S.tmpl?[]:mCanon(S.R||'')).filter(a=>!/cant|undefined/.test(a)).map(a=>String(a).replace(/⟨/g,'(').replace(/⟩/g,')'));XE.sumOut=T.some(a=>/[^(\[*\/=|{+-][+-]/.test(a.replace(/[\^_]\{[^{}]*\}/g,'')));XE.logOut=T.some(a=>/^\(log/.test(a))&&!T.some(a=>/\(\[?\(\w+\)\/\(/.test(a));}XE.autoPow=+S.autoPow||0;XE.baseN=S.baseN||'';XE.idx2=!!S.idx2d;XE.steps=isSteps(card);XE.tm=S.tmpl||null;$('card').innerHTML=xCardHTML(card);if((XE.steps||(XE.tm&&!XE.expOnly))&&$('xed'))$('xed').classList.add('steps');xPaint();xBind();spxWire();
+function xShow(card){if(card.spec.gen)CUR.inst=RU('inst',()=>card.spec.gen());const S=xside(card);xNew(S.tmpl,S.flat,S.expL,S.rad1);XE.slashOut=!!S.slashOut;XE.anyPow=!!(S.pow||card.spec.pow);XE.negPow=JSON.stringify((card.spec.gen?CUR.inst&&[CUR.inst.A,CUR.inst.want]:S.A)||'').includes('^{-');XE.numPow=!!(S.numPow||card.spec.numPow);{const T=[].concat(S.want||[],S.A||[],S.tmpl?[]:mCanon(S.R||'')).filter(a=>!/cant|undefined/.test(a)).map(a=>String(a).replace(/⟨/g,'(').replace(/⟩/g,')'));XE.sumOut=T.some(a=>/[^(\[*\/=|{+-][+-]/.test(a.replace(/[\^_]\{[^{}]*\}/g,'')));XE.logOut=T.some(a=>/^\(log/.test(a))&&!T.some(a=>/\(\[?\(\w+\)\/\(/.test(a));}XE.fracPow=!!card.spec.rad&&!!card.spec.pow;XE.autoPow=+S.autoPow||0;XE.baseN=S.baseN||'';XE.idx2=!!S.idx2d;XE.steps=isSteps(card);XE.tm=S.tmpl||null;$('card').innerHTML=xCardHTML(card);if((XE.steps||(XE.tm&&!XE.expOnly))&&$('xed'))$('xed').classList.add('steps');xPaint();xBind();spxWire();
   $('chk').onclick=()=>{
     /* √(…)² under a restriction, answered with the right absolute value: the restriction blinks and the answer stays. It counts as wrong only when it is
        checked once more with the bars still there (Alina, Dec 24) */
@@ -2307,17 +2342,16 @@ const R_ANG={
       const c1=cmpA(parseAx(w1.s),t1),c2=cmpA(parseAx(w2.s),t2);CUR.typed=v1+' ; '+v2;CUR.angY=[c1.same?'':v1,c2.same?'':v2];
       if(c1.same&&c2.same)finish(true,CUR.typed);else if(c1.val&&c2.val){CUR.noSched=true;finish(false,CUR.typed);}else finish(false,CUR.typed);},()=>{/* a row with several boxes needs the whole width */const g=document.querySelector('#card .angans');if(g)g.classList.toggle('long',Object.values(CUR.mb.rows).some(r=>r.root.some(i=>i.t==='op'&&i.v==='=')));});},
   /* the top line: the verdict and, when wrong, the student's answer */
-  verdict(card,ok){const I=CUR.inst,[v1,v2]=String(CUR.typed||'').split(' ; ');
-    if(ok&&!((angNz(v1)!==angNz(I.unit==='deg'?degTxt(I.th):radTxt(...I.c))||angNz(v2)!==angNz(I.r==null?NOANG.test(v2.replace(/\s/g,''))?v2:'none':I.unit==='deg'?I.r+'°':radTxt(...I.r)))))return '✓ Correct!';const U=I.unit==='deg'?'°':'';
-    const y=!CUR.typed?'':`<span class="vy">Yours: ${esc(v1||'')}${/°|π|none|[a-z]/i.test(v1||'')?'':U}, ${esc(v2||'')}${/°|π|none|[a-z]/i.test(v2||'')?'':U}</span>`;
-    return (ok?'✓ Correct!':CUR.noSched?`Right numbers, but answer in ${I.unit==='deg'?'degrees':'radians'}.`:'✗ Not quite.')+' '+y;},
+  okY(){const I=CUR.inst,[v1,v2]=String(CUR.typed||'').split(' ; ');return (angNz(v1)!==angNz(I.unit==='deg'?degTxt(I.th):radTxt(...I.c))||angNz(v2)!==angNz(I.r==null?NOANG.test(v2.replace(/\s/g,''))?v2:'none':I.unit==='deg'?I.r+'°':radTxt(...I.r)))?this.yours():'';},
+  verdict(card,ok){const I=CUR.inst;
+    return ok?'✓ Correct!':CUR.noSched?`Right numbers, but answer in ${I.unit==='deg'?'degrees':'radians'}.`:'✗ Not quite';},
   /* the back: same picture, same rows; the right values take the boxes' places, a wrong answer shows small under its value */
   answer(card,ok){const I=CUR.inst;$('card').classList.add('ang');const r=I.r==null?null:I.unit==='deg'?I.r+'°':radTxt(...I.r);const U=I.unit==='deg'?'':'radians';
     const turns=Math.trunc(I.th/360);const yv=()=>'';
     const row=(l,v,u)=>`<div class="p"><label>${l}</label><span class="angval">${v}</span><span class="pu">${u}</span></div>`;
-    return `<div class="angans${I.unit==='rad'?' rad':''}">${row('Angle =',M(I.unit==='deg'?degTxt(I.th):radHTML(...I.c)),U)}${row('Reference angle =',M(r?(I.unit==='deg'?r:radHTML(...I.r)):'none'),r?U:'')}</div>${angSVG(I.th,angLab(I),r)}
+    return `${cyC(`<div class="angans${I.unit==='rad'?' rad':''}">${row('Angle =',M(I.unit==='deg'?degTxt(I.th):radHTML(...I.c)),U)}${row('Reference angle =',M(r?(I.unit==='deg'?r:radHTML(...I.r)):'none'),r?U:'')}</div>`)}${angSVG(I.th,angLab(I),r)}
       <div class="angmid">${`<div class="msg">${r?'The reference angle is the acute angle between the terminal side and the <b>x-axis</b>.':'The terminal side lies on an axis, so there is no reference angle.'}${turns?` The arrow makes ${Math.abs(turns)} full turn${Math.abs(turns)>1?'s':''} ${I.th<0?'clockwise':'counterclockwise'} first.`:''}</div>`}</div>`;},
-  yours(){return esc(CUR.typed||'');}};
+  yours(){const U=CUR.inst.unit==='deg'?'°':'';return !CUR.typed?'':CUR.typed.split(' ; ').map(v=>esc(v)+(/°|π|none|[a-z]/i.test(v)?'':U)).join(', ');}};
 
 /* ---- 2. radians ↔ degrees ---- */
 function convGen(){for(;;){const step=pick1([30,45]),k=rnd(-24,24),d=step*k;if(Math.abs(d)<=720&&d!==0)return {d,c:radRed(d,180)};}}
@@ -2342,11 +2376,10 @@ const R_CONV={
       CUR.cvs=k.same&&!!todo;if(k.same&&!todo)finish(true,all);else{if(k.val&&!k.same)CUR.noSched=true;finish(false,all);}});},
   answer(card){const I=CUR.inst,toRad=card.dir==='r';
     return `${CUR.noSched?`<div class="msg t2warn">Right value, but answer in ${toRad?'radians':'degrees'}. This card will come back.</div>`:''}${CUR.cvs?'<div class="t2remind">Right value, but simplify it.</div>':''}
-      <div class="eqrow bl" style="font-size:26px">${M(degTxt(I.d)+' = '+radHTML(...I.c))}</div>
+      ${cyC(`<div class="eqrow bl" style="font-size:26px">${M(degTxt(I.d)+' = '+radHTML(...I.c))}</div>`)}
       <div class="msg">${M('π')} rad = 180°, so ${toRad?`multiply by ${M(fr('π','180°'))}`:`multiply by ${M(fr('180°','π'))}`}:</div>
       <div class="eqrow bl" style="font-size:24px">${M(toRad?degTxt(I.d)+' · '+fr('π','180°')+' <span style="white-space:nowrap">= '+(I.d<0?'<span class="op">−</span>':'')+fr(Math.abs(I.d)+'π','180')+'</span> <span style="white-space:nowrap">= '+radHTML(...I.c)+'</span>'
         :radHTML(...I.c)+' · '+fr('180°','π')+' = '+(I.c[0]<0?'<span class="op">−</span>':'')+(I.c[1]===1?Math.abs(I.c[0])+' · 180°':fr((Math.abs(I.c[0])===1?'':Math.abs(I.c[0])+' · ')+'180°',String(I.c[1])))+' = '+degTxt(I.d))}</div>`;},
-  okY(){return '';},
   yours(){return CUR.cvy||'';}};
 
 /* ---- 3. special angles (typed with the √ button, in the usual answer box) ---- */
@@ -2431,11 +2464,11 @@ const R_TRI3={
     tbWire({t3o:o,t3a:o},()=>{if(!tbFull())return;const [o,a]=['t3o','t3a'].map(k=>t3T(xStr(tbSeg(CUR.mb.rows[k].root))));
       CUR.typed='short leg '+o+' ; long leg '+a;finish((T3OK.o.includes(T3N(o))||t3ok(o,'(1)/(2)'))&&(T3OK.a.includes(T3N(a))||t3ok(a,'(r{}[3])/(2)')),CUR.typed);});},
   answer(card){const I=CUR.inst,a30=angH(30,I.unit);const eq=h=>`<div class="eqrow ctr" style="font-size:18px">${M(h)}</div>`;
-    return `<div style="text-align:center">${spTriH(30,I.unit,SP[30])}</div>
+    return `<div style="text-align:center">${spTriH(30,I.unit,SP[30])}</div>${CUR.cyY?cyC(`<div class="eqrow ctr" style="font-size:20px;gap:24px;flex-wrap:nowrap">${M(fr('1','2'))}${M(fr(RT('','3'),'2'))}</div>`):''}
       <div class="msg">The leg opposite ${M(a30)} is half of the hypotenuse: ${M(fr('1','2'))}. The other leg comes from the Pythagorean theorem:</div>
       ${eq('('+fr('1','2')+')<sup>2</sup> + <i>y</i><sup>2</sup> = 1<sup>2</sup>')}${eq('<i>y</i><sup>2</sup> = '+fr('3','4'))}${eq('<i>y</i> = '+fr(RT('','3'),'2'))}`;},
-  okY(){const L=String(CUR.typed||'').split(' ; ').map(v=>v.replace(/^\S+ leg /,'')),n=v=>T3N(v).replace(/[()]/g,'');return n(L[0])==='1/2'&&n(L[1])==='√3/2'?'':L.map(v=>M(spxFmt(esc(v)))).join('<span style="width:24px"></span>');},
-  yours(){return esc(CUR.typed||'');}};
+  okY(){const L=String(CUR.typed||'').split(' ; ').map(v=>v.replace(/^\S+ leg /,'')),n=v=>T3N(v).replace(/[()]/g,'');return n(L[0])==='1/2'&&n(L[1])==='√3/2'?'':this.yours();},
+  yours(){return String(CUR.typed||'').split(' ; ').map(v=>M(spxFmt(esc(v.replace(/^\S+ leg /,''))))).join('<span style="display:inline-block;width:14px"></span>');}};
 function spGen(f,d){return ()=>{const unit=kDim('unit',[1,1])?'rad':'deg';const v=SPV[f][d];
   return {q:`What is ${M(f+' '+angH(d,unit))}?`,picLast:true,unit,f,d,L:`${f} ${angH(d,unit)}`,R:SPH[v],A:[v,...(SPALT[v]||[])],alt:SPALT[v]||[],rad1:true,flat:true,back:spBack,
     pic:spScratch(d,unit)};};}
@@ -2596,7 +2629,7 @@ const R_PER={
       const h=!a||a.bad||a.none?0:a.rad?a.rad[0]/a.rad[1]:a.deg/180,k=h/(half?1:2);CUR.perk=!c.val&&k!==0&&Number.isInteger(k);finish(c.val,v);});},
   answer(card){const half=card.f==='tan'||card.f==='cot',P=half?'π':'2π';if(!half)setTimeout(()=>perAnim(false),0);
     return `${CUR.perk?`<div class="t2remind">That's true, but the period is the smallest positive number that works: ${M(P)}.</div>`:''}${PERY}
-      ${perLine(card.f,`<span class="m">${P}</span>`)}<div class="eqrow" style="font-size:24px">Period = ${M(`${P} (${half?'180°':'360°'})`)}</div>${half?'':`<div class="perbox"></div>
+      ${perLine(card.f,`<span class="m">${P}</span>`)}${cyC(`<div class="eqrow" style="font-size:24px">Period = ${M(`${P} (${half?'180°':'360°'})`)}</div>`)}${half?'':`<div class="perbox"></div>
       <div class="msg">After a full turn (${M('2π')}) in either direction, the terminal side of the angle is the same, so all trig values repeat.</div>`}${perMore()}`;},
   okY(card){const half=card.f==='tan'||card.f==='cot';return (half?['π','180']:['2π','360']).includes(angNz(CUR.typed))?'':M(esc(CUR.typed||''));},
   yours(){return esc(CUR.typed||'');}};
@@ -2639,9 +2672,9 @@ const R_PERBOTH={
     $('card').innerHTML=header(card)+`<div class="q">Fill in the periods.</div><div class="tbx pertx">${I.ord.map(line).join('')}${TBXIN}</div>${tbPi()}${t2Ftr}`;
     tbWire(Object.fromEntries(I.ord.map(k=>['a'+(k+1),{}])),()=>{if(!tbFull())return;const w=['a1','a2'].map(tbVal),v=w.map(x=>x.v);CUR.pv=v;CUR.pok=[cmpA(parseS(w[0].s),{rad:[2,1]}).val,cmpA(parseS(w[1].s),{rad:[1,1]}).val];
       finish(CUR.pok[0]&&CUR.pok[1],I.ord.map(k=>PBN[k]+' '+v[k]).join(' ; '));});},
-  answer(card){return PERY+perMore();},
-  okY(){const v=CUR.pv||[];return ['2π','360'].includes(angNz(v[0]||''))&&['π','180'].includes(angNz(v[1]||''))?'':CUR.inst.ord.map(k=>M(esc(v[k]))).join('<span style="width:24px"></span>');},
-  yours(){const v=CUR.pv;return v?CUR.inst.ord.map(k=>`${PBN[k]} ${esc(v[k])} ${CUR.pok[k]?'✓':'✗'}`).join(', '):'';}};
+  answer(card){return cyC(PERY)+perMore();},
+  okY(){const v=CUR.pv||[];return ['2π','360'].includes(angNz(v[0]||''))&&['π','180'].includes(angNz(v[1]||''))?'':this.yours();},
+  yours(){const v=CUR.pv;return v?CUR.inst.ord.map(k=>`<div class="${CUR.pok[k]?'dok':'dbad'}">${PBN[k]} ${M(esc(v[k]))} ${CUR.pok[k]?'✓':'✗'}</div>`).join(''):'';}};
 
 /* ---- 7. reduction formulas: tap the terminal side (Alina, Dec 24) ----
    α and the 7 sides that are the same α away from an axis. One card for each multiple of π/2; 2π also has plain −α.
@@ -2676,22 +2709,27 @@ const R_RF={
       g.addEventListener('click',()=>{CUR.ray=g.dataset.ray;const [x,s]=CUR.ray.split('/').map(Number);finish(x===k%4&&s===I.s,`asked ${I.T}, tapped ${rfName(x,s)}`);});});
     $('idk').onclick=()=>finish(false,"(I don't know)");},
   answer(card){const k=card.qk,I=CUR.inst,X=k===1?fr('π','2'):k===3?fr('3π','2'):RFA[k],A=M('<i>α</i>');
-    return `<div class="eqrow ctr" style="font-size:26px;margin:4px 0">${M(I.L)}</div><div class="rfbox">${rfSVG(k,I,true,CUR.ray)}</div><div class="msg" style="text-align:center;text-align-last:center">${I.o===2?`Go ${A} from the ${M('<i>x</i>')}-axis, clockwise.`:`Go to ${M(X)}, then <span style="white-space:nowrap">${A} ${I.s>0?'more':'back'},</span> ${I.s>0?'counterclockwise':'clockwise'}.`}</div>`;},
+    return `<div class="eqrow ctr" style="font-size:26px;margin:4px 0">${M(I.L)}</div><div class="rfbox">${rfSVG(k,I,true,CUR.ray)}</div>${cyU()}<div class="msg" style="text-align:center;text-align-last:center">${I.o===2?`Go ${A} from the ${M('<i>x</i>')}-axis, clockwise.`:`Go to ${M(X)}, then <span style="white-space:nowrap">${A} ${I.s>0?'more':'back'},</span> ${I.s>0?'counterclockwise':'clockwise'}.`}</div>`;},
   yours(){if(!CUR.ray)return '';const [x,s]=CUR.ray.split('/').map(Number);return M(rfName(x,s).replace('α','<i>α</i>'));}};
 
 /* ---- 8. tap the terminal side of an angle in radians (Alina, Dec 24): only the axes are shown ----
    One card for each of the multiples of π, π/2, π/3 and π/4 (card.qd = the denominator) */
+const TSR=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330];/* every multiple of π/6 and π/4 */
 const TSN={1:[1,2],2:[1,3],3:[1,2],4:[1,3]};
 function tsSVG(back,d,tap){const c=170,P=(r,a)=>pt(c,r,a),n=v=>v.toFixed(1),F='Times New Roman,serif',LEN=142,ln=(a,cls)=>{const [x,y]=P(LEN,a);return `<line x1="${c}" y1="${c}" x2="${n(x)}" y2="${n(y)}" class="${cls}"/>`;};
-  let s=`<svg class="rfs ts${back?' bk':''}" viewBox="0 0 340 340"><rect width="340" height="340" fill="transparent"/><g stroke="${C2.mut}" stroke-width="1.6"><line x1="10" y1="${c}" x2="328" y2="${c}"/><line x1="${c}" y1="330" x2="${c}" y2="12"/></g><path d="M332 ${c} l-9 -4 v8z M${c} 8 l-4 9 h8z" fill="${C2.mut}"/><text x="326" y="${c+17}" font-size="15" font-style="italic" fill="${C2.mut}" font-family="${F}" text-anchor="middle">x</text><text x="${c+12}" y="17" font-size="15" font-style="italic" fill="${C2.mut}" font-family="${F}" text-anchor="middle">y</text>`;
+  const R16=back?'':TSR.filter(a=>a).map(a=>`<g data-ra="${a}">${ln(a,'side')}</g>`).join('');
+  let s=`<svg class="rfs ts${back?' bk':''}" viewBox="0 0 340 340"><rect width="340" height="340" fill="transparent"/>${R16}<g stroke="${C2.mut}" stroke-width="1.6"><line x1="10" y1="${c}" x2="328" y2="${c}"/><line x1="${c}" y1="330" x2="${c}" y2="12"/></g><path d="M332 ${c} l-9 -4 v8z M${c} 8 l-4 9 h8z" fill="${C2.mut}"/><text x="326" y="${c+17}" font-size="15" font-style="italic" fill="${C2.mut}" font-family="${F}" text-anchor="middle">x</text><text x="${c+12}" y="17" font-size="15" font-style="italic" fill="${C2.mut}" font-family="${F}" text-anchor="middle">y</text>${back?'':`<g data-ra="0">${ln(0,'tsin')}</g>`}`;
   if(back){const sg=d<0?-1:1,rr=x=>42+Math.abs(x)/30,N=Math.ceil(Math.abs(d)/4),end=d-sg*7;let p='';for(let i=0;i<=N;i++){const x=end*i/N;p+=(i?'L':'M')+P(rr(x),x).map(n).join(' ');}
     if(tap!=null)s+=ln(tap,'tsno');s+=ln(d,'tsok')+`<path d="${p}" fill="none" stroke="var(--good)" stroke-width="2.6"/>`+arcHead(P,rr(d),d,sg,'var(--good)',1.1);}
   return s+'</svg>';}
 const R_TS={
   show(card){const q=card.qd,I=CUR.inst=RU('inst',()=>{const s=kDim('sign',[1,1])?-1:1,n=s*pick1(TSN[q]);return {n,L:radHTML(n,q)};});
-    $('card').innerHTML=header(card)+`<div class="q rfq">The angle <span class="rfb">${M(I.L)}</span> is in standard position. Tap where its terminal side goes.</div><div class="rfbox">${tsSVG(false)}</div><div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
-    const sv=document.querySelector('#card .ts');sv.addEventListener('click',e=>{const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const w=p.matrixTransform(sv.getScreenCTM().inverse()),x=w.x-170,y=170-w.y;
-      if(Math.hypot(x,y)<18)return;/* right on the center: no direction yet */const a=(Math.atan2(y,x)*180/Math.PI+360)%360,d=180*I.n/q,off=Math.abs(((a-d)%360+540)%360-180);CUR.tapA=a;finish(off<=15,`asked ${radTxt(I.n,q)}, tapped at ${Math.round(a)}°`);});
+    $('card').innerHTML=header(card)+`<div class="q rfq">Tap where the terminal side of this angle is:</div><div class="eqrow ctr" style="font-size:26px;margin:0">${M(I.L)}</div><div class="rfbox">${tsSVG(false)}</div><div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
+    /* 16 rays, no labels: the one nearest to the finger counts */
+    const sv=document.querySelector('#card .ts'),G=[...sv.querySelectorAll('[data-ra]')],near=e=>{const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const w=p.matrixTransform(sv.getScreenCTM().inverse()),x=w.x-170,y=170-w.y;if(Math.hypot(x,y)<14)return null;
+        const a=(Math.atan2(y,x)*180/Math.PI+360)%360,off=r=>Math.abs(((a-r)%360+540)%360-180);return TSR.reduce((m,r)=>off(r)<off(m)?r:m);},up=(r,c)=>G.forEach(g=>{g.classList.toggle('up',r!=null&&+g.dataset.ra===r);g.classList.toggle('on',!!c&&+g.dataset.ra===r);});
+    sv.addEventListener('pointerdown',e=>up(near(e),true));sv.addEventListener('pointermove',e=>up(near(e),e.buttons>0));['pointerleave','pointercancel'].forEach(t=>sv.addEventListener(t,()=>up(null)));
+    sv.addEventListener('click',e=>{const a=near(e);if(a==null)return;/* right on the center: no direction yet */up(a,true);CUR.tapA=a;finish(a===((180*I.n/q)%360+360)%360,`asked ${radTxt(I.n,q)}, tapped ${radTxt(a/15,12)}`);});
     $('idk').onclick=()=>finish(false,"(I don't know)");},
   answer(card,ok){const q=card.qd,I=CUR.inst,d=180*I.n/q,u=180/q;
     return `<div class="rfbox">${tsSVG(true,d,ok?null:CUR.tapA)}</div><div class="eqrow ctr tsl">${M(radHTML(1,q)+' = '+u+'°')}${I.n===1?'':`<span>, so</span> ${M(I.L+' = '+degTxt(d))}`}</div><div class="msg" style="text-align:center;text-align-last:center">Go ${Math.abs(d)}° ${d<0?'clockwise':'counterclockwise'}.</div>`;},
@@ -2722,7 +2760,7 @@ const R_SGN={
     const AW=['All','Sine','Tangent','Cosine'][q];
     ways.push(`<b>All Students Take Calculus.</b> Quadrant ${QN[q]} is <b style="color:var(--accent)">${AW[0]}</b>: ${q===0?'all are positive':`only ${q===1?'sine':q===2?'tangent and cotangent':'cosine'} ${q===2?'are':'is'} positive`}, so ${NM[f]} is <b>${PN(s)}</b>.`);
     const t=`<div style="text-align:left;text-align-last:left;margin-bottom:2px">There are several ways to see this:</div><ol style="text-align:left;margin:0;padding-left:22px">${ways.map(w=>`<li style="margin:3px 0;text-align:left;text-align-last:left">${w}</li>`).join('')}</ol>`;
-    return `<div class="eqrow" style="font-size:24px">${M(f)} is <b>${PN(s)}</b> in quadrant ${QN[q]}</div><div style="text-align:center">${segSVG(I,true,f==='sin'||f==='cos'?f:f)}</div>
+    return `${cyC(`<div class="eqrow" style="font-size:24px">${M(f)} is <b>${PN(s)}</b> in quadrant ${QN[q]}</div>`)}<div style="text-align:center">${segSVG(I,true,f==='sin'||f==='cos'?f:f)}</div>
       <div class="msg" style="line-height:1.45">${t}</div>`;},
   yours(){return esc(CUR.typed||'');}};
 
@@ -2749,7 +2787,7 @@ const R_SIDE={
     angFrontWire(I.th,'',()=>{const box=document.querySelector('#card .angbox');box.innerHTML=sideSVG(I.th);
       box.querySelectorAll('[data-sd]').forEach(h=>h.onclick=()=>{CUR.typed=h.dataset.sd==='init'?'initial side':'terminal side';finish(h.dataset.sd===card.sd,CUR.typed);});});
     $('idk').onclick=()=>finish(false,"(I don't know)");},
-  answer(card){const I=CUR.inst;return `<div style="text-align:center">${sideSVG(I.th,card.sd)}</div>
+  answer(card){const I=CUR.inst;return `<div style="text-align:center">${sideSVG(I.th,card.sd)}</div>${cyU()}
       <div class="msg">An angle in standard position starts on the <b>initial side</b> (always the positive x-axis) and turns to the <b>terminal side</b>.</div>`;},
   yours(){return esc(CUR.typed||'');}};
 
@@ -2773,7 +2811,13 @@ CARDS.filter(c=>/^SP-(SIN|COS|TAN|COT)\d+$/.test(c.id)).forEach(c=>{const g=/45$
 /* Dec 24: read the explanation first, then type both periods, then the other period cards. The order holds only once the two cards are out,
    and never for someone who has already started the period cards */
 CARDS.splice(CARDS.findIndex(c=>c.set===34),0,{id:'PER-REF',set:34,R:R_PERREF,tonly:true},{id:'PER-BOTH',set:34,R:R_PERBOTH,tonly:true,req:'PER-REF'});
-{const did=id=>!!(ST.cards[id]&&ST.cards[id].n),old=CARDS.filter(c=>/^PER2?-(SIN|COS|TAN|COT)$/.test(c.id)),open=()=>(byId('PER-BOTH').tonly&&!canReset())||did('PER-BOTH')||old.some(c=>did(c.id));old.forEach(c=>c.req=open);}
+{const did=id=>!!(ST.cards[id]&&ST.cards[id].n),old=CARDS.filter(c=>/^PER-(SIN|COS|TAN|COT)$/.test(c.id)),open=()=>(byId('PER-BOTH').tonly&&!canReset())||did('PER-BOTH')||old.some(c=>did(c.id));old.forEach(c=>c.req=open);
+  /* PER2-: all four open together, once the explanation was read and every period card was right 3 times in a row with 4 days or more between the last two
+     (Alina, Dec 24), and stay open. One that was already answered stays for that student. need: what the Release line says it waits for */
+  const G=['PER-BOTH',...old.map(c=>c.id)],P2=CARDS.filter(c=>/^PER2-/.test(c.id));G.forEach(id=>{byId(id).gate2=4;});
+  /* answers from before Dec 24: never wrong and an interval of 6 days or more means the last gap was 4 days or more */
+  const met=id=>{const s=ST.cards[id];return !!s&&!!(s.pass||(s.mode==='grow'&&!s.w&&s.n>=3&&s.iv>=6&&(s.pass=s.last)));};
+  P2.forEach(c=>{c.need='PER-BOTH';c.req=()=>canReset()||did(c.id)||(did('PER-REF')&&G.map(met).every(Boolean));});}
 /* released to all Trig groups Dec 24 (Alina: "we will release as soon as we agree on everything") */
 [1,2,3,4].forEach(k=>CARDS.push({id:'RF-'+k,set:36,qk:k,R:R_RF}));
 /* All Students Take Calculus: tap what is positive in each quadrant */
@@ -2818,7 +2862,7 @@ function spBack(card){const I=CUR.inst,[a,b]=SPR[I.f],S=SP[I.d];
     `The leg opposite the ${I.unit==='deg'?'30°':M(fr('π','6'))} angle is half of the hypotenuse: ${M(fr('1','2'))}. By the Pythagorean theorem, the other leg is ${M(RT('','1<sup>2</sup> − ('+fr('1','2')+')<sup>2</sup>')+' = '+fr(RT('','3'),'2'))}.`;
   const intro=`Here is a special ${I.d===45?'45-45-90':'30-60-90'} triangle. Since ${{sin:'sine',cos:'cosine',tan:'tangent',cot:'cotangent'}[I.f]} is a ratio, we can choose any length for one side. Let's try ${M('1')} for the hypotenuse.`;
   /* the answer first (big), then the triangle and where it comes from */
-  return `<div class="eqrow bl" style="font-size:30px">${M(`${I.f} ${angH(I.d,I.unit)} = `+I.R)}</div><div style="text-align:center"><button class="chip" onclick="const w=this.parentNode.nextElementSibling;w.hidden=false;this.parentNode.remove();fitMath(w);setTimeout(()=>fitMath(w),60)" style="font-size:16px;padding:6px 16px">How does it work?</button></div><div hidden><div class="msg">${intro}</div><div style="text-align:center">${spTriH(I.d,I.unit,S)}</div><div class="msg">${why}</div>
+  return `<div class="eqrow bl" style="font-size:30px">${M(`${I.f} ${angH(I.d,I.unit)} = `+I.R)}</div><div style="text-align:center"><button class="chip" onclick="const w=this.parentNode.nextElementSibling;w.hidden=false;this.parentNode.remove();fitMath(w);setTimeout(()=>fitMath(w),60)" style="font-size:16px;padding:6px 16px">How do we know?</button></div><div hidden><div class="msg">${intro}</div><div style="text-align:center">${spTriH(I.d,I.unit,S)}</div><div class="msg">${why}</div>
     <div class="eqrow ctr" style="font-size:14px;white-space:nowrap;flex-wrap:nowrap">${M(`${I.f} ${angH(I.d,I.unit)} = `+fr(SPW[a],SPW[b])+' = '+(b==='h'?S[a]:fr(S[a],S[b])+' = '+I.R))}</div></div>`;}
 /* reference pages */
 const T2REF=[
@@ -2956,7 +3000,7 @@ function fitMath(root){if(!root)return;mathFix(root);
 /* text on the backs (Alina, Dec 24): all sentences of a side share one box, as wide as its longest line, in the middle of the card; the lines are
    justified and the last one starts at the left. Yellow boxes, formulas on their own line, pictures and buttons stay centered. Fronts stay as they are */
 const TJNOT='.wk,.rbx,.t7c,.t7t,.eqrow,.t2remind,.xcond,.cmp,.icol,.eqs,.swp,svg,button';
-function alignBack(){const K=$('card');if(!K||!(K.classList.contains('bk-ok')||K.classList.contains('bk-no')))return;const T=[],words=n=>{if(n.nodeType===3)return /[A-Za-z]{2}/.test(n.nodeValue);return n.nodeType===1&&!n.matches('.m,.mu,.mo')&&[...n.childNodes].some(words);};
+function alignBack(){const K=$('card');if(!K||!/\bbk-(ok|no|nt)\b/.test(K.className))return;const T=[],words=n=>{if(n.nodeType===3)return /[A-Za-z]{2}/.test(n.nodeValue);return n.nodeType===1&&!n.matches('.m,.mu,.mo')&&[...n.childNodes].some(words);};
   const walk=el=>{let run=[];const put=()=>{if(run.some(words)){const d=document.createElement('div');d.className='tj';run[0].before(d);run.forEach(n=>d.appendChild(n));T.push(d);}run=[];};
     [...el.childNodes].forEach(n=>{if(n.nodeType===1&&(n.matches(TJNOT)||/^(DIV|P)$/.test(n.tagName))){put();if(n.classList.contains('tj'))T.push(n);else if(!n.matches(TJNOT))walk(n);}else run.push(n);});put();};
   K.querySelectorAll('.msg,.perbig>p').forEach(e=>{if(!e.closest('.cmp,.t2remind,.tj,.avl')&&e.id!=='dmsg')walk(e);});const V=T.filter(d=>d.parentNode.offsetWidth);if(!V.length)return;
@@ -2982,6 +3026,7 @@ function addTNav(){if(!TEACHER||!CUR||!CUR.card||$('tnav'))return;const el=$('ca
 {const _sr=showRef;showRef=function(k){_sr(k);fitMath($('card'));};
  const _sh=showHome;showHome=function(m){_sh(m);};
  const _sc=showCard;showCard=function(card,preview){if(TEACHER){if(!TBACK&&THIST[THIST.length-1]!==card.id)THIST.push(card.id);TBACK=false;if(THIST.length>200)THIST.shift();}_sc(card,preview);keepCard(card);addTNav();fitMath($('card'));};
+ const _ft=fitMath;fitMath=function(root){_ft(root);if(root)cyFit(root);};
  const _fi=finish;finish=function(ok,typed){_fi(ok,typed);addTNav();fitMath($('card'));};}
 /* ===== main loop: map screen, Practice button, cards ===== */
 let WAIT_T=null,AUTO=false;
@@ -2993,7 +3038,7 @@ function lvlInfo(L,now){const cs_=MYC().filter(c=>inSets(L.sets,c));let due=0,nw
 let UPDATE=false,APPH=null;const hsh=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;};
 function verCheck(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{if(!t)return;const h=hsh(t);if(APPH==null)APPH=h;else if(h!==APPH)UPDATE=true;}).catch(()=>{});}
 /* the green/red back styling goes away whenever the card shows something that isn't a back (home, messages, update notice) */
-new MutationObserver(()=>{const c=$('card');if(c&&!c.querySelector('.verdict'))c.classList.remove('bk-ok','bk-no');}).observe($('card'),{childList:true});
+new MutationObserver(()=>{const c=$('card');if(c&&!c.querySelector('.verdict'))c.classList.remove('bk-ok','bk-no','bk-nt');}).observe($('card'),{childList:true});
 function showUpdate(){$('card').innerHTML=`<div class="tag">Update</div><div style="font:700 20px Nunito,sans-serif;margin:18px 0 8px;text-align:center">There's a new version of the app.</div><div class="msg">Your progress is saved.</div><div class="ftr"><button class="btn primary" id="upd" style="flex:1">Tap to refresh</button></div>`;
   $('upd').onclick=()=>{try{saveStore();}catch(e){}setTimeout(()=>location.reload(),300);};}
 verCheck();setInterval(()=>{verCheck();relLoad();},180000);
@@ -3322,8 +3367,10 @@ const R_LINES={
     $('idk').onclick=()=>{CUR.lnH='';finish(false,"(I don't know)");};},
   answer(card){const I=CUR.inst,yv=()=>CUR.lnH==='mission impossible'?CUR.lnH:/^<span class="m">(<[^>]+>)*x/.test(CUR.lnH)?CUR.lnH:M(X_+' =')+' '+CUR.lnH,top=I.noTop?'':`<div class="eqrow ${/class="frac"/.test(I.L)?'ctr':'bl'}" style="font-size:24px">${M(I.L)}</div>`;
     /* no solution: the same back as SQ-EQ */
-    if(I.none)return top+(CUR.okNow?`<div class="eqrow">${NOSOLH}</div>`:`<div class="cy2"><div><div class="cylab">Correct:</div><div class="eqrow bl">${NOSOLH}</div></div><div><div class="cylab">Yours:</div><div class="eqrow bl cyr">${CUR.lnH?yv():'<span style="font:700 20px Nunito,sans-serif;color:var(--muted)">I don\'t know</span>'}</div></div></div>`)+YB(I.noneY||'An absolute value is always non‑negative.');
-    return `${top}${I.pic||''}<div class="msg">${I.work}</div>${CUR.lnH&&(!CUR.okNow||CUR.simp)?`<div class="cylab">Yours:${CUR.okNow?YOK:''}</div><div class="eqrow bl" style="font-size:20px">${yv()}</div>`:''}`;},
+    if(I.none)return top+cyBox(`<div class="eqrow">${NOSOLH}</div>`,CUR.okNow||!CUR.lnH?'':yv(),false)+YB(I.noneY||'An absolute value is always non‑negative.');
+    /* the work ends with the answer: that last line stands next to the student's one */
+    const y=CUR.lnH&&(!CUR.okNow||CUR.simp)?yv():'',k=y?I.work.lastIndexOf('<span class="wk'):-1;
+    return `${top}${I.pic||''}${k>0?`<div class="msg">${I.work.slice(0,k)}</div>`:k<0?`<div class="msg">${I.work}</div>`:''}${!y?'':cyBox(k<0?`<div class="eqrow bl">${M(X_+' = '+I.x)}</div>`:`<div class="eqrow bl">${I.work.slice(k).replace(/^<span class="wk[^>]*>|<\/span>$/g,'')}</div>`,y,CUR.okNow)}`;},
   yours(){return '';}};
 /* "there is no answer", said any way */
 const NOSOL=/^(missionimpossible|impossible|imposible|no|none|nothing|nosol\w*|noanswers?|norealsol\w*|dne|doesnotexist|doesntexist|undefined|notpossible|cant\w*|empty\w*|never|∅)$/;
@@ -3411,7 +3458,7 @@ const divxWork=(k,m,x)=>{const row=(l,r)=>`<span class="icl">${M(l)}</span><span
   return `<div class="icol dvx">${row(f,m)}${row(f+by,m+by)}${row(k,m+X_)}${row(X_,fr(String(k),String(m))+' = '+x)}</div>`;};
 /* 7_1: k/x = m */
 add7({id:'T7-DIVX',set:27,g7:G71,R:R_LINES,spec:{gen:()=>{const x=rnd(2,9),m=rnd(2,9),k=x*m,dv=kDim('form',[1,1],true);/* 42/x = 6 or 42 ÷ x = 6 (Alina, Dec 23) */
-  return {q:`Solve for ${X_}.`,L:(dv?k+' ÷ '+X_:fr(String(k),X_))+' = '+m,keys:['=','/','pow'],grade:oneAns(x),noTop:!dv,pic:swapHTML(k,m),work:divxWork(k,m,x)};}}});
+  return {q:`Solve for ${X_}.`,L:(dv?k+' ÷ '+X_:fr(String(k),X_))+' = '+m,keys:['=','/','pow'],grade:oneAns(x),noTop:!dv,pic:swapHTML(k,m),work:divxWork(k,m,x),x:String(x)};}}});
 /* 7_1: x · [ ] = 1. The answer box stands in the equation, so there is no prompt, no hint and no = (Alina, Dec 24). x, a number, a fraction, 5x, x/5, 2x/3 */
 add7({id:'T7-RECX',set:27,g7:G71,spec:{gen:()=>{const t=kDim('form',[1,1,1,1,1,1]),v=R7(['x','a','y']),V=vi(v);let E,R_,want,a,b;do{a=rnd(1,9);b=rnd(2,9);}while(a===b||g2(a,b)!==1);
   if(t===0){E=V;R_=fr('1',V);want=`(1)/(${v})`;}
@@ -3441,7 +3488,7 @@ const R_TF={show(card){const I=CUR.inst=RU('inst',card.spec.gen);
     $('card').innerHTML=header(card)+`<div class="q">True or false?</div><div class="eqrow bl" style="font-size:30px">${M(I.L)}</div>${tfClaim(I)}
       <div class="t2keys"><button class="btn primary" style="flex:none" data-tf="1">True</button><button class="btn primary" style="flex:none" data-tf="0">False</button></div><div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
     document.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>finish((b.dataset.tf==='1')===I.ok,b.dataset.tf==='1'?'True':'False'));$('idk').onclick=()=>finish(false,"(I don't know)");},
-  answer(card){const I=CUR.inst;return `<div class="eqrow bl" style="font-size:30px">${M(I.L)}</div>${tfClaim(I)}<div class="eqrow" style="font-size:24px"><b>${I.ok?'True':'False'}</b></div>${I.why?`<div class="msg">${I.why}</div>`:''}`;},
+  answer(card){const I=CUR.inst;return `<div class="eqrow bl" style="font-size:30px">${M(I.L)}</div>${tfClaim(I)}${cyC(`<div class="eqrow" style="font-size:24px"><b>${I.ok?'True':'False'}</b></div>`)}${I.why?`<div class="msg">${I.why}</div>`:''}`;},
   yours(){return esc(CUR.typed||'');}};
 const exE=(c,s)=>(c===1?'':c)+'x'+(s?(s>0?'+'+s:'−'+(-s)):''),exH=(N,c,s)=>N+`<sup>${XE_(exE(c,s).replace('−','-'))}</sup>`;
 /* her words for these backs (Alina, Dec 23) */
@@ -3634,10 +3681,12 @@ const R_SQN={
       <div class="nums9">${[1,2,3,4,5,6,7,8,9].map(k=>`<button class="btn numb" data-n="${d+k}">${d+k}</button>`).join('')}</div><div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
     document.querySelectorAll('.numb').forEach(b=>b.onclick=()=>{CUR.pk=+b.dataset.n;finish(CUR.pk===n,b.dataset.n);});$('idk').onclick=()=>finish(false,"(I don't know)");},
   answer(card,ok){const n=card.sn,p=CUR.pk,sq=k=>k+supH(2);
-    return `<div class="eqrow bl" style="font-size:30px">${M(sq(n)+' = ')}${SQY(n*n)}</div>${!ok&&p&&(p*p)%10!==(n*n)%10?YB(`Look at the last digit: ${M(sq(p))} ends in ${p*p%10}, but ${M(String(n*n))} ends in ${n*n%10}.`):''}`;},
+    return `${cyC(`<div class="eqrow bl" style="font-size:30px">${M(sq(n)+' = ')}${SQY(n*n)}</div>`)}${!ok&&p&&(p*p)%10!==(n*n)%10?YB(`Look at the last digit: ${M(sq(p))} ends in ${p*p%10}, but ${M(String(n*n))} ends in ${n*n%10}.`):''}`;},
   yours(){return esc(CUR.typed||'');}};
+/* open: already seen, or the one before is done. Answers from before Dec 24: never wrong, or past the first steps after a miss */
+const sqOpen=(id,pr)=>{const s=ST.cards[pr];return !unseen(byId(id))||!!s&&!!(s.op||(s.n&&(!s.w||s.mode==='grow'||s.mode==='done'||(s.cur||0)>=STEPS[1])));};
 {let pr='';[11,12,13,14,15,16,17,18,19,21,22,23,24,25,26,27,28,29].forEach(n=>{const id='SN-'+(n<13?n:n*n),v=String(n*n);
-  addP({id,set:38,sn:n,...(n<20?{alg1:true}:{}),...(pr?{req:pr}:{}),...(n<13?{spec:{q:'',L:n+supH(2),R:v,A:[v],note:'',sqy:true}}:{R:R_SQN,spec:{}})});pr=id;});}
+  addP({id,set:38,sn:n,...(n<20?{alg1:true}:{}),...(pr&&n<20?{need:pr,req:(q=>()=>sqOpen(id,q))(pr)}:{}),runTrack:true,...(n<13?{spec:{q:'',L:n+supH(2),R:v,A:[v],note:'',sqy:true}}:{R:R_SQN,spec:{}})});pr=id;});}
 /* "Which number is prime?": five buttons, one prime, never the same prime twice in a row. All numbers from 10 up: 2, 3, 5 and 7 have odds 0 (Alina, Dec 24) */
 const PRM=[2,3,5,7,11,13,17,19,23,29,31,37];let LASTPN=0;
 function primeGen(){const last=LASTPN||cs('PN').lp||0,p=PRM[kDim('p',PRM.map(x=>x===last?0:x<10?0:1))],N=[];
@@ -3698,6 +3747,8 @@ CARDS.filter(c=>/^(CONV|ANG|PER|TS|SP|R|L-DOM)-|^(SOH|T-INQ|ID-SIN2|ID-COS2)$/.t
 CARDS.filter(c=>/^SN-|^(PN|T7-CAN|SQ-EQ\d|T7-DIVX|T7-SGN|XE-AXX|XE-DIVN|R-ABS-G)$/.test(c.id)||(c.spec&&c.spec.cond)).forEach(c=>{CARD_V[c.id]=(CARD_V[c.id]||0)+1;});
 /* Dec 24, AE: only cards whose question, answers or back changed, and the bigger restrictions; a hint that is gone doesn't count */
 CARDS.filter(c=>/^(XS-SUM|AV-(GE|LE|S)|XN-(PROD|QUOT|POW|NEG-F|NEG-B|NEGQ-3)|X-NEG-B|XE-AXX|T7-RECX|T-NR|R-ABS-G|L-UND-AA|L-CBP-F|L-CBP-B|T-FX|T-FQ|T-FDS|T-FSS|T-FC|RS-4)$/.test(c.id)||(c.spec&&c.spec.cond)).forEach(c=>{CARD_V[c.id]=(CARD_V[c.id]||0)+1;});
+/* Dec 24, AF: only cards whose question or back changed; the new place of "Correct" and "Yours" doesn't count */
+['TS-1','TS-2','TS-3','TS-4','PER2-SIN','PER2-COS','PER2-TAN','PER2-COT','L-WB-LOG','L-WB-LN','L-CBX-F','L-CBX-B'].forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;});
 /* ===== the "Release" button (Alina, Dec 24) =====
    A draft (tonly) that the teacher releases from its card goes to exactly the groups in its line, without a new build.
    REL = {card id: {on, t}}, the newest t counts. It is part of the teacher's own saved progress (ST.rel, code teacher-trig), which every app can read,
@@ -3711,7 +3762,9 @@ const INFILE=new Set((`XN-PROD XS-SUM XN-QUOT XN-POW XN-PRODP-1F XN-PRODP-B XN-Q
   SQ-SMALL SQ-ADD T7-RT RS-4-1 AV-NEG MON-DEG T7-SGN T7-DIVX T7-RECX PB-2-4 PB-2-5 PB-2-6 PB-2-7 PB-2-8
   PB-2-9 PB-2-10 PB-3-4 PB-3-5 PB-5-4 SN-12 SN-169 SN-196 SN-225 SN-256 SN-289 SN-324 SN-361 TR-PW
   TR-RSQ TR-RS R-ABS-G T-NR R-TAP-RAD R-TAP-IDX L-UND-B0 L-UND-B1 L-UND-A0 L-UND-AN L-UND-NB L-UND-AA T-FX PER2-TAN
-  PER2-COT PER2-COS TR-LARG`).split(/\s+/));
+  PER2-COT PER2-COS TR-LARG
+  SN-441 SN-484 SN-529 SN-576 SN-625 SN-676 SN-729 SN-784 SN-841
+  L-CBX-F L-WB-LOG TR-LSQ L-TAP-A D-MIX L-TAP-B ID-SIN2 ID-COS2 T-RP-1 T-RP-3 RS-4-2`).split(/\s+/));
 CARDS.forEach(c=>{c.draft=!!c.tonly;});
 let REL={};try{REL=JSON.parse(localStorage.getItem('fc_released'))||{};}catch(e){}
 function relApply(){WHOP=null;CARDS.forEach(c=>{if(!c.draft)return;const w=REL[c.id];
@@ -3775,7 +3828,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 24, 6:16 PM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 24, 6:47 PM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
@@ -3826,8 +3879,8 @@ function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(
   if(CLS==='X'){const c=byId('T-BRACE');c.set=21;c.dom=true;} /* Algebra I has no "Review of Algebra II" section: the brace card sits with the domain cards SQD-1 and SQD-2 (Alina, Dec 24) */
   /* Pre-Calc has no "Monomials" or "Absolute value" section: their cards are in "Review of Algebra II" (Alina, Dec 24) */
   else{['AV-S','AV-EXP','AV-GE','AV-LE','MON-SQ','T7-PMON'].forEach(id=>{byId(id).set=24;});
-    /* Powers are part of "Exponent rules" there, on the normal schedule: all open from the start, in random order. Squares start at 14² (Alina, Dec 24) */
-    CARDS.filter(c=>c.set===37).forEach(c=>{c.set=20;delete c.req;delete c.need;});delete byId('SN-196').req;}
+    /* Powers are part of "Exponent rules" there, on the normal schedule: all open from the start, in random order. Squares: 14² to 29², no queue either (Alina, Dec 24) */
+    CARDS.filter(c=>c.set===37).forEach(c=>{c.set=20;delete c.req;delete c.need;});CARDS.filter(c=>c.set===38).forEach(c=>{delete c.req;delete c.need;});}
   if(CLS==='X')LEVELS[4].name='Square root'; /* Algebra I calls the Radicals section "Square root" */
   {const t=CLS==='X'?'Algebra I Flashcards':CLS==='P'?'Pre-Calc Flashcards':CLS==='TP'?'Trig & Pre-Calc Flashcards':'Trig Flashcards';document.querySelector('h1').textContent=t;document.title=t;tabsPaint();}$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
   loadStore();if(TEACHER){relMerge(ST.rel);ST.rel=REL;}else relLoad();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showMsgs(()=>{if(!CUR)showHome();});});oneWindow();
