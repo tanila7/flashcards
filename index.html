@@ -370,6 +370,10 @@ body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.
 #ctl:has(#sidechk .btn) #next{display:none}
 #ctl .btn{flex:none;width:100%;min-width:0;padding:13px 10px}#ctl #rvyes,#ctl #rvno{white-space:normal}
 #sidechk .btn.primary{box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 65%,#000);margin-bottom:4px;font-size:16px}#sidechk .btn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+/* six pictures: three in a row */
+.opts.figopts:has(>:nth-child(6)),#card .grid:has(>:nth-child(6)){grid-template-columns:repeat(3,1fr)!important}
+}
+@media (min-width:1020px) and (max-width:1210px){body>.wrap{margin-right:208px;min-width:0}}
 /* the answers, and on the back the explanation, stand beside the drawing */
 .sbs{display:flex;align-items:center;justify-content:center;gap:26px;width:100%;margin:8px 0 4px}.sbs>.sbf{flex:none}.sbs>.sbf>*{margin:0!important}
 .sbs>.sba{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}.sba>*{max-width:100%;margin-top:0!important}
@@ -378,10 +382,6 @@ body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.
 .sba .twolab{width:auto;align-self:flex-start;margin:6px 0 0!important}.sba .box.wide{width:220px;font-size:19px}.sba .numsgrid{flex-direction:column;align-items:flex-end;gap:10px}
 .sbs.bk>.sba{flex:1 1 0;align-items:stretch;gap:10px}.sbs.bk .tj,.sbs.bk .def,.sbs.bk .explain{width:auto!important;max-width:100%!important;margin-left:0;margin-right:0}
 .sbs.pair>*{flex:1 1 0!important;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}.sbs.pair .tanimbox{width:100%}
-/* six pictures: three in a row */
-.opts.figopts:has(>:nth-child(6)),#card .grid:has(>:nth-child(6)){grid-template-columns:repeat(3,1fr)!important}
-}
-@media (min-width:1020px) and (max-width:1210px){body>.wrap{margin-right:208px;min-width:0}}
 </style>
 <style>
 /* Check: big enough to hit without aiming */
@@ -390,6 +390,16 @@ body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.
 @media (max-width:560px){#card .btn.chk{flex:0 0 100%;max-width:300px;margin-top:6px}#card .srtbl .btn.chk{min-width:0;padding:10px 6px}}
 /* the column beside the card on wide screens (AM6): Check and Next the same size, in the same place */
 @media (min-width:1020px){#ctl #sidechk .btn.chk,#ctl #next{min-height:54px;font-size:20px;padding:10px;margin-bottom:4px}}
+/* margins (Alina, Dec 25: "just make all margins smaller"): text, drawings and buttons use the whole card */
+body{padding:10px 10px 40px}body.tabs .top{margin:0 -8px}body.tabs #tabpanel{margin:0 -8px;padding:10px 6px 12px}
+#card{padding:34px 12px 28px;min-height:400px}
+#card .term,#card .def,#card .q,#card .explain,#card .longq,#card .revealbox,#card .missone,#card .hintbox,#card .twolab,#card .ifthen,#card .cststep,#card .grid,#card .figopts{max-width:100%}
+#card .q{line-height:1.35;margin-bottom:4px}#card .def,#card .explain{line-height:1.35}#card .verdict{margin-bottom:2px}#card .fig,#card .k11{display:block;margin:2px auto 4px}
+#card .opts{gap:8px;margin-top:4px}#card .opt-btn{padding:9px 6px;min-height:50px}#card .figopts .opt-btn{padding:4px}#card .figopts .opt-btn svg{max-width:none}#card .twolab{margin:6px 0 2px}#card .ask2{margin:6px 0 4px}#card .ask{margin-top:8px}
+#card .sbs{gap:16px;margin:4px 0 2px}#card .sbs:not(.bk)>.sba{flex:none}#card .sba .box{flex:none}#card .nw .opt-btn,#card .nw .twolab,#card .nw .selinfo{white-space:nowrap}#card .nw .twolab{text-align:left}#card .sbs.low .opts{margin:0}
+#card .givenlist:not(.back){padding-left:8px}
+#count{margin:2px 0 4px}
+@media (max-width:560px){body{padding:8px 8px 40px}body.tabs .top,body.tabs #tabpanel{margin:0 -6px}body.tabs #tabpanel{padding:8px 4px 12px}#card{padding:32px 8px 26px}#card .opts.figopts.pt{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}#card .figopts .opt-btn{min-width:0}#card .q .careful{text-align:left;text-align-last:left}}
 </style></head>
 <body>
 <div class="wrap">
@@ -1246,11 +1256,11 @@ function genClickPair(kind){
   let ms;for(let tries=0;;tries++){const a=ri(15,T-15),b=ri(15,O-15);ms=[a,T-a,b,O-b];while(ms.length<6)ms.push(ri(15,150));
     let pt=0,po=0;for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){if(ms[i]+ms[j]===T)pt++;if(ms[i]+ms[j]===O)po++;}
     if(pt===1&&po===1&&new Set(ms).size===6)break;}
-  const order=shuffle([0,1,2,3,4,5]);const cells=[P(85,70),P(250,70),P(415,70),P(85,200),P(250,200),P(415,200)];
-  let els=[];order.forEach((k,pos)=>{const m=ms[k];const v=mul(pol(1,m/2),-(m>120?22:34));els=els.concat(place(G('c'+k,angleEls(m,{v,len:76,label:m+'°',lr:48,r:24})),cells[pos],rf(-1.2,1.2)),[E.hotc(cells[pos],'c'+k,{r:66})]);});
+  const order=shuffle([0,1,2,3,4,5]);const cells=[P(85,85),P(250,85),P(415,85),P(85,250),P(250,250),P(415,250)];
+  let els=[];order.forEach((k,pos)=>{const m=ms[k];const v=mul(pol(1,m/2),-(m>120?26:46));els=els.concat(place(G('c'+k,angleEls(m,{v,len:104,label:m+'°',lr:58,r:28})),cells[pos],rf(-1.2,1.2)),[E.hotc(cells[pos],'c'+k,{r:80})]);});
   const name=kind==='comp'?'complementary':'supplementary',other=kind==='comp'?'supplementary':'complementary';
-  return {kind:'click',q:`Click the 2 angles that are <b>${name}</b>.`,fig:draw(els,{W:500,H:270,fit:false,cls:'wide'}),need:2,correct:['c0','c1'],
-    backFn:sel=>draw(els,{W:500,H:270,fit:false,cls:'wide',focus:['c0','c1']})+EXP(`<b>${name[0].toUpperCase()+name.slice(1)}</b> angles add up to ${T}°: ${ms[0]}° + ${ms[1]}° = ${T}°`)};
+  return {kind:'click',q:`Click the 2 angles that are <b>${name}</b>.`,fig:draw(els,{W:500,H:335,fit:false,cls:'wide'}),need:2,correct:['c0','c1'],
+    backFn:sel=>draw(els,{W:500,H:335,fit:false,cls:'wide',focus:['c0','c1']})+EXP(`<b>${name[0].toUpperCase()+name.slice(1)}</b> angles add up to ${T}°: ${ms[0]}° + ${ms[1]}° = ${T}°`)};
 }
 
 /* a triangle with all its sides extended: 6 exterior angles */
@@ -2501,7 +2511,7 @@ function walkCard(){const T=realTri();const r1=rf(-.4,.4),r2=r1+rf(90,270)*D2R;c
   const fix=p=>{const o=ccwOrder(p);return o[0]===0?p:p;};
   const svg=SVGW(ringSVG(pp1,Tr,{anim:A,dirArrow:{t:(b+D).toFixed(2)}})+ringSVG(pp2,Tr,{anim:A,dirArrow:{t:(b+D).toFixed(2)}}),900,470);
   const seq=allSeqText(pp1,Tr,{t:'a',k:0});
-  return {kind:'flip',anim:b+D+0.4,animStrict:true,front:`<div class="term" style="font-size:22px;line-height:1.45">These two triangles are congruent. Let's take a walk around each one! 🐞<br>We'll walk <b>in the same direction</b> around both and write down everything we meet.</div>`+SVGW(triSVG(pp1,Tr,{show:{s:[],a:[]}})+triSVG(pp2,Tr,{show:{s:[],a:[]}}),900,470)+`<div style="text-align:center;margin:6px 0 2px"><button class="btn primary" style="font-size:18px;padding:10px 22px">🐞 Start the walk!</button></div>`,
+  return {kind:'flip',anim:b+D+0.4,animStrict:true,front:`<div class="term" style="font-size:22px;line-height:1.45">These two triangles are congruent. Let's take a walk around each one! 🐞<br>We'll walk <b>in the same direction</b> around both and write down everything we meet.</div>`+SVGW([pp1,pp2].map(v=>triSVG(v.map(q=>add(mul(sub(q,cen(v)),1.6),cen(v))),Tr,{show:{s:[],a:[]}})).join(''),900,470)+`<div style="text-align:center;margin:6px 0 2px"><button class="btn primary" style="font-size:18px;padding:10px 22px">🐞 Start the walk!</button></div>`,
     back:svg+`<div class="fadein" style="animation-delay:${b+D}s">${DEF('Compare the circles: we met the same numbers in the <b>same order</b> around each triangle.','When triangles are congruent, we meet all the sides and angles in the same order if we walk around each triangle in the same direction. That order is the triangle\'s <b>sequence</b>.')}<div class="seqline">${seq} → …</div><div class="seqline">${seq} → …</div></div>`};}
 /* card: type the sequence of the left triangle; does the right one have the same sequence? */
 function genSeqCard(cong){const T=realTri();const start=(!cong||kflip('side',.5))?{t:'s',k:ri(0,2)}:{t:'a',k:ri(0,2)};
@@ -2540,16 +2550,26 @@ function flipCard(){const T=realTri();const r1=rf(0,2*Math.PI),r2=rf(0,2*Math.PI
     backSvg+EXP('They are still congruent! They have the same measures for all 3 angles and all 3 sides.','We just have to walk around them in <b>different directions</b> to see the same sequence.')+`<div class="seqline">↺ ${seqH(s1)}</div><div class="seqline">↻ ${seqH(s2)}</div>`,{cols:2});
   return q;}
 /* card: two copies of the same ____ (animation: rotate/flip one onto the other; can't be skipped) */
-function copiesCard(){const T=realTri();const r1=rf(-.4,.4);const base=T.pts.map(p=>rot(mul(p,.95),r1));const O=P(450,215);
+function copiesCard(){const T=realTri(),W=900,H=700,O=P(W/2,H/2),dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
+  /* twice as big as before (Alina, Dec 25), 1.5 times where twice doesn't fit. Each triangle turns around the middle of the smallest circle around it, so it stays inside the drawing; no triangle stands on another one */
+  const mid=v=>{const L=[[0,1,2],[0,2,1],[1,2,0]].map(([i,j,k])=>({m:mul(add(v[i],v[j]),.5),r:dist(v[i],v[j])/2,k})).sort((a,b)=>b.r-a.r)[0];if(dist(L.m,v[L.k])<=L.r)return L.m;
+    const [a,b,c]=v,d=2*(a.x*(b.y-c.y)+b.x*(c.y-a.y)+c.x*(a.y-b.y)),n=q=>q.x*q.x+q.y*q.y;return P((n(a)*(b.y-c.y)+n(b)*(c.y-a.y)+n(c)*(a.y-b.y))/d,(n(a)*(c.x-b.x)+n(b)*(a.x-c.x)+n(c)*(b.x-a.x))/d);};
+  const m0=mid(T.pts),fls=shuffle([true,true,false,Math.random()<.5]);
+  const apart=(A,B)=>[A,B].some(Q=>[0,1,2].some(i=>{const a=Q[i],b=Q[(i+1)%3],l=dist(a,b),nx=(b.y-a.y)/l,ny=(a.x-b.x)/l,f=q=>q.x*nx+q.y*ny,x=A.map(f),y=B.map(f);return Math.min(...x)>Math.max(...y)+12||Math.min(...y)>Math.max(...x)+12;}));
+  const put=(v,c,th,fl)=>v.map(q=>add(rot(P(fl?-q.x:q.x,q.y),th*D2R),c));
+  let base,spots,ths;for(let n=0;;n++){const z=.95*Math.max(1.5,2-Math.floor(n/60)*.05),r1=rf(0,2*Math.PI);base=T.pts.map(q=>rot(mul(sub(q,m0),z),r1));const R=Math.max(...base.map(q=>Math.hypot(q.x,q.y)))+4;
+    spots=[P(R,R),P(W-R,R),P(R,H-R),P(W-R,H-R)];ths=spots.map(()=>rf(60,300)*(Math.random()<.5?1:-1));
+    const st=spots.map((c,k)=>[put(base,c,ths[k],fls[k]),put(base,c,0,fls[k]),put(base,c,0,false)]),o=put(base,O,0,false);
+    if(n>1500||st.every((a,k)=>a.every(x=>apart(x,o)&&st.every((b,j)=>j<=k||apart(x,b[0])))))break;}
   const poly=(pts,fill,stroke)=>`<polygon points="${pts.map(p=>K2(p.x)+','+K2(p.y)).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>`;
-  const spots=[P(140,105),P(760,105),P(140,325),P(760,325)];const cols=[['rgba(232,137,43,.30)','#e8892b'],['rgba(31,157,107,.28)','#1f9d6b'],['rgba(214,64,159,.25)','#d6409f'],['rgba(163,91,224,.28)','#a35be0']];
-  const fls=shuffle([true,true,false,Math.random()<.5]);let t=0.6;let copies='';const v=x=>(x/1.2).toFixed(2)+'s';/* 20% faster, pauses too (Alina, Dec 25) */
-  spots.forEach((c,k)=>{const th=rf(60,300)*(Math.random()<.5?1:-1),fl=fls[k];const tR=t,tF=t+1.1,tM=tF+(fl?.8:0);t=tM+1.2+.25;
+  const cols=[['rgba(232,137,43,.30)','#e8892b'],['rgba(31,157,107,.28)','#1f9d6b'],['rgba(214,64,159,.25)','#d6409f'],['rgba(163,91,224,.28)','#a35be0']];
+  let t=0.6;let copies='';const v=x=>(x/1.2).toFixed(2)+'s';/* 20% faster, pauses too (Alina, Dec 25) */
+  spots.forEach((c,k)=>{const th=ths[k],fl=fls[k];const tR=t,tF=t+1.1,tM=tF+(fl?.8:0);t=tM+1.2+.25;
     copies+=`<g transform="translate(${c.x} ${c.y})"><animateTransform attributeName="transform" type="translate" from="${c.x} ${c.y}" to="${O.x} ${O.y}" dur="${v(1.2)}" begin="${v(tM)}" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .3 1"/>
      <g transform="rotate(${K2(th)})"><animateTransform attributeName="transform" type="rotate" from="${K2(th)}" to="0" dur="${v(1.1)}" begin="${v(tR)}" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .3 1"/>
      <g transform="scale(${fl?-1:1} 1)">${fl?`<animateTransform attributeName="transform" type="scale" from="-1 1" to="1 1" dur="${v(.8)}" begin="${v(tF)}" fill="freeze"/>`:''}${poly(base,cols[k][0],cols[k][1])}</g></g></g>`;});
   const orig=`<g transform="translate(${O.x} ${O.y})">${poly(base,'rgba(47,111,214,.18)','#2f6fd6')}</g>`;
-  const back=SVGW(orig+copies,900,430)+`<div class="fadein" style="animation-delay:${v(t)};animation-duration:${v(.6)}">${DEF('Same shape, same size!','These triangles are all congruent: we can rotate and/or flip each one to match the original exactly.')}</div>`;
+  const back=SVGW(orig+copies,W,H)+`<div class="fadein" style="animation-delay:${v(t)};animation-duration:${v(.6)}">${DEF('Same shape, same size!','These triangles are all congruent: we can rotate and/or flip each one to match the original exactly.')}</div>`;
   const q=wordsQ('',['When triangles are congruent, it basically means that they are two copies of the same',null,'.'],w=>/^(a )?triangles?$/.test(w.join(' ')),'triangle',back);
   q.inline=true;q.anim=(t+0.3)/1.2;q.animStrict=true;return q;}
 
@@ -3240,7 +3260,7 @@ function reportHref(msg){const s=slots[i];if(!s)return formHref('(map)',msg);con
   const typed=s.given||(s.words||[]).filter(Boolean).join(' | ');if(typed)msg+=`\n[Typed answer: "${typed}"]`;
   const pv=i>0?slots[i-1]:null,pt=pv&&(pv.given||(pv.words||[]).filter(Boolean).join(' | '));if(pt)msg+=`\n[Previous card ${cardCode(pv)} · typed: "${pt}" · ${pv.correct===true?'marked right':pv.correct===false?'marked wrong':'not graded'}]`;
   return REPORT_FORM_URL.replace('STUDENT',encodeURIComponent(PID)).replace('QUESTION',encodeURIComponent(what)).replace('MESSAGE',encodeURIComponent(msg));}
-function paint(){sideClear();paint0();sideMove();cropFig();sideAns();sideBack();sideJust();fitH();toTop();}
+function paint(){sideClear();paint0();sideMove();oneLineQ();cropFig();sideAns();oneLine();fitBack();sideJust();toTop();}
 function paint0(){
   {const h=slots&&slots[i];if(h&&(h.hi||h.noGrade)&&h.seen&&!h.done){h.done=true;h.answered=true;}}
   $('map').innerHTML=mapHTML();wireMap();
@@ -3304,41 +3324,108 @@ function paint0(){
   $('count').textContent=s.hi?'':s.rev?'Review card':`Card ${i+1}`;
 }
 /* ---------- layout on wide screens (Alina, Dec 25): the buttons in a column beside the card, answers and explanations beside the drawing, no scrolling ----------
-   Everything here works on the finished card, after each paint; below 1020 px only toTop() does something */
-const WIDE=matchMedia('(min-width:1020px)'),SIDEB=['check','checkclick','checkmulti','checktwo','cstcheck','zcheck','rvshow','rvyes','rvno'];let ANST=0;
+   Everything here works on the finished card, after each paint; when the card is wide enough (half a laptop window) the answers and explanations beside the drawing, from 1020 px everything; toTop() on all screens */
+const WIDE=matchMedia('(min-width:1020px)'),BESIDE=()=>$('card').offsetWidth>=560,SIDEB=['check','checkclick','checkmulti','checktwo','cstcheck','zcheck','rvshow','rvyes','rvno'];let ANST=0;
 function sideClear(){$('sidechk').innerHTML='';}
 /* Check and the buttons like it go to the first place of the column */
 function sideMove(){if(!WIDE.matches)return;SIDEB.map(id=>$('card').querySelector('#'+id)).filter(Boolean).forEach(b=>{const r=b.closest('.numrow');$('sidechk').appendChild(b);if(r&&!r.children.length&&!r.textContent.trim())r.remove();});}
 const boxH=e=>e.clientHeight||e.getBoundingClientRect().height,boxW=e=>e.clientWidth||e.getBoundingClientRect().width,vbOf=e=>(e.getAttribute('viewBox')||'').split(/[ ,]+/).map(Number);
 const cardRoom=()=>{const K=$('card'),c=getComputedStyle(K);return K.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);};
-const bigFigs=e=>(e.matches('svg')?[e]:[...e.querySelectorAll('svg')]).filter(v=>boxH(v)>90&&!v.parentElement.closest('svg'));
-/* the empty room above and below a drawing is cut off; the drawing keeps its size */
-function cropFig(){if(!WIDE.matches)return;bigFigs($('card')).forEach(e=>{/* drawings that are drawn again while the student drags or taps, or that turn, keep their full frame */if(e.matches('.tanim')||e.closest('#cst,[data-mount]')||e.querySelector('g>animateTransform[type=rotate]'))return;const w=boxW(e),h=boxH(e),v=vbOf(e);if(v.length!==4)return;let b;try{b=e.getBBox();}catch(_){return;}
-  const k=h/v[3],y0=Math.max(v[1],b.y-8),y1=Math.min(v[1]+v[3],b.y+b.height+8);if(y1-y0<20||!k)return;
-  e.setAttribute('viewBox',[v[0],y0,v[2],y1-y0].join(' '));e.style.maxWidth='none';e.style.width=v[2]*k+'px';e.style.height=(y1-y0)*k+'px';});}
+const bigFigs=e=>(e.matches('svg')?[e]:[...e.querySelectorAll('svg')]).filter(v=>boxH(v)>(BESIDE()?90:50)&&!v.matches('.sy')&&!v.parentElement.closest('svg'));
+/* ---------- drawings: cut to what is really drawn, as big as the card allows, close to the text (Alina, Dec 25) ---------- */
+const GAP=16;
+/* what a drawing really covers, in its own units: small boxes along every line, letters whole. A drawing that moves: the box around its whole movement.
+   Drawings that are drawn again while the student drags keep their frame */
+function inkOf(e){if(e._ink)return e._ink;const v=vbOf(e);if(v.length!==4||e.matches('.tanim')||e.closest('#cst,[data-mount],.tanimbox'))return e._ink={frame:true};
+  const all=[...e.querySelectorAll('path,line,polyline,polygon,circle,ellipse,rect,text,image,foreignObject,use')].filter(x=>!x.closest('defs,marker,clipPath,mask,symbol,pattern')),an=[...e.querySelectorAll('animate,animateTransform,animateMotion,set')],click=an.some(a=>/click/.test(a.getAttribute('begin')||''));
+  const seen=x=>{const c=getComputedStyle(x);if(c.display==='none'||c.visibility==='hidden')return false;if(x.matches('text,image,foreignObject,use'))return true;const no=(p,o)=>p==='none'||p==='transparent'||/^rgba\(.*, 0\)$/.test(p)||+o===0;return !(no(c.fill,c.fillOpacity)&&(no(c.stroke,c.strokeOpacity)||!parseFloat(c.strokeWidth)));};
+  const vis=all.filter(x=>seen(x)||click),one=(x,M0,fine)=>{const S=x.getScreenCTM();if(!S)return [];const M=M0.multiply(S),P=(a,b)=>[M.a*a+M.c*b+M.e,M.b*a+M.d*b+M.f],out=[],c=getComputedStyle(x),sw=c.stroke==='none'?0:parseFloat(c.strokeWidth)*Math.hypot(M.a,M.b)/2||0,pad=sw+(x.getAttribute('marker-end')||x.getAttribute('marker-start')?7:0);
+    const box=b=>{const q=[P(b.x,b.y),P(b.x+b.width,b.y),P(b.x,b.y+b.height),P(b.x+b.width,b.y+b.height)],X=q.map(z=>z[0]),Y=q.map(z=>z[1]);return [Math.min(...X)-pad,Math.min(...Y)-pad,Math.max(...X)+pad,Math.max(...Y)+pad];};
+    if(!fine||!x.getTotalLength||x.matches('rect')){const b=x.getBBox();return b.width||b.height?[box(b)]:[];}
+    const L=x.getTotalLength(),n=Math.max(1,Math.min(80,Math.ceil(L/9)));let a=null;for(let i=0;i<=n;i++){const z=x.getPointAtLength(L*i/n),b=P(z.x,z.y);if(a)out.push([Math.min(a[0],b[0])-pad,Math.min(a[1],b[1])-pad,Math.max(a[0],b[0])+pad,Math.max(a[1],b[1])+pad]);a=b;}return out;};
+  const M0=()=>e.getScreenCTM().inverse(),U=R=>[Math.min(...R.map(r=>r[0])),Math.min(...R.map(r=>r[1])),Math.max(...R.map(r=>r[2])),Math.max(...R.map(r=>r[3]))];let R=[];
+  try{if(!an.length){const m=M0();
+      /* two drawings beside each other with a wide empty band between them: closer together */
+      if(e.matches('.k11')&&!e.querySelector('[id]')){let c=e;for(;;){const k=[...c.children].filter(x=>!x.matches('defs,style'));if(k.length===1&&k[0].matches('g')&&!k[0].hasAttribute('transform'))c=k[0];else break;}
+        const I=[...c.children].map(x=>{const q=vis.filter(y=>x===y||x.contains(y)).flatMap(y=>one(y,m));return q.length?{x,u:U(q)}:null;}).filter(Boolean).sort((a,b)=>a.u[0]-b.u[0]);let end=-1e9,sh=0;const mv=[];
+        I.forEach(q=>{if(end>-1e9&&q.u[0]-end>56)sh+=q.u[0]-end-56;end=Math.max(end,q.u[2]);if(sh)mv.push([q.x,sh]);});mv.forEach(([x,d])=>x.setAttribute('transform',`translate(${-d.toFixed(1)} 0) `+(x.getAttribute('transform')||'')));}
+      R=vis.flatMap(x=>one(x,m,true));}
+    else{const num=s=>{const z=parseFloat(s);return isNaN(z)?0:/ms/.test(s)?z/1000:z;},T=Math.min(30,Math.max(0,...an.filter(a=>!/click/.test(a.getAttribute('begin')||'')).map(a=>num(a.getAttribute('begin')||'0')+num(a.getAttribute('dur')||'0')))),t0=e.getCurrentTime();e.pauseAnimations();
+      for(let i=0;i<=40;i++){e.setCurrentTime(T*i/40);const m=M0();vis.forEach(x=>R.push(...one(x,m)));}e.setCurrentTime(t0);e.unpauseAnimations();R=[U(R)];}
+  }catch(_){return e._ink={frame:true};}
+  if(!R.length)return e._ink={frame:true};
+  /* the Congruence drawings show nothing outside their frame */
+  if(getComputedStyle(e).overflow==='hidden')R=R.map(r=>[Math.max(r[0],v[0]),Math.max(r[1],v[1]),Math.min(r[2],v[0]+v[2]),Math.min(r[3],v[1]+v[3])]).filter(r=>r[2]>=r[0]&&r[3]>=r[1]);
+  const u=U(R);return e._ink={R,u:[u[0]-3,u[1]-3,u[2]+3,u[3]+3]};}
+function cropFig(){/* phones: pictures to choose from stand two in a row, unless their letters would get too small to read */
+  if(!BESIDE())$('card').querySelectorAll('.opts.figopts:not(.g3)').forEach(o=>{const V=[...o.querySelectorAll('.opt-btn>svg,.opt-btn svg.fig')],w=($('card').clientWidth-22)/2-14;o.classList.toggle('pt',V.length>3&&V.every(e=>{const q=inkOf(e),W=q.frame?vbOf(e)[2]:q.u[2]-q.u[0],k=Math.min(w/W,1.2);return [...e.querySelectorAll('text')].every(x=>parseFloat(getComputedStyle(x).fontSize)*k>=10.5);}));});
+  bigFigs($('card')).forEach(e=>{const w=boxW(e),v=vbOf(e),q=inkOf(e);if(q.frame)return;const u=q.u,k=w/v[2],W=u[2]-u[0],H=u[3]-u[1];if(W<10||H<10)return;
+  e.setAttribute('viewBox',[u[0],u[1],W,H].map(x=>+x.toFixed(2)).join(' '));const room=e.parentElement.closest('button')?e.parentElement.clientWidth-12:cardRoom(),z=Math.min(k,room/W);e.style.maxWidth='none';e.style.margin='0 auto';e.style.flex='none';e.style.width=W*z+'px';e.style.height=H*z+'px';});}
+/* everything that can be seen in a block, as boxes on the screen */
+function seenIn(b){const R=[],push=r=>{if(r.width>1&&r.height>1)R.push([r.left,r.top,r.right,r.bottom]);},rg=document.createRange();
+  const go=n=>{if(n.nodeType===3){if(n.nodeValue.trim()){rg.selectNodeContents(n);[...rg.getClientRects()].forEach(push);}return;}if(n.nodeType!==1)return;const c=getComputedStyle(n);if(c.display==='none')return;
+    if(n.tagName==='svg'){const q=n._ink,r=n.getBoundingClientRect();if(q&&!q.frame&&n.parentElement){const v=vbOf(n),k=r.width/v[2];q.R.forEach(z=>R.push([r.left+(z[0]-v[0])*k,r.top+(z[1]-v[1])*k,r.left+(z[2]-v[0])*k,r.top+(z[3]-v[1])*k]));}else push(r);return;}
+    if(n.matches('button,input,select,img,canvas')||c.borderTopWidth!=='0px'||c.borderLeftWidth!=='0px'||!/^rgba\(.*, 0\)$|^transparent$/.test(c.backgroundColor)){push(n.getBoundingClientRect());if(!n.querySelector('svg'))return;}
+    [...n.childNodes].forEach(go);};go(b);return R;}
+/* the free space above and below a drawing, measured from its lines and letters. A point of the drawing may stand beside the last line of the text above it, also a bit to the side */
+function closeUp(){const K=$('card'),B=[...K.children].filter(e=>getComputedStyle(e).position!=='absolute'&&e.offsetHeight>0&&!e.matches('.whog')),has=e=>bigFigs(e).length>0;B.forEach(e=>{if(e._mt!==undefined){e.style.marginTop=e._mt;e.style.left=e._lf;e.style.position=e._ps;}});
+  const kr=K.getBoundingClientRect();let A=[];
+  B.forEach((e,i)=>{let S=seenIn(e);if(!S.length)return;if(i&&A.length&&(has(e)||has(B[i-1]))){const fig=has(e),last=A.length?Math.max(...A.map(r=>r[1])):0,top=Math.min(...S.map(r=>r[1])),low=Math.max(...A.map(r=>r[3]));
+      const free=dx=>{let m=1e9;for(const b of S)for(const a of A)if(b[0]+dx<a[2]+12&&b[2]+dx>a[0]-12){const d=b[1]-a[3];if(d<m)m=d;}return m-(fig?10:12);},cap=fig?top-last-2:top-low+30;
+      let best=Math.min(free(0),cap),dx=0;if(fig&&e.matches('svg')&&best<cap){const l=Math.min(...S.map(r=>r[0]))-kr.left-14,r=kr.right-14-Math.max(...S.map(r=>r[2]));for(let x=15;x<=150;x+=15)for(const d of [x,-x]){if(d>0?d>r:-d>l)continue;const g=Math.min(free(d),cap);if(g-x*.12>best-Math.abs(dx)*.12+8){best=g;dx=d;}}}
+      if(Math.abs(best)>1||dx){if(e._mt===undefined){e._mt=e.style.marginTop;e._lf=e.style.left;e._ps=e.style.position;}const h=e.getBoundingClientRect().top;e.style.setProperty('margin-top',parseFloat(getComputedStyle(e).marginTop)-best+'px','important');if(dx){e.style.position='relative';e.style.left=dx+'px';}/* the card is centered: everything may have moved */A=B.slice(0,i).flatMap(seenIn);S=seenIn(e);}}
+    A.push(...S);});}
+/* as big as the card fits into the window, letters at most 26 px high; a card that is too tall: smaller, at most to 80% */
+function sizeFigs(){const K=$('card'),F=bigFigs(K).filter(e=>e._ink&&!e._ink.frame).map(e=>{const w=boxW(e),h=boxH(e),k=w/vbOf(e)[2];let t=0;e.querySelectorAll('text').forEach(x=>{t=Math.max(t,parseFloat(getComputedStyle(x).fontSize)*k);});const b=e.closest('button,.sbf,.rcell');return {e,w,h,b:b&&b.matches('button')?b:null,cap:Math.max(1,t?Math.min(2,26/t):1.7),st:[...e.querySelectorAll('[stroke-width]')].map(x=>[x,x._sw=x._sw||+x.getAttribute('stroke-width')])};});
+  closeUp();if(!F.length)return;const m=$('mainrow').getBoundingClientRect().bottom-K.getBoundingClientRect().bottom,lim=innerHeight-12-(WIDE.matches?0:Math.max(0,m)),cap=Math.min(...F.map(f=>f.cap)),D=K.querySelector('.sbs'),a=D&&D.lastChild,a0=a?Math.min(a.offsetWidth,D.matches('.bk')?250:0):0,h1=K.offsetHeight;
+  const ok=q=>{F.forEach(f=>{f.e.style.width=f.w*q+'px';f.e.style.height=f.h*q+'px';/* bigger drawing, about the same lines */if(q>1.05)f.st.forEach(([x,w])=>{if(w<12)x.setAttribute('stroke-width',(w*Math.pow(q,-.75)).toFixed(2));});});closeUp();if(K.offsetHeight>lim||K.scrollWidth>K.clientWidth+1&&!D)return false;const R=cardRoom()+2;
+    if(F.some(f=>f.b?f.w*q>f.b.clientWidth-8:f.w*q>R))return false;if(D){const E=D.getBoundingClientRect(),L=a.getBoundingClientRect(),C=D.firstChild.getBoundingClientRect(),out=e=>{const z=e.getBoundingClientRect();return z.right>E.right+1||z.left<L.left-1;};if(a.offsetWidth<a0||L.right>E.right+1||C.left<E.left-1||F.some(f=>{const z=f.e.getBoundingClientRect(),B=(a.contains(f.e)?L:C);return z.left<B.left-1||z.right>B.right+1;})||[...a.querySelectorAll('.opt-btn,.twolab,.selinfo,input,.btn,.def,.explain,.ifthen')].some(out))return false;}
+    const P=F[0].e.parentElement;return !(P!==K&&P.matches('.grid,.row,.ops')&&P.scrollWidth>P.clientWidth+1);};
+  let lo=1,hi=cap;if(ok(1)){if(ok(cap))return;for(let n=0;n<7;n++){const q=(lo+hi)/2;if(ok(q))lo=q;else hi=q;}ok(lo);return;}
+  lo=.8;hi=1;if(!ok(.8)){if(!WIDE.matches)ok(1);return;}for(let n=0;n<5;n++){const q=(lo+hi)/2;if(ok(q))lo=q;else hi=q;}ok(lo);}
+/* does the text of a button take more than one line? */
+const twoLines=b=>{const r=document.createRange(),Y=[],w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.nodeValue.trim()||n.parentElement.closest('.xbtn,.key,.fr,svg'))continue;r.selectNodeContents(n);[...r.getClientRects()].forEach(c=>{if(c.width>1)Y.push(c);});}return Y.length>1&&Math.max(...Y.map(c=>c.top))>Math.min(...Y.map(c=>c.bottom))-3;};
+/* answer buttons on one line: first the full width of the card, then buttons as wide as their words, then a smaller font, at most to 80% and the same on all buttons */
+function oneLine(){$('card').querySelectorAll('.opts:not(.figopts)').forEach(o=>{if(o.closest('.sba'))return;const B=[...o.querySelectorAll('.opt-btn')].filter(b=>!b.querySelector('svg:not(.sy)')),bad=()=>{const R=o.getBoundingClientRect().right+1;return B.some(b=>twoLines(b)||btnOver(b)||b.getBoundingClientRect().right>R);};if(!B.length)return;const lone=BESIDE()&&B.length>3&&getComputedStyle(o).gridTemplateColumns.split(' ').length===B.length-1;if(!lone&&!bad())return;const st=o.getAttribute('style')||'',fs=B.map(b=>b.style.fontSize),n=getComputedStyle(o).gridTemplateColumns.split(' ').length,f0=parseFloat(getComputedStyle(B[0]).fontSize);
+  /* one button alone in the second row: all of them in one row, with a smaller font if needed */
+  if(lone){o.style.maxWidth='none';o.style.gridTemplateColumns=`repeat(${B.length},auto)`;for(const q of [1,.95,.9,.85,.8]){B.forEach(b=>b.style.fontSize=f0*q+'px');if(!bad())return;}B.forEach((b,i)=>b.style.fontSize=fs[i]);o.style.gridTemplateColumns=`repeat(${Math.ceil(B.length/2)},auto)`;if(!bad())return;o.setAttribute('style',st);}/* or 3 and 2 */
+  o.style.maxWidth='none';if(!bad())return;if(n>1){o.style.gridTemplateColumns=`repeat(${n},auto)`;if(!bad())return;}
+  for(const q of [.95,.9,.85,.8]){B.forEach(b=>b.style.fontSize=f0*q+'px');if(!bad())return;}
+  if(n>1){B.forEach((b,i)=>b.style.fontSize=fs[i]);o.style.gridTemplateColumns='1fr';if(!bad())return;}/* long answers: under each other */
+  o.setAttribute('style',st);o.style.maxWidth='none';B.forEach((b,i)=>b.style.fontSize=fs[i]);});}
+/* a question that is a little too long for one line: up to 15% smaller letters instead of a second line */
+function oneLineQ(){if(face!=='front')return;$('card').querySelectorAll(':scope>.q,:scope>.term').forEach(e=>{if(e.querySelector('svg:not(.sy),br,input,button,div,p')||!twoLines(e))return;const f=parseFloat(getComputedStyle(e).fontSize);for(const q of [.95,.9,.85]){e.style.fontSize=f*q+'px';if(!twoLines(e))return;}e.style.fontSize='';});}
+/* back: beside the drawing or under it, whichever leaves the bigger drawing */
+function fitBack(){const K=$('card'),wd=()=>{const f=bigFigs(K)[0];return f?boxW(f):0;};if(face!=='back'||!BESIDE()){sizeFigs();return;}const hold=bigFigs(K).map(e=>[e,e.getAttribute('style')]);sizeFigs();const under=wd(),h=K.offsetHeight,back=()=>{hold.forEach(([e,s])=>e.setAttribute('style',s));[...K.children].forEach(e=>{if(e._mt!==undefined){e.style.marginTop=e._mt;e.style.left=e._lf;e.style.position=e._ps;delete e._mt;}});};back();sideBack();const D=K.querySelector('.sbs');sizeFigs();const I=D&&[...D.lastChild.querySelectorAll('.ifthen')].some(e=>e.offsetHeight>=130);/* a rule squeezed into many short lines */
+  if(D&&D._undo&&(under>wd()*1.25||I&&under>wd()*.8)&&h<=innerHeight-12-(WIDE.matches?0:90)){D._undo();back();sizeFigs();}}
+/* cut to what is drawn already; a frame that stays keeps its sides */
+const figEnds=(e,v)=>[v[0],v[0]+v[2]];
 /* a word that sticks out of its button */
 const btnOver=b=>{const q=b.getBoundingClientRect(),R=document.createRange();return [...b.childNodes].some(n=>{if(n.nodeType===1&&getComputedStyle(n).position==='absolute')return false;R.selectNode(n);const z=R.getBoundingClientRect();return z.width&&(z.left<q.left-1||z.right>q.right+1);});};
 /* front: the answers beside the drawing, when there is room. The empty sides of the drawing are cut off, it may shrink to 80% */
-function sideAns(){if(!WIDE.matches||face!=='front')return;const K=$('card'),kids=[...K.children],fi=kids.findIndex(e=>e.matches('svg.fig')&&boxH(e)>90);if(fi<0)return;const f=kids[fi],A=[];
+function sideAns(){if(!BESIDE()||face!=='front')return;const K=$('card'),kids=[...K.children],fi=kids.findIndex(e=>e.matches('svg.fig')&&boxH(e)>90);if(fi<0)return;const f=kids[fi],A=[];
   for(const e of kids.slice(fi+1)){if(!e.matches('.opts:not(.figopts),.numrow,.numsgrid,.twolab,.symrow,.buildbox,.ask2,.gopts,.inlsent'))break;A.push(e);}
   /* whole typed sentences stay under the drawing */
   if(!A.some(e=>e.querySelector('button,input,select'))||A.some(e=>e.matches('.inlsent,.ask2')||[...e.querySelectorAll('input.wide')].some(x=>!/name/i.test(x.placeholder))))return;
-  const v=vbOf(f),w0=boxW(f),k=w0/v[2],b=f.getBBox(),x0=Math.max(v[0],b.x-8),x1=Math.min(v[0]+v[2],b.x+b.width+8),w=(x1-x0)*k,h=v[3]*k,vb=f.getAttribute('viewBox'),st=f.getAttribute('style')||'',h0=K.offsetHeight,act=document.activeElement;
+  const v=vbOf(f),w0=boxW(f),k=w0/v[2],[x0,x1]=figEnds(f,v),w=(x1-x0)*k,h=v[3]*k,vb=f.getAttribute('viewBox'),st=f.getAttribute('style')||'',h0=K.offsetHeight,act=document.activeElement;
   const D=document.createElement('div');D.className='sbs';D.innerHTML='<div class="sbf"></div><div class="sba"></div>';f.before(D);const a=D.lastChild;D.firstChild.appendChild(f);A.forEach(e=>a.appendChild(e));
   /* short choices in two columns; two questions: lower buttons */
   const O=A.filter(e=>e.matches('.opts'));O.forEach(o=>{const B=[...o.children];if(B.length>3&&B.every(x=>x.textContent.replace('✕','').trim().length<4))o.classList.add('two');});
   if(O.length+A.filter(e=>e.matches('.symrow')).length>1)D.classList.add('low');
+  const two=!WIDE.matches&&O.length>1;
   f.setAttribute('viewBox',[x0,v[1],x1-x0,v[3]].join(' '));const size=q=>{f.style.width=w*q+'px';f.style.height=h*q+'px';};size(1);
-  a.style.width='max-content';const need=Math.max(170,Math.min(252,Math.max(a.scrollWidth,a.offsetWidth)));a.style.width='';const q=Math.min(1,(cardRoom()-26-need)/w);if(q<1)size(q);a.style.maxWidth=cardRoom()-26-w*q+'px';
-  if(q<.8||K.offsetHeight>Math.max(440,h0)||[...a.querySelectorAll('button')].some(btnOver)){D.before(f,...A);D.remove();O.forEach(o=>o.classList.remove('two'));f.setAttribute('viewBox',vb);f.setAttribute('style',st);}
+  a.classList.add('nw');const N=[...a.querySelectorAll('.opt-btn,.twolab,.selinfo')],n0=N.map(e=>parseFloat(getComputedStyle(e).fontSize));let q=0;
+  for(const z of [1,.94,.88,.82]){if(z<1)N.forEach((e,i)=>e.style.fontSize=n0[i]*z+'px');a.style.width='max-content';const need=Math.max(150,Math.max(a.scrollWidth,a.offsetWidth)+2);a.style.width='';q=Math.min(1,(cardRoom()-GAP-need)/w);if(q>=.8)break;}
+  if(q<1)size(Math.max(.5,q));a.style.maxWidth=cardRoom()-GAP-w*q+'px';
+  if(two||q<.8||K.offsetHeight>Math.max(440,h0,(innerHeight-12-(WIDE.matches?0:90))*.85)||[...a.querySelectorAll('button')].some(btnOver)){D.before(f,...A);D.remove();O.forEach(o=>o.classList.remove('two'));f.setAttribute('viewBox',vb);f.setAttribute('style',st);N.forEach(e=>e.style.fontSize='');}
   if(act&&act!==document.activeElement&&K.contains(act))act.focus({preventScroll:true});}
 /* back: the explanation beside the drawing (at least 250 px wide; what is too wide goes under both), or two drawings beside each other */
-function sideBack(){if(!WIDE.matches||face!=='back')return;const K=$('card'),kids=[...K.children].filter(e=>!e.matches('.code,.tag,.whog')),fi=kids.findIndex(e=>e.matches('svg.fig,svg.k11,.tanimbox')&&bigFigs(e).length);if(fi<0)return;
+function sideBack(){if(!BESIDE()||face!=='back')return;const K=$('card'),kids=[...K.children].filter(e=>!e.matches('.code,.tag,.whog')),fi=kids.findIndex(e=>e.matches('svg.fig,svg.k11,.tanimbox')&&bigFigs(e).length);if(fi<0)return;
   const f=kids[fi],A=kids.slice(fi+1).filter(e=>e.getBoundingClientRect().height>0);if(!A.length)return;const h0=K.offsetHeight,f2=A.findIndex(e=>bigFigs(e).length),sv=bigFigs(f)[0],st=sv.getAttribute('style')||'',vb=sv.getAttribute('viewBox');
-  const slim=max=>{const v=vbOf(sv);if(v.length!==4)return 0;const k=boxW(sv)/v[2],b=sv.getBBox(),x0=Math.max(v[0],b.x-8),x1=Math.min(v[0]+v[2],b.x+b.width+8),w=(x1-x0)*k,q=Math.min(1,max/w);if(q<.8)return 0;
+  const slim=max=>{const v=vbOf(sv);if(v.length!==4)return 0;const k=boxW(sv)/v[2],[x0,x1]=figEnds(sv,v),w=(x1-x0)*k,q=Math.min(1,max/w);if(q<.8)return 0;
     sv.setAttribute('viewBox',[x0,v[1],x1-x0,v[3]].join(' '));sv.style.maxWidth='none';sv.style.width=w*q+'px';sv.style.height=v[3]*k*q+'px';return w*q;};
-  if(!slim(f2>=0?340:cardRoom()-26-250))return;
-  const D=document.createElement('div');D.className='sbs bk';D.innerHTML='<div class="sbf"></div><div class="sba"></div>';f.before(D);const a=D.lastChild,undo=()=>{D.before(f,...A);D.remove();sv.setAttribute('style',st);sv.setAttribute('viewBox',vb);};
+  if(!slim(f2>=0?(cardRoom()-GAP)/2:cardRoom()-GAP-250))return;
+  const D=document.createElement('div');D.className='sbs bk';D.innerHTML='<div class="sbf"></div><div class="sba"></div>';f.before(D);const a=D.lastChild,undo=D._undo=()=>{const N=[...K.querySelectorAll('.sbs .tj')],n=D.nextSibling;D.before(f);A.forEach(e=>{if(!D.contains(e))return;D.before(e);});D.remove();sv.setAttribute('style',st);sv.setAttribute('viewBox',vb);};
   if(f2>=0){D.classList.add('pair');D.firstChild.append(f,...A.slice(0,f2));a.append(...A.slice(f2));if(K.offsetHeight>=h0)undo();return;}
   D.firstChild.append(f);a.append(...A);const n=A.findIndex(e=>e.scrollWidth>e.clientWidth+2||[...e.querySelectorAll('*')].some(c=>c.getBoundingClientRect().right>a.getBoundingClientRect().right+2));
   if(n>0)D.after(...A.slice(n));if(n===0||K.offsetHeight>=Math.max(441,h0))undo();}
@@ -3347,18 +3434,15 @@ function sideJust(){$('card').querySelectorAll('.sbs.bk .tj').forEach(d=>{d.clas
   const line=b=>{const y=(b.top+b.bottom)/2;let L=N.find(q=>y>q.t&&y<q.b);if(!L)N.push(L={t:b.top,b:b.bottom,r:b.right,n:0});L.r=Math.max(L.r,b.right);return L;};
   while(x=w.nextNode())for(const m of x.nodeValue.matchAll(/\S+| /g)){r.setStart(x,m.index);r.setEnd(x,m.index+m[0].length);const b=r.getBoundingClientRect();if(!b.width||!b.height)continue;if(m[0]!==' ')line(b);else{const y=(b.top+b.bottom)/2,L=N.find(q=>y>q.t&&y<q.b);if(L)L.n++;}}
   N.sort((a,b)=>a.t-b.t);d.classList.remove('tjm');d.classList.toggle('tjl',N.slice(0,-1).some(q=>R.right-q.r>10*Math.max(1,q.n)));});}
-/* still taller than the window: the drawings get smaller, all by the same factor, never below 80% */
-function fitH(){if(!WIDE.matches)return;const K=$('card'),max=innerHeight-12,F=bigFigs(K).map(e=>({e,w:boxW(e),h:boxH(e),st:e.getAttribute('style')||''}));if(!F.length||K.offsetHeight<=max)return;
-  for(let q=.98;q>=.795;q-=.02){F.forEach(f=>f.e.style.cssText=f.st+`;max-width:none;width:${f.w*q}px;height:${f.h*q}px`);if(K.offsetHeight<=max)return;}}
 /* every card starts at the top of the window, front and back, on all screens; the page is long enough for a short card too. Scrolls only for a new card or a turn */
 let TOPK='';
 function toTop(){if(!step||!slots[i]){document.body.style.minHeight='';return;}const y=Math.max(0,Math.round($('study').getBoundingClientRect().top+scrollY)-6),k=[i,face,slots.length,step.id,slots[i].spec.id].join('|');
   document.body.style.minHeight=y+innerHeight+'px';if(k===TOPK)return;TOPK=k;if(Math.abs(scrollY-y)>1)scrollTo(0,y);}
 /* another window size: lay the card out again (what is typed stays). A phone or tablet that only opens its keyboard doesn't count */
-{let W0=innerWidth,H0=innerHeight,wide=WIDE.matches,T;const redo=()=>{const s=slots[i],K=$('card'),act=document.activeElement;if(!step||!s)return;const cross=wide!==WIDE.matches,typing=act&&act.matches('input,textarea');
-  if(!cross&&(!WIDE.matches||innerWidth===W0&&(innerHeight===H0||typing))){toTop();return;}W0=innerWidth;H0=innerHeight;wide=WIDE.matches;if(K.classList.contains('turn'))return;
+{let W0=innerWidth,H0=innerHeight,wide=WIDE.matches,mid=BESIDE(),T;const redo=()=>{const s=slots[i],K=$('card'),act=document.activeElement;if(!step||!s)return;const typing=act&&act.matches('input,textarea'),cross=wide!==WIDE.matches||mid!==BESIDE();
+  if(!cross&&innerWidth===W0&&(!BESIDE()||innerHeight===H0||typing)){toTop();return;}W0=innerWidth;H0=innerHeight;wide=WIDE.matches;mid=BESIDE();if(K.classList.contains('turn'))return;
   const V=[...K.querySelectorAll('input')].map(x=>x.value),at=[...K.querySelectorAll('input')].indexOf(act);paint();const I=[...K.querySelectorAll('input')];if(I.length===V.length)I.forEach((x,n)=>{if(!x.disabled)x.value=V[n];});if(at>=0&&I[at])I[at].focus({preventScroll:true});};
- addEventListener('resize',()=>{clearTimeout(T);T=setTimeout(redo,150);});if(document.fonts)document.fonts.ready.then(()=>{if(WIDE.matches)setTimeout(()=>{if(step&&slots[i])paint();},0);});}
+ addEventListener('resize',()=>{clearTimeout(T);T=setTimeout(redo,150);});if(document.fonts)document.fonts.ready.then(()=>{setTimeout(()=>{if(step&&slots[i])paint();},0);});}
 /* text on the backs (Alina, Dec 24; the same rule as in 9/index.html): all sentences of a side share one box, as wide as its longest line, in the
    middle of the card; lines are justified, the last one starts at the left. Colored boxes, formulas, pictures, tables and buttons stay as they are */
 const TJNOT='table,svg,button,input,ul,ol,.fig,.eqrow,.verdict,.tag,.code,.whog,.hint,.numrow,.opts,.tj',TJBLK=e=>!/^(inline|contents|none)/.test(getComputedStyle(e).display);
@@ -3369,7 +3453,7 @@ function alignBack(){const K=$('card');if(!K||face!=='back')return;const T=[],MA
   const ok=e=>{const c=getComputedStyle(e);return !e.matches(TJNOT)&&c.display==='block'&&/^rgba\(0, 0, 0, 0\)$|^transparent$/.test(c.backgroundColor)&&c.borderTopWidth==='0px';};
   K.querySelectorAll('.def,.explain,.missone,.hintbox,.sm2,.sm').forEach(e=>{if(!/^That's OK!/.test(e.textContent)&&!e.closest('svg,table,.tj')&&!e.parentElement.closest('.def,.explain,.missone,.hintbox,.sm2,.sm')&&ok(e))walk(e);});
   const V=T.filter(d=>d.isConnected&&d.parentNode.offsetWidth);if(!V.length)return;const c=getComputedStyle(K),max=K.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);let W=0;
-  V.forEach(d=>{let a=d.parentElement;while(a&&a!==K){a.classList.add('tjp');a=a.parentElement;}d.style.width=Math.min(max,560)+'px';d.classList.add('tjm');});
+  V.forEach(d=>{let a=d.parentElement;while(a&&a!==K){a.classList.add('tjp');a=a.parentElement;}d.style.width=max+'px';d.classList.add('tjm');});
   V.forEach(d=>{const r=document.createRange();r.selectNodeContents(d);const l=d.getBoundingClientRect().left,N=[];
     [...r.getClientRects()].filter(b=>b.width>1&&b.height>1).sort((a,b)=>a.bottom-b.bottom).forEach(b=>{W=Math.max(W,b.right-l);const y=(b.top+b.bottom)/2,L=N.find(q=>y>q.t&&y<q.b);if(L){L.r=Math.max(L.r,b.right-l);L.t=Math.min(L.t,b.top);L.b=Math.max(L.b,b.bottom);}else N.push({t:b.top,b:b.bottom,r:b.right-l});});
     const w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);let x;while(x=w.nextNode())for(const m of x.nodeValue.matchAll(/ /g)){r.setStart(x,m.index);r.setEnd(x,m.index+1);const b=r.getBoundingClientRect(),y=(b.top+b.bottom)/2,L=N.find(q=>y>q.t&&y<q.b);if(L&&b.width)L.n=(L.n||0)+1;}
