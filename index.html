@@ -341,6 +341,7 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 .lvbd{position:absolute;z-index:2;right:-6px;top:-14px;background:#2456d6;color:#fff;border:2px solid #fff;border-radius:12px;font-size:12px;line-height:1.3;padding:2px 8px;box-shadow:0 1px 4px rgba(0,0,0,.4);text-shadow:none;white-space:nowrap}
 .lvb:has(.lvbd) .lvt{padding-top:4px}.lvt .newtag{text-shadow:none}#gonext{white-space:normal!important;text-align:left;min-width:0;max-width:100%}
 .mstep.lvred.locked,.mstep.lvb.locked{opacity:.7}.mstep.lvred.next,.mstep.lvb.next{outline:3px solid var(--accent);outline-offset:2px}
+.lvst{display:flex;flex-wrap:wrap;gap:4px}.lvst em{font:800 12px/1.25 Nunito,system-ui,sans-serif;white-space:nowrap;padding:2px 7px 3px;border-radius:7px;border:1px solid rgba(0,0,0,.4);color:#1d1408;text-shadow:0 0 2px #fff,0 0 3px #fff}.lvst .kcr{color:#fff;text-shadow:0 0 2px #3a0a00,0 0 2px #3a0a00}
 .lvleg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:2px 0 10px}.lvleg em{font:800 clamp(8.5px,2.6vw,12.5px)/1.25 Nunito,system-ui,sans-serif;text-align:center;white-space:nowrap;padding:2px 0 3px;border-radius:7px;border:1px solid rgba(0,0,0,.4);color:#1d1408;text-shadow:0 0 2px #fff,0 0 3px #fff}.lvleg .kcr{color:#fff;text-shadow:0 0 2px #3a0a00,0 0 2px #3a0a00}
 .mstep.lvb.one{min-width:0;padding:5px 11px;font-size:13.5px;border-radius:12px}.mstep.lvb.one .lvin{border-radius:10px}
 #celebrate.srref .celebbig{display:none}.isoref{margin:12px auto 0;border-top:1px solid #d6dae3;padding-top:10px}.isoreft{font-weight:800}.isoref svg{display:block;margin:4px auto 0}
@@ -382,7 +383,14 @@ body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.
 }
 @media (min-width:1020px) and (max-width:1210px){body>.wrap{margin-right:208px;min-width:0}}
 </style>
-</head>
+<style>
+/* Check: big enough to hit without aiming */
+#card .numrow:has(.chk){flex-wrap:wrap;align-self:stretch}
+#card .btn.chk{flex:none;min-width:170px;min-height:54px;padding:10px 24px;font-size:20px}#card .srtbl .btn.chk{min-width:0;padding:10px 16px}
+@media (max-width:560px){#card .btn.chk{flex:0 0 100%;max-width:300px;margin-top:6px}#card .srtbl .btn.chk{min-width:0;padding:10px 6px}}
+/* the column beside the card on wide screens (AM6): Check and Next the same size, in the same place */
+@media (min-width:1020px){#ctl #sidechk .btn.chk,#ctl #next{min-height:54px;font-size:20px;padding:10px;margin-bottom:4px}}
+</style></head>
 <body>
 <div class="wrap">
   <div class="top"><h1>Geometry Flashcards</h1><span class="who" id="who" style="display:none"></span></div>
@@ -390,7 +398,7 @@ body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.
   <div class="banner" id="banner" style="display:none">👩‍🏫 Teacher view: everything is unlocked. Progress here is saved separately from students.</div>
   <div class="map" id="map"></div>
   <div class="levelbar" id="lvlinfo" style="display:none"></div>
-  <div class="meta"><span id="count"></span><span id="score"></span></div>
+  <div class="meta"><span id="count"></span></div>
   <div id="study">
     <div class="scene"><div class="card" id="card"></div></div>
     <div id="ctl"><div id="ctlin"><div id="sidechk"></div>
@@ -2327,6 +2335,8 @@ function missingPlan(need180){
     return st;}
   return ['both','both','t1','both','t2','t1'];
 }
+/* numbers that send the cursor to the next box. An angle that has to be worked out is not in the picture: then every number from 20 to 149 counts, so moving on never says "right" */
+const nextNums=(v,calc)=>new Set([...v,...(calc?Array.from({length:130},(_,k)=>k+20):[])].map(String));
 function genFindMissing(need180,planIn,known){
   const T=realTri();const th=rf(0,2*Math.PI),fl=Math.random()<.5?-1:1;
   let t1=T.pts.map(p=>rot(P(p.x,p.y),rf(-.35,.35)));let t2=T.pts.map(p=>rot(P(p.x*fl,p.y),th));
@@ -2349,7 +2359,7 @@ function genFindMissing(need180,planIn,known){
   const lines=items.map(it=>{if(it.how==='sum'){const [i,j]=others(it.k-3);return `<b>${it.n}</b> = 180° − ${T.ang[i]}° − ${T.ang[j]}° = <b>${it.ans}°</b>`;}
     return `<b>${it.n}</b> = <b>${it.ans}${it.unit}</b>`;});
   const has180=items.some(it=>it.how==='sum');
-  return {kind:'nums',q:'These triangles are <b>congruent</b>. Find the missing measurements.',fig:draw(els1,o),items,
+  return {kind:'nums',nx:nextNums([...T.side,...T.ang],has180),q:'These triangles are <b>congruent</b>. Find the missing measurements.',fig:draw(els1,o),items,
     back:known?draw(back,o)+EXP(`Use the <b>sequence</b>! Walking around the full triangle we meet:<br>${(()=>{const full=st.some(x=>x==='t1')?t1:t2;const sq=walkSeq(full,T,{t:'a',k:0});return sq.map(it=>it.txt).join(' → ');})()} → …`,'The other triangle has the same sequence (if it\'s flipped, we walk it in the other direction). Each side sits exactly between the same two angles as in the full triangle, and each angle sits between the same two sides.')+`<div class="fmans">${lines.join('<br>')}</div>`:
     draw(back,o)+EXP('The triangles are congruent, so whatever one triangle has, the other has too: the same 3 sides and the same 3 angles, in the same order around the triangle. Use the numbers you can see to match them up.'+(has180?' If an angle is missing in both triangles, use the fact that the 3 angles add up to 180°.':''))+`<div class="fmans">${lines.join('<br>')}</div>`,
     ansText:items.map(it=>`${it.n} = ${it.ans}${it.unit}`).join(', ')};
@@ -2506,7 +2516,7 @@ function genSeqCard(cong){const T=realTri();const start=(!cong||kflip('side',.5)
   const items=seq.slice(1).map(it=>({ans:it.v,unit:it.t==='a'?'°':'',t:it.t}));
   const seqH=s=>s.map(it=>`<span style="color:${it.t==='a'?KC.ang:KC.side};font-weight:800">${it.txt}</span>`).join(' → ');
   const why=same?`Yes! The triangles are congruent, so they have the same sequence.`:`No! The triangles are not congruent: their sequences are different.`;
-  return {kind:'seqyn',q:`Walk around the <b>left</b> triangle in the direction of the arrow, starting from <b style="color:${KC.start}">${sv}</b>. Type the sequence.`,fig:svg,start:sv,items,
+  return {kind:'seqyn',nx:nextNums([...T.side,...T.ang,...T2.side,...T2.ang]),q:`Walk around the <b>left</b> triangle in the direction of the arrow, starting from <b style="color:${KC.start}">${sv}</b>. Type the sequence.`,fig:svg,start:sv,items,
     q2:`Do you think the triangle on the right has the <b>same sequence</b> if we start from <b style="color:${KC.start}">${sv}</b> and walk in the same direction?`,ans:same?0:1,
     back:svg+EXP(why)+`<div class="seqline"><b>Left:</b> ${seqH(seq)}</div><div class="seqline"><b>Right:</b> ${seqH(seq2)}</div>`,
     ansText:seq.map(it=>it.txt).join(' → ')+(same?' · Yes':' · No')};}
@@ -2533,15 +2543,15 @@ function flipCard(){const T=realTri();const r1=rf(0,2*Math.PI),r2=rf(0,2*Math.PI
 function copiesCard(){const T=realTri();const r1=rf(-.4,.4);const base=T.pts.map(p=>rot(mul(p,.95),r1));const O=P(450,215);
   const poly=(pts,fill,stroke)=>`<polygon points="${pts.map(p=>K2(p.x)+','+K2(p.y)).join(' ')}" fill="${fill}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round"/>`;
   const spots=[P(140,105),P(760,105),P(140,325),P(760,325)];const cols=[['rgba(232,137,43,.30)','#e8892b'],['rgba(31,157,107,.28)','#1f9d6b'],['rgba(214,64,159,.25)','#d6409f'],['rgba(163,91,224,.28)','#a35be0']];
-  const fls=shuffle([true,true,false,Math.random()<.5]);let t=0.6;let copies='';
+  const fls=shuffle([true,true,false,Math.random()<.5]);let t=0.6;let copies='';const v=x=>(x/1.2).toFixed(2)+'s';/* 20% faster, pauses too (Alina, Dec 25) */
   spots.forEach((c,k)=>{const th=rf(60,300)*(Math.random()<.5?1:-1),fl=fls[k];const tR=t,tF=t+1.1,tM=tF+(fl?.8:0);t=tM+1.2+.25;
-    copies+=`<g transform="translate(${c.x} ${c.y})"><animateTransform attributeName="transform" type="translate" from="${c.x} ${c.y}" to="${O.x} ${O.y}" dur="1.2s" begin="${tM.toFixed(2)}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .3 1"/>
-     <g transform="rotate(${K2(th)})"><animateTransform attributeName="transform" type="rotate" from="${K2(th)}" to="0" dur="1.1s" begin="${tR.toFixed(2)}s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .3 1"/>
-     <g transform="scale(${fl?-1:1} 1)">${fl?`<animateTransform attributeName="transform" type="scale" from="-1 1" to="1 1" dur=".8s" begin="${tF.toFixed(2)}s" fill="freeze"/>`:''}${poly(base,cols[k][0],cols[k][1])}</g></g></g>`;});
+    copies+=`<g transform="translate(${c.x} ${c.y})"><animateTransform attributeName="transform" type="translate" from="${c.x} ${c.y}" to="${O.x} ${O.y}" dur="${v(1.2)}" begin="${v(tM)}" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .3 1"/>
+     <g transform="rotate(${K2(th)})"><animateTransform attributeName="transform" type="rotate" from="${K2(th)}" to="0" dur="${v(1.1)}" begin="${v(tR)}" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".4 0 .3 1"/>
+     <g transform="scale(${fl?-1:1} 1)">${fl?`<animateTransform attributeName="transform" type="scale" from="-1 1" to="1 1" dur="${v(.8)}" begin="${v(tF)}" fill="freeze"/>`:''}${poly(base,cols[k][0],cols[k][1])}</g></g></g>`;});
   const orig=`<g transform="translate(${O.x} ${O.y})">${poly(base,'rgba(47,111,214,.18)','#2f6fd6')}</g>`;
-  const back=SVGW(orig+copies,900,430)+`<div class="fadein" style="animation-delay:${t.toFixed(2)}s">${DEF('Same shape, same size!','These triangles are all congruent: we can rotate and/or flip each one to match the original exactly.')}</div>`;
+  const back=SVGW(orig+copies,900,430)+`<div class="fadein" style="animation-delay:${v(t)};animation-duration:${v(.6)}">${DEF('Same shape, same size!','These triangles are all congruent: we can rotate and/or flip each one to match the original exactly.')}</div>`;
   const q=wordsQ('',['When triangles are congruent, it basically means that they are two copies of the same',null,'.'],w=>/^(a )?triangles?$/.test(w.join(' ')),'triangle',back);
-  q.inline=true;q.anim=t+0.3;q.animStrict=true;return q;}
+  q.inline=true;q.anim=(t+0.3)/1.2;q.animStrict=true;return q;}
 
 /* ---------- LEVEL 2 ---------- */
 function fmIntroCard(){const T=realTri();const [p1,p2]=pairPts(T,false,Math.random()<.4);
@@ -3075,7 +3085,7 @@ function mixedReviewCtrl(stepId){
    App state
    ===================================================================== */
 const $=id=>document.getElementById(id);
-let step=null,ctrls=[],ci=0,slots=[],i=0,face='front';const REV={n:10,t:0};const tally={got:0,miss:0};
+let step=null,ctrls=[],ci=0,slots=[],i=0,face='front';const REV={n:10,t:0};
 function nextUp(){return STEPS.find(s=>!isDone(s.id)&&unlocked(s))||STEPS.find(s=>isDone(s.id)&&pendUpd(s.id).length);}
 let JUSTDONE=null;
 const QUIZSTEP={id:'pquiz',topic:'Teacher',name:'Parallel lines quiz',groups:()=>[quizCtrl()],req:[]};
@@ -3150,29 +3160,29 @@ const cur=s=>s.stage===2?s.inst.then:s.inst;
 function frontHTML(s,q){
   let h=QF(s.stage===2&&typeof q.q==='string'?q.q.replace(/^((?:<div class="sym">[\s\S]*?<\/div>)?)Correct!/,'$1'+'<span style="color:var(--good);font-weight:800">Correct!</span>'):q.q)+(q.fig||(s.stage===2?s.inst.fig||'':''));const done=s.answered;
   if(s.wrongShow&&q.kind==='reveal'){const at=s.inst.opts[s.inst.ans];return `<div class="verdict ${s.wrongShow==='bad'?'bad':'neutral'}">${s.wrongShow==='bad'?'Not quite. The answer is '+at+'.':'Here\'s the answer: '+at}</div>`+(s.inst.fig||'')+`<div class="revealbox">${q.reason}</div>`;}
-  if(q.kind==='num'){const d=done||s.stage===2;h+=`<div class="numrow"><input id="ans" class="box" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${d?'disabled':''} value="${d?s.given:''}"> ${q.unit||''}${d?'':'<button class="btn primary small" id="check">Check</button>'}</div>`;}
-  else if(q.kind==='reveal'){h+=s.revealed?`<div class="revealbox">${q.reason}</div>${done?'':'<div class="numrow"><button class="btn got" id="rvyes">I knew it ✓</button><button class="btn miss" id="rvno">I didn\'t know</button></div>'}`:`<div class="numrow"><button class="btn primary" id="rvshow">Show answer</button></div>`;}
+  if(q.kind==='num'){const d=done||s.stage===2;h+=`<div class="numrow"><input id="ans" class="box" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${d?'disabled':''} value="${d?s.given:''}"> ${q.unit||''}${d?'':'<button class="btn primary chk" id="check">Check</button>'}</div>`;}
+  else if(q.kind==='reveal'){h+=s.revealed?`<div class="revealbox">${q.reason}</div>${done?'':'<div class="numrow"><button class="btn got" id="rvyes">I knew it ✓</button><button class="btn miss" id="rvno">I didn\'t know</button></div>'}`:`<div class="numrow"><button class="btn primary chk" id="rvshow">Check</button></div>`;}
   else if(q.kind==='seqyn'){const d=done;s.nv=s.nv||[];h+=`<div class="seqrow"><span class="seqchip">${q.start}</span>${q.items.map((it,k)=>{const v=s.nv[k];const c=d?(Math.abs(v-it.ans)<0.51?'right':'wrong'):'';return `<span class="sarr">→</span><span class="sitem"><input class="box nbox sbox ${c}" data-n="${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${d?'disabled':''} value="${d&&v!==undefined&&!isNaN(v)?v:''}">${it.unit?`<span class="nu">${it.unit}</span>`:''}</span>`;}).join('')}</div><div class="ask2">${q.q2}</div>${d?`<div class="ynres">You answered: <b>${s.choice===0?'Yes':'No'}</b></div>`:'<div class="numrow"><button class="btn" id="yn0">Yes</button><button class="btn" id="yn1">No</button></div>'}`;}
-  else if(q.kind==='match'){const d=done;s.mv=s.mv||[];h+=`<div class="matchgrid">${q.left.map((l,k)=>{const v=s.mv[k]||'';const c=d?(v===q.ans[k]?'right':'wrong'):'';return `<div class="mrow"><span class="ml">${l}</span><select class="msel ${c}" data-n="${k}" ${d?'disabled':''}><option value="">choose…</option>${q.right.map(r=>`<option value="${r}" ${v===r?'selected':''}>${r}</option>`).join('')}</select></div>`;}).join('')}</div>${d?'':'<div class="numrow"><button class="btn primary small" id="check">Check</button></div>'}`;}
-  else if(q.kind==='nums'){const d=done;s.nv=s.nv||[];h+=`<div class="numsgrid">${q.items.map((it,k)=>{const v=s.nv[k];const c=d?(Math.abs(v-it.ans)<0.51?'right':'wrong'):'';return `<div class="numsitem"><span class="nl">${it.n} =</span><input class="box nbox ${c}" data-n="${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${d?'disabled':''} value="${d&&v!==undefined&&!isNaN(v)?v:''}"><span class="nu">${it.unit||''}</span></div>`;}).join('')}</div>${d?'':`<div class="numrow"><button class="btn primary small" id="check">Check</button></div>`}`;}
+  else if(q.kind==='match'){const d=done;s.mv=s.mv||[];h+=`<div class="matchgrid">${q.left.map((l,k)=>{const v=s.mv[k]||'';const c=d?(v===q.ans[k]?'right':'wrong'):'';return `<div class="mrow"><span class="ml">${l}</span><select class="msel ${c}" data-n="${k}" ${d?'disabled':''}><option value="">choose…</option>${q.right.map(r=>`<option value="${r}" ${v===r?'selected':''}>${r}</option>`).join('')}</select></div>`;}).join('')}</div>${d?'':'<div class="numrow"><button class="btn primary chk" id="check">Check</button></div>'}`;}
+  else if(q.kind==='nums'){const d=done;s.nv=s.nv||[];h+=`<div class="numsgrid">${q.items.map((it,k)=>{const v=s.nv[k];const c=d?(Math.abs(v-it.ans)<0.51?'right':'wrong'):'';return `<div class="numsitem"><span class="nl">${it.n} =</span><input class="box nbox ${c}" data-n="${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${d?'disabled':''} value="${d&&v!==undefined&&!isNaN(v)?v:''}"><span class="nu">${it.unit||''}</span></div>`;}).join('')}</div>${d?'':`<div class="numrow"><button class="btn primary chk" id="check">Check</button></div>`}`;}
   else if(q.kind==='custom'){h+=q.html(s);}
-  else if(q.kind==='text'){h+=`<div class="numrow wrap"><input id="ans" class="box wide" type="text" autocomplete="off" placeholder="${q.ph||'Type what it means'}" ${done?'disabled':''} value="${done?(s.given||'').replace(/"/g,'&quot;'):''}">${done?'':'<button class="btn primary small" id="check">Check</button>'}</div>`;}
-  else if(q.kind==='words'&&q.inline){let n=0;h+=`<div class="inlsent">${q.boxes.map(b=>b?`<span>${b} </span>`:`<input class="box wbox" data-n="${n++}" type="text" autocomplete="off" ${done?'disabled':''} value="${done?(s.words||[])[n-1]||'':''}">`).join('')}</div>${done?'':'<div class="numrow"><button class="btn primary small" id="check">Check</button></div>'}`;}
-  else if(q.kind==='words'){let n=0;h+=`<div class="numrow wrap">${q.boxes.map(b=>b?`<span class="fixed">${b}</span>`:`<input class="box wbox ${q.boxes.length===1?'wide':''}" data-n="${n++}" type="text" autocomplete="off" ${done?'disabled':''} value="${done?(s.words||[])[n-1]||'':''}">`).join('')}${done?'':'<button class="btn primary small" id="check">Check</button>'}</div>`;}
-  else if(q.kind==='zpairs'){s.zp=s.zp||[];h+=q.render(s.zp)+`<div class="numrow"><span class="selinfo" id="zinfo">${q.one?'':`${s.zp.length} pair${s.zp.length===1?'':'s'} picked · click an angle again to un-pick`}</span>${q.one||done?'':'<button class="btn primary small" id="zcheck">Check</button>'}</div>`;}
-  else if(q.kind==='click'&&q.groups){s.gsel=s.gsel||[];s.gord=s.gord||q.groups.map(g=>optOrder(g.opts));h+=q.groups.map((g,gi)=>`<div class="ask2">${g.q}</div><div class="gopts">${s.gord[gi].map(k=>[g.opts[k],k]).map(([o,k])=>`<button class="gopt ${s.gsel[gi]===k?'picked':''}" data-g="${gi}" data-k="${k}" ${done?'disabled':''}>${o}</button>`).join('')}</div>`).join('')+`<div class="numrow"><span class="selinfo" id="selinfo">${s.sel?s.sel.size:0} of 2 angles picked</span>${done?'':`<button class="btn primary small" id="checkclick" disabled>Check</button>`}</div>`;}
-  else if(q.kind==='click'){h+=`<div class="numrow"><span class="selinfo" id="selinfo">${s.sel?s.sel.size:0} picked</span>${done?'':`<button class="btn primary small" id="checkclick" ${(s.sel&&s.sel.size)?'':'disabled'}>Check</button>`}</div>`;}
+  else if(q.kind==='text'){h+=`<div class="numrow wrap"><input id="ans" class="box wide" type="text" autocomplete="off" placeholder="${q.ph||'Type what it means'}" ${done?'disabled':''} value="${done?(s.given||'').replace(/"/g,'&quot;'):''}">${done?'':'<button class="btn primary chk" id="check">Check</button>'}</div>`;}
+  else if(q.kind==='words'&&q.inline){let n=0;h+=`<div class="inlsent">${q.boxes.map(b=>b?`<span>${b} </span>`:`<input class="box wbox" data-n="${n++}" type="text" autocomplete="off" ${done?'disabled':''} value="${done?(s.words||[])[n-1]||'':''}">`).join('')}</div>${done?'':'<div class="numrow"><button class="btn primary chk" id="check">Check</button></div>'}`;}
+  else if(q.kind==='words'){let n=0;h+=`<div class="numrow wrap">${q.boxes.map(b=>b?`<span class="fixed">${b}</span>`:`<input class="box wbox ${q.boxes.length===1?'wide':''}" data-n="${n++}" type="text" autocomplete="off" ${done?'disabled':''} value="${done?(s.words||[])[n-1]||'':''}">`).join('')}${done?'':'<button class="btn primary chk" id="check">Check</button>'}</div>`;}
+  else if(q.kind==='zpairs'){s.zp=s.zp||[];h+=q.render(s.zp)+`<div class="numrow"><span class="selinfo" id="zinfo">${q.one?'':`${s.zp.length} pair${s.zp.length===1?'':'s'} picked · click an angle again to un-pick`}</span>${q.one||done?'':'<button class="btn primary chk" id="zcheck">Check</button>'}</div>`;}
+  else if(q.kind==='click'&&q.groups){s.gsel=s.gsel||[];s.gord=s.gord||q.groups.map(g=>optOrder(g.opts));h+=q.groups.map((g,gi)=>`<div class="ask2">${g.q}</div><div class="gopts">${s.gord[gi].map(k=>[g.opts[k],k]).map(([o,k])=>`<button class="gopt ${s.gsel[gi]===k?'picked':''}" data-g="${gi}" data-k="${k}" ${done?'disabled':''}>${o}</button>`).join('')}</div>`).join('')+`<div class="numrow"><span class="selinfo" id="selinfo">${s.sel?s.sel.size:0} of 2 angles picked</span>${done?'':`<button class="btn primary chk" id="checkclick" disabled>Check</button>`}</div>`;}
+  else if(q.kind==='click'){h+=`<div class="numrow"><span class="selinfo" id="selinfo">${s.sel?s.sel.size:0} picked</span>${done?'':`<button class="btn primary chk" id="checkclick" ${(s.sel&&s.sel.size)?'':'disabled'}>Check</button>`}</div>`;}
   else if(q.kind==='multi'){const cls=q.figOpts?(q.cols===3?'figopts g3':'figopts'):q.cols===4?'four':q.cols===3?'three':'';s.msel=s.msel||new Set();
     h+=`<div class="opts ${cls}">${q.opts.map((o,k)=>{let c=s.msel.has(k)?'picked':'';if(done){c=q.correct.includes(k)?(s.msel.has(k)?'right':'missed'):s.msel.has(k)?'wrong':'';}
-      return `<button class="opt-btn ${c}" data-m="${k}" ${done?'disabled':''}>${o}</button>`;}).join('')}</div>${done?'':`<div class="numrow"><button class="btn primary small" id="checkmulti">Check</button></div>`}`;}
+      return `<button class="opt-btn ${c}" data-m="${k}" ${done?'disabled':''}>${o}</button>`;}).join('')}</div>${done?'':`<div class="numrow"><button class="btn primary chk" id="checkmulti">Check</button></div>`}`;}
   else if(q.kind==='two'){s.pa=s.pa??null;s.pb=s.pb??null;const row=(part,key)=>`<div class="twolab">${part.label}</div><div class="opts four">${part.opts.map((o,k)=>{let c=s[key]===k?'picked':'';if(done)c=part.ok.includes(k)?'right':s[key]===k?'wrong':'';
       return `<button class="opt-btn ${c}" data-${key}="${k}" ${done?'disabled':''}>${o}</button>`;}).join('')}</div>`;
     if(q.build){const rawL=k=>k===null?'_ _':String(q.partA.opts[k]).replace(/<[^>]+>/g,'');const sk=s.pb===null?null:SYMOPTS[s.pb].k;const txt=rawL(s.pa);
       const prev=s.pa===null?`<span class="no">_ _</span>`:(sk?NT(sk,txt):NO(txt));
       h+=`<div class="buildbox">${prev}${q.suffix||''}</div>`;
       const symRow=`<div class="twolab">${q.partB.label}</div><div class="symrow">${SYMOPTS.map((o,k)=>{let c=s.pb===k?'picked':'';if(done)c=q.partB.ok.includes(k)?'right':s.pb===k?'wrong':'';return `<button class="opt-btn symbtn ${c}" data-pb="${k}" title="${o.t}" ${done?'disabled':''}>${o.k?symIcon(o.k):'<span class="nosym">none</span>'}</button>`;}).join('')}</div>`;
-      h+=row(q.partA,'pa')+symRow+(done?'':`<div class="numrow"><button class="btn primary small" id="checktwo" ${s.pa!==null&&s.pb!==null?'':'disabled'}>Check</button></div>`);}
-    else h+=row(q.partA,'pa')+row(q.partB,'pb')+(done?'':`<div class="numrow"><button class="btn primary small" id="checktwo" ${s.pa!==null&&s.pb!==null?'':'disabled'}>Check</button></div>`);}
+      h+=row(q.partA,'pa')+symRow+(done?'':`<div class="numrow"><button class="btn primary chk" id="checktwo" ${s.pa!==null&&s.pb!==null?'':'disabled'}>Check</button></div>`);}
+    else h+=row(q.partA,'pa')+row(q.partB,'pb')+(done?'':`<div class="numrow"><button class="btn primary chk" id="checktwo" ${s.pa!==null&&s.pb!==null?'':'disabled'}>Check</button></div>`);}
   else{const n=q.opts.length;const cls=q.figOpts?'figopts':q.cols===5||n===5?'five':q.cols===4?'four':q.cols===3||n===3?'three':'';
     const okey='ord'+(s.stage||1);if(!s[okey]||s[okey].length!==q.opts.length)s[okey]=q.fixed?q.opts.map((_,k)=>k):optOrder(q.opts);s.ordNow=s[okey];
     h+=`<div class="opts ${cls}${q.small?' smallopts':''}">${s[okey].map(k=>{const o=q.opts[k];let c='';if(s.answered&&cur(s)===q){if(k===q.ans||(q.alt||[]).includes(k))c='right';else if(k===s.choice)c='wrong';}
@@ -3236,10 +3246,9 @@ function paint0(){
   $('map').innerHTML=mapHTML();wireMap();
   $('banner').style.display=TEACHER?'':'none';
   const has=!!step;$('study').style.display=has?'':'none';$('lvlinfo').style.display=has?'':'none';document.querySelector('.keys').style.display=has?'':'none';if(!has)$('supportbox').style.display='none';
-  if(!has){$('lvlinfo').innerHTML='';$('count').textContent='';$('score').textContent='';return;}
+  if(!has){$('lvlinfo').innerHTML='';$('count').textContent='';return;}
   const st=ctrls[Math.min(ci,ctrls.length-1)];$('lvlinfo').innerHTML=`<span>${lvNo(step)?`<b>${lvShort(step)}</b>: ${lvIn(step).replace(/^\d+\. /,'')}`:`<b>${step.topic}</b> · ${step.name}`}</span><button class="btn mapbtn" id="openmap">🗺️ Back to map</button><div class="gstat">${st&&st.status?st.status():''}</div>`;
   $('openmap').onclick=()=>{const open=$('map').classList.contains('closed');if(open)TOPK='-';showMap(open);if(!open)toTop();};
-  $('score').textContent=(tally.got||tally.miss)?`✓ ${tally.got} · still learning ${tally.miss}`:'';
   const s=slots[i];if(!s)return;
   if(!s.inst){const seen=slots.slice(0,i).some(x=>x.spec.id===s.spec.id);FIRST=step.topic==='Basics'&&!seen;try{s.inst=kGen(s.spec);}finally{FIRST=false;}}
   const card=$('card');card.innerHTML=symFix(cardHTML(s));card.classList.toggle('clickable',s.inst.kind==='flip'||s.answered);
@@ -3264,6 +3273,7 @@ function paint0(){
   if($('yn0')){$('yn0').onclick=e=>{e.stopPropagation();seqSubmit(0);};$('yn1').onclick=e=>{e.stopPropagation();seqSubmit(1);};}
   card.querySelectorAll('select').forEach(x=>{x.onclick=e=>e.stopPropagation();});
   card.querySelectorAll('input').forEach(inp=>{inp.onclick=e=>e.stopPropagation();});
+  if(q.nx&&face==='front'&&!s.answered)nextWire(card,q.nx);
   const firstInp=card.querySelector('input:not([disabled])');if(firstInp&&!s.answered&&face==='front')setTimeout(()=>{try{firstInp.focus();}catch(e){}},30);
 
   if(q.kind==='zpairs'&&face==='front'&&!s.answered){s.zsel=s.zsel||null;
@@ -3367,6 +3377,19 @@ function alignBack(){const K=$('card');if(!K||face!=='back')return;const T=[],MA
   /* a line that would get holes between its words (over 10 px more a space): that text stays left-aligned */
   V.forEach(d=>{d.classList.remove('tjm');d.classList.toggle('tjl',d.lns.some(q=>W-q.r>10*(q.n||1)));d.style.width=Math.min(max,Math.ceil(W+.5))+'px';});sideJust();}
 if(document.fonts)document.fonts.ready.then(alignBack);addEventListener('resize',()=>{try{alignBack();}catch(_){}});
+/* several number boxes: a full number moves the cursor on. 9 waits NEXT_MS when 90 or 97 is possible too; a 0 that comes later still joins the 9 */
+const NEXT_MS=600;
+function nextWire(card,nx){const bx=[...card.querySelectorAll('.nbox:not([disabled])')];let tm=0,from=null,at=0;
+  const more=v=>[...nx].some(n=>n!==v&&n.startsWith(v));
+  const end=x=>x.selectionStart==null||x.selectionStart===x.value.length;
+  bx.forEach((x,k)=>{const to=bx[k+1],prev=bx[k-1];
+    const move=()=>{if(document.activeElement!==x||to.value)return;from=x;at=Date.now();to.focus();};
+    x.addEventListener('blur',()=>{clearTimeout(tm);x.nxLeft=true;});
+    x.addEventListener('keydown',e=>{clearTimeout(tm);if(e.key==='Tab'&&!e.shiftKey&&from&&from===prev&&!x.value&&Date.now()-at<1500){e.preventDefault();at=0;return;}/* Tab out of habit: already moved */if(e.key==='Backspace'&&!x.value&&prev&&!e.repeat){e.preventDefault();from=null;prev.focus();const n=prev.value.length;try{prev.setSelectionRange(n,n);}catch(_){}}});
+    x.addEventListener('input',e=>{clearTimeout(tm);const v=x.value.trim();
+      if(from&&from===prev&&!/^delete/.test(e.inputType||'')&&(/^[-+−–=]$/.test(v)||nx.has(prev.value.trim()+v)&&![...nx].some(n=>n.startsWith(v)))){x.value='';from=null;prev.value+=v;prev.focus();const n=prev.value.length;try{prev.setSelectionRange(n,n);}catch(_){}if(/^[0-9]$/.test(v)&&!more(prev.value.trim())){from=prev;x.focus();}return;}
+      from=null;if(!to||to.value||/^delete/.test(e.inputType||'')||!end(x)||!nx.has(v))return;
+      if(!more(v))move();else if(!x.nxLeft)tm=setTimeout(()=>{if(x.value.trim()===v&&end(x))move();},NEXT_MS);});});}
 function checkTyped(){const s=slots[i];if(!s||s.answered)return;const q=cur(s);const card=$('card');if(q.kind==='custom'){if(q.onEnter)q.onEnter(s);return;}
   if(q.kind==='num'){if(s.stage===2)return;const v=typedNum($('ans').value);if(isNaN(v))return;s.given=v;const ok=Math.abs(v-s.inst.ans)<0.51;if(!ok&&s.inst.wrongHint)s.hint=s.inst.wrongHint(Math.round(v));answered(ok);}
   else if(q.kind==='match'){const sel=[...$('card').querySelectorAll('.msel')];const fe=sel.find(x=>!x.value);if(fe){fe.focus();return;}s.mv=sel.map(x=>x.value);answered(s.mv.every((x,k)=>x===q.ans[k]));}
@@ -3387,7 +3410,7 @@ function flip(){const s=slots[i];if(!s)return;if(s.inst.kind!=='flip'&&!s.answer
 function go(d){const s=slots[i];if(d>0&&s&&!s.done)return;if(d>0&&animBlock())return;
   if(d>0&&i===slots.length-1){if(!pull()){stepDone();return;}}
   i=Math.max(0,Math.min(slots.length-1,i+d));face='front';paint();resCur();}
-function record(s,ok){if(s.hi)return;if(s.inst&&s.inst.kz&&!s.kzDone&&(ok===true||ok===false||s.idk)){s.kzDone=true;kLearn(s.spec.id,s.inst.kz,ok===true);saveStore();}if(!s.rev&&ok!==undefined&&ST.hi&&!ST.hi.shown){ST.hi.n++;saveStore();}if(!s.rev&&s.ctrl&&!s.resLogged&&ok!==undefined){s.resLogged=true;resLog(s.spec.id,ok);}if(typeof CC!=='undefined'&&CC&&CC.on)ccLog(s,ok);if(step&&!s.rev&&!s.counted&&(ok===true||ok===false)){s.counted=true;const r=lvRec(step.id);window.LVSEEN=window.LVSEEN||new Set();if(!LVSEEN.has(s.spec.id)){LVSEEN.add(s.spec.id);r.total++;if(ok)r.right++;}if(!ok){const c=cardCode(s);r.missed[c]=(r.missed[c]||0)+1;}saveStore();}if(ok===true)tally.got++;else if(ok===false)tally.miss++;if(s.ctrl&&s.ctrl.result)s.ctrl.result(s.spec,ok,s.inst);if(!s.rev&&window.MOBS)MOBS.forEach(m=>{try{m.see(s.spec,ok);}catch(_){}});}
+function record(s,ok){if(s.hi)return;if(s.inst&&s.inst.kz&&!s.kzDone&&(ok===true||ok===false||s.idk)){s.kzDone=true;kLearn(s.spec.id,s.inst.kz,ok===true);saveStore();}if(!s.rev&&ok!==undefined&&ST.hi&&!ST.hi.shown){ST.hi.n++;saveStore();}if(!s.rev&&s.ctrl&&!s.resLogged&&ok!==undefined){s.resLogged=true;resLog(s.spec.id,ok);}if(typeof CC!=='undefined'&&CC&&CC.on)ccLog(s,ok);if(step&&!s.rev&&!s.counted&&(ok===true||ok===false)){s.counted=true;const r=lvRec(step.id);window.LVSEEN=window.LVSEEN||new Set();if(!LVSEEN.has(s.spec.id)){LVSEEN.add(s.spec.id);r.total++;if(ok)r.right++;}if(!ok){const c=cardCode(s);r.missed[c]=(r.missed[c]||0)+1;}saveStore();}if(s.ctrl&&s.ctrl.result)s.ctrl.result(s.spec,ok,s.inst);if(!s.rev&&window.MOBS)MOBS.forEach(m=>{try{m.see(s.spec,ok);}catch(_){}});}
 function mark(ok){const s=slots[i];if(!s||!s.seen||s.done)return;if(animBlock())return;
   if(ok&&needAsk(s.spec)&&!s.asked){s.asking=true;paint();return;}
   s.asking=false;s.done=true;noteView(s.spec,ok);record(s,ok);buddyEvent(ok?'good':'oops');go(1);}
@@ -3419,10 +3442,14 @@ $('sureno').onclick=()=>{const s=slots[i];if(!s)return;s.asking=false;const c=ca
 $('support').onclick=()=>{poke();$('supportbox').style.display=$('supportbox').style.display==='none'?'':'none';if($('supportbox').style.display==='')$('supportmsg').focus();};
 $('supportmsg').oninput=()=>{$('supportsend').href=reportHref($('supportmsg').value.trim()||'(empty message)');};
 $('supportsend').onclick=e=>{if(!$('supportmsg').value.trim()){e.preventDefault();return;}$('supportsend').href=reportHref($('supportmsg').value.trim());setTimeout(()=>{$('supportmsg').value='';$('supportbox').style.display='none';$('supportthanks').style.display='';setTimeout(()=>$('supportthanks').style.display='none',3500);},50);};
+/* Enter = Check while the card waits for it, then Next. A held key counts once, and Next waits half a second after an answer */
+function enterKey(s){const b=document.querySelector('.btn.chk');
+  if(b&&!s.answered&&face==='front'&&b.offsetParent){if(b.disabled||b.id==='checkmulti'&&!s.msel.size||b.id==='zcheck'&&!s.zp.length)return;b.click();return;}
+  if(s.done&&Date.now()-ANST>=500)go(1);}
 document.addEventListener('keydown',e=>{
   poke();const s=slots[i];if(!s||!step)return;
-  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();checkTyped();}return;}
-  if(e.key===' '){e.preventDefault();flip();}else if(e.key==='Enter'){e.preventDefault();if(s.done)go(1);}
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if(!e.repeat&&e.target.closest('#card'))checkTyped();}return;}
+  if(e.key===' '){e.preventDefault();flip();}else if(e.key==='Enter'){e.preventDefault();if(!e.repeat)enterKey(s);}
   else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
   else if(/^[1-5]$/.test(e.key)&&s.inst&&cur(s).kind==='choice'&&!s.answered&&face==='front')answer(s.ordNow?s.ordNow[+e.key-1]:+e.key-1);
 });
@@ -3603,7 +3630,7 @@ function srTyped(o){const nw=h=>h.replace(/<[^>]+>/g,'').length<=22?' style="whi
   const tbl=cell=>`<table class="srtbl">`+`<tr><th>Statement</th><th>Reason</th></tr>`+o.rows.map(r=>`<tr><td${nw(r[0])}>${r[0]}</td><td class="srph">${r[1]||'⋮'}</td></tr>`).join('')+`<tr><td${nw(o.last)}><b>${o.last}</b></td><td>${cell}</td></tr></table>`;
   const go=s=>{const el=$('ans');const t=el?el.value.trim():'';if(!t||s.answered)return;s.given=t;const r=o.ok(t);if(r&&typeof r==='object'){if(r.hint)s.hint=r.hint;answered(r.v==='yes');}else answered(!!r);};
   return {kind:'custom',q:o.q||'What is the <b>reason</b> for the last statement?',ansText:o.ans,
-    html:s=>(o.fig||'')+tbl(s.answered?`<b>${(s.given||'').replace(/</g,'&lt;')}</b>`:`<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center"><input id="ans" class="box wide" style="flex:1;min-width:min(150px,100%);width:auto" type="text" autocomplete="off" placeholder="Type the reason"><button class="btn primary small" id="cstcheck">Check</button></div>`),
+    html:s=>(o.fig||'')+tbl(s.answered?`<b>${(s.given||'').replace(/</g,'&lt;')}</b>`:`<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center"><input id="ans" class="box wide" style="flex:1;min-width:min(150px,100%);width:auto" type="text" autocomplete="off" placeholder="Type the reason"><button class="btn primary chk" id="cstcheck">Check</button></div>`),
     mount:(card,s)=>{if(s.answered||!$('cstcheck'))return;$('cstcheck').onclick=e=>{e.stopPropagation();go(s);};$('ans').onclick=e=>e.stopPropagation();setTimeout(()=>{try{$('ans').focus();}catch(_){}},50);},
     onEnter:s=>go(s),backFn:()=>(o.figBack||o.fig||'')+tbl(`<b>${o.ans}</b>`)+DEF(o.def,o.sm)+(o.note?`<div class="sm2" style="text-align:left;margin-top:8px">${o.note}</div>`:'')+(o.defNote?`<div class="sm2" style="text-align:left;margin-top:8px">Notice: we are not given that ${o.last}. But we are given a fact that <b>means</b> this: ${o.rows[0][0]}. In this case, we write "<b>${o.ans}</b>".</div>`:'')};}
 function srTrap(m){/* trapezoid ABCD, AB ∥ DC, angle B = m (shown), angle C unknown */
@@ -3951,7 +3978,7 @@ function tTapRight(){return S_('Where does the height land? (right triangle)',()
     ${tT(B.x+(fl?18:-18),B.y+8,L[0],{s:20,c:ACC})}${tT(C.x+(fl?-18:18),C.y+8,L[1],{s:20,c:ACC})}${tT(A.x+(fl?-18:18),A.y,L[2],{s:20,c:ACC})}${extra}</svg>`;
   const mk=x=>`<circle cx="${f(x)}" cy="250" r="8" fill="${RED}"/><line x1="${A.x}" y1="${A.y}" x2="${f(x)}" y2="250" stroke="${RED}" stroke-width="2.5" stroke-dasharray="6 5"/>`;
   return {kind:'custom',q:`Where do you think the <b>height/altitude</b> from the top vertex <b>${L[2]}</b> lands? <b>Tap the spot</b> on the drawing.`,
-    html:s=>`<div id="cst" style="width:100%">${tri(s.tap!=null?mk(s.tap):'')}</div>${s.answered?'':`<div class="numrow"><button class="btn primary small" id="cstcheck" ${s.tap!=null?'':'disabled'}>Check</button></div>`}`,
+    html:s=>`<div id="cst" style="width:100%">${tri(s.tap!=null?mk(s.tap):'')}</div>${s.answered?'':`<div class="numrow"><button class="btn primary chk" id="cstcheck" ${s.tap!=null?'':'disabled'}>Check</button></div>`}`,
     mount:(card,s)=>{const box=$('cst');if(!box||s.answered)return;box.onclick=e=>{e.stopPropagation();const r=box.querySelector('svg').getBoundingClientRect();const x=(e.clientX-r.left)/r.width*W;s.tap=Math.max(20,Math.min(W-20,x));box.innerHTML=tri(mk(s.tap));$('cstcheck').disabled=false;};
       $('cstcheck').onclick=e=>{e.stopPropagation();if(s.tap==null)return;const ok=Math.abs(s.tap-C.x)<=26;if(!ok)s.hint='The height from the top vertex goes straight down, perpendicular to the bottom side.';answered(ok);};},
     ansText:`at ${L[1]}`,backFn:()=>tri(`<line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="${GOOD}" stroke-width="7" stroke-linecap="round"/>`)+
@@ -4036,7 +4063,7 @@ function tConstruct(kind,lv,ty){return S_('Construct: '+kind+' L'+lv,()=>{
   const instr=s=>s.ct==null?`<div class="cststep" id="cstmsg">${s.cmsg||`👆 <b>Step 1:</b> tap vertex <b>${L[k]}</b> on the drawing.`}</div>`:`<div class="sm2" id="cstmsg"><b>Step 2:</b> drag the end of the segment along the opposite side. Press <b>Check</b> when it's where it belongs.</div>`;
   const ok=t=>{const g=geo(t);if(kind==='median')return Math.abs(t-.5)<=.04;if(kind==='alt')return Math.abs(g.fa-90)<=4;return Math.abs(g.a1-g.a2)<=6;};
   return {kind:'custom',q:`Construct the <b>${word}</b> from vertex <b>${L[k]}</b>.`,ansText:'',
-    html:s=>`${s.answered?'':instr(s)}<div id="cst" style="touch-action:none;width:100%">${wrapSvg(svg(s,s.answered?{t:s.correct?exact:s.ct,snap:!!s.correct,col:s.correct?GOOD:RED,still:true}:{}))}</div>${s.answered?'':(s.ct==null?'':`<div class="numrow"><button class="btn primary small" id="cstcheck">Check</button></div>`)}`,
+    html:s=>`${s.answered?'':instr(s)}<div id="cst" style="touch-action:none;width:100%">${wrapSvg(svg(s,s.answered?{t:s.correct?exact:s.ct,snap:!!s.correct,col:s.correct?GOOD:RED,still:true}:{}))}</div>${s.answered?'':(s.ct==null?'':`<div class="numrow"><button class="btn primary chk" id="cstcheck">Check</button></div>`)}`,
     mount:(card,s)=>{const box=$('cst');if(!box||s.answered)return;
       const toSvg=e=>{const r=box.querySelector('svg').getBoundingClientRect();return P((e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H);};
       const tOf=p=>Math.max(lo,Math.min(hi,tFoot(p,A,B).t));
@@ -4129,7 +4156,7 @@ const UPDATES=[
   {n:12,step:'l3',who:'teacher',specs:()=>[PX_TRY]},
   {n:13,step:'l2',who:'all',specs:()=>[DIFFX]},
   {n:15,step:'tri1',who:'teacher',specs:()=>[T_EXN]},
-  {n:16,step:'c0',who:'teacher',specs:()=>['A','B','C','D'].map((x,n)=>S_('Sequence '+x,()=>genSeqCard(n<3)))},
+  {n:44,step:'c0',who:'teacher',specs:()=>['C','D'].map(x=>S_('Sequence '+x,()=>genSeqCard(x==='C')))},
   {n:18,step:'b3',who:'teacher',specs:()=>[...notation,SPEC_BY_ID['Which line is perpendicular to a?'],SPEC_BY_ID['Don\'t trust your eyes'],SPEC_BY_ID['Is ray AB the same as ray BA?']].filter(Boolean)},
   {n:31,step:'a0',who:'teacher',specs:()=>[SPEC_BY_ID['What is an angle bisector?']].filter(Boolean)},
   {n:32,step:'b3',who:'teacher',specs:()=>[SPEC_BY_ID['Notation: measure']].filter(Boolean)},
@@ -5457,7 +5484,7 @@ const SR_SRC=(()=>{const ph=(L,p=0)=>L.map(s=>[s.self||s.def?p:p+1,s]);
   const lv=L=>L.map((s,p)=>[p,s]),why=r=>()=>[...(srG()==='A'?[S_(r+': stands for',standForAny(r),{def:true})]:[]),S_(r+': how does it work?',howWorks(r),{self:true})],
     how=r=>S_(r+': how does it work?',howWorks(r),{self:true}),stands=r=>S_(r+': stands for',standForAny(r),{def:true}),which=r=>S_('Which pair? '+r,()=>genWhichPair(r),{key:r,remedial:why(r)}),ABC=['A','B','C','D'],R3=['SSS','SAS','ASA'];
   const C1=[S_('Congruent triangles',congMeaningCard2,{self:true}),...ABC.map((x,n)=>S_('Congruent? (same way) '+x,()=>genIsCong(true,n<2))),S_('Rotate them?',rotateCard),...ABC.map((x,n)=>S_('Congruent? (rotated) '+x,()=>genIsCong(false,n<3))),
-      S_('Walk around the triangles',walkCard,{self:true}),S_('Corresponding parts',corrPartsCard,{self:true}),...ABC.map((x,n)=>S_('Sequence '+x,()=>genSeqCard(n<3))),S_('Flip one?',flipCard),S_('Two copies of the same triangle',copiesCard)],
+      S_('Walk around the triangles',walkCard,{self:true}),S_('Corresponding parts',corrPartsCard,{self:true}),S_('Sequence C',()=>genSeqCard(true)),S_('Sequence D',()=>genSeqCard(false)),S_('Flip one?',flipCard),S_('Two copies of the same triangle',copiesCard)],
     C2=[S_('Can we figure it out?',fmIntroCard),...['ss','sa','aa'].flatMap(k=>[1,2].map(n=>S_('Find the missing ('+k+') '+n,()=>genFindKnown(k)))),S_('Level it up!',levelUpCard),...FM_SPECS],
     C3=[S_('Or are you?',exprCard),S_('Some parts are enough',somePartsCard),S_('One angle enough?',oneAngleCard),S_('How many parts?',howManyCard),S_('Match the rules',matchRulesCard,{self:true}),S_('Why do we have congruence rules?',whyRulesCard2,{self:true}),
       ...R3.map(r=>S_(r+': why does it work?',whyRuleCard(r),{self:true})),...R3.map(stands),...R3.map(how),...R3.map(which),S_('AAS: a new rule',aasIntroCard),how('AAS'),stands('AAS'),which('AAS')],
@@ -5475,7 +5502,7 @@ const SRS={},SR_ALL={},SR_PH={},SR_AFTER={};/* kind: card, level: kinds, level|k
 Object.entries(SR_SRC).forEach(([l,L])=>{SR_ALL[l]=L.map(([p,s])=>{const k=srPre(l)+srCode(s.id);SRS[k]=s;SR_PH[l+'|'+k]=p;if(s.after)SR_AFTER[k]=[srCode(s.after)];return k;});});
 Object.entries({t86D:'t99N',tP7V:'t86D',t25X:'!tH4K',tZS4:'!tA4T',tMYA:'!t5GZ',tM23:'!t98V',tCSX:'!tGMN',tD4S:'!t3GR',t8TP:'!tA4T',tQ9K:'!t5GZ',
   tA4P:'tURP',t429:'tA4P',tP4U:'t429',tV4H:'tA4P',t9BY:'tURP',t8AZ:'tP4U',tFUS:'!tV4H',t6ZE:'!t9BY',t8UZ:'!t8AZ',tJ86:'!tV4H',tQ72:'!t9BY',tR8Z:'!t8AZ',tBTY:'!t9BY',t8TB:'tBTY',tFH4:'!t8TB'}).forEach(([k,v])=>SR_AFTER[k]=[v]);
-Object.entries({c5SF:'c6SF',c4SF:'c5SF',cBTF:'c5SF',cXHP:'c6SF c5SF',c7D7:'cXHP',c6D7:'cXHP',c5D7:'cXHP',cCE7:'cXHP',cPHB:'c7D7 c6D7',cMVK:'cPHB',cA34:'cMVK',c724:'cMVK',c824:'cMVK',cD34:'cMVK',cYWH:'cA34 c724',c2XU:'cYWH',
+Object.entries({c5SF:'c6SF',c4SF:'c5SF',cBTF:'c5SF',cXHP:'c6SF c5SF',c7D7:'cXHP',c6D7:'cXHP',c5D7:'cXHP',cCE7:'cXHP',cPHB:'c7D7 c6D7',cMVK:'cPHB',c824:'cMVK',cD34:'c824',cYWH:'cD34',c2XU:'cYWH',
   cZSN:'cWHA',c2SN:'cWHA',cEAS:'cWHA',cBAS:'cWHA',cNJG:'cWHA',cPJG:'cWHA',c924:'cZSN cEAS cNJG',cH2J:'c924',cCXY:'cH2J',
   cCWT:'cGJR',cCKK:'cCWT',cH9G:'cCKK',cMCK:'cH9G',cC59:'cMCK',cDZR:'cC59',c6M9:'cC59',cSHK:'cC59',cGUY:'cDZR',cSE8:'c6M9',cVFT:'cSHK',cJB3:'cDZR',cHW7:'c6M9',cT3W:'cSHK',cWB2:'cJB3',cSS2:'cHW7',cKJJ:'cT3W',cWP3:'!cWB2 !cSS2 !cKJJ',c9R6:'cWP3',cT86:'cWP3',cVTH:'c9R6',
   eZJX:'eWWS',c53M:'c23M',cJK6:'c53M',c2HA:'c53M',c43M:'!cJK6 !c2HA',cMK5:'c43M'}).forEach(([k,v])=>SR_AFTER[k]=v.split(' '));
@@ -5483,6 +5510,12 @@ SR_ALL.tri6=['median','bis','alt','altout'];SR_ALL.iso1=ISO_KEYS;
 /* the group whose cards and marks count: the list being made for "who gets it", the student's own; the teacher view goes by group B */
 const srG=()=>WHOG||(TEACHER?'B':GRP);
 const srLv=id=>{const g=srG();return id==='a0'?SR_ALL.a0.filter(k=>/[AB]/.test(g)?!SRS[k].one:!SRS[k].six):id==='tri3'&&g==='A'?SR_ALL.tri3.filter(k=>k!=='tFH4'):id==='c1'&&g!=='A'?SR_ALL.c1.filter(k=>!SRS[k].def):SR_ALL[id];};
+/* the first time, this card comes right after the other one, with nothing in between: the same question with the answer Yes, then No (Alina, Dec 25) */
+const SR_NEXT={cD34:'c824'};
+/* cards that are gone (they were the same as c824): their record goes to the card that stays, if that one has none; otherwise it is dropped */
+const SR_GONE={cA34:'c824',c724:'c824'};
+function srFold(){const o=srStore();Object.keys(SR_GONE).filter(k=>o.c[k]).sort((a,b)=>(o.c[b].last||0)-(o.c[a].last||0)).forEach(k=>{const t=SR_GONE[k],c=o.c[k],l=SR_IDS.find(x=>SR_ALL[x].includes(t));
+  if(!o.c[t]&&(c.last||0)>(o.rst[l]||-1))o.c[t]=c;delete o.c[k];});}
 const srIs=id=>Object.prototype.hasOwnProperty.call(SR_ALL,id);
 const SR_NEW=Object.keys(SR_SRC).filter(l=>!SR_CON.includes(l)),SR_IDS=[...SR_NEW,'tri6','iso1',...SR_CON];
 /* cards that become one card with random versions: name, groups, kinds, when (g: each kind when it is green, y: gold, Y: all together at gold), the card that takes their place */
@@ -5510,7 +5543,7 @@ const SR_TOP={};Object.entries({objects:'P8Z KX6 85G 7G4 C6B 42C K6G VZP KKQ HWA
   transversal:'ZJU CZG 35V BUZ',words:'5Q3 73C Y4P XN5 PED EXW W45 7K4 EKP 3BS mWRD',pairs:'RRP B2V 498 9TG 2FS UKN GEB NAH J3A 7BY YA6 mCOR mALT mSSD m9TG mUKN mNAH m7BY',parallel:'WTH 69X MTJ DDZ 479 HSE XRR mMTJ GNU MN9 944',
   trisides:'tCWJ tVX5 tB5X t3GR tGMN t98V tM23 tCSX tD4S mM23',triangles:'tDBM tFVV tBS7 tH4K tA4T t5GZ t8TP tQ9K tG63 t25X tZS4 tMYA m25X',trisum:'tWPC t99N t86D tP7V mP7V',
   segments:'tURP tA4P t429 tP4U tV4H t9BY t8TB t8AZ tFUS t6ZE t8UZ tBTY tFH4 tJ86 tQ72 tR8Z mV4H mFUS mJ86',construct:'median bis alt altout ALT',isosceles:'ISO '+ISO_KEYS.join(' '),
-  iscong:'cB9Z c6SF c5SF c4SF cBTF cXHP c7D7 c6D7 c5D7 cCE7 cYWH c2XU',corr:'cPHB cMVK cA34 c724 c824 cD34 eWWS eZJX',missing:'cWHA cZSN c2SN cEAS cBAS cNJG cPJG c924 cH2J cCXY cmMIS cmSOM',rules:'cGJR cCWT cCKK cH9G cMCK cC59 cDZR c6M9 cSHK cGUY cSE8 cVFT cJB3 cHW7 cT3W cWP3 cT86 c9R6 cmABB cmHOW',
+  iscong:'cB9Z c6SF c5SF c4SF cBTF cXHP c7D7 c6D7 c5D7 cCE7 cYWH c2XU',corr:'cPHB cMVK c824 cD34 eWWS eZJX',missing:'cWHA cZSN c2SN cEAS cBAS cNJG cPJG c924 cH2J cCXY cmMIS cmSOM',rules:'cGJR cCWT cCKK cH9G cMCK cC59 cDZR c6M9 cSHK cGUY cSE8 cVFT cJB3 cHW7 cT3W cWP3 cT86 c9R6 cmABB cmHOW',
   whichrule:'cWB2 cSS2 cKJJ cVTH cmPIC cZFQ c56Q cPP8 c877 cNAQ cmEAS eZFQ e56Q ePP8 e877 eNAQ e4UR cmMED cQA7 cH5V cTAE cEKG cmTRI cEUP c4QB cSDB cmFAN cH5Y cNTY cQNB cA9B cmOVR cDAH cPRW cAYQ c627 cmPAR',zangles:'c23M c53M c43M cJK6 c2HA cMK5'}).forEach(([t,L])=>L.split(' ').forEach(k=>SR_TOP[k]=t));
 /* siblings: cards that ask the same question (Alina, Dec 24). Being learned: 3 other cards between two of them. In review: after one of a set the others wait 30 minutes,
    unless nothing else is left. A merged card is one card and belongs to the sets of its kinds */
@@ -5518,7 +5551,7 @@ const SR_SIB={};Object.entries({typ:'X9Z 355 NXE B5H NRN E73 RBC',whi:'DXD PR7 3
   meet:'HSK EG3',like:'VZP KKQ HWA N9P G7T',pwp:'V37 ESZ',defs:'6FS JGU RGM',degs:'WTB 6VJ',pairn:'88Y ZF9 N8X DZ2',two:'Q7T SEB',any:'YC3 SZV',meas:'GES VQK K48',words:'5Q3 73C Y4P XN5 EKP',side:'PED EXW',intext:'W45 7K4',any2:'9TG UKN NAH 7BY',whp:'B2V 2FS GEB J3A YA6',cor:'RRP 498',
   shad:'MTJ DDZ 479 HSE XRR',dside:'tCWJ tVX5 tB5X',dang:'tDBM tFVV tBS7',byang:'tH4K tA4T t5GZ',byANG:'t25X tZS4 tMYA',bySIDE:'tM23 tCSX tD4S',can2:'t8TP tQ9K',all:'tG63 t3GR tGMN t98V',dseg:'tURP tA4P t429 tP4U',blue:'tV4H t9BY t8TB t8AZ tJ86 tQ72 tR8Z',many:'tFUS t6ZE t8UZ',
   con:'median bis alt altout',iso:ISO_KEYS.join(' '),
-  iscong:'c6SF c5SF c4SF cBTF c7D7 c6D7 c5D7 cCE7',seq:'cA34 c724 c824 cD34',miss:'cZSN c2SN cEAS cBAS cNJG cPJG cH2J cCXY',whyr:'cDZR c6M9 cSHK',abbr:'cGUY cSE8 cVFT cT86 eWWS',how:'cJB3 cHW7 cT3W c9R6',cpic:'cWB2 cSS2 cKJJ cVTH',zid:'c23M c43M',zf:'cJK6 c2HA cMK5',
+  iscong:'c6SF c5SF c4SF cBTF c7D7 c6D7 c5D7 cCE7',seq:'c824 cD34',miss:'cZSN c2SN cEAS cBAS cNJG cPJG cH2J cCXY',whyr:'cDZR c6M9 cSHK',abbr:'cGUY cSE8 cVFT cT86 eWWS',how:'cJB3 cHW7 cT3W c9R6',cpic:'cWB2 cSS2 cKJJ cVTH',zid:'c23M c43M',zf:'cJK6 c2HA cMK5',
   rule:'cZFQ c56Q cPP8 c877 cNAQ eZFQ e56Q ePP8 e877 eNAQ cTAE cEKG cEUP c4QB cSDB cH5Y cNTY cQNB cA9B cDAH cPRW cAYQ c627'}).forEach(([t,L])=>L.split(' ').forEach(k=>(SR_SIB[k]=SR_SIB[k]||[]).push(t)));
 SR_MG.forEach(m=>SR_SIB[m.n]=[...new Set(m.K.flatMap(k=>SR_SIB[k]||[]))]);
 const srSibs=(a,b)=>a!==b&&(SR_SIB[a]||[]).some(x=>(SR_SIB[b]||[]).includes(x));
@@ -5649,7 +5682,7 @@ function srInit(){if(!ST||PID==='preview'||PID==='guest')return;const o=srStore(
     const rk=isDone(id)?mPct(id)>=100?2:1:0;if(rk>(o.k[id]||0)){o.k[id]=rk;SR_ALL[id].forEach(k=>{const kk=srKey(k),c=o.c[kk]=o.c[kk]||{mode:'grow',iv:1,due:now,n:0};if(!c.x)c.keep=Math.max(c.keep||0,rk);});}
     if(!o.open['>'+id]&&(isDone(id)||(id==='tri6'&&o.open.iso1)||earlyOld(id)))o.open['>'+id]=1;
     srCards(id).forEach(k=>{const c=o.c[k];if(c&&/[gy]/.test(srCol(c)))c.gr=1;});});
-  if(!o.mv&&srRdy()){srMove(SR_NEW);o.mv=1;}/* Congruence came later (Alina, Dec 25) */if(!o.mv2&&srRdy()){srMove(SR_CON);o.mv2=1;}srBack();
+  if(!o.mv&&srRdy()){srMove(SR_NEW);o.mv=1;}/* Congruence came later (Alina, Dec 25) */if(!o.mv2&&srRdy()){srMove(SR_CON);o.mv2=1;}srFold();srBack();
   /* shown per session: only the present session is ever used, so the older counts don't fill up the saved row */
   Object.values(ST.cards||{}).forEach(c=>{if(c.sv&&Object.keys(c.sv).length>1)c.sv=c.sv[SESS]?{[SESS]:c.sv[SESS]}:{};});
   /* a level in which only self-graded cards were not green yet is finished now */
@@ -5699,18 +5732,19 @@ function srResult(s,ok,ctl,inst){const k=s.srk;if(!k||(ok!==true&&ok!==false))re
   saveStore();}
 function srCtrl(id){const c0=k=>srStore().c[k];let last=null;const spec=k=>{last=k;return srCard(k);},live=()=>srCards(id).filter(k=>!SRSKIP.has(k)&&!srRest(k));
   const other=L0=>{const L=srSep(L0);return L.find(k=>k!==last&&SR_TOP[k]!==SRTOP)||L.find(k=>k!==last)||L[0];},far=L=>L.some(k=>srFar(k)>=3);
-  const ctl={sr:id,again:()=>live().some(k=>c0(k)&&c0(k).again),
+  const pair=()=>last&&srNewOf(id).find(k=>SR_NEXT[k]===last&&!SRSKIP.has(k));
+  const ctl={sr:id,pair,again:()=>live().some(k=>c0(k)&&c0(k).again),
     /* only cards whose sibling was just answered are left here */
     held:()=>{const D=live().filter(srDueNow);return D.length>0&&D.every(srWait)&&!srNewOf(id).some(k=>!SRSKIP.has(k));},
     /* every card that could come now is a sibling of one of the last 3 */
     close:()=>{const D=[...live().filter(k=>srDueNow(k)&&!srWait(k)),...srNewOf(id).filter(k=>!SRSKIP.has(k))];return D.length>0&&!far(D);},
-    next(){const L=live(),ag=L.filter(k=>c0(k)&&c0(k).again);if(ag.length)return spec(ag.includes(last)?last:ag[0]);
+    next(){const L=live(),ag=L.filter(k=>c0(k)&&c0(k).again);if(ag.length)return spec(ag.includes(last)?last:ag[0]);const pr=pair();if(pr)return spec(pr);
       const green=k=>/[yg]/.test(srCol(c0(k))),all=L.filter(srDueNow),due=shuffle(all.filter(k=>!srWait(k))).sort((a,b)=>green(a)-green(b)||srDay(c0(a).due)-srDay(c0(b).due));
       const nw0=shuffle(srNewOf(id).filter(k=>!SRSKIP.has(k))),ph=k=>SR_PH[id+'|'+k]||0,P=[...new Set(nw0.map(ph))].sort((a,b)=>a-b),p=P.find(z=>nw0.some(k=>ph(k)===z&&srFar(k)>=3)),nw=nw0.filter(k=>ph(k)===(p===undefined?P[0]:p));
       const T=[due.filter(k=>!green(k)),due.filter(green),nw].filter(x=>x.length),t=T.find(far)||T[0];if(t)return spec(other(t));
       return all.length?spec(other(shuffle(all))):null;},
     result(s,ok,inst){srResult(s,ok,ctl,inst);},
-    status(plain){const G=srLv(id).map(srColK),t=`Learned: ${G.filter(x=>/[yg]/.test(x)).length} of ${G.length} · Mastered: ${G.filter(x=>x==='y').length} of ${G.length}`;return plain?t:`<span class="gk ok">${t}</span>`;}};
+    status(plain){const G=srLv(id).map(srColK),P=['r','o','l','g','y'].map(c=>[c,G.filter(x=>x===c).length]).filter(x=>x[1]);return plain?P.map(([c,n])=>`${n} ${SR_WORD[c]}`).join(' · '):`<span class="lvst">${P.map(([c,n])=>`<em class="kc${c}">${n} ${SR_WORD[c]}</em>`).join('')}</span>`;}};
   return ctl;}
 /* ---------- review cards: every card that has been green, in every level ----------
    groups B, C and D: 2 cards of the level, then 1 review card; group A: 10 cards of the level, then 10 review cards (as many as are due).
@@ -5760,7 +5794,7 @@ ISO_STEP.groups=()=>[orderedCtrl(ISO_KEYS.map(isoTap))];
  const _pl=pull;pull=function(){const c=ctrls[0];let ag=false;
   if(srRvOn()){if(SRHELP.length){slots.push({spec:{...SRHELP.shift()},ctrl:null,rev:true,plain:true});return true;}
     const o=srStore().c,rk=Object.keys(o).find(k=>o[k].again&&o[k].gr&&SR_TOP[k]&&!SRSKIP.has(k)&&!srRest(k)&&!(step&&srIs(step.id)&&srCards(step.id).includes(k)));if(rk)return srRvPush(rk);
-    ag=!RVBTN&&!!(c&&c.sr&&c.again());
+    ag=!RVBTN&&!!(c&&c.sr&&(c.again()||c.pair()));
     if(!ag&&(RVONLY||srRvTurn())){const k=srRvPick();if(k){const v=ST.rvn=ST.rvn||{l:0,r:0};if(srG()==='A')v.r++;else v.l=0;return srRvPush(k);}
       if(srG()==='A'&&ST.rvn&&ST.rvn.r)ST.rvn={l:0,r:0};}
     if(RVONLY&&(RVBTN||!(c&&c.sr&&srLeft(c.sr))))return false;
