@@ -140,6 +140,12 @@ ol.steps{text-align:left;margin:6px 0 0;padding-left:22px;line-height:1.5}ol.ste
 .zgrid{grid-template-columns:1fr 1fr}
 #codebox{position:fixed;inset:0;background:var(--bg,#f6f4ef);z-index:60;align-items:center;justify-content:center;padding:16px}
 .codecard{background:var(--card);border-radius:22px;padding:28px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.12)}.codecard input{margin:6px 0 12px;width:100%;text-align:center;font-size:20px}.codecard .btn{width:100%}.codemsg{color:var(--warn);margin-top:10px;min-height:20px}
+.mgb{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}.mgc{margin-top:3px;color:var(--ink)}
+.wsw{position:fixed;inset:0;z-index:900;background:var(--bg,#eef3fb);overflow:auto;padding:14px 14px 60px;font-family:Nunito,sans-serif}.wsw .wi{max-width:760px;margin:0 auto}.wsw .wh{display:flex;align-items:center;gap:10px}.wsw h2{font-size:22px;margin:0;flex:1}
+.wsw .wx{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);padding:6px 10px}.wsw .wr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.wsw .wb{border:1.5px solid var(--line);background:#fff;color:#1f2433;border-radius:10px;padding:7px 13px;font:700 15px Nunito,sans-serif;cursor:pointer;min-width:42px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.wsw .wb.cl{min-width:98px}.wsw .wb.g{background:#2e9e5b;border-color:#2e9e5b;color:#fff}.wsw .wb.r{background:#d64545;border-color:#d64545;color:#fff}.wsw .wn{font-size:13px;color:var(--muted);line-height:1.4;margin:4px 0 2px}.wsw .wc{font-size:17px;font-weight:800;margin:12px 0 4px}
+.wsw .ws{font-size:14px;font-weight:800;color:var(--muted);margin:14px 0 4px}.wsw .wl{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 11px;margin:0 0 5px;font:600 15px Nunito,sans-serif;cursor:pointer}.wsw .wl b{white-space:nowrap}.wsw .wl span{overflow-wrap:anywhere}.wsw .wl i{font-style:normal;font-size:12.5px;color:var(--accent);flex-basis:100%}.wsw .wl em{font-style:normal;font-size:12px;font-weight:800;color:#b45309}
+.wswback{display:flex;justify-content:center;gap:4px;margin:0 0 8px}
 .codefind{display:flex;gap:8px;align-items:center;margin:0 0 10px;flex-wrap:wrap}.codein{width:200px;font-size:15px;padding:6px 10px;border:1.5px solid #c9d3e6;border-radius:10px;font:inherit}#cfmsg{color:#b33;font-size:14px}#moved{position:fixed;inset:0;z-index:9999;background:#f4f7fc;color:#223;color-scheme:light;display:flex;align-items:center;justify-content:center;padding:20px}.movedbox{text-align:center;max-width:460px}.movedbox h1{color:#1d2333;font-size:30px;margin:6px 0 12px}.movedbox .movedtxt{color:#223;font-size:17px;line-height:1.5;margin:0 0 14px}.movedbox .movedgo{margin-top:12px}.movedmid{margin-top:6px!important}.movedbig{display:inline-block;line-height:1.35}.movedbig .movedlose{color:#ffe1e1!important;font-size:15px;font-weight:500}.movedsub{display:block;font-size:15px;font-weight:500;opacity:.9;margin-top:4px}.movedskipbtn{background:#fff!important;border:1.5px solid #c9d3e6!important;color:#334!important;display:inline-block;margin-top:14px;font-size:15px;padding:10px 18px;text-decoration:none;color:#334;line-height:1.35}.movedlose{color:#b33;font-size:14px}.movedgo{background:#2f6fdf!important;color:#fff!important;border-color:#2f6fdf!important;display:inline-block;font-size:22px;padding:18px 30px;text-decoration:none;border-radius:16px}.movedbox p{color:#556;margin-top:18px}.movedwarn{font-size:15px;color:#7a4b00!important;background:#fff6e0;border-radius:12px;padding:10px 14px;margin-top:22px;line-height:1.45}#celebrate{position:fixed;inset:0;z-index:9000;background:rgba(20,30,60,.45);display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}#celebrate .celebcard{position:relative;background:#fff;color:#1d2333;border-radius:22px;padding:26px 22px 22px;max-width:440px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:celebpop .55s cubic-bezier(.2,1.6,.4,1) both,celebshake .6s .6s ease-in-out 2}#celebrate .celebbig{font-size:64px;line-height:1;margin-bottom:6px}#celebrate .donebox{background:none!important;font-size:22px!important;padding:0!important;margin:0!important;color:#1d2333}#celebrate .donebox .btn{display:block;margin:18px auto 0;font-size:19px;padding:14px 20px}#celebrate .celebgo{margin-top:18px;font-size:19px;padding:12px 26px}#celebrate .cf{position:absolute;top:-40px;animation:celebfall 2.6s linear forwards}@keyframes celebpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}@keyframes celebshake{0%,100%{transform:rotate(0)}20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(2deg)}}@keyframes celebfall{to{transform:translateY(110vh) rotate(360deg);opacity:.8}}@media(prefers-reduced-motion:reduce){#celebrate .celebcard,#celebrate .cf{animation:none}}.pvlinks{font-size:13px;color:var(--muted);margin:-4px 0 12px}.pvlinks a{color:#2f6fdf}.movedwho{font-size:13px;color:#667;margin-top:18px}.movedwho .link{font-size:13px}.tmove{margin:0 0 12px}.tmove .btn{font-size:14px;padding:8px 14px;display:inline-block;text-decoration:none}#card .box.wbox.wide,#card input#ans.box.wide{width:100%!important;max-width:none;text-align:left}.cloudwait{text-align:center;font-weight:600;color:#2f6fdf;margin:8px 0 12px}.sendwait{opacity:.35;pointer-events:none}.donebox{background:var(--accent-soft,#e8efff);border-radius:16px;padding:14px;margin:0 0 12px;text-align:center;font-size:17px}.donebox .btn{display:block;margin:10px auto 0;max-width:420px}
 .buildbox{font-size:40px;min-height:64px;margin:6px auto 10px;padding:6px 18px;display:inline-block;border:2px dashed var(--line,#d9d4c7);border-radius:14px}
 .symrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}.symbtn{flex:0 0 auto;width:64px;min-height:44px;padding:6px}.nosym{font-size:13px;color:var(--muted)}
@@ -3078,7 +3084,7 @@ function startStep(id){lvRestore();window.LVSTART=Date.now();window.ACTLAST=Date
   const pu=isDone(id)?pendUpd(id):[];const st0=STEPS.find(s=>s.id===id);RUNMODE=pu.length?'upd':isDone(id)&&st0&&st0.mastery&&mPct(id)<100?'mast':isDone(id)?'practice':'';UPDRUN=pu.length?{id,n:Math.max(...pu.map(u=>u.n))}:null;
   if(RUNMODE){ST.lvBak=ST.lvBak||{};ST.lvBak[id]=JSON.parse(JSON.stringify(lvRec(id)));if(ST.res)delete ST.res[id];saveStore();}
   const r0=lvRec(id);if(RUNMODE||!(ST.res&&ST.res[id]&&ST.res[id].log&&ST.res[id].log.length)){r0.right=0;r0.total=0;r0.missed={};r0.secs=0;r0.extra=undefined;}JUSTDONE=null;step=STEPS.find(s=>s.id===id);
-  ctrls=pu.length?[blockCtrl(pu.flatMap(u=>u.specs()))]:step.groups();window.MOBS=ctrls.filter(c=>c.observer);ci=0;slots=[];i=0;face='front';if(RUNMODE||!resReplay(id))pull();showMap(false);paint();resCur();}
+  ctrls=pu.length?[blockCtrl(updSpecs(pu))]:step.groups();window.MOBS=ctrls.filter(c=>c.observer);ci=0;slots=[];i=0;face='front';if(RUNMODE||!resReplay(id))pull();showMap(false);paint();resCur();}
 function pull(){
   const UPDONLY=RUNMODE==='upd';
   const rid=(UPDONLY||(typeof CC!=='undefined'&&CC&&CC.on))?null:(REV.n>=10||NOW()-REV.t>=2*MIN)?nextReview(slots[i]&&slots[i].spec.id):null;
@@ -3107,7 +3113,7 @@ function mapHTML(){
   const pid0=JUSTDONE&&pendSend(JUSTDONE)?JUSTDONE:(ST.pend||[]).find(x=>STEPS.some(y=>y.id===x)&&!TEACHER);const jd=pid0?STEPS.find(x=>x.id===pid0):(JUSTDONE?STEPS.find(x=>x.id===JUSTDONE):null);const jdP=jd&&pendSend(jd.id);
   const lm=LADMSG?`<div class="donebox" style="background:#fff3cd">⏳ ${LADMSG}</div>`:'';LADMSG='';
   const pm=PINMSG?`<div class="donebox">${PINMSG}</div>`:'';PINMSG='';
-  let h=pm+lm+(jd?`<div class="donebox">🎉 You finished <b>${jd.topic} · ${jd.name}</b>!${jdP?`<a class="btn primary" id="donesend" data-id="${jd.id}" href="${levelDoneHref(jd.id)}" target="_blank" rel="noopener">💾 Click this button to save your progress<span class="btnsub">(a page might open - just close it)</span></a>`:''}</div>`:'')+`${TEACHER?'<div class="codefind"><input id="cfbox" class="codein" placeholder="Card code, e.g. B3-EG3" autocomplete="off"><button class="btn small" id="cfgo">Open card</button><span id="cfmsg"></span>'+(()=>{const n=tonlySpecs().length;return n?`<button class="btn small" id="tonlyb" title="Cards that students don\'t have yet">Only in teacher view (${n})</button>`:'';})()+'</div><div class="pvlinks">Preview: <a href="#" data-pv="fin-new">Level finished</a> · <a href="#" data-pv="fin-old">Level finished (old link)</a> · <a href="#" data-pv="move-none">Moving screen</a> · <a href="#" data-pv="move-go">Moving (a little done)</a> · <a href="#" data-pv="move-stay">Moving (¾ done)</a></div>':''}<div class="maphead"><b>${TEACHER?'Teacher view: everything is unlocked':'Your path'}</b>${nu?`<button class="btn primary small" id="gonext">▶ Next up: ${nu.topic} · ${nu.name}</button>`:jdP?'':STEPS.every(s=>isDone(s.id))?'<span class="champ">🏆 You finished everything!</span>':'<span class="champ">✓ All done for now</span>'}</div>`;
+  let h=pm+lm+(jd?`<div class="donebox">🎉 You finished <b>${jd.topic} · ${jd.name}</b>!${jdP?`<a class="btn primary" id="donesend" data-id="${jd.id}" href="${levelDoneHref(jd.id)}" target="_blank" rel="noopener">💾 Click this button to save your progress<span class="btnsub">(a page might open - just close it)</span></a>`:''}</div>`:'')+`${TEACHER?'<div class="codefind"><input id="cfbox" class="codein" placeholder="Card code, e.g. B3-EG3" autocomplete="off"><button class="btn small" id="cfgo">Open card</button><span id="cfmsg"></span><button class="btn small" id="wswb" title="Which cards a group gets">Who sees what</button>'+(()=>{const n=tonlySpecs().length;return n?`<button class="btn small" id="tonlyb" title="Cards that students don\'t have yet">Only in teacher view (${n})</button>`:'';})()+'</div><div class="pvlinks">Preview: <a href="#" data-pv="fin-new">Level finished</a> · <a href="#" data-pv="fin-old">Level finished (old link)</a> · <a href="#" data-pv="move-none">Moving screen</a> · <a href="#" data-pv="move-go">Moving (a little done)</a> · <a href="#" data-pv="move-stay">Moving (¾ done)</a></div>':''}<div class="maphead"><b>${TEACHER?'Teacher view: everything is unlocked':'Your path'}</b>${nu?`<button class="btn primary small" id="gonext">▶ Next up: ${nu.topic} · ${nu.name}</button>`:jdP?'':STEPS.every(s=>isDone(s.id))?'<span class="champ">🏆 You finished everything!</span>':'<span class="champ">✓ All done for now</span>'}</div>`;
   h+=srLegend();
   TOPIC_ORDER.forEach(t=>{h+=`<div class="maprow"><div class="maptopic">${t}</div><div class="mapsteps">`+STEPS.filter(s=>s.topic===t).map(s=>{const nw=isDone(s.id)&&pendUpd(s.id).length>0,d=isDone(s.id)&&!nw,u=unlocked(s)||nw;
       const mp=d&&s.mastery?mPct(s.id):null,gold=mp>=100;const tip=s.mastery?(()=>{const m=String(((ST.lv||{})[s.id]||{}).extra||'').match(/Graduated: (\d+) of (\d+).*Mastered: (\d+) of (\d+)/);if(m){const g=((ST.gm||{})[s.id])||{},N=g.n||+m[4],mm=Math.min(N,Math.max(+m[3],Math.round(mPct(s.id)*N/100)));return `${d?N:Math.min(+m[1],N)}/${N} graduated, ${mm}/${N} mastered`;}const g2=((ST.gm||{})[s.id])||{};if(g2.n&&d){const N=g2.n,mm=Math.min(N,Math.max((g2.mast||[]).length,Math.round((mp||0)*N/100)));return `${N}/${N} graduated, ${mm}/${N} mastered`;}return mp!=null?`100% graduated, ${mp}% mastered`:'';})():'';
@@ -3120,7 +3126,7 @@ function mapHTML(){
   h+=`<div class="mapfoot"><button class="link" id="reset">Start over</button><span id="resetask" style="display:none">Erase all progress on this computer? <button class="btn small" id="resetyes">Yes, start over</button> <button class="btn small" id="resetno">No</button></span></div><div class="ftcredit">Created by Alina Ter-Saakov</div>`;
   return h;
 }
-function showMap(open){$('map').classList.toggle('closed',!open);}
+function showMap(open){if(open)wswBack(false);$('map').classList.toggle('closed',!open);}
 function wireMap(){
   if($('pquiz'))$('pquiz').onclick=()=>{poke();startQuiz();};
   if($('ccheck'))$('ccheck').onclick=()=>{poke();ccOpen();};
@@ -3130,6 +3136,7 @@ function wireMap(){
   if($('gonext'))$('gonext').onclick=()=>{poke();startStep(nextUp().id);};
   document.querySelectorAll('[data-pv]').forEach(x=>x.onclick=e=>{e.preventDefault();teacherPreview(x.dataset.pv);});
   if($('tonlyb'))$('tonlyb').onclick=()=>{poke();openTonly();};
+  if($('wswb'))$('wswb').onclick=()=>{poke();wswOpen();};
   if($('cfgo')){const go=()=>openCardByCode($('cfbox').value);$('cfgo').onclick=go;$('cfbox').onkeydown=e=>{if(e.key==='Enter')go();};}
   $('reset').onclick=()=>{$('resetask').style.display='';};$('resetno').onclick=()=>{$('resetask').style.display='none';};
   if(typeof cloudOn==='function'&&cloudOn()&&!CLOUD_READY){$('map').querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.add('sendwait');});const mh=$('map').querySelector('.maphead');if(mh&&!$('cloudwait'))mh.insertAdjacentHTML('afterend','<div id="cloudwait" class="cloudwait">⏳ Loading your progress…</div>');}
@@ -3178,12 +3185,12 @@ function cardCode(s){if(!s||!s.spec)return '';const st=s.home||step;/* a review 
   return tp+lv+'-'+t;}
 /* teacher view: which groups and levels get a card (Alina, Dec 23). Every level is run through once per group, the way a student
    of that group gets it (once all right, once with each card missed first), so the line always follows the levels' own rules */
-let WHOM=null;
+let WHOM=null;const WHOSP={};/* card id: card */
 function whoMap(){if(WHOM)return WHOM;const M={},keep={GRP,TEACHER,ST,step,RUNMODE,JUSTDONE,save:saveStore,pause:LADPAUSE,rt:window.__realT};
   saveStore=()=>{};TEACHER=false;RUNMODE='';window.__realT=undefined;
   try{STEPS.filter(st=>!/^sr\d*$/.test(st.id)).forEach(st=>['A','B','C','D'].forEach(g=>{WHOG=GRP=g;
     [0,1,0,1,0,1,0,1,0,1].forEach(miss=>{/* several rounds: some cards come up at random */ST={done:[],cards:{},sessions:0};step=st;const seen=new Set();
-      const got=x=>{const m=M[x.id]=M[x.id]||{};(m[st.id]=m[st.id]||new Set()).add(g);};
+      const got=x=>{WHOSP[x.id]=WHOSP[x.id]||x;const m=M[x.id]=M[x.id]||{};(m[st.id]=m[st.id]||new Set()).add(g);};
       try{for(const c of st.groups()){let x,k=0;while(k++<600&&(x=c.next())){got(x);const bad=miss&&!seen.has(x.id);seen.add(x.id);try{c.result&&c.result(x,!bad,{});}catch(_){}
         if(bad&&x.remedial)try{x.remedial().forEach(got);}catch(_){}}}}catch(_){}});}));}
   finally{WHOG='';GRP=keep.GRP;TEACHER=keep.TEACHER;ST=keep.ST;step=keep.step;RUNMODE=keep.RUNMODE;JUSTDONE=keep.JUSTDONE;saveStore=keep.save;LADPAUSE=keep.pause;window.__realT=keep.rt;}
@@ -3191,7 +3198,7 @@ function whoMap(){if(WHOM)return WHOM;const M={},keep={GRP,TEACHER,ST,step,RUNMO
 function whoGets(id){const m=whoMap()[id];if(!m)return step&&step.topic===SR_STEP.topic?'Not released yet: no group has this level':'Only in teacher view: no group gets this card in a level';
   const by={};STEPS.forEach(st=>{if(m[st.id]){const g=[...m[st.id]].sort().join(', ');(by[g]=by[g]||[]).push(st);}});
   return Object.entries(by).map(([g,L])=>`${L.map(lvName).join(', ')}: ${g.length>1?'groups':'group'} ${g}`).join(' · ');}
-const whoLine=id=>{if(!TEACHER||(typeof CC!=='undefined'&&CC&&CC.on))return '';try{return `<div class="whog">${whoGets(id)}</div>`;}catch(e){return '';}};
+const whoLine=id=>{if(!TEACHER||(typeof CC!=='undefined'&&CC&&CC.on))return '';try{return `<div class="whog">${whoGets(id)}${srLines(id)}</div>`;}catch(e){return '';}};
 function cardHTML(s){
   const inst=s.inst;const tag=`<span class="tag">${s.hi?'💙 From Ms. Alina':s.rev&&!s.plain?'Review':step?step.topic+' · '+step.name:''}</span><span class="code">${cardCode(s)}</span>${whoLine(s.spec.id)}`;
   if(inst.kind==='flip')return tag+(face==='front'?inst.front+'<div class="hint">click the card to flip it</div>':inst.back);
@@ -3380,6 +3387,8 @@ let RUNMODE='',UPDRUN=null;
 function lvRestore(){if(!ST||!ST.lvBak)return;ST.lv=ST.lv||{};Object.keys(ST.lvBak).forEach(id=>{ST.lv[id]=ST.lvBak[id];});delete ST.lvBak;}
 /* new or changed cards in a level: students get new cards, the teacher gets every change */
 function pendUpd(id){const seen=(ST.upd||{})[id]||0;return UPDATES.filter(u=>u.step===id&&u.n>seen&&(TEACHER||u.who==='all')&&!(u.skip&&!TEACHER&&u.skip()));}
+/* a card that is in two updates comes once (Alina, Dec 24) */
+function updSpecs(pu){const m=new Map();pu.forEach(u=>u.specs().forEach(s=>{if(s&&!m.has(s.id))m.set(s.id,s);}));return [...m.values()];}
 function updSeen(id){const m=Math.max(0,...UPDATES.filter(u=>u.step===id).map(u=>u.n));ST.upd=ST.upd||{};ST.upd[id]=Math.max(ST.upd[id]||0,m);}
 function resOK(){return !RUNMODE&&step&&step.cc===undefined&&step.id!=='pin'&&(typeof QUIZSTEP==='undefined'||step!==QUIZSTEP)&&!(typeof CC!=='undefined'&&CC&&CC.on);}
 function resLog(sid,ok){if(!resOK())return;ST.res=ST.res||{};const r=ST.res[step.id]=ST.res[step.id]||{log:[],at:null,n:0};r.log.push([sid,ok===undefined?null:ok]);if(r.at===sid){r.at=null;r.n=0;}saveStore();}
@@ -4863,35 +4872,62 @@ let CLOUD_LAST='',CLOUD_T=null,CLOUD_READY=false;
 const cloudOn=()=>!!SAVE_URL&&(TEACHER?PID==='teacher':!!prof(PID));
 function cloudSnap(){const o={...ST};delete o.lvBak;let s=JSON.stringify(o);if(s.length>800000){delete o.cards;s=JSON.stringify(o);}return s;}
 function cloudSave(now){if(!cloudOn()||!CLOUD_READY)return;clearTimeout(CLOUD_T);
-  const go=()=>{const s=cloudSnap();if(s===CLOUD_LAST)return;CLOUD_LAST=s;
-    cloudPost({type:'save',done:(ST.done||[]).length,data:s,mid:midSummary()},()=>{CLOUD_LAST='';});};
+  const go=()=>{const s=cloudSnap();if(s===CLOUD_LAST)return;if(SV_BUSY&&!goingAway()){SV_AGAIN=true;return;}CLOUD_LAST=s;
+    savePost(s,{type:'save',done:(ST.done||[]).length,data:s,mid:midSummary()});};
   if(now)go();else CLOUD_T=setTimeout(go,3000);}
 /* readable summary of unfinished levels for the Tracker: "Basics Level 3: 29/38, 50 cards in; ..." */
 const LVTOT={},LVIDS={};
 function midSummary(){try{return Object.keys(ST.res||{}).filter(id=>ST.res[id]&&ST.res[id].log&&ST.res[id].log.length&&!(ST.done||[]).includes(id)).map(id=>{const st=STEPS.find(x=>x.id===id);if(!st)return '';
   if(!(id in LVIDS)){LVIDS[id]=lvIds(st);LVTOT[id]=LVIDS[id].size;}const t=LVTOT[id];return `${lvName(st)}: ${Math.min(lvLearned(id,LVIDS[id]),t)}/${t} learned, ${ST.res[id].log.length} cards in`;}).filter(Boolean).join('; ');}catch(_){return '';}}
-/* send one message to the spreadsheet script; on a network error call fail() (the next save retries) */
-function cloudPost(o,fail){if(!SAVE_URL)return;const body=JSON.stringify({code:PID,...o});
-  try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<60000}).then(()=>{},()=>{fail&&fail();});}catch(_){fail&&fail();}}
+/* ----- one message at a time to the spreadsheet script (Alina, Dec 24: no lost "level done" messages) -----
+   The script answers {ok:true} once a row is really written. When it is too busy it gives up without writing anything, so only an ok counts as sent.
+   POSTRD: true = its answers can be read here, false = they can't (then a message counts as sent once it is out, as before), null = not known yet.
+   A save can be sent twice without harm, so the saves find that out; reports and answer rows wait for it */
+let POSTRD=null,POSTBAD=0,POSTP=Promise.resolve(),LEAVING=false;
+window.addEventListener('pagehide',()=>{LEAVING=true;},true);window.addEventListener('pageshow',()=>{LEAVING=false;});
+const goingAway=()=>LEAVING||document.visibilityState==='hidden';
+/* gives true: written; null: the script refused it, no use to try again; false: not written, or nobody knows */
+async function post1(body,probe){const ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=setTimeout(()=>{try{ctl&&ctl.abort();}catch(_){}},90000);
+  const f=mode=>fetch(SAVE_URL,{method:'POST',mode,headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<60000,...(ctl?{signal:ctl.signal}:{})});
+  try{if(POSTRD!==false){
+      try{const t=await (await f('cors')).text();let j=null;try{j=JSON.parse(t);}catch(_){}if(j&&typeof j.ok==='boolean'){POSTRD=true;return j.ok||null;}return false;}
+      catch(_){if(POSTRD===true||!probe)return false;}
+      await f('no-cors');if(++POSTBAD>=3)POSTRD=false;return POSTRD===false;}
+    await f('no-cors');return true;}catch(_){return false;}finally{clearTimeout(tm);}}
+function postS(o,probe){const body=JSON.stringify({code:PID,...o}),go=()=>post1(body,probe);if(goingAway())return go();const p=POSTP.then(go);POSTP=p;return p;}
+/* how long to wait before trying again: 15 seconds, then twice as long each time, up to 8 minutes; not all students at the same moment */
+const postWait=n=>Math.min(480,15*2**Math.min(n,6))*1000*(.7+.6*Math.random());
+let SV_BUSY=false,SV_AGAIN=false,SV_N=0,SV_T=null;
+/* a save that didn't arrive is sent again, with whatever is newest by then */
+function savePost(s,o){const me=PID;SV_BUSY=true;postS(o,true).then(r=>{SV_BUSY=false;if(PID!==me)return;clearTimeout(SV_T);
+  if(r===false){if(CLOUD_LAST===s)CLOUD_LAST='';SV_T=setTimeout(()=>cloudSave(true),postWait(SV_N++));}else SV_N=0;
+  if(SV_AGAIN){SV_AGAIN=false;if(r!==false)cloudSave(false);}AFTERSAVE();});}
+const AFTERSAVE=()=>{cqFlush();clogFlush();};
 /* reports (LEVEL DONE, MASTERED, questions...) wait in a small queue kept in the browser until they are sent */
 const CQK=()=>'geo4q_'+PID;
 function cqGet(){try{return JSON.parse(localStorage.getItem(CQK())||'[]');}catch(_){return [];}}
 function cqSet(q){try{localStorage.setItem(CQK(),JSON.stringify(q));}catch(_){}}
-let CQ_BUSY=false;
-function cqFlush(){if(!SAVE_URL||CQ_BUSY||!PID)return;const q=cqGet();if(!q.length)return;CQ_BUSY=true;const it=q[0];
-  const body=JSON.stringify({code:PID,...it});
-  fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:true}).then(()=>{const q2=cqGet();q2.shift();cqSet(q2);CQ_BUSY=false;cqFlush();},()=>{CQ_BUSY=false;});}
+let CQ_BUSY=false,CQ_N=0,CQ_NEXT=0;
+function cqFlush(){if(!SAVE_URL||CQ_BUSY||!PID||(POSTRD===null&&cloudOn())||Date.now()<CQ_NEXT)return;const q=cqGet();if(!q.length)return;CQ_BUSY=true;const it=q[0],me=PID;
+  postS(it).then(r=>{CQ_BUSY=false;if(PID!==me)return;if(r===false){CQ_NEXT=Date.now()+postWait(CQ_N++);return;}CQ_N=0;CQ_NEXT=0;const q2=cqGet();q2.shift();cqSet(q2);repDone(it.question);cqFlush();});}
 function cloudReport(question,message){if(!SAVE_URL||TEACHER||!PID)return;const q=cqGet();q.push({type:'report',question,message});cqSet(q);cqFlush();}
+/* ST.rl = {level: 1}: its LEVEL DONE row is in the spreadsheet. REPH: the rows that were there on Dec 24, 11 PM, also the ones added by hand (codes only as hashes).
+   At every start each finished level without a row is reported again, once (not for the teacher or the test codes, not for a level that was credited) */
+const REPH={"bbgrlm.1x6kl3q":"b1 b2 b3 tri1 tri2 tri3 a0 tri5 tri6 l1 l2 l3 c0 cm a1","sy8tvv.uuuqxx":"b1 b2 b3 a0 a1 tri c0 l1 tri3 tri5 tri6 l2 l3 cm","10sz59o.1s2h4tr":"b1 b2 a1 l1 l2","17p681k.10orcza":"b1 b2 b3 a1 tri1 a0 tri2 tri3 tri5 tri6 c0 l1","mqmg7g.1oxus6w":"b1 b2 b3 a0 a1 tri c0 cm l1 l2 c1 c2 l3 c3 c4 cz c5 tri3","zf22f1.7tphcw":"b1 b2","1v2i3sg.1fqtvff":"b1 b2 b3 a0 cm a1 tri1 tri2 tri3 c0 l1 l2 l3 tri5 tri6 c1 c2 c3 c4 cz c5","182ifyo.15nvq1x":"b1 b2 b3 a0 a1 l1 l2 tri1 tri2 c0 cm","5ah6m1.7vlc8k":"b1 b2","eb15ed.1tgzvse":"b1 b2 a0 a1","1dsq9z1.1e4d1as":"b1 b2 b3 a0 a1 tri1 tri2 tri3 tri5 tri6 c0 l1 l2","1x4o9pi.zzh27x":"b1 b2 b3 a0","uryril.11a8vxk":"b1 b2 b3 a0","19h5kmv.vkoi6c":"b1 b2 b3 a0 a1 l1 tri3 tri5 l2 cm l3 tri1 tri2 c0 tri6","14qxmqv.pwuz2d":"b1 b2 a0","egdfb8.1ombsg9":"b1 b2 a0 a1 l1","13lphg7.17cplz3":"b1 b2 b3"},REPNO=new Set(['yfs5fr.q8iikv','zf22f1.7tphcw']);
+function repDone(q){const m=String(q||'').match(/^LEVEL DONE: (.*)$/),st=m&&STEPS.find(s=>lvName(s)===m[1]);if(!st)return;ST.rl=ST.rl||{};if(!ST.rl[st.id]){ST.rl[st.id]=1;saveStore();}}
+function repFix(){if(TEACHER||!SAVE_URL||!cloudOn())return;const h=hc(PID);if(REPNO.has(h))return;const have=new Set([...(REPH[h]||'').split(' '),...((prof(PID)||{}).done||[]),...Object.keys(ST.rl||{}),...(ST.pend||[])]),q=new Set(cqGet().map(x=>x.question));
+  (ST.done||[]).forEach(id=>{const st=STEPS.find(s=>s.id===id),r=(ST.lv||{})[id];if(!st||have.has(id)||!r||!r.total)return;const n=`LEVEL DONE: ${lvName(st)}`;if(!q.has(n))cloudReport(n,lvLine(id));});}
 /* answers log: kept in this browser until the spreadsheet script takes it, so rows from a device that is
    offline (or on a network that blocks script.google.com) are sent later instead of being lost when the tab closes */
 const CLK=()=>'geo4log_'+PID;let CLOG_MEM=[],CLOG_T=null,CLOG_BUSY=false;
 function clGet(){try{const v=localStorage.getItem(CLK());if(v!==null)return JSON.parse(v);}catch(_){}return CLOG_MEM.slice();}
 function clSet(q){q=q.slice(-1500);CLOG_MEM=q;try{localStorage.setItem(CLK(),JSON.stringify(q));}catch(_){}}
-function clogFlush(){if(!SAVE_URL||CLOG_BUSY||!PID||TEACHER)return;clearTimeout(CLOG_T);const q=clGet();if(!q.length)return;
-  const rows=q.slice(0,100);const body=JSON.stringify({code:PID,type:'log',rows});CLOG_BUSY=true;
-  const fail=()=>{CLOG_BUSY=false;};
-  try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<60000})
-    .then(()=>{const q2=clGet();q2.splice(0,rows.length);clSet(q2);CLOG_BUSY=false;if(q2.length)clogFlush();},fail);}catch(_){fail();}}
+/* 25 rows at a time: the script writes them one by one, and nobody else can save while it does */
+let CLOG_N=0,CLOG_NEXT=0;
+function clogFlush(){if(!SAVE_URL||CLOG_BUSY||!PID||TEACHER||POSTRD===null||Date.now()<CLOG_NEXT)return;clearTimeout(CLOG_T);const q=clGet();if(!q.length)return;
+  const rows=q.slice(0,25),me=PID;CLOG_BUSY=true;
+  postS({type:'log',rows}).then(r=>{CLOG_BUSY=false;if(PID!==me)return;if(r===false){CLOG_NEXT=Date.now()+postWait(CLOG_N++);return;}
+    CLOG_N=0;CLOG_NEXT=0;const q2=clGet();q2.splice(0,rows.length);clSet(q2);if(q2.length)clogFlush();});}
 function clogAdd(r){if(!cloudOn()||TEACHER)return;const q=clGet();q.push(r);clSet(q);clearTimeout(CLOG_T);CLOG_T=setTimeout(clogFlush,4000);}
 /* keep the best of both copies: a level done in either counts; higher streaks/mastery win */
 function cloudMerge(R){if(!R||typeof R!=='object')return false;const L=ST;let ch=false;
@@ -4910,7 +4946,7 @@ function cloudMerge(R){if(!R||typeof R!=='object')return false;const L=ST;let ch
 /* the other saved parts (seen messages, ladder, mastery records, leftovers, review progress…): nothing one device knows may be lost
    when another device saves. Used by the app on load and (same rules) by the save script. */
 function mergeExtra(L,R){let ch=false;const skip={sessions:1,hi:1,lvBak:1,wipe:1,pend:1};
-  ['msgSeen','refSeen'].forEach(f=>{L[f]=L[f]||{};Object.keys(R[f]||{}).forEach(k=>{if(!L[f][k]){L[f][k]=R[f][k];ch=true;}});});
+  ['msgSeen','refSeen','rl'].forEach(f=>{L[f]=L[f]||{};Object.keys(R[f]||{}).forEach(k=>{if(!L[f][k]){L[f][k]=R[f][k];ch=true;}});});
   L.lad=L.lad||{};Object.entries(R.lad||{}).forEach(([k,v])=>{const l=L.lad[k];if(!l||(v.due||0)>(l.due||0)){L.lad[k]=v;ch=true;}});
   L.ms=L.ms||{};Object.entries(R.ms||{}).forEach(([k,v])=>{const l=L.ms[k];if(!l){L.ms[k]=v;ch=true;return;}if((v.r||0)>(l.r||0)){l.r=v.r;ch=true;}if(v.f&&!l.f){l.f=v.f;ch=true;}if(v.g&&!l.g){l.g=v.g;ch=true;}});
   /* odds of the kinds of question: the newer answer counts */
@@ -4922,7 +4958,7 @@ function cloudLoad(){if(!cloudOn()){CLOUD_READY=true;return;}const ctl=typeof Ab
   fetch(SAVE_URL+'?code='+encodeURIComponent(PID),ctl?{signal:ctl.signal}:{}).then(r=>r.json()).then(j=>{clearTimeout(tm);
     if(j&&j.ok&&j.data){let R=null;try{R=JSON.parse(j.data);}catch(_){}
       if(cloudMerge(R)){saveStore();if(!step){showMap(true);paint();}}}
-    CLOUD_READY=true;srGo();cloudSave(true);if(!step){showMap(true);paint();}}).catch(()=>{clearTimeout(tm);CLOUD_READY=true;srGo();if(!step){showMap(true);paint();}});}
+    CLOUD_READY=true;srGo();cloudSave(true);if(j&&j.ok)repFix();if(!step){showMap(true);paint();}}).catch(()=>{clearTimeout(tm);CLOUD_READY=true;srGo();if(!step){showMap(true);paint();}});}
 {const _ss=saveStore;saveStore=function(){_ss();cloudSave(false);};
  /* on the website, reports go straight to the spreadsheet: no Google Form tab opens */
  if(SAVE_URL){
@@ -4945,7 +4981,7 @@ function cloudLoad(){if(!cloudOn()){CLOUD_READY=true;return;}const ctl=typeof Ab
     clogAdd({q:(st0===2&&s.inst&&s.inst.q&&s.inst.q!==(q&&q.q)?String(s.inst.q).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,150)+' → ':'')+String(q&&q.q||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,200),t:Date.now(),level:lvName(STEPS.find(x=>x.id===(step.id==='pin'?'':step.id))||step),card:(s.krev&&typeof krevCode==='function'&&krevCode(s.krev)?krevCode(s.krev)+' (review)':cardCode(s)+(s.home?' (review)':''))+(st0===2?' (follow-up)':''),res:ok===true?'right':ok===false?'wrong':String(ok),typed});}catch(_){}};
   /* every card is saved automatically, so the 'Save my progress mid-level' button is not needed here */
   {const sh=document.getElementById('share');if(sh)sh.style.display='none';}
-  window.addEventListener('online',()=>{cqFlush();cloudSave(true);clogFlush();});
+  window.addEventListener('online',()=>{CQ_NEXT=0;CLOG_NEXT=0;cqFlush();cloudSave(true);clogFlush();});
   setInterval(()=>{cqFlush();clogFlush();},30000);
  }
  const _sa=startApp;startApp=function(){_sa();cloudLoad();};
@@ -4974,6 +5010,38 @@ function openCardByCode(code){const f=findCardByCode(code);const msg=$('cfmsg');
 function tonlySpecs(){return dryRun(tonlySpecs0);}
 function tonlySpecs0(){const oS=step,out=new Map(),M=whoMap();try{STEPS.filter(s=>s.teacherOnly).forEach(st=>{step=st;for(const g of st.groups()){let s,k=0;while(k<500&&(s=g.next())){k++;if(!M[s.id]&&!out.has(s.id))out.set(s.id,s);try{g.result&&g.result(s,true,{});}catch(_){}}}});}catch(_){}finally{step=oS;}return [...out.values()];}
 function openTonly(){const L=tonlySpecs();if(!L.length)return;lvRestore();RUNMODE='';step={...SR_STEP,id:'pin',tonly:true,name:'Only in teacher view',groups:()=>[orderedCtrl(L)]};ctrls=step.groups();ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();}
+
+/* ---------- teacher: who sees what (Alina, Dec 24) ----------
+   A button for every class and group: white = doesn't matter, green = they get the card, red = they don't. A class is green when anyone in it gets the card.
+   wswRows() (each app has its own) works out who gets a card with the same rule as the line on the card */
+let WSW={},WSWTOP=0,WSWCL=null;
+function wswOpen(){const old=document.querySelector('.wsw');if(old)old.remove();wswBack(false);const {classes,rows}=wswRows(),ov=document.createElement('div');ov.className='wsw';
+  const kids=c=>c.kids.map(g=>c.k+' '+g),all=['rel',...classes.flatMap(c=>[c.k,...kids(c)])];
+  const btn=(k,t,cl)=>`<button class="wb ${cl||''}" data-k="${k}">${t}</button>`;
+  ov.innerHTML=`<div class="wi"><div class="wh"><h2>Who sees what</h2><button class="wx" title="Close">✕</button></div>
+    <div class="wn">Green: they get the card. Red: they don't. White: doesn't matter. Double-click a button for only that group.</div>
+    ${classes.map(c=>`<div class="wr">${c.label?btn(c.k,c.label,'cl'):''}${c.kids.map(g=>btn(c.k+' '+g,g)).join('')}</div>`).join('')}
+    <div class="wr">${btn('rel','Released','cl')}<button class="wb" data-clr="1">Clear</button></div><div class="wo"></div></div>`;
+  const hit=r=>all.every(k=>!WSW[k]||(k==='rel'?r.rel:r.set.has(k))===(WSW[k]==='g'));
+  const paint=()=>{ov.querySelectorAll('[data-k]').forEach(b=>{b.classList.toggle('g',WSW[b.dataset.k]==='g');b.classList.toggle('r',WSW[b.dataset.k]==='r');if(b.dataset.k==='rel')b.textContent=WSW.rel==='r'?'Not released':'Released';});
+    const L=rows.filter(hit),S=[];L.forEach(r=>{const s=S.find(x=>x[0]===r.sec);if(s)s[1].push(r);else S.push([r.sec,[r]]);});
+    ov.querySelector('.wo').innerHTML=`<div class="wc">${L.length} ${L.length===1?'card':'cards'}</div>`+S.map(([s,R])=>`<div class="ws">${s} (${R.length})</div>`+R.map(r=>`<button class="wl" data-i="${rows.indexOf(r)}"><b>${r.code}</b>${r.name?`<span>${r.name}</span>`:''}${r.rel?'':'<em>not released</em>'}<i>${r.who}</i></button>`).join('')).join('');
+    ov.querySelectorAll('.wl').forEach(b=>b.onclick=()=>{WSWTOP=ov.scrollTop;ov.remove();rows[+b.dataset.i].open();wswBack(true);});};
+  ov.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,now=Date.now();
+    if(WSWCL&&WSWCL[0]===k&&now-WSWCL[1]<320&&k!=='rel'){/* only this one, everybody else red */WSWCL=null;const c=classes.find(x=>x.k===k||kids(x).includes(k)),rel=WSW.rel;WSW={};if(rel)WSW.rel=rel;
+      classes.forEach(x=>{if(x!==c)[x.k,...kids(x)].forEach(z=>{WSW[z]='r';});});if(k!==c.k)kids(c).forEach(z=>{WSW[z]='r';});WSW[k]='g';}
+    else{WSWCL=[k,now];WSW[k]={g:'r',r:''}[WSW[k]]??'g';}
+    paint();});
+  ov.querySelector('[data-clr]').onclick=()=>{WSW={};paint();};ov.querySelector('.wx').onclick=()=>{ov.remove();WSWTOP=0;};
+  paint();document.body.appendChild(ov);ov.scrollTop=WSWTOP;}
+/* over a card opened from the list: back to the list */
+function wswBack(on){document.querySelectorAll('.wswback').forEach(x=>x.remove());if(!on)return;const d=document.createElement('div');d.className='wswback';d.innerHTML='<button class="chip">← Back to the list</button>';d.firstChild.onclick=()=>wswOpen();$('card').insertAdjacentElement('beforebegin',d);}
+function wswRows(){const M=whoMap(),rows=[];
+  const nm=id=>String(id).replace(/</g,'&lt;'),add=(spec,st,set,rel)=>rows.push({sec:`${st.topic} · ${st.name}`,o:STEPS.indexOf(st),code:cardCode({spec,home:st}),name:nm(spec.id),rel,set,who:whoGets(spec.id),
+    open(){lvRestore();RUNMODE='';step={...st,id:'pin',groups:()=>[orderedCtrl([spec])]};ctrls=step.groups();ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();window.scrollTo(0,0);}});
+  Object.keys(M).forEach(id=>{const st=STEPS.find(s=>M[id][s.id]);if(st&&WHOSP[id])add(WHOSP[id],st,new Set(Object.values(M[id]).flatMap(x=>[...x]).map(g=>'G '+g)),true);});
+  dryRun(()=>{const o=step;try{STEPS.filter(s=>s.teacherOnly).forEach(st=>{step=st;for(const g of st.groups()){let s,k=0;while(k<500&&(s=g.next())){k++;if(!M[s.id]&&!rows.some(r=>r.id===s.id)){add(s,st,new Set(),false);rows[rows.length-1].id=s.id;}try{g.result&&g.result(s,true,{});}catch(_){}}}});}catch(_){}finally{step=o;}});
+  return {classes:[{k:'G',label:'',kids:['A','B','C','D']}],rows:rows.sort((a,b)=>a.o-b.o)};}
 /* ---------- claude.ai version: students are sent to the app's own website (one tap) ---------- */
 const NEW_SITE='https://flashcards.tersaakov.com/';
 /* how many different cards a level has, and how many of them a student has learned (latest answer right) */
@@ -5168,7 +5236,7 @@ const KREVCTRL={next(){return null;},result(spec,ok){const k=krevSt(),id=spec.id
     if(KREVC%3===0){const id=krevNext();if(id){KREVLAST=id;krevSt().n++;saveStore();slots.push({spec:SPEC_BY_ID[id],ctrl:KREVCTRL,rev:true,krev:id});return true;}}}
   return _pl.apply(this,arguments);};}
 /* ---------- teacher: reset one level (her own progress only) ---------- */
-function teacherReset(id){ST.done=(ST.done||[]).filter(x=>x!==id);['lv','gm','mp','res','left','leftT','lvBak'].forEach(f=>{if(ST[f])delete ST[f][id];});
+function teacherReset(id){ST.done=(ST.done||[]).filter(x=>x!==id);['lv','gm','mp','res','left','leftT','lvBak','rl'].forEach(f=>{if(ST[f])delete ST[f][id];});
   if(ST.pend)ST.pend=ST.pend.filter(x=>x!==id);ST.wipe=ST.wipe||{};const now=Date.now();Object.keys(ST.wipe).forEach(k=>{if(now-ST.wipe[k]>86400000)delete ST.wipe[k];});ST.wipe[id]=now;
   if(JUSTDONE===id)JUSTDONE=null;if(step&&step.id===id){step=null;slots=[];RUNMODE='';}saveStore();if($('map')){$('map').innerHTML=mapHTML();wireMap();}}
 {const _mh2=mapHTML;mapHTML=function(){let h=_mh2.apply(this,arguments);if(!TEACHER)return h;
@@ -5336,7 +5404,7 @@ const srLv=id=>{const g=srG();return id==='a0'?SR_ALL.a0.filter(k=>/[AB]/.test(g
 const srIs=id=>Object.prototype.hasOwnProperty.call(SR_ALL,id);
 const SR_IDS=Object.keys(SR_ALL),SR_NEW=Object.keys(SR_SRC);
 /* cards that become one card with random versions: name, groups, kinds, when (g: each kind when it is green, y: gold, Y: all together at gold), the card that takes their place */
-const SR_MG=[['mRBC','B','X9Z 355 NXE B5H NRN E73','g','RBC'],['mWGH','B','DXD PR7 3R3 TZD HKK 6ZR','g','WGH'],['mGES','BCD','GES VQK K48','g'],['mWRD','B','5Q3 73C Y4P XN5 EKP','g'],['mCOR','ABCD','RRP B2V 498','g'],
+const SR_MG=[['mRBC','B','X9Z 355 NXE B5H NRN E73','g','RBC'],['mWGH','B','DXD PR7 3R3 TZD HKK 6ZR','g','WGH'],['mGES','BCD','GES VQK K48','g'],['mWRD','','5Q3 73C Y4P XN5 EKP','g'],['mCOR','ABCD','RRP B2V 498','g'],
   ['mALT','BCD','9TG 2FS UKN GEB','g'],['mSSD','BCD','NAH J3A 7BY YA6','g'],['m9TG','A','9TG 2FS','g'],['mUKN','A','UKN GEB','g'],['mNAH','A','NAH J3A','g'],['m7BY','A','7BY YA6','g'],['mMTJ','BCD','MTJ DDZ 479 HSE XRR','g'],
   ['mP7V','CD','t99N t86D tP7V','y'],['m25X','AB','t25X tZS4 tMYA','y'],['mM23','ABCD','tM23 tCSX tD4S','y'],['mV4H','CD','tV4H t9BY t8TB t8AZ','y'],['mFUS','ABCD','tFUS t6ZE t8UZ','y'],['mJ86','CD','tJ86 tQ72 tR8Z','y'],
   ['ALT','ABCD','alt altout','Y'],['ISO','ABCD',ISO_KEYS.join(' '),'Y']].map(([n,g,k,at,one])=>({n,g,K:k.split(' '),at,one}));
@@ -5346,7 +5414,10 @@ const srMg=k=>SR_MG.find(m=>m.g.includes(srG())&&m.K.includes(k));
 const SR_MK={};Object.entries({a:'P8Z KX6 85G 5SJ XDD VZP KKQ HWA KEW T73 YFJ X3M 6NP 77J HRY 96S FP3 DN6 6FS JGU RGM WTB 6VJ X9Z 355 NXE B5H NRN E73 DXD PR7 3R3 TZD HKK 6ZR 593 4A2 YC3 QA9 Q7U XRD GES VQK K48 ZJU CZG 35V 5Q3 73C Y4P XN5 PED EXW W45 7K4 EKP WTH MTJ DDZ 479 HSE XRR tDBM tFVV tBS7 tG63',
   ab:'K6G Q8U MA8 X7J QS2 428 6EX QV8 CY3 J6F TSN TZT tCWJ tVX5 tB5X tWPC t99N t86D tP7V t8TP tQ9K t3GR tGMN t98V tV4H t9BY t8TB t8AZ tJ86 tQ72 tR8Z',bcd:'RBC WGH',
   abcd:'42C XHB KGZ V3P M2E N9P G7T PKH YQH HSK EG3 2WD 8BN AZT WXH T8E E6R V37 ESZ 88Y 4EX Q7T SEB CG3 ZF9 N8X SZV SNE TYJ BJN XY8 BUZ 69X GNU MN9 944 tBTY median bis alt altout '+ISO_KEYS.join(' ')}).forEach(([g,L])=>L.split(' ').forEach(k=>SR_MK[k]=g.toUpperCase()));
-const srMarked=k=>!!SR_MGN[k]||!!srMg(k)||(SR_MK[k]||'').includes(srG());
+/* cards that students grade themselves (Alina, Dec 24): groups B, C and D learn them once in the level (right on the first try, or 2 right in a row after a mistake),
+   then they rest for good and count as gold; group A keeps them in review until they are really gold. The marks above don't change that. mWRD was made of such cards only */
+const srSelf=k=>!!(SRS[k]&&SRS[k].self),srOnce=k=>srSelf(k)&&srG()!=='A';
+const srMarked=k=>!srSelf(k)&&srMarked0(k),srMarked0=k=>!!SR_MGN[k]||!!srMg(k)||(SR_MK[k]||'').includes(srG());
 /* what a card is about: two cards on the same topic don't come one after another, and review topics come up in proportion to what is due */
 const SR_TOP={};Object.entries({objects:'P8Z KX6 85G 7G4 C6B 42C K6G VZP KKQ HWA N9P G7T',parperp:'Q8U MA8 QS2 428 2WD 96S FP3 8BN AZT',names:'XHB KGZ MYA 5SJ XDD B9K CY3 TYJ WXH T8E E6R TZT 4KY',length:'V3P M2E PKH',symbols:'KEW T73 YFJ X7J X3M HSK EG3',measure:'YQH 4A2 BJN',
   congruent:'6EX QV8 6NP 77J J6F TSN HRY Q7U',pwp:'V37 ESZ DN6 XRD GES VQK K48 mGES',angletypes:'6FS JGU RGM X9Z 355 NXE B5H NRN E73 DXD PR7 3R3 TZD HKK 6ZR RBC WGH mRBC mWGH WTB 6VJ SNE QA9 S7D XY8',anglepairs:'88Y BSK 4EX Q7T SEB ZF9 N8X DZ2 YC3 SZV',bisector:'593 CG3',
@@ -5395,7 +5466,9 @@ const srRec=k=>srStore().c[srKey(k)];
 const srIv=c=>c&&c.mode==='grow'?c.iv||0:0;
 function srCol(c){if(!c)return 'r';const d=srIv(c);if(c.keep===2||d>=21)return 'y';if(c.keep===1||d>=4.5)return 'g';return !c.w||(c.w===1&&c.fw)?'l':'o';}
 /* an unmarked card that is really gold (not only by the color it kept) is not shown any more */
-const srRest=k=>!srMarked(k)&&srIv(srStore().c[k])>=21;
+const srRest=k=>srOnce(k)?srOk(srStore().c[k]):!srMarked(k)&&srIv(srStore().c[k])>=21;
+/* the color of a kind */
+const srColK=k=>{const c=srRec(k);return srOnce(k)&&srOk(c)?'y':srCol(c);};
 const srLate=(c,k)=>{if(!c||!c.due||(k&&(srRest(k)||srWait(k))))return false;const d=new Date(c.due);d.setDate(d.getDate()+14);return NOW()>=d.getTime()&&srDay()>srStore().day;};
 const srCards=id=>[...new Set(srLv(id).map(srKey))];
 const srDueNow=k=>{const c=srStore().c[k];return !!c&&c.due<=NOW()&&!srRest(k);};
@@ -5481,10 +5554,13 @@ function srInit(){if(!ST||PID==='preview'||PID==='guest')return;const o=srStore(
   if(!o.mv&&srRdy())srMove();srBack();
   /* shown per session: only the present session is ever used, so the older counts don't fill up the saved row */
   Object.values(ST.cards||{}).forEach(c=>{if(c.sv&&Object.keys(c.sv).length>1)c.sv=c.sv[SESS]?{[SESS]:c.sv[SESS]}:{};});
+  /* a level in which only self-graded cards were not green yet is finished now */
+  if(o.mv)SR_IDS.forEach(id=>{if(!isDone(id)&&srBegun(id)&&srLv(id).some(srOnce)&&srLv(id).every(k=>/[yg]/.test(srColK(k)))){ST.done.push(id);o.k[id]=Math.max(o.k[id]||0,1);}});
   if(o.mv)SR_IDS.forEach(id=>{['left','leftT','res'].forEach(f=>{if(ST[f]&&ST[f][id])delete ST[f][id];});});
   srMerge1();}
 /* the saved copy from the spreadsheet is here (or can't be reached): now the old progress can be moved */
 function srGo(){try{srInit();saveStore();}catch(e){console.error(e);}}
+const srKind=id=>Object.keys(SRS).find(k=>SRS[k].id===id)||srKindOf(id);
 const srKindOf=x=>{const s=String(x);return s.startsWith('Isosceles: tap ')?s.slice(15):/^Construct: median/.test(s)?'median':/^Construct: bis/.test(s)?'bis':s==='Construct: alt L7'?'altout':/^Construct: alt/.test(s)?'alt':'';};
 /* two devices: for every card the copy answered last counts; merged stays merged, open stays open, the first day is the earlier one */
 function srJoin(L,R){if(!R||!R.c)return L;if(!L||!L.c)return R;const o={day:Math.min(L.day||1e9,R.day||1e9),c:{},m:{...R.m,...L.m},j:{},k:{},open:{...R.open,...L.open},rst:{}};if(L.mv||R.mv)o.mv=1;
@@ -5516,12 +5592,12 @@ function srResult(s,ok,ctl,inst){const k=s.srk;if(!k||(ok!==true&&ok!==false))re
   if(/[gy]/.test(srCol(c)))c.gr=1;if(!ok)srHelp(s,c,inst);else SRHELP=[];
   srMerge1();
   home.forEach(id=>{if(ok&&!o.open['>'+id]&&earlyOK(id)){o.open['>'+id]=1;const N=srOpens(id);if(N.length&&ctl)ctl.pop=N;}
-    const G=srLv(id).map(x=>srCol(srRec(x))),n=G.length,g=G.filter(x=>/[yg]/.test(x)).length,y=G.filter(x=>x==='y').length;if((ST.lv||{})[id]||(ctl&&ctl.sr===id))lvRec(id).extra=`Graduated: ${g} of ${n} · Mastered: ${y} of ${n}`;
+    const G=srLv(id).map(srColK),n=G.length,g=G.filter(x=>/[yg]/.test(x)).length,y=G.filter(x=>x==='y').length;if((ST.lv||{})[id]||(ctl&&ctl.sr===id))lvRec(id).extra=`Graduated: ${g} of ${n} · Mastered: ${y} of ${n}`;
     const st=STEPS.find(x=>x.id===id),say=w=>{if(!TEACHER)try{fetch(formHref(`${w}: ${lvName(st)}`,lvLine(id)),{mode:'no-cors',keepalive:true});}catch(_){}};if(!st)return;
     if(ok&&g===n&&!isDone(id)){ST.done.push(id);o.k[id]=Math.max(o.k[id]||0,1);if(ctl)ctl.green=true;say('LEVEL DONE');}
     if(ok&&y===n&&(ST.mp||{})[id]!==100){ST.mp=ST.mp||{};ST.mp[id]=100;o.k[id]=2;ST.mrep=ST.mrep||{};if(!ST.mrep[id]){ST.mrep[id]=1;say('MASTERED');}}});
   saveStore();}
-function srCtrl(id){const c0=k=>srStore().c[k];let last=null;const spec=k=>{last=k;return srCard(k);},live=()=>srCards(id).filter(k=>!SRSKIP.has(k));
+function srCtrl(id){const c0=k=>srStore().c[k];let last=null;const spec=k=>{last=k;return srCard(k);},live=()=>srCards(id).filter(k=>!SRSKIP.has(k)&&!srRest(k));
   const other=L0=>{const L=srSep(L0);return L.find(k=>k!==last&&SR_TOP[k]!==SRTOP)||L.find(k=>k!==last)||L[0];},far=L=>L.some(k=>srFar(k)>=3);
   const ctl={sr:id,again:()=>live().some(k=>c0(k)&&c0(k).again),
     /* only cards whose sibling was just answered are left here */
@@ -5534,7 +5610,7 @@ function srCtrl(id){const c0=k=>srStore().c[k];let last=null;const spec=k=>{last
       const T=[due.filter(k=>!green(k)),due.filter(green),nw].filter(x=>x.length),t=T.find(far)||T[0];if(t)return spec(other(t));
       return all.length?spec(other(shuffle(all))):null;},
     result(s,ok,inst){srResult(s,ok,ctl,inst);},
-    status(plain){const G=srLv(id).map(x=>srCol(srRec(x))),t=`Learned: ${G.filter(x=>/[yg]/.test(x)).length} of ${G.length} · Mastered: ${G.filter(x=>x==='y').length} of ${G.length}`;return plain?t:`<span class="gk ok">${t}</span>`;}};
+    status(plain){const G=srLv(id).map(srColK),t=`Learned: ${G.filter(x=>/[yg]/.test(x)).length} of ${G.length} · Mastered: ${G.filter(x=>x==='y').length} of ${G.length}`;return plain?t:`<span class="gk ok">${t}</span>`;}};
   return ctl;}
 /* ---------- review cards: every card that has been green, in every level ----------
    groups B, C and D: 2 cards of the level, then 1 review card; group A: 10 cards of the level, then 10 review cards (as many as are due).
@@ -5547,10 +5623,28 @@ function srRvPick(){let D=srRvDue();if(!D.length&&RVONLY)D=srRvDue(true);if(!D.l
   let P=D.filter(k=>SR_TOP[k]!==SRTOP);if(!P.length)P=D;const L=T[SR_TOP[pick(P)]];return srG()==='A'?pick(L):shuffle(L).sort((a,b)=>srHard(b)-srHard(a))[0];}
 function srRvTurn(){const v=ST.rvn=ST.rvn||{l:0,r:0};if(srG()!=='A')return v.l>=2;if(v.r&&v.r<10)return true;if(v.r>=10){v.l=0;v.r=0;}return v.l>=10;}
 const srRvPush=k=>{const spec=srCard(k),h=STEPS.find(x=>x.id===srHome(spec.srz&&SRS[spec.srz]?spec.srz:k));slots.push({spec,ctrl:SR_REV,rev:true,home:h,ccT0:Date.now()});return true;};
+/* the round of updated cards: an answer there counts like any other answer, so the card isn't due again right after (Alina, Dec 24) */
+function updCtrl(id,pu){const L=srLv(id),o=srStore(),c=blockCtrl(updSpecs(pu).map(s=>{const k=srKind(s.id),one=SR_MG.find(m=>m.one===k&&m.g.includes(srG()));
+    if(one&&o.c[one.n])return {...s,srk:one.n};if(!k||!L.includes(k))return s;const key=srKey(k);return key===k?{...s,srk:k}:{...s,srk:key,srz:k};}));
+  c.result=(s,ok,inst)=>srResult(s,ok,null,inst);return c;}
 /* what opens the next levels: every card right on the first try, or 2 right in a row after a mistake */
 const earlyOld=earlyOK;
 earlyOK=r=>srIs(r)?!!(ST.sr&&ST.sr.open&&(ST.sr.open['>'+r]||(r==='tri6'&&ST.sr.open.iso1)))||srLv(r).every(k=>srOk(srRec(k))):earlyOld(r);
 const srOpens=id=>STEPS.filter(s=>s.req.includes(id)&&!isDone(s.id)&&!((ST.lv||{})[s.id]||{}).total&&s.req.every(r=>r===id||isDone(r)||earlyOK(r))).map(s=>s.id);
+/* teacher view, under "who gets this card": in which groups it is on spaced repetition, and with which cards it merges (Alina, Dec 24).
+   Worked out for every group with the rules above (srMarked, srOnce, SR_MG), so it can't differ from what the students get */
+const srCodeOf=k=>{const l=srHome(k);return cardCode({spec:srSpec(k),home:STEPS.find(s=>s.id===l)});};
+function srWho(id){const m=whoMap()[id]||{},in1=Object.keys(m).filter(srIs),k=srKind(id),out=[];if(!in1.length||!k)return Object.keys(m).length?null:[];
+  const keep=WHOG;try{[...new Set(in1.flatMap(l=>[...m[l]]))].sort().forEach(g=>{WHOG=g;const M=SR_MG.find(x=>x.g.includes(g)&&(x.K.includes(k)||x.one===k));
+    out.push({g,on:srMarked(k)||!!M,once:srOnce(k),at:M?(M.at==='g'?'green':'gold'):'',mg:M?M.K.filter(x=>x!==k):[]});});}finally{WHOG=keep;}return out;}
+function srLines(id){const W=srWho(id);if(!W)return '<br>Spaced repetition: not yet';if(!W.length)return '';
+  const by=f=>{const o={};W.forEach(w=>{const t=f(w);if(t)(o[t]=o[t]||[]).push(w);});return Object.entries(o);},gs=L=>L.map(w=>w.g).join(', ');
+  const one=by(w=>w.on?'Spaced repetition':w.once?'rests once learned':'rests once mastered').sort((a,b)=>b[0].startsWith('S')-a[0].startsWith('S')).map(([t,L])=>`${t}: ${gs(L)}`).join(' · ');
+  const mg=by(w=>w.mg.length?`with ${w.mg.length} other${w.mg.length>1?'s':''}, at ${w.at}|${w.mg.join(' ')}`:'').map(([t,L])=>{const [a,ks]=t.split('|'),keep=WHOG;let C='';WHOG=L[0].g;try{C=ks.split(' ').map(srCodeOf).join(', ');}finally{WHOG=keep;}
+      return `<button class="mgb" title="${C}" data-c="${C}">${gs(L)} (${a})</button>`;}).join('; '),ind=W.filter(w=>!w.mg.length);
+  return '<br>'+(one[0]==='r'?'R'+one.slice(1):one)+'<br>'+(mg?`Merged: ${mg}`+(ind.length?` · independent: ${gs(ind)}`:''):'Independent');}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.mgb');if(!b)return;e.preventDefault();e.stopPropagation();const w=b.closest('.whog'),o=w.querySelector('.mgc');if(o){const same=o.dataset.c===b.dataset.c;o.remove();if(same)return;}
+  const d=document.createElement('div');d.className='mgc';d.dataset.c=b.dataset.c;d.textContent=b.dataset.c;w.appendChild(d);},true);
 /* the lists of a level (class check, card codes, who gets a card) show every card once */
 SR_NEW.forEach(id=>{const st={tri1:TRI1_STEP,tri2:TRI2_STEP,tri3:TRI3_STEP}[id]||STEPS.find(s=>s.id===id);st.groups=()=>[orderedCtrl([...srLv(id).map(k=>SRS[k]),...(WHOG==='B'&&id==='a0'?[SRS.RBC,SRS.WGH]:[])])];});
 TRI6_STEP.groups=()=>[orderedCtrl([tConstruct('median',6),tConstruct('median',7),tConstruct('bis',6),tConstruct('bis',7),tConstruct('alt',6),ALTOUT])];
@@ -5562,10 +5656,10 @@ ISO_STEP.groups=()=>[orderedCtrl(ISO_KEYS.map(isoTap))];
   const pu=TEACHER?pendUpd(id):[];if(!pu.length&&!srLeft(id)){lvRestore();step=STEPS.find(s=>s.id===id);if(srRvDue(true).length)RVONLY=true;else{step=null;slots=[];showMap(true);paint();srBye(id,{});return;}}
   lvRestore();window.LVSTART=window.ACTLAST=Date.now();window.LVSEEN=new Set();window.LEFTRUN=new Set();LEFTMSG=null;JUSTDONE=null;RUNMODE='';UPDRUN=null;
   if(pu.length){RUNMODE='upd';UPDRUN={id,n:Math.max(...pu.map(u=>u.n))};ST.lvBak=ST.lvBak||{};ST.lvBak[id]=JSON.parse(JSON.stringify(lvRec(id)));}
-  step=STEPS.find(s=>s.id===id);ctrls=pu.length?[blockCtrl(pu.flatMap(u=>u.specs()))]:[srCtrl(id)];window.MOBS=[];ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();};
+  step=STEPS.find(s=>s.id===id);ctrls=pu.length?[updCtrl(id,pu)]:[srCtrl(id)];window.MOBS=[];ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();};
  const _pl=pull;pull=function(){const c=ctrls[0];let ag=false;
   if(srRvOn()){if(SRHELP.length){slots.push({spec:{...SRHELP.shift()},ctrl:null,rev:true,plain:true});return true;}
-    const o=srStore().c,rk=Object.keys(o).find(k=>o[k].again&&o[k].gr&&SR_TOP[k]&&!SRSKIP.has(k)&&!(step&&srIs(step.id)&&srCards(step.id).includes(k)));if(rk)return srRvPush(rk);
+    const o=srStore().c,rk=Object.keys(o).find(k=>o[k].again&&o[k].gr&&SR_TOP[k]&&!SRSKIP.has(k)&&!srRest(k)&&!(step&&srIs(step.id)&&srCards(step.id).includes(k)));if(rk)return srRvPush(rk);
     ag=!!(c&&c.sr&&c.again());
     if(!ag&&(RVONLY||srRvTurn())){const k=srRvPick();if(k){const v=ST.rvn=ST.rvn||{l:0,r:0};if(srG()==='A')v.r++;else v.l=0;return srRvPush(k);}
       if(srG()==='A'&&ST.rvn&&ST.rvn.r)ST.rvn={l:0,r:0};}
@@ -5596,14 +5690,14 @@ nextUp=function(){return STEPS.find(s=>(srIs(s.id)?srOwn(s.id)>0:!isDone(s.id))&
 const lvStarted=s=>isDone(s.id)||!!((ST.lv||{})[s.id]&&ST.lv[s.id].total)||!!((ST.res||{})[s.id]&&(ST.res[s.id].log||[]).length)||!!((ST.lad&&typeof LAD_LV!=='undefined'&&LAD_LV.includes(s.id)&&GRP==='A'&&!TEACHER)&&ladSpecs(s.id).some(x=>x&&ST.lad[x.id]));
 const SR_WORD={r:'not started',l:'learning',g:'learned',o:'needs work',y:'mastered'};
 function srBtn(s,open,next){const K=srLv(s.id),n=K.length,P=[],on=open&&srBegun(s.id);/* locked or not started: plain red */
-  if(!on)P.push({c:'r',d:0,m:n});else ['y','g','l','o','r'].forEach(c=>[0,1].forEach(d=>{const m=K.filter(k=>{const r=srRec(k);return srCol(r)===c&&(/[yg]/.test(c)&&srLate(r,srKey(k))?1:0)===d;}).length;if(m)P.push({c,d,m});}));
+  if(!on)P.push({c:'r',d:0,m:n});else ['y','g','l','o','r'].forEach(c=>[0,1].forEach(d=>{const m=K.filter(k=>{const r=srRec(k);return srColK(k)===c&&(/[yg]/.test(c)&&srLate(r,srKey(k))?1:0)===d;}).length;if(m)P.push({c,d,m});}));
   const all=c=>P.every(p=>c.includes(p.c)&&!p.d),one=P.length===1,cls=one&&P[0].c==='r'?'red':all('y')?'goldd':all('yg')?'green':'';let used=0;
   const parts=P.map((p,j)=>{const v=j===P.length-1?100-used:Math.round(100*p.m/n);used+=v;return `<b class="kc${p.c}${p.d?' du':''}" style="width:${100*p.m/n}%">${one||p.m/n<.14?'':`<u>${v}%</u>`}</b>`;}).join('');
   const due=on?srDueN(s.id):0,tip=P.map(p=>`${p.m} of ${n} ${SR_WORD[p.c]}${p.d?' (late)':''}`).join(', ');
   return `<button class="mstep lvb ${one?'one ':''}${cls} ${open?'':'locked'} ${next?'next':''}" data-id="${s.id}" ${open?'':'disabled'} title="${tip}"><i class="lvin">${parts}${one&&cls!=='red'&&cls?'<i class="lvsh"></i>':''}</i><i class="lvt">${open?'':'🔒 '}${s.name}${TEACHER&&pendUpd(s.id).length?' <i class="newtag">NEW</i>':''}</i>${due?`<i class="lvbd">${due} to review</i>`:''}</button>`;}
 /* Tracker, "Working on" */
 {const _ms=midSummary;midSummary=function(){const L=[_ms.apply(this,arguments)];try{const o=ST.sr;if(o&&o.c)SR_IDS.forEach(id=>{const C=srCards(id).map(k=>o.c[k]).filter(c=>c&&c.n);if(isDone(id)||!C.length||!srBegun(id))return;const st=STEPS.find(x=>x.id===id);
-  if(st)L.push(`${lvName(st)}: ${srLv(id).filter(k=>/[yg]/.test(srCol(srRec(k)))).length}/${srLv(id).length} learned, ${C.reduce((a,c)=>a+c.n,0)} cards in`);});}catch(_){}return L.filter(Boolean).join('; ');};}
+  if(st)L.push(`${lvName(st)}: ${srLv(id).filter(k=>/[yg]/.test(srColK(k))).length}/${srLv(id).length} learned, ${C.reduce((a,c)=>a+c.n,0)} cards in`);});}catch(_){}return L.filter(Boolean).join('; ');};}
 /* the color key: one line at the top of the map, the words inside the bars (Alina, Dec 24) */
 const srLegend=()=>`<div class="lvleg">${['r','o','l','g','y'].map(c=>`<em class="kc${c}">${SR_WORD[c]}</em>`).join('')}</div>`;
 

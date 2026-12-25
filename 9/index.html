@@ -44,6 +44,11 @@ h1{font-size:26px;font-weight:700;margin:0 0 8px}
 .tag{position:absolute;top:14px;left:18px;font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.3px}
 .cid{position:absolute;top:14px;right:18px;font-size:12px;color:var(--muted)}
 /* teacher view: who gets this card */
+.wsw{position:fixed;inset:0;z-index:900;background:var(--bg,#eef3fb);overflow:auto;padding:14px 14px 60px;font-family:Nunito,sans-serif}.wsw .wi{max-width:760px;margin:0 auto}.wsw .wh{display:flex;align-items:center;gap:10px}.wsw h2{font-size:22px;margin:0;flex:1}
+.wsw .wx{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);padding:6px 10px}.wsw .wr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.wsw .wb{border:1.5px solid var(--line);background:#fff;color:#1f2433;border-radius:10px;padding:7px 13px;font:700 15px Nunito,sans-serif;cursor:pointer;min-width:42px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.wsw .wb.cl{min-width:98px}.wsw .wb.g{background:#2e9e5b;border-color:#2e9e5b;color:#fff}.wsw .wb.r{background:#d64545;border-color:#d64545;color:#fff}.wsw .wn{font-size:13px;color:var(--muted);line-height:1.4;margin:4px 0 2px}.wsw .wc{font-size:17px;font-weight:800;margin:12px 0 4px}
+.wsw .ws{font-size:14px;font-weight:800;color:var(--muted);margin:14px 0 4px}.wsw .wl{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 11px;margin:0 0 5px;font:600 15px Nunito,sans-serif;cursor:pointer}.wsw .wl b{white-space:nowrap}.wsw .wl span{overflow-wrap:anywhere}.wsw .wl i{font-style:normal;font-size:12.5px;color:var(--accent);flex-basis:100%}.wsw .wl em{font-style:normal;font-size:12px;font-weight:800;color:#b45309}
+.wswback{display:flex;justify-content:center;gap:4px;margin:0 0 8px}
 .whog{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 12px;text-align:center;line-height:1.35;max-width:100%;margin-top:2px}
 .relb{font:800 12px Nunito,sans-serif;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:3px 11px;margin:2px 0 2px 4px;cursor:pointer}.relb[data-rel=undo],.relb[data-rel=no]{background:none;color:var(--accent);border:1px solid var(--accent);padding:2px 9px}@media (prefers-color-scheme:dark){.relb{color:#12151c}}
 .q{font-size:21px;font-weight:700;text-align:center;text-wrap:balance;max-width:560px}
@@ -654,10 +659,32 @@ const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+
 /* ===== saving to the spreadsheet (same script as the geometry app) ===== */
 const SAVE_URL=/(^|\.)github\.io$|(^|\.)tersaakov\.com$/.test(location.hostname)?'https://script.google.com/macros/s/AKfycbwsKDN_bPclueFdAjqtvN8yBbGbL-5R4ZL-npb_qKgEn3UIkoiC5gjXVF5EE4xZpBU/exec':'';
 let CLOUD_READY=false,CLOUD_T=null,CLOUD_LAST='';
-function cloudPost(o,fail){if(!SAVE_URL)return;const body=JSON.stringify({code:PID,...o});
-  try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<60000}).then(()=>{},()=>{fail&&fail();});}catch(_){fail&&fail();}}
+/* ----- one message at a time to the spreadsheet script (Alina, Dec 24: no lost "level done" messages) -----
+   The script answers {ok:true} once a row is really written. When it is too busy it gives up without writing anything, so only an ok counts as sent.
+   POSTRD: true = its answers can be read here, false = they can't (then a message counts as sent once it is out, as before), null = not known yet.
+   A save can be sent twice without harm, so the saves find that out; reports and answer rows wait for it */
+let POSTRD=null,POSTBAD=0,POSTP=Promise.resolve(),LEAVING=false;
+window.addEventListener('pagehide',()=>{LEAVING=true;},true);window.addEventListener('pageshow',()=>{LEAVING=false;});
+const goingAway=()=>LEAVING||document.visibilityState==='hidden';
+/* gives true: written; null: the script refused it, no use to try again; false: not written, or nobody knows */
+async function post1(body,probe){const ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=setTimeout(()=>{try{ctl&&ctl.abort();}catch(_){}},90000);
+  const f=mode=>fetch(SAVE_URL,{method:'POST',mode,headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<60000,...(ctl?{signal:ctl.signal}:{})});
+  try{if(POSTRD!==false){
+      try{const t=await (await f('cors')).text();let j=null;try{j=JSON.parse(t);}catch(_){}if(j&&typeof j.ok==='boolean'){POSTRD=true;return j.ok||null;}return false;}
+      catch(_){if(POSTRD===true||!probe)return false;}
+      await f('no-cors');if(++POSTBAD>=3)POSTRD=false;return POSTRD===false;}
+    await f('no-cors');return true;}catch(_){return false;}finally{clearTimeout(tm);}}
+function postS(o,probe){const body=JSON.stringify({code:PID,...o}),go=()=>post1(body,probe);if(goingAway())return go();const p=POSTP.then(go);POSTP=p;return p;}
+/* how long to wait before trying again: 15 seconds, then twice as long each time, up to 8 minutes; not all students at the same moment */
+const postWait=n=>Math.min(480,15*2**Math.min(n,6))*1000*(.7+.6*Math.random());
+let SV_BUSY=false,SV_AGAIN=false,SV_N=0,SV_T=null;
+/* a save that didn't arrive is sent again, with whatever is newest by then */
+function savePost(s,o){const me=PID;SV_BUSY=true;postS(o,true).then(r=>{SV_BUSY=false;if(PID!==me)return;clearTimeout(SV_T);
+  if(r===false){if(CLOUD_LAST===s)CLOUD_LAST='';SV_T=setTimeout(()=>cloudSave(true),postWait(SV_N++));}else SV_N=0;
+  if(SV_AGAIN){SV_AGAIN=false;if(r!==false)cloudSave(false);}AFTERSAVE();});}
+const AFTERSAVE=()=>clogFlush();
 function cloudSave(now){if(!SAVE_URL||!CLOUD_READY)return;if(!TEACHER)try{rptSnap();}catch(e){}clearTimeout(CLOUD_T);
-  const go=()=>{const s=JSON.stringify(ST);if(s===CLOUD_LAST)return;CLOUD_LAST=s;const put=d=>cloudPost({type:'save',done:learnedCount(),data:d,mid:summary()},()=>{CLOUD_LAST='';});
+  const go=()=>{const s=JSON.stringify(ST);if(s===CLOUD_LAST)return;if(SV_BUSY&&!goingAway()){SV_AGAIN=true;return;}CLOUD_LAST=s;const put=d=>savePost(s,{type:'save',done:learnedCount(),data:d,mid:summary()});
     /* teacher: another device may have released a card since this page was opened, so look first and keep the newest list */
     if(TEACHER&&document.visibilityState!=='hidden')relGet().then(relMerge).catch(()=>{}).then(()=>{ST.rel=REL;put(JSON.stringify(ST));});else put(s);};
   if(now)go();else CLOUD_T=setTimeout(go,3000);}
@@ -666,15 +693,16 @@ function cloudSave(now){if(!SAVE_URL||!CLOUD_READY)return;if(!TEACHER)try{rptSna
 const CLK=()=>'trig4log_'+PID;let CLOG_MEM=[],CLOG_T=null,CLOG_BUSY=false;
 function clGet(){try{const v=localStorage.getItem(CLK());if(v!==null)return JSON.parse(v);}catch(_){}return CLOG_MEM.slice();}
 function clSet(q){q=q.slice(-1500);CLOG_MEM=q;try{localStorage.setItem(CLK(),JSON.stringify(q));}catch(_){}}
-function clogFlush(){if(!SAVE_URL||CLOG_BUSY||!PID||TEACHER)return;clearTimeout(CLOG_T);const q=clGet();if(!q.length)return;
-  const rows=q.slice(0,100);const body=JSON.stringify({code:PID,type:'log',rows});CLOG_BUSY=true;
-  const fail=()=>{CLOG_BUSY=false;};
-  try{fetch(SAVE_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body,keepalive:body.length<60000})
-    .then(()=>{const q2=clGet();q2.splice(0,rows.length);clSet(q2);CLOG_BUSY=false;if(q2.length)clogFlush();},fail);}catch(_){fail();}}
+/* 25 rows at a time: the script writes them one by one, and nobody else can save while it does */
+let CLOG_N=0,CLOG_NEXT=0;
+function clogFlush(){if(!SAVE_URL||CLOG_BUSY||!PID||TEACHER||POSTRD===null||Date.now()<CLOG_NEXT)return;clearTimeout(CLOG_T);const q=clGet();if(!q.length)return;
+  const rows=q.slice(0,25),me=PID;CLOG_BUSY=true;
+  postS({type:'log',rows}).then(r=>{CLOG_BUSY=false;if(PID!==me)return;if(r===false){CLOG_NEXT=Date.now()+postWait(CLOG_N++);return;}
+    CLOG_N=0;CLOG_NEXT=0;const q2=clGet();q2.splice(0,rows.length);clSet(q2);if(q2.length)clogFlush();});}
 /* the Level column in the sheet: subject and section, as the student sees them (Alina, Dec 22: "Algebra I" for the 7th graders) */
 const logLevel=card=>CLS==='X'?'Algebra I: '+levelOf(card).name:(card.cls==='P'?'Pre-Calc: ':'Trig: ')+SETS[card.set];
 function clogAdd(r){if(!SAVE_URL||TEACHER)return;const q=clGet();q.push(r);clSet(q);clearTimeout(CLOG_T);CLOG_T=setTimeout(clogFlush,4000);}
-if(typeof window!=='undefined'){window.addEventListener('online',()=>clogFlush());setInterval(()=>clogFlush(),30000);
+if(typeof window!=='undefined'){window.addEventListener('online',()=>{CLOG_NEXT=0;cloudSave(true);clogFlush();});setInterval(()=>clogFlush(),30000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')clogFlush();});}
 /* keep, for each card, the copy that was answered last */
 function cloudMerge(R){if(!R||!R.cards)return false;let ch=moveOld(R);
@@ -3143,7 +3171,7 @@ function keepCard(card){if(!CUR||CUR.card!==card||CUR.fin||PREVIEW)return;ST.kep
 function leaveCard(){if(!CUR||!CUR.card||CUR.fin||PREVIEW||TEACHER)return;const card=CUR.card;FORCE={id:card.id,n:Math.floor(Math.random()*10)};const same=!!(ST.kept&&ST.kept[card.id]);
   ST.left=(ST.left||0)+1;try{saveStore();}catch(e){}
   clogAdd({q:card.id,t:Date.now(),level:logLevel(card),card:card.id,res:'left',typed:same?'(left the card; same one comes back)':'(left the card; new version comes back)',sec:Math.round(Math.min(8000,Math.max(0,Date.now()-(CUR.t0||Date.now())))/100)/10});}
-function showHome(msg){leaveCard();REPEAT=null;if(keepOn()){FOCUS=null;FCLS=null;}if(UPDATE&&!TEACHER){showUpdate();return;}/* new messages are checked on the map too, at most once a minute */if(Date.now()-LASTMSG>60000){LASTMSG=Date.now();showMsgs(()=>{if(!CUR)showHome(msg);},true);}clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');el.classList.remove('pc');
+function showHome(msg){wswBack(false);leaveCard();REPEAT=null;if(keepOn()){FOCUS=null;FCLS=null;}if(UPDATE&&!TEACHER){showUpdate();return;}/* new messages are checked on the map too, at most once a minute */if(Date.now()-LASTMSG>60000){LASTMSG=Date.now();showMsgs(()=>{if(!CUR)showHome(msg);},true);}clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');el.classList.remove('pc');
   const avail=availFor(null);
   el.innerHTML=`<div class="home">${msg?`<div style="text-align:center"><div class="big">🎉</div><div class="q" style="text-align:center;text-align-last:center;max-width:none">${msg}</div></div>`:''}
     <div class="prow">${CLS==='TP'?`<button class="btn primary sbtn sA" id="practice" ${avail?'':'disabled'}>${avail?'Practice all':'All done for now'}</button>`:''}${['Trig','Pre-Calc'].filter(mp=>LEVELS.some(L=>L.map===mp&&lvlInfo(L,now).n)).map(mp=>{const sub=mp==='Trig'?'T':'P',ok=availFor(sub);
@@ -4016,7 +4044,7 @@ const relLine=(c,k)=>{const t=esc(whoGets(c,k)),on=k&&c.kt?!c.kt[k]:c.relB;if(!c
 function relSet(ids,on){const t=Date.now();const R={};ids.forEach(id=>R[id]={on:on?1:0,t});relMerge(R);ST.rel=REL;saveStore();cloudSave(true);teacherBar();paintStats();
   /* did it arrive? if not, once more, then say so */
   if(!SAVE_URL)return;const ok=S=>ids.every(id=>S[id]&&S[id].t>=t),again=n=>setTimeout(()=>relGet().catch(()=>({})).then(S=>{if(ok(S))return;if(n){CLOUD_LAST='';cloudSave(true);again(n-1);return;}
-    document.querySelectorAll('.whog').forEach(w=>{if(ids.includes(w.dataset.id))w.insertAdjacentHTML('beforeend',' <b style="color:var(--bad)">Not saved online yet. Check the internet and try again.</b>');});}),5000);again(1);}
+    document.querySelectorAll('.whog').forEach(w=>{if(ids.includes(w.dataset.id))w.insertAdjacentHTML('beforeend',' <b style="color:var(--bad)">Not saved online yet. Check the internet and try again.</b>');});}),8000);again(1);}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.relb');if(!b||!TEACHER)return;e.preventDefault();e.stopPropagation();const x=relKey(b.dataset.id),w=b.closest('.whog');if(!x||!w)return;const c=x.c,id=x.k||c.id;
   const paint=()=>{w.innerHTML=relLine(c,x.k);},k=b.dataset.rel;
   if(k==='undo'){relSet([id],false);paint();return;}if(k==='no'){paint();return;}
@@ -4060,11 +4088,12 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 24, 10:48 PM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 24, 11:38 PM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
-  $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
+  $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <button class="chip" id="wswb" title="Which cards a class or group gets">Who sees what</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
   $('tbar').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{clearInterval(WAIT_T);b.closest('details').open=false;RANDQ=null;if(b.dataset.kd){KF.id=b.dataset.p;KF.k=+b.dataset.kd;}showCard(byId(b.dataset.p),'list');});
+  $('wswb').onclick=()=>wswOpen();
   $('treset').onclick=()=>askInline($('treset'),'Reset everything?',()=>resetCards(CARDS.map(c=>c.id)));
   /* 10 random cards from different series (sections first, then sets), for testing; nothing is scheduled */
   /* card search: by code (with or without dashes) or section name; tap a result to preview it */
@@ -4081,6 +4110,41 @@ function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   /* every card students don't have yet, section by section, every kind of a card with kinds; nothing is scheduled (Alina, Dec 24) */
   $('tonlyb').onclick=()=>{RANDQ=tonlyCards();if(!RANDQ.length){RANDQ=null;return;}RANDN='';clearInterval(WAIT_T);nextInQ();};}
 const tonlyCards=()=>CARDS.filter(c=>!c.hidden&&(c.kinds&&c.kt?c.kinds.some(k=>c.kt[k]):c.tonly)&&(!V7||isAlg1(c))).sort((a,b)=>LEVELS.indexOf(levelOf(a))-LEVELS.indexOf(levelOf(b))).flatMap(c=>c.kinds?c.kinds.map((n,k)=>({c,k,n})).filter(x=>c.kt[x.n]):[{c,k:-1}]);
+/* ---------- teacher: who sees what (Alina, Dec 24) ----------
+   A button for every class and group: white = doesn't matter, green = they get the card, red = they don't. A class is green when anyone in it gets the card.
+   wswRows() (each app has its own) works out who gets a card with the same rule as the line on the card */
+let WSW={},WSWTOP=0,WSWCL=null;
+function wswOpen(){const old=document.querySelector('.wsw');if(old)old.remove();wswBack(false);const {classes,rows}=wswRows(),ov=document.createElement('div');ov.className='wsw';
+  const kids=c=>c.kids.map(g=>c.k+' '+g),all=['rel',...classes.flatMap(c=>[c.k,...kids(c)])];
+  const btn=(k,t,cl)=>`<button class="wb ${cl||''}" data-k="${k}">${t}</button>`;
+  ov.innerHTML=`<div class="wi"><div class="wh"><h2>Who sees what</h2><button class="wx" title="Close">✕</button></div>
+    <div class="wn">Green: they get the card. Red: they don't. White: doesn't matter. Double-click a button for only that group.</div>
+    ${classes.map(c=>`<div class="wr">${c.label?btn(c.k,c.label,'cl'):''}${c.kids.map(g=>btn(c.k+' '+g,g)).join('')}</div>`).join('')}
+    <div class="wr">${btn('rel','Released','cl')}<button class="wb" data-clr="1">Clear</button></div><div class="wo"></div></div>`;
+  const hit=r=>all.every(k=>!WSW[k]||(k==='rel'?r.rel:r.set.has(k))===(WSW[k]==='g'));
+  const paint=()=>{ov.querySelectorAll('[data-k]').forEach(b=>{b.classList.toggle('g',WSW[b.dataset.k]==='g');b.classList.toggle('r',WSW[b.dataset.k]==='r');if(b.dataset.k==='rel')b.textContent=WSW.rel==='r'?'Not released':'Released';});
+    const L=rows.filter(hit),S=[];L.forEach(r=>{const s=S.find(x=>x[0]===r.sec);if(s)s[1].push(r);else S.push([r.sec,[r]]);});
+    ov.querySelector('.wo').innerHTML=`<div class="wc">${L.length} ${L.length===1?'card':'cards'}</div>`+S.map(([s,R])=>`<div class="ws">${s} (${R.length})</div>`+R.map(r=>`<button class="wl" data-i="${rows.indexOf(r)}"><b>${r.code}</b>${r.name?`<span>${r.name}</span>`:''}${r.rel?'':'<em>not released</em>'}<i>${r.who}</i></button>`).join('')).join('');
+    ov.querySelectorAll('.wl').forEach(b=>b.onclick=()=>{WSWTOP=ov.scrollTop;ov.remove();rows[+b.dataset.i].open();wswBack(true);});};
+  ov.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,now=Date.now();
+    if(WSWCL&&WSWCL[0]===k&&now-WSWCL[1]<320&&k!=='rel'){/* only this one, everybody else red */WSWCL=null;const c=classes.find(x=>x.k===k||kids(x).includes(k)),rel=WSW.rel;WSW={};if(rel)WSW.rel=rel;
+      classes.forEach(x=>{if(x!==c)[x.k,...kids(x)].forEach(z=>{WSW[z]='r';});});if(k!==c.k)kids(c).forEach(z=>{WSW[z]='r';});WSW[k]='g';}
+    else{WSWCL=[k,now];WSW[k]={g:'r',r:''}[WSW[k]]??'g';}
+    paint();});
+  ov.querySelector('[data-clr]').onclick=()=>{WSW={};paint();};ov.querySelector('.wx').onclick=()=>{ov.remove();WSWTOP=0;};
+  paint();document.body.appendChild(ov);ov.scrollTop=WSWTOP;}
+/* over a card opened from the list: back to the list */
+function wswBack(on){document.querySelectorAll('.wswback').forEach(x=>x.remove());if(!on)return;const d=document.createElement('div');d.className='wswback';d.innerHTML='<button class="chip">← Back to the list</button>';d.firstChild.onclick=()=>wswOpen();$('card').insertAdjacentElement('beforebegin',d);}
+/* which groups get a card (or one version, kd): the same rule as whoGets() */
+function whoSet(c0,kd){const c=kd?kcOf(c0,kd):c0,S=new Set(),k=c.cls||'T',add=(a,b)=>{S.add(a);if(b)S.add(a+' '+b);};if(c.hidden)return S;
+  WHOP.forEach(p=>{if(!fits(c,p))return;if(p.CLS==='X')add('7_'+p.G7[0],p.G7[1]);else if(k==='P'&&p.CLS.includes('P'))add('Pre-Calc',p.PGRP||'C');else if(k==='T'&&p.CLS.includes('T'))add('Trig',p.GRP);});
+  if(isAlg1(c)&&c.g7&&c.g7.some(g=>g[0]==='1'))S.add('7_1');return S;}
+function wswRows(){whoGets(CARDS[0]);const g=(f,k)=>[...new Set(WHOP.filter(f).map(k))].sort(),rows=[];
+  CARDS.filter(c=>!c.hidden&&(!V7||isAlg1(c))).forEach(c=>(c.kinds||['']).forEach((n,k)=>rows.push({sec:levelOf(c).name,o:LEVELS.indexOf(levelOf(c)),code:n||shortId(c.id),name:'',rel:n&&c.kt?!c.kt[n]:!c.tonly,set:whoSet(c,n),who:esc(whoGets(c,n)),
+    open(){RANDQ=null;clearInterval(WAIT_T);if(n){KF.id=c.id;KF.k=k;}showCard(byId(c.id),'list');window.scrollTo(0,0);}})));
+  const cl=[{k:'7_1',label:'7_1',kids:[]},...['2','3'].map(z=>({k:'7_'+z,label:'7_'+z,kids:g(p=>p.CLS==='X'&&p.G7[0]===z,p=>p.G7[1])}))];
+  if(!V7)cl.push({k:'Pre-Calc',label:'Pre-Calc',kids:g(p=>p.CLS.includes('P'),p=>p.PGRP||'C')},{k:'Trig',label:'Trig',kids:g(p=>p.CLS.includes('T'),p=>p.GRP)});
+  return {classes:cl.filter(x=>x.kids.length||rows.some(r=>r.set.has(x.k))),rows:rows.sort((a,b)=>a.o-b.o)};}
 /* "Are you sure?" inside the page (the app's built-in browser cancels pop-up questions) */
 function askInline(btn,label,yes){const w=document.createElement('span');w.className='askin';
   w.innerHTML=`<b>${label}</b> <button class="chip ay" style="color:var(--bad);font-weight:800">Yes</button> <button class="chip an">No</button>`;
