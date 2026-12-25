@@ -490,7 +490,8 @@ const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||!c.lock||!c.lock())&&(!c.tonl
 /* teacher view: which classes and groups get a card (Alina, Dec 23). Worked out from the students' own codes with fits() above */
 let WHOP=null;
 /* kd = the code of one kind of a card with several kinds */
-function whoGets(c0,kd){const c=kd?kcOf(c0,kd):c0,un=kd?!!(c0.kt&&c0.kt[kd]):c0.tonly,rl=kd?c0.draft&&!un:c0.relB;
+/* ver = the place in VERS of one version */
+function whoGets(c0,kd,ver){const vr=ver==null?null:VERS[c0.id][ver],c1=kd?kcOf(c0,kd):c0,c=vr?verC(c1,vr):c1,un=kd?!!(c0.kt&&c0.kt[kd]):c0.tonly,rl=kd?c0.draft&&!un:c0.relB;
   if(!WHOP){const m={};Object.keys(CODE_G).filter(h=>h!==TEST_H).forEach(h=>{const p={CLS:CODE_C[h]||'T',GRP:CODE_G[h],PGRP:CODE_PG[h]||'',G7:CODE_7[h]||''};m[JSON.stringify(p)]=p;});WHOP=Object.values(m);}
   if(c.hidden)return 'Hidden: no student gets this card';
   const out=[],list=(ps,k)=>[...new Set(ps.map(k))].sort();
@@ -504,7 +505,7 @@ function whoGets(c0,kd){const c=kd?kcOf(c0,kd):c0,un=kd?!!(c0.kt&&c0.kt[kd]):c0.
   {const g=list(WHOP.filter(p=>p.CLS.includes('T')&&(c.cls||'T')==='T'&&fits(c,p)),p=>p.GRP);
     if(g.length){const lk=c.gate0?g.filter(x=>x!=='C'):[];out.push('Trig: '+g.join(', ')+(lk.length?` (${lk.join(', ')}: after ${shortId(c.gate0)})`:''));}}
   const w=out.join(' · ')||'no group';
-  const n=kd?kd+' ':'',U=(a,b)=>n?n+b:a;return un?(c.hold?'On hold, not released · for ':U('Not released yet','not released yet')+' · for ')+w:rl?U('Released','released')+' · for '+w:w;}
+  const n=vr?(kd||shortId(c0.id))+' '+vr.n+' ':kd?kd+' ':'',U=(a,b)=>n?n+b:a;return un?(c.hold?'On hold, not released · for ':U('Not released yet','not released yet')+' · for ')+w:rl?U('Released','released')+' · for '+w:vr?n.trim()+': '+w:w;}
 const LEVELS=[{name:'Definitions',sets:[0,5,1],map:'Trig'},{name:'Basic identities',sets:[2,7],map:'Trig'},{name:'Main trig identity',sets:[3,6,4],map:'Trig'},{name:'Exponent rules',sets:[20],map:'Pre-Calc'},{name:'Radicals',sets:[21],map:'Pre-Calc'},{name:'Logarithms',sets:[22],map:'Pre-Calc'},
   {name:'General and reference angles',sets:[30],map:'Trig'},{name:'Radians and degrees',sets:[31],map:'Trig'},{name:'Special angles',sets:[32],map:'Trig'},{name:'Unit circle',sets:[33],map:'Trig'},{name:'Periods',sets:[34],map:'Trig'},{name:'Signs of trig functions',sets:[35],map:'Trig'},{name:'Reduction formulas',sets:[36],map:'Trig'},{name:'Domain',sets:[23],map:'Pre-Calc'},{name:'Review of Algebra II',sets:[24],map:'Pre-Calc'},{name:'Absolute value',sets:[25],map:'Pre-Calc'},{name:'Monomials',sets:[26],map:'Pre-Calc'},{name:'Signs and fractions',sets:[27],map:'Pre-Calc'},
   {name:'Powers of 2, 3, 5, 6, 7',sets:[37],map:'Pre-Calc'},{name:'Squares of 2-digit numbers',sets:[38],map:'Pre-Calc'},{name:'Prime numbers',sets:[39],map:'Pre-Calc'}];
@@ -930,9 +931,11 @@ function shortId(id){if(SHORTK[id])return SHORTK[id];const m=id.match(/^(.+)-([F
 /* a card opened from the "new" list says why it is there; a card with several kinds shows which kind this one is (teacher view; Alina, Dec 23) */
 const newLabel=card=>TEACHER&&CUR&&CUR.card===card&&CUR.fromNew?`<div class="newl">${card.tonly&&!CUR.wasSeen?'New card':'Updated card'}</div>`:'';
 const kindCode=card=>TEACHER&&card.kinds&&CUR&&CUR.card===card&&CUR.inst&&CUR.inst.kind!=null?card.kinds[CUR.inst.kind]:'';
-function header(card){return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${kindCode(card)||shortId(card.id)}</div>${newLabel(card)}${TEACHER?`<div class="whog" data-id="${kindCode(card)||card.id}">${relLine(card,kindCode(card))}</div>`:''}`;}
+/* the version on screen, when the classes don't get the same ones */
+const curVer=card=>TEACHER&&CUR&&CUR.card===card&&CUR.inst&&CUR.inst.ver!=null&&VERS[card.id]?CUR.inst.ver:null;
+function header(card){const vn=curVer(card);return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${kindCode(card)||shortId(card.id)}${vn==null?'':' '+VERS[card.id][vn].n}</div>${newLabel(card)}${TEACHER?`<div class="whog" data-id="${kindCode(card)||card.id}" data-v="${vn==null?'':vn}">${relLine(card,kindCode(card),vn)}</div>`:''}`;}
 /* a version left on screen before its kind stopped being this student's: a new one is made */
-const keptOK=card=>{const v=card.kinds&&ST.kept[card.id]&&ST.kept[card.id].inst&&ST.kept[card.id].inst.v;return !v||(v.kind!=null&&kOn(card).includes(v.kind));};
+const keptOK=card=>{const o=ST.kept[card.id]&&ST.kept[card.id].inst,v=o&&o.v;if(!v)return true;if(card.kinds&&!(v.kind!=null&&kOn(card).includes(v.kind)))return false;return !VERS[card.id]||verOK(card,verOf(card,v,o.kz));};
 function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();return;}REFK=-1;if(!preview&&FORCE){if(card.id===FORCE.id)FORCE=null;else FORCE.n--;}$('card').classList.remove('plain','ang','bk-ok','bk-no','bk-nt');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);if(!preview){SEEN1.add(card.id);if(RECENT[0]!==card.id)RECENT.unshift(card.id);RECENT.length=Math.min(RECENT.length,8);}CUR={card,fromNew:!preview&&CHG.includes(card.id),T:null,typed:'',t0:Date.now(),made:{},kept:!preview&&ST.kept&&keptOK(card)&&ST.kept[card.id]||null};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;CUR.wasSeen=!!((ST.seenv||{})[card.id]||(ST.cards[card.id]||{}).n);
   const el=$('card');
   if(card.R){CUR.noSched=false;card.R.show(card);return;}
@@ -3163,7 +3166,7 @@ function RU(k,f){const old=CUR.kept&&CUR.kept[k];if(old&&'v' in old){const v=JSO
   /* never the same version twice in a row (Alina, Dec 23): make another one while it equals the last one shown. A card with one version stays as it is */
   const id=CUR.card.id+':'+k,LV=lastVer(),kz0=CUR.kz?{...CUR.kz}:null,kf0={...KF};let seed,v,key;
   for(let j=0;j<40;j++){if(j){CUR.kz=kz0?{...kz0}:null;Object.assign(KF,kf0);}seed=old?old.seed:Math.floor(Math.random()*4294967296);v=seeded(seed,f);key=verKey(v);if(old||key!==LV[id])break;}
-  if(LV[id]!==key){LV[id]=key;try{localStorage.setItem('lastver_'+PID,JSON.stringify(LV));}catch(e){}}
+  VF.id='';if(LV[id]!==key){LV[id]=key;try{localStorage.setItem('lastver_'+PID,JSON.stringify(LV));}catch(e){}}
   CUR.made[k]=plain(v)?{v,...(CUR.kz?{kz:{...CUR.kz}}:{})}:{seed};return v;}
 function keepCard(card){if(!CUR||CUR.card!==card||CUR.fin||PREVIEW)return;ST.kept=ST.kept||{};
   if(Object.keys(CUR.made).length&&Math.random()<.5)ST.kept[card.id]=CUR.made;else delete ST.kept[card.id];
@@ -3272,16 +3275,20 @@ function xnGen(rule,kind){
     const L=rule==='POW'?XPAR(XP(b,String(m)),String(n)):op(XP(b,String(m)),XP(b,String(n)));
     const B=vi(b),E=B+SUP(eJoin(rule,m,n)),R=XP(b,String(r)),pos=m>0&&n>0;
     const note=pos?WK(EQS([L,rule==='PROD'?`(${REP(B,m)})·(${REP(B,n)})`:rule==='QUOT'?fr(REP(B,m),REP(B,n)):REP(XP(b,String(m)),n),E,R])):WK(xnEx(rule,b),EQS([L,E,R]));
-    return {q:Q,L,R,pow:true,A:[],want:`${b}^{${r}}`,form:fPow(b),alt:fRecip(b),bad:XYEL,note};}
-  if(kind===2){const b=rnd(2,7),v=R7(XNE);let c1,c2;do{c1=rnd(1,4);c2=rnd(1,4);if(NEG7()){if(Math.random()<.5)c1=-c1;else c2=-c2;}}while([0,1].includes(comb(c1,c2))||(rule==='POW'&&c1===1&&c2===1));
+    return {q:Q,L,R,pow:true,A:[],want:`${b}^{${r}}`,form:fPow(b),alt:fRecip(b),bad:XYEL,ne:!pos,note};}
+  if(kind===2){const b=rnd(2,7),v=R7(XNE);let c1,c2;
+    /* one of the two powers is the letter alone: 5ˣ·5³ˣ, 7ˣ·7⁻³ˣ, 5⁴ˣ/5ˣ, 4ˣ/4⁻²ˣ (Alina, Dec 25) */
+    if(rule!=='POW')do{const a=rnd(2,6),ng=NEG7();[c1,c2]=!ng?[a,1]:R7([[a,-1],[-a,1]]);if((rule==='PROD'||ng)&&Math.random()<.5)[c1,c2]=[c2,c1];}while([0,1].includes(comb(c1,c2)));
+    else do{c1=rnd(1,4);c2=rnd(1,4);if(NEG7()){if(Math.random()<.5)c1=-c1;else c2=-c2;}}while([0,1].includes(comb(c1,c2))||(c1===1&&c2===1));
+    /* the back writes it out: x is 1x */const w=c=>rule!=='POW'&&Math.abs(c)===1?(c<0?'-1':'1')+v:eS(c,v);
     const r=comb(c1,c2);
     const L=rule==='POW'?XPAR(b+supH(eS(c1,v)),String(c2)):op(b+supH(eS(c1,v)),b+supH(eS(c2,v)));
-    return {q:Q,L,R:b+supH(eS(r,v)),numPow:true,autoPow:1,expL:v==='x'||v==='k'?v:'',A:[],want:`${b}^{${eS(r,v)}}`,form:fPow(String(b)),alt:fRecip(b),note:WK(EQS([L,b+SUP(eJoin(rule,eS(c1,v),rule==='POW'?c2:eS(c2,v))),b+supH(eS(r,v))]))};}
+    return {q:Q,L,R:b+supH(eS(r,v)),numPow:true,autoPow:1,expL:v==='x'||v==='k'?v:'',A:[],want:`${b}^{${eS(r,v)}}`,form:fPow(String(b)),alt:fRecip(b),ne:c1<0||c2<0,note:WK(EQS([L,b+SUP(eJoin(rule,w(c1),rule==='POW'?c2:w(c2))),b+supH(eS(r,v))]))};}
   /* Pre-Calc group B gets negative bases only (Alina, Dec 24) */const nb=!TEACHER&&CLS!=='X'&&PGRP==='B',b=nb||NEG7()?-rnd(2,5):rnd(2,9);let m,n;do{m=rnd(2,9);n=rnd(2,9);if(b>0&&NEG7()){if(Math.random()<.5)m=-m;else n=-n;}}while([0,1].includes(comb(m,n)));const r=comb(m,n);
   const L=rule==='POW'?XPG(nbH(b)+supH(m),supH(n)):op(nbH(b)+supH(m),nbH(b)+supH(n));
   /* a negative base to an even power ends without the minus: (−2)¹² = 2¹². Both are right (Alina, Dec 24) */
   const c=b<0&&r%2===0?-b:b,R=nbH(c)+supH(r);
-  return {q:Q,L,R,numPow:true,autoPow:1,A:[],want:`${nbS(c)}^{${r}}`,form:c===b?fPow(nbS(b)):new RegExp(fPow(nbS(b)).source+'|'+fPow(nbS(c)).source),alt:fRecip(b),plain:[b,r],asked:'apply exponent rules',note:WK(EQS([L,nbH(b)+SUP(eJoin(rule,m,n)),nbH(b)+supH(r),...(c!==b?[R]:[])]))};}
+  return {q:Q,L,R,nb:b<0,ne:m<0||n<0,numPow:true,autoPow:1,A:[],want:`${nbS(c)}^{${r}}`,form:c===b?fPow(nbS(b)):new RegExp(fPow(nbS(b)).source+'|'+fPow(nbS(c)).source),alt:fRecip(b),plain:[b,r],asked:'apply exponent rules',note:WK(EQS([L,nbH(b)+SUP(eJoin(rule,m,n)),nbH(b)+supH(r),...(c!==b?[R]:[])]))};}
 /* the same power written with a positive exponent: 1/x⁵ or (1/x)⁵ for x⁻⁵ (Alina, Dec 23); b = the base, a letter or a number */
 const fRecip=b=>{const n=typeof b==='number',B=n?String(Math.abs(b)):b,E='(?:\\^\\{\\d*[a-z]?\\})?'/* no power: x⁻¹ = 1/x */,den=n&&b<0?`(?:${B}|\\[-${B}\\])`:B;
   return new RegExp(`^(\\(1\\)\\/\\(${den}${E}\\)|\\[(-?\\(1\\)\\/\\(${B}\\)|\\(\\[?-1\\]?\\)\\/\\(${B}\\)|\\(1\\)\\/\\(\\[?-${B}\\]?\\))\\]${E})$`);};
@@ -3317,6 +3324,7 @@ function xsGen(){const v=R7(['n','x']),st=(ST&&ST.cards['XS-SUM']&&ST.cards['XS-
 const xnCard=(id,set,gen,opts)=>{const c=(opts&&opts.only7?add7:addX)({id,set,spec:{gen:()=>{const I=gen();I.check=vcheck(I);return I;}}});return c;};
 /* one card for every kind of number version (Alina, Dec 23): a random kind each time; the kinds that get missed come up more often
    (the same weights as "Is it a monomial?"), saved per card in ST.kw and merged across devices */
+const VF={id:'',v:-1};/* the same for one version, see VERS */
 const KF={id:'',k:0}; /* the teacher asked to see this kind */
 const kwOf=id=>{ST.kw=ST.kw||{};return ST.kw[id]=ST.kw[id]||{w:{},t:0};};
 function kPick(id,n){if(KF.id===id){KF.id='';return Math.min(KF.k,n-1);}
@@ -3333,7 +3341,7 @@ function easyStep(c,d,k,ok){const all=c.easy&&c.easy[d]&&c.easy[d]();if(!all||ca
 /* any other card that picks between different kinds of question: the same weights, on top of the card's own starting odds (Alina, Dec 23).
    d = what is picked, base = the starting odds; finish() changes them after the answer. keep: a repeat right after a miss shows the missed kind again */
 function kDim(d,base,keep){const c=CUR&&CUR.card,K=c&&(ST.kw||{})[c.id+':'+d],W=K?K.w:{},op=easyOpen(c,d,base,K),w=base.map((b,k)=>op&&!op.includes(k)?0:b*(W[k]==null?1:W[k]));let k=0;
-  if(keep&&K&&K.m!=null&&w[K.m]&&(ST.cards[c.id]||{}).again)k=K.m;else if(op&&K&&K.nx)k=op[op.length-1];else{let t=w.reduce((a,b)=>a+b,0)*Math.random();for(;k<w.length-1;k++){t-=w[k];if(w[k]&&t<=0)break;}if(!w[k])k=w.findIndex(x=>x>0);}
+  if(keep&&!VF.id&&K&&K.m!=null&&w[K.m]&&(ST.cards[c.id]||{}).again)k=K.m;else if(op&&K&&K.nx)k=op[op.length-1];else{let t=w.reduce((a,b)=>a+b,0)*Math.random();for(;k<w.length-1;k++){t-=w[k];if(w[k]&&t<=0)break;}if(!w[k])k=w.findIndex(x=>x>0);}
   if(c){CUR.kz=CUR.kz||{};CUR.kz[d]=k;}return k;}
 const seenKinds=id=>{const x=(ST.seenk||{})[id];return x&&x.v===CARD_V[id]?x.k:[];};
 /* gens: {code of the kind: how it is made}; the code is what the teacher sees and can search */
@@ -3368,21 +3376,21 @@ byId('XN-PRODP-B').kg={'XN-PRODP-2B':{pgroups:'AB'}};byId('XN-QUOTP-B').kg={'XN-
 const negWork=(B,n)=>[B+supH(-n),B+SUP('0−'+n),fr(B+supH(0),B+supH(n)),fr('1',B+supH(n))];
 xnKinds('XN-NEG-F',20,{
  'XN-NEG-1F':()=>{const b=R7(XNB),n=rnd(2,9);return {q:'Write with a positive power.',L:XP(b,String(-n)),R:fr('1',XP(b,String(n))),pow:true,A:[],want:`(1)/(${b}^{${n}})`,form:/^(\(1\)\/\([a-z]\^\{\d+\}\)|\[\(1\)\/\([a-z]\)\]\^\{\d+\})$/,note:WK(EQS(negWork(vi(b),n)))};},
- 'XN-NEG-3F':()=>{const b=NEG7()?-rnd(2,5):rnd(2,7),n=rnd(8,12);const c=b<0&&n%2===0?-b:b,R=fr('1',nbH(c)+supH(n));return {q:'Write with a positive power.',L:nbH(b)+supH(-n),R,numPow:true,A:[],want:`(1)/(${nbS(c)}^{${n}})`,form:/^\(1\)\/\((\d+|\[-\d+\])\^\{\d+\}\)$/,alt:fRecip(b),note:WK(EQS([...negWork(nbH(b),n),...(c!==b?[R]:[])]))};}});
+ 'XN-NEG-3F':()=>{const b=NEG7()?-rnd(2,5):rnd(2,7),n=rnd(8,12);const c=b<0&&n%2===0?-b:b,R=fr('1',nbH(c)+supH(n));return {q:'Write with a positive power.',nb:b<0,L:nbH(b)+supH(-n),R,numPow:true,A:[],want:`(1)/(${nbS(c)}^{${n}})`,form:/^\(1\)\/\((\d+|\[-\d+\])\^\{\d+\}\)$/,alt:fRecip(b),note:WK(EQS([...negWork(nbH(b),n),...(c!==b?[R]:[])]))};}});
 xnKinds('XN-NEG-B',20,{
  'XN-NEG-1B':()=>{const b=R7(XNB),n=rnd(2,9);return {q:'Write without a fraction.',L:fr('1',XP(b,String(n))),R:XP(b,String(-n)),pow:true,A:[],want:`${b}^{${-n}}`,form:/^[a-z]\^\{-\d+\}$/,note:WK(EQS(negWork(vi(b),n).reverse()))};},
- 'XN-NEG-3B':()=>{const b=NEG7()?-rnd(2,5):rnd(2,7),n=rnd(8,12);const ev=b<0&&n%2===0,c=ev?-b:b,L=fr('1',nbH(b)+supH(n));return {q:'Write without a fraction.',L,R:nbH(c)+supH(-n),numPow:true,autoPow:1,A:[],want:`${nbS(c)}^{${-n}}`,form:/^(\d+|\[-\d+\])\^\{-\d+\}$/,note:WK(EQS([...(ev?[L]:[]),...negWork(nbH(c),n).reverse()]))};}});
+ 'XN-NEG-3B':()=>{const b=NEG7()?-rnd(2,5):rnd(2,7),n=rnd(8,12);const ev=b<0&&n%2===0,c=ev?-b:b,L=fr('1',nbH(b)+supH(n));return {q:'Write without a fraction.',nb:b<0,L,R:nbH(c)+supH(-n),numPow:true,autoPow:1,A:[],want:`${nbS(c)}^{${-n}}`,form:/^(\d+|\[-\d+\])\^\{-\d+\}$/,note:WK(EQS([...(ev?[L]:[]),...negWork(nbH(c),n).reverse()]))};}});
 /* (a/b)⁻¹ with numbers; decimals accepted */
 xnCard('XN-INV-3',20,()=>{let a,b;do{a=rnd(1,9);b=rnd(2,9);}while(a===b||gcd(a,b)!==1);const ng=NEG7();const sg=ng?'−':'',Q=fr(String(a),String(b)),L=XPAR(sg+Q,'-1'),R=sg+(a===1?String(b):fr(String(b),String(a)));
-  return {q:'Write without an exponent.',L,R,dec:true,A:[],want:`${ng?'-':''}(${b})/(${a})`,form:/^-?(\(\d+\)\/\(\d+\)|\d+(\.\d+)?|\[-?\(\d+\)\/\(\d+\)\])$/,note:WK(EQS([L,'1 ÷ '+(ng?XPG('−'+Q,''):Q),R]))};});
+  return {q:'Write without an exponent.',nb:ng,L,R,dec:true,A:[],want:`${ng?'-':''}(${b})/(${a})`,form:/^-?(\(\d+\)\/\(\d+\)|\d+(\.\d+)?|\[-?\(\d+\)\/\(\d+\)\])$/,note:WK(EQS([L,'1 ÷ '+(ng?XPG('−'+Q,''):Q),R]))};});
 /* (a/b)⁻ⁿ with numbers, bigger powers */
 xnCard('XN-NEGQ-3',20,()=>{let a,b;do{a=rnd(2,9);b=rnd(2,9);}while(a===b||gcd(a,b)!==1);const n=rnd(6,10);const ng=NEG7();const m=ng?'−':'',L=XPAR(m+fr(String(a),String(b)),String(-n)),ev=ng&&n%2===0,R0=XPAR(m+fr(String(b),String(a)),String(n)),R=ev?XPAR(fr(String(b),String(a)),String(n)):R0;
-  return {q:'Write with a positive power.',L,R,numPow:true,A:[],want:`[${ng&&!ev?'-':''}(${b})/(${a})]^{${n}}`,note:WK(EQS([L,fr('1',XPAR(m+fr(String(a),String(b)),String(n))),R0,...(ev?[R]:[])])),
+  return {q:'Write with a positive power.',nb:ng,L,R,numPow:true,A:[],want:`[${ng&&!ev?'-':''}(${b})/(${a})]^{${n}}`,note:WK(EQS([L,fr('1',XPAR(m+fr(String(a),String(b)),String(n))),R0,...(ev?[R]:[])])),
     form:/^(\[-?\(-?\d+\)\/\(\d+\)\]\^\{\d+\}|-?\(\[?-?\d+\]?\^\{\d+\}\)\/\(\d+\^\{\d+\}\))$/};});
 /* exponent traps (Algebra I) */
 /* one time in three the variable alone in the denominator, else a number 2 to 10 with it: 7x/x, 7x/(4x), 6x/(4x). A fraction has to be simplified (Alina, Dec 24) */
 xnCard('XE-AXX',20,()=>{const A=rnd(2,9),v=R7(['x','a','b','y']);let D=1;if(rnd(0,2))do{D=rnd(2,10);}while(D===A);const g=gcd(A,D),p=A/g,q=D/g,F=(a,b)=>b===1?String(a):fr(String(a),String(b)),L=fr(A+vi(v),(D===1?'':D)+vi(v)),R=F(p,q);
-  return {q:'Simplify.',L,R,pow:true,fkey:true,noSimp:true,A:[],want:q===1?String(p):`(${p})/(${q})`,form:/^(\d+(\.\d+)?|\.\d+|\(\d+\)\/\(\d+\))$/,extra:s=>{const m=s.match(/^\((\d+)\)\/\((\d+)\)$/);return !m||(gcd(+m[1],+m[2])===1&&+m[2]!==1);},cond:`${vi(v)} ≠ 0`,note:WK(EQS([L,`${F(A,D)}·${XP(v,'1−1')}`,`${R}·${XP(v,'0')}`,R]))};},{only7:true});
+  return {q:'Simplify.',one:D===1,int:q===1,L,R,pow:true,fkey:true,noSimp:true,A:[],want:q===1?String(p):`(${p})/(${q})`,form:/^(\d+(\.\d+)?|\.\d+|\(\d+\)\/\(\d+\))$/,extra:s=>{const m=s.match(/^\((\d+)\)\/\((\d+)\)$/);return !m||(gcd(+m[1],+m[2])===1&&+m[2]!==1);},cond:`${vi(v)} ≠ 0`,note:WK(EQS([L,`${F(A,D)}·${XP(v,'1−1')}`,`${R}·${XP(v,'0')}`,R]))};},{only7:true});
 xnCard('XE-DIVN',20,()=>{const n=rnd(2,9),v=R7(['x','a','b','y']);return {q:'Simplify.',L:fr(XP(v,String(n)),XP(v,String(n))),R:'1',pow:true,A:[],want:'1',form:/^1$/,cond:`${vi(v)} ≠ 0`,note:WK(`${fr(XP(v,String(n)),XP(v,String(n)))} = ${XP(v,n+'−'+n)} = ${XP(v,'0')} = 1`)};},{only7:true});
 xnCard('XE-SUBN',20,()=>{const n=rnd(2,9),v=R7(['x','a','b','y']);return {q:'Simplify.',L:XP(v,String(n))+' − '+XP(v,String(n)),R:'0',pow:true,A:[],want:'0',form:/^0$/,note:`A number minus itself is zero, just like ${M('5 − 5 = 0')} and ${M('100 − 100 = 0')}.`};},{only7:true});
 
@@ -3682,7 +3690,7 @@ const stdOK=s2=>{if(!MSTD.test(s2))return false;const L=s2.match(/[a-z]/g)||[];i
 addP({id:'MON-DEG',alg1:true,set:26,spec:{gen:()=>{const {m,s}=monoMake(kDim('num',[7,1])===1);
   return {q:'What is the degree of this monomial?',ask:'Degree',L:monoHTML(m),R:String(s.deg),A:[String(s.deg)],note:'Add the powers of all the variables (after removing parentheses). A variable with no power written has power 1; numbers don\'t count.'};}}});
 add7({id:'MON-STD',set:26,spec:{gen:()=>{const {m,s}=monoMake(false);
-  const I={q:'Write in standard form.',sub:STEPQ,steps:true,L:monoHTML(m),R:s.H,pow:true,A:[],want:monoStr(m),form:/./,extra:stdOK,note:'Standard form: the number first, then each variable once with its power, variables in ABC order.'};I.check=vcheck(I);return I;}}});
+  const I={q:'Write in standard form.',fg:m.order.some((f,i)=>mInG(m,i)&&f.n&&f.n.q>1),sub:STEPQ,steps:true,L:monoHTML(m),R:s.H,pow:true,A:[],want:monoStr(m),form:/./,extra:stdOK,note:'Standard form: the number first, then each variable once with its power, variables in ABC order.'};I.check=vcheck(I);return I;}}});
 /* write as a square of a monomial */
 add7({id:'MON-SQ',set:26,spec:{gen:()=>{let k,p=1,q=1;if(!kDim('frac',[.8,.2])){k=rnd(1,13);p=k;}else{do{p=rnd(1,10);q=rnd(2,10);}while(gcd(p,q)!==1);}
   const vs=['x','y','z','a','b','c'].sort(()=>Math.random()-.5).slice(0,2).sort();const es=vs.map(()=>2*rnd(1,4));
@@ -3916,7 +3924,7 @@ const R_READ={
 add7({id:'L-RD',set:22,only73:true,easy:{num:()=>LGEASY},R:R_READ,spec:{gen:rdGen}});
 /* A^x = B, x in one exponent only (Alina, Dec 24): (a) one side changes, 5^x = 125; (b) both, 8^x = 4³; (c1) one base is a fraction, (1/8)^x = 32³;
    (c2) both are, (1/8)^x = (1/4)³; (d) x is a logarithm, 5^x = 7 (not for 7_2, who have no logarithms). The odds by class, easy ones first */
-const AXW=()=>CLS==='X'?(G7[0]==='2'?[.5,.25,.15,.1,0]:[.35,.25,.15,.1,.15]):[.15,.2,.25,.25,.15];
+const AXW=()=>CLS==='X'?(G7[0]==='2'?[.5,.25,.15,0,0]/* two fractions: only 7_3 (Alina, Dec 25) */:[.35,.25,.15,.1,.15]):[.15,.2,.25,.25,.15];
 addP({id:'L-AXB',set:22,alg1:true,g7:G72.concat(G73),pgroups:'A',R:R_LINES,easy:{kind:()=>[0,1,4,2,3].filter(k=>AXW()[k])},spec:{gen:()=>{const W=AXW(),t=kDim('kind',W,true),X=e=>SUP(XE_(e.replace(/−/g,'-'))),I={q:`Solve for ${X_}.`,log:W[4]>0,keys:W[4]>0?['pow','log','=','-','/']:['pow','=','-','/']};
   const same=(a,b)=>{const root=n=>{for(let r=2;r<=n;r++){let v=r;while(v<n)v*=r;if(v===n)return r;}return n;};return root(a)===root(b);};
   if(t===4){let A,B;do{A=rnd(2,9);B=rnd(2,30);}while(same(A,B));const w=GX.parse(`log_{${A}}(${B})`);
@@ -3961,7 +3969,48 @@ addP({id:'EQ-AX1',set:20,alg1:true,pgroups:'A',g7:G72.concat(G73),gate1:6,R:R_LI
   PC(['SQ-EQ1','SQ-EQ2','SQ-EQ3','SQ-NEG'],'AB');
   PC(['SQ-EQ4','AV-GE','AV-LE','MON-SQ','T7-PMON','PB-5-3','PB-5-4','PB-6-3','PB-7-3'],'A');
   PC(['MON-DEG','SN-11','SN-12','SN-169','PB-2-3','PB-2-4','PB-2-5','PB-3-3','PB-3-4','PB-3-5'],'');
-  byId('R-ABS-G').from72=new Date(2027,0,15).getTime();}
+  /* the marks in Alina's list, tab "Algebra cards" (Dec 25): whole cards */
+  const only=(ids,z)=>ids.forEach(id=>{byId(id).g7=z;}),G73_=['3A','3B','3C'];
+  only(['SQ-ZERO','SQ-EQ4'],G72_);only(['R-ABS-G'],G73_);
+  ['SQ-ADD','SQ-FACT'].forEach(id=>{const c=byId(id);delete c.only73;c.g7=[...G72_,...G73_];c.from72=new Date(2027,0,9).getTime();});
+  [['XN-PRODP-B','XN-PRODP-2B'],['XN-QUOTP-B','XN-QUOTP-2B']].forEach(([id,k])=>{byId(id).kg[k].only73=true;});}
+/* Versions of a card that not both classes get (the same list). c: the classes, k: the kind (cards with kinds), n and t: its letter and words in the list,
+   is(z, I): is it this version? z = what kDim picked, I = the card's random parts. pg: its Pre-Calc groups, when they aren't those of the card.
+   The other versions of these cards stand here too, so that the teacher sees who gets each one */
+const VERS={};{const add=(id,k,L)=>(VERS[id]=VERS[id]||[]).push(...L.map(([n,c,t,is,pg])=>({k,n,c,t,is,pg}))),whole=z=>z.frac===0,frac=z=>z.frac===1;
+  [['S2','−7²','−(3/4)²'],['P2','(−9)²','(−2/3)²'],['S3','−5³','−(2/3)³'],['P3','(−4)³','(−1/2)³'],['S0','−9⁰','−(4/5)⁰'],['P0','(−5)⁰','(−3/4)⁰']].forEach(([id,a,b])=>add('N-'+id,'',[['a','23','whole number: '+a,whole],['b','3','fraction: '+b,frac]]));
+  const neg=(z,I)=>!!I.ne,pos=(z,I)=>!I.ne,nb=(z,I)=>!!I.nb,pb=(z,I)=>!I.nb;
+  ['PROD','QUOT','POW'].forEach(r=>{const id='XN-'+r,B=r==='QUOT'?undefined:'A',e={PROD:['y²·y⁷','b⁻⁹·b³','5ˣ·5³ˣ','7ˣ·7⁻³ˣ','6⁷·6⁶','8⁸·8⁻³','(−3)³·(−3)⁵'],QUOT:['y⁸/y³','b³/b⁻²','5⁴ˣ/5ˣ','4ˣ/4⁻²ˣ','9⁸/9⁵','8⁵/8⁻⁴','(−2)⁵/(−2)⁸'],POW:['(y⁵)⁷','(x²)⁻⁹','(3²ᵏ)³','(6ˣ)⁻²','(9⁴)⁶','(7⁶)⁻⁴','((−2)³)⁹']}[r];
+    add(id,id+'-1',[['a','2','letter: '+e[0],pos],['b','23','letter, a negative power: '+e[1],neg]]);
+    add(id,id+'-2',[['a','23','letter in the power: '+e[2],pos],['b','3','letter in the power, one negative: '+e[3],neg]]);
+    add(id,id+'-3',[['a','23','number: '+e[4],(z,I)=>!I.nb&&!I.ne,B],['b','23','number, a negative power: '+e[5],(z,I)=>!I.nb&&!!I.ne,B],['c','3','negative base: '+e[6],nb]]);});
+  add('XN-NEG-F','XN-NEG-3F',[['a','23','number: 5⁻⁹',pb],['b','3','negative base: (−5)⁻¹¹',nb]]);
+  add('XN-NEG-B','XN-NEG-3B',[['a','23','number: 1/3⁹',pb],['b','3','negative base: 1/(−5)¹²',nb]]);
+  add('XN-INV-3','',[['a','23','fraction: (5/6)⁻¹',pb],['b','3','negative fraction: (−7/2)⁻¹',nb]]);
+  add('XN-NEGQ-3','',[['a','23','(5/4)⁻⁹',pb],['b','3','negative fraction: (−2/5)⁻⁸',nb]]);
+  add('XE-AXX','',[['a','2','letter alone at the bottom: 9x/x',(z,I)=>I.one],['b','23','whole answer: 6b/(2b)',(z,I)=>!I.one&&I.int],['c','23','fraction answer: 8a/(10a)',(z,I)=>!I.one&&!I.int]]);
+  add('SQ-SMALL','',[['a','2','whole number: √36',whole],['b','23','fraction: √(25/16)',frac]]);
+  add('SQ-NEG','',[['a','23','whole number: √(−81)',whole],['b','3','fraction: √(−9/16)',frac]]);
+  add('SQ-EQ3','',[['a','23','√x = −4',z=>z.sign===0],['b','3','√(−x) = −9',z=>z.sign===1]]);
+  add('SQ-EQ5','',[['a','23','√(x + 3) = 5',z=>z.form===0],['b','23','√(x − 6) = 1',z=>z.form===1],['c','3','minus before x: √(7 − x) = 2',z=>z.form===2]]);
+  [['SQD-1','√(5x)','√(2x + 3)','√(5x − 3)','√(5 − 3x)'],['SQD-2','1/√x','1/√(x + 3)','1/√(x − 1)','1/√(6 − x)']].forEach(([id,a,b,c,d])=>add(id,'',[['a','2','only x: '+a,z=>z.form===3],['b','23','plus: '+b,z=>z.form===0],['c','23','minus: '+c,z=>z.form===1],['d','3','minus before x: '+d,z=>z.form===2]]));
+  add('MON-DEG','',[['a','2','no parentheses: 4x²y·3a²',z=>z.num===0&&z.power===1],['b','23','squared part: (2z⁴)²',z=>z.num===0&&z.power===2],['c','23','cubed part: c³b²·(−4x²)³',z=>z.num===0&&z.power===3],['d','23','part to the power 0: z·c²·(2a³)⁰',z=>z.num===0&&z.power===0],['e','23','just a number: 3²',z=>z.num===1]]);
+  add('MON-STD','',[['a','2','no parentheses: −3y²·z²·4c³',z=>z.power===1],['b','23','squared part: (4x³)²b³a²',z=>z.power===2],['c','23','cubed part: x·(−3y)³b',(z,I)=>z.power===3&&!I.fg],['d','3','fraction, cubed: (4/3 x⁴)³a³·b',(z,I)=>z.power===3&&I.fg],['e','23','something to the power 0: z²b⁰y³',z=>z.power===0]]);
+  add('L-AXB','',[['a','23','5ˣ = 125 or 5ˣ = 1/25',z=>z.kind===0],['b','23','both bases have to be changed: 8ˣ = 4³',z=>z.kind===1],['c','23','one fraction: (1/8)ˣ = 32³',z=>z.kind===2],['d','3','two fractions: (1/8)ˣ = (1/4)³',z=>z.kind===3],['e','3','the answer is a logarithm: 5ˣ = 7',z=>z.kind===4]]);}
+/* which version this is: its place in VERS, or -1 */
+const verOf=(c,I,z)=>(VERS[c.id]||[]).findIndex(v=>(!v.k||v.k===c.kinds[I.kind])&&v.is(z||{},I));
+/* the versions of a card (or of one kind) as places in VERS */
+const versOf=(c,kd)=>(VERS[c.id]||[]).map((v,i)=>i).filter(i=>!VERS[c.id][i].k||VERS[c.id][i].k===kd);
+/* does this student get version i? Only Algebra I is limited */
+const verOK=(c,i)=>TEACHER||CLS!=='X'||i<0||VERS[c.id][i].c.includes(G7[0]);
+/* the card (or its kind) as it is for one version, for fits() */
+const verC=(c,v)=>({...c,...(v.c==='23'?{}:{g7:['A','B','C'].map(g=>v.c+g).filter(g=>!c.g7||c.g7.includes(g))}),...(v.pg?{pgroups:v.pg}:{}),nB:false});
+/* a version the student doesn't get is made again; the kind stays, so the odds of the kinds don't change. VF: the teacher asked to see this version */
+Object.keys(VERS).forEach(id=>{const c=byId(id),h=c.dgen?c:c.spec,p=c.dgen?'dgen':'gen',g=h[p];
+  h[p]=()=>{const kz0=CUR&&CUR.kz?{...CUR.kz}:null,want=VF.id===id?VF.v:-1;let I;
+    for(let n=0;n<800;n++){if(n){if(CUR)CUR.kz=kz0?{...kz0}:null;if(I.kind!=null){KF.id=id;KF.k=I.kind;}}
+      I=g();const i=verOf(c,I,CUR&&CUR.kz);if(i>=0)I.ver=i;if(want>=0?i===want:verOK(c,i))break;}
+    return I;};});
 CARDS.filter(c=>c.cls==='P').forEach(c=>{CARD_V[c.id]=c.spec.v||1;});
 /* Dec 22 batch: cards whose own front or back changed (the button label, the schedule and "Yours" on right answers are everywhere) */
 ['D-MIX','T-INQ','SQD-1','SQD-2','AV-GE','AV-LE','AV-EQ','AV-NEG','AV-EXP','TR-PW','TR-RSQ','TR-RS','TR-LARG','TR-LPROD','TR-LSQ','TR-LBASE','L-WB-LOG','L-WB-LN','XE-AXX',
@@ -4006,6 +4055,8 @@ CARDS.filter(c=>/^(XS-SUM|AV-(GE|LE|S)|XN-(PROD|QUOT|POW|NEG-F|NEG-B|NEGQ-3)|X-N
 ['T7-SGN','RS-4','R-RAT-F','R-RAT-B','L-CBX-B','L-PW-B','TS-1','TS-2','TS-3','TS-4','T-FC','T-MDS','L-DOM-X','L-DOM-B','L-UND-B0','L-UND-B1','L-UND-A0','L-UND-AN','L-UND-NB','L-UND-AA'].forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;});
 /* Dec 24, AH */
 ['RF-1','RF-2','RF-3','RF-4','ANG-D','ANG-R','EQ-AX1','SQ-FACT','RD-1','RD-2','RD-3','RD-4','L-RD','L-AXB'].forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;});
+/* Dec 25, AK */
+['XN-PROD','XN-QUOT'].forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;});
 /* ===== the "Release" button (Alina, Dec 24) =====
    A draft (tonly) that the teacher releases from its card goes to exactly the groups in its line, without a new build.
    REL = {card id: {on, t}}, the newest t counts. It is part of the teacher's own saved progress (ST.rel, code teacher-trig), which every app can read,
@@ -4018,7 +4069,7 @@ const INFILE=new Set((`XN-PROD XS-SUM XN-QUOT XN-POW XN-PRODP-1F XN-PRODP-B XN-Q
   SQ-EQ2 SQ-EQ3 SQ-EQ4 SQ-NEG SQ-ZERO SN-11 T7-CAN PB-5-3 MON-SQ PN PB-6-3 PB-3-3 T7-PMON PB-7-3
   SQ-SMALL SQ-ADD T7-RT RS-4-1 AV-NEG MON-DEG T7-SGN T7-DIVX T7-RECX PB-2-4 PB-2-5 PB-2-6 PB-2-7 PB-2-8
   PB-2-9 PB-2-10 PB-3-4 PB-3-5 PB-5-4 SN-12 SN-169 SN-196 SN-225 SN-256 SN-289 SN-324 SN-361 TR-PW
-  TR-RSQ TR-RS R-ABS-G T-NR R-TAP-RAD R-TAP-IDX L-UND-B0 L-UND-B1 L-UND-A0 L-UND-AN L-UND-NB L-UND-AA T-FX PER2-TAN
+  TR-RSQ R-ABS-G T-NR R-TAP-RAD R-TAP-IDX L-UND-B0 L-UND-B1 L-UND-A0 L-UND-AN L-UND-NB L-UND-AA T-FX PER2-TAN
   PER2-COT PER2-COS TR-LARG
   SN-441 SN-484 SN-529 SN-576 SN-625 SN-676 SN-729 SN-784 SN-841
   L-CBX-F L-WB-LOG TR-LSQ L-TAP-A D-MIX L-TAP-B ID-SIN2 ID-COS2 RS-4-2
@@ -4027,7 +4078,9 @@ const INFILE=new Set((`XN-PROD XS-SUM XN-QUOT XN-POW XN-PRODP-1F XN-PRODP-B XN-Q
   EQ-AX1 RD-1 RD-2 RD-3 RD-4-1 RD-4-2 SQ-EQ5 L-RW-1 L-RW-2 L-RD L-AXB L-LIM RTF-2 RTF-3 RTB-3 RTB-4 RTB-5`).split(/\s+/));
 CARDS.forEach(c=>{c.draft=!!c.tonly;});
 let REL={};try{REL=JSON.parse(localStorage.getItem('fc_released'))||{};}catch(e){}
-function relApply(){WHOP=null;CARDS.forEach(c=>{if(!c.draft)return;const w=REL[c.id];
+/* taken back for everybody (Alina, Dec 25: "unrelease for now for all"): a release before this time doesn't count, a later one does */
+const UNREL={'TR-RS':Date.UTC(2026,11,25,5,50)};
+function relApply(){WHOP=null;CARDS.forEach(c=>{if(!c.draft)return;const w0=REL[c.id],w=UNREL[c.id]&&!(w0&&w0.t>UNREL[c.id])?{on:0,t:UNREL[c.id]}:w0;
     if(c.kinds){c.kt={};c.kinds.forEach(k=>{const old=!c.whole||c.whole.includes(k),r=[REL[k],old&&w].filter(Boolean).sort((a,b)=>b.t-a.t)[0];c.kt[k]=!(r?r.on:INFILE.has(k)||(old&&INFILE.has(c.id)));});c.relB=c.kinds.some(k=>!c.kt[k]);}
     else c.relB=w?!!w.on:INFILE.has(c.id);c.tonly=!c.relB;});}
 /* what a key of REL stands for: {c: card, k: code of the kind, or ''} */
@@ -4040,13 +4093,13 @@ const relGet=()=>fetch(SAVE_URL+'?code=teacher-trig').then(r=>r.json()).then(j=>
 function relLoad(){if(!SAVE_URL||TEACHER||!PID)return;relGet().then(R=>{if(!relMerge(R))return;paintStats();if(!CUR&&$('card').querySelector('.home'))showHome();}).catch(()=>{});}
 /* drafts that this card waits for */
 function relNeeds(c){const o=[];let x=c;for(let k=0;k<30;k++){const id=x.need||(typeof x.req==='string'?x.req:'');x=id&&byId(id);if(!x)break;if(x.tonly)o.push(x.id);}return o;}
-const relLine=(c,k)=>{const t=esc(whoGets(c,k)),on=k&&c.kt?!c.kt[k]:c.relB;if(!c.draft||/no group$/.test(t))return t;return `${t} <button class="relb" data-rel="${on?'undo':'ask'}" data-id="${k||c.id}">${on?'Undo':'Release'}</button>`;};
+const relLine=(c,k,v)=>{const t=esc(whoGets(c,k,v)),on=k&&c.kt?!c.kt[k]:c.relB;if(!c.draft||/no group$/.test(t))return t;return `${t} <button class="relb" data-rel="${on?'undo':'ask'}" data-id="${k||c.id}">${on?'Undo':'Release'}${v!=null?' (all versions)':''}</button>`;};
 function relSet(ids,on){const t=Date.now();const R={};ids.forEach(id=>R[id]={on:on?1:0,t});relMerge(R);ST.rel=REL;saveStore();cloudSave(true);teacherBar();paintStats();
   /* did it arrive? if not, once more, then say so */
   if(!SAVE_URL)return;const ok=S=>ids.every(id=>S[id]&&S[id].t>=t),again=n=>setTimeout(()=>relGet().catch(()=>({})).then(S=>{if(ok(S))return;if(n){CLOUD_LAST='';cloudSave(true);again(n-1);return;}
     document.querySelectorAll('.whog').forEach(w=>{if(ids.includes(w.dataset.id))w.insertAdjacentHTML('beforeend',' <b style="color:var(--bad)">Not saved online yet. Check the internet and try again.</b>');});}),8000);again(1);}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.relb');if(!b||!TEACHER)return;e.preventDefault();e.stopPropagation();const x=relKey(b.dataset.id),w=b.closest('.whog');if(!x||!w)return;const c=x.c,id=x.k||c.id;
-  const paint=()=>{w.innerHTML=relLine(c,x.k);},k=b.dataset.rel;
+  const paint=()=>{w.innerHTML=relLine(c,x.k,w.dataset.v?+w.dataset.v:null);},k=b.dataset.rel;
   if(k==='undo'){relSet([id],false);paint();return;}if(k==='no'){paint();return;}
   const need=relNeeds(c);
   if(k==='ask'&&need.length){const N=need.map(id=>esc(shortId(id))).join(', '),q=(r,t)=>`<button class="relb" data-rel="${r}" data-id="${id}">${t}</button>`;
@@ -4088,7 +4141,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 24, 11:38 PM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 25, 12:55 AM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <button class="chip" id="wswb" title="Which cards a class or group gets">Who sees what</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
@@ -4099,9 +4152,9 @@ function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   /* card search: by code (with or without dashes) or section name; tap a result to preview it */
   {const inp=$('tsrch'),box=$('tsres'),nz=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,'');
     inp.oninput=()=>{const q=nz(inp.value);if(!q){box.innerHTML='';return;}
-      const hits=CARDS.flatMap(c=>{const all=nz(c.id).includes(q)||nz(shortId(c.id)).includes(q)||Object.keys(OLDID).some(o=>OLDID[o]===c.id&&nz(o).includes(q))||nz(SETS[c.set]||'').includes(q)||(c.dom&&'domain'.includes(q))||nz(levelOf(c).name).includes(q);/* a card with several kinds: one line for each kind */return c.kinds?c.kinds.map((n,k)=>({c,k,n,ok:all||nz(n).includes(q)})).filter(x=>x.ok):all?[{c,k:-1,n:shortId(c.id)}]:[];}).slice(0,30);
-      box.innerHTML=hits.length?hits.map(({c,k,n})=>`<button data-id="${c.id}" data-kd="${k}">${esc(n)} <span>${esc(levelOf(c).name)}</span><i class="tswho">${esc(whoGets(c,k>=0?n:''))}</i></button>`).join(''):'<div class="sm" style="padding:6px">No cards</div>';
-      box.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{box.innerHTML='';inp.value='';RANDQ=null;clearInterval(WAIT_T);if(+b.dataset.kd>=0){KF.id=b.dataset.id;KF.k=+b.dataset.kd;}showCard(byId(b.dataset.id),'list');/* bring the card into view */setTimeout(()=>{const k=$('card');if(k)k.scrollIntoView({block:'start',behavior:'smooth'});},60);});};
+      const hits=CARDS.flatMap(c=>{const all=nz(c.id).includes(q)||nz(shortId(c.id)).includes(q)||Object.keys(OLDID).some(o=>OLDID[o]===c.id&&nz(o).includes(q))||nz(SETS[c.set]||'').includes(q)||(c.dom&&'domain'.includes(q))||nz(levelOf(c).name).includes(q);/* a card with several kinds: one line for each kind */return variants(c).filter(x=>all||nz(x.n).includes(q));}).slice(0,40);
+      box.innerHTML=hits.length?hits.map(({c,kd,v,n},j)=>`<button data-id="${c.id}" data-j="${j}">${esc(n)} <span>${esc(levelOf(c).name)}</span><i class="tswho">${esc(whoGets(c,kd,v))}</i></button>`).join(''):'<div class="sm" style="padding:6px">No cards</div>';
+      box.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{box.innerHTML='';inp.value='';RANDQ=null;clearInterval(WAIT_T);openVar(hits[+b.dataset.j]);/* bring the card into view */setTimeout(()=>{const k=$('card');if(k)k.scrollIntoView({block:'start',behavior:'smooth'});},60);});};
     inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!box.querySelector('[data-id]'))inp.oninput();const f=box.querySelector('[data-id]');if(f)f.click();}if(e.key==='Escape'){box.innerHTML='';inp.value='';}};}
   $('trand').onclick=()=>{const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);const pool=CARDS.filter(c=>!c.hidden);
     const bySet={};pool.forEach(c=>(bySet[c.set]=bySet[c.set]||[]).push(c));const sets=sh(Object.keys(bySet));const q=[];let r=0;
@@ -4109,6 +4162,9 @@ function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
     RANDQ=sh(q);RANDN='random ';clearInterval(WAIT_T);nextInQ();};
   /* every card students don't have yet, section by section, every kind of a card with kinds; nothing is scheduled (Alina, Dec 24) */
   $('tonlyb').onclick=()=>{RANDQ=tonlyCards();if(!RANDQ.length){RANDQ=null;return;}RANDN='';clearInterval(WAIT_T);nextInQ();};}
+/* every version of a card that the teacher can open: {c, k: its kind or -1, kd: the code of the kind, v: its place in VERS or null, n: what it is called, t: in words} */
+const variants=c=>(c.kinds||['']).flatMap((kd,k)=>{const n=kd||shortId(c.id),b={c,k:kd?k:-1,kd},V=versOf(c,kd);return V.length?V.map(v=>({...b,v,n:n+' '+VERS[c.id][v].n,t:VERS[c.id][v].t})):[{...b,v:null,n,t:''}];});
+function openVar(x){if(x.k>=0){KF.id=x.c.id;KF.k=x.k;}if(x.v!=null){VF.id=x.c.id;VF.v=x.v;}else VF.id='';showCard(x.c,'list');}
 const tonlyCards=()=>CARDS.filter(c=>!c.hidden&&(c.kinds&&c.kt?c.kinds.some(k=>c.kt[k]):c.tonly)&&(!V7||isAlg1(c))).sort((a,b)=>LEVELS.indexOf(levelOf(a))-LEVELS.indexOf(levelOf(b))).flatMap(c=>c.kinds?c.kinds.map((n,k)=>({c,k,n})).filter(x=>c.kt[x.n]):[{c,k:-1}]);
 /* ---------- teacher: who sees what (Alina, Dec 24) ----------
    A button for every class and group: white = doesn't matter, green = they get the card, red = they don't. A class is green when anyone in it gets the card.
@@ -4136,12 +4192,12 @@ function wswOpen(){const old=document.querySelector('.wsw');if(old)old.remove();
 /* over a card opened from the list: back to the list */
 function wswBack(on){document.querySelectorAll('.wswback').forEach(x=>x.remove());if(!on)return;const d=document.createElement('div');d.className='wswback';d.innerHTML='<button class="chip">← Back to the list</button>';d.firstChild.onclick=()=>wswOpen();$('card').insertAdjacentElement('beforebegin',d);}
 /* which groups get a card (or one version, kd): the same rule as whoGets() */
-function whoSet(c0,kd){const c=kd?kcOf(c0,kd):c0,S=new Set(),k=c.cls||'T',add=(a,b)=>{S.add(a);if(b)S.add(a+' '+b);};if(c.hidden)return S;
+function whoSet(c0,kd,ver){const c1=kd?kcOf(c0,kd):c0,c=ver==null?c1:verC(c1,VERS[c0.id][ver]),S=new Set(),k=c.cls||'T',add=(a,b)=>{S.add(a);if(b)S.add(a+' '+b);};if(c.hidden)return S;
   WHOP.forEach(p=>{if(!fits(c,p))return;if(p.CLS==='X')add('7_'+p.G7[0],p.G7[1]);else if(k==='P'&&p.CLS.includes('P'))add('Pre-Calc',p.PGRP||'C');else if(k==='T'&&p.CLS.includes('T'))add('Trig',p.GRP);});
   if(isAlg1(c)&&c.g7&&c.g7.some(g=>g[0]==='1'))S.add('7_1');return S;}
 function wswRows(){whoGets(CARDS[0]);const g=(f,k)=>[...new Set(WHOP.filter(f).map(k))].sort(),rows=[];
-  CARDS.filter(c=>!c.hidden&&(!V7||isAlg1(c))).forEach(c=>(c.kinds||['']).forEach((n,k)=>rows.push({sec:levelOf(c).name,o:LEVELS.indexOf(levelOf(c)),code:n||shortId(c.id),name:'',rel:n&&c.kt?!c.kt[n]:!c.tonly,set:whoSet(c,n),who:esc(whoGets(c,n)),
-    open(){RANDQ=null;clearInterval(WAIT_T);if(n){KF.id=c.id;KF.k=k;}showCard(byId(c.id),'list');window.scrollTo(0,0);}})));
+  CARDS.filter(c=>!c.hidden&&(!V7||isAlg1(c))).forEach(c=>variants(c).forEach(x=>rows.push({sec:levelOf(c).name,o:LEVELS.indexOf(levelOf(c)),code:x.n,name:esc(x.t),rel:x.kd&&c.kt?!c.kt[x.kd]:!c.tonly,set:whoSet(c,x.kd,x.v),who:esc(whoGets(c,x.kd,x.v)),
+    open(){RANDQ=null;clearInterval(WAIT_T);openVar(x);window.scrollTo(0,0);}})));
   const cl=[{k:'7_1',label:'7_1',kids:[]},...['2','3'].map(z=>({k:'7_'+z,label:'7_'+z,kids:g(p=>p.CLS==='X'&&p.G7[0]===z,p=>p.G7[1])}))];
   if(!V7)cl.push({k:'Pre-Calc',label:'Pre-Calc',kids:g(p=>p.CLS.includes('P'),p=>p.PGRP||'C')},{k:'Trig',label:'Trig',kids:g(p=>p.CLS.includes('T'),p=>p.GRP)});
   return {classes:cl.filter(x=>x.kids.length||rows.some(r=>r.set.has(x.k))),rows:rows.sort((a,b)=>a.o-b.o)};}
