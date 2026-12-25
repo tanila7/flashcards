@@ -5742,7 +5742,10 @@ function srCtrl(id){const c0=k=>srStore().c[k];let last=null;const spec=k=>{last
       const green=k=>/[yg]/.test(srCol(c0(k))),all=L.filter(srDueNow),due=shuffle(all.filter(k=>!srWait(k))).sort((a,b)=>green(a)-green(b)||srDay(c0(a).due)-srDay(c0(b).due));
       const nw0=shuffle(srNewOf(id).filter(k=>!SRSKIP.has(k))),ph=k=>SR_PH[id+'|'+k]||0,P=[...new Set(nw0.map(ph))].sort((a,b)=>a-b),p=P.find(z=>nw0.some(k=>ph(k)===z&&srFar(k)>=3)),nw=nw0.filter(k=>ph(k)===(p===undefined?P[0]:p));
       const T=[due.filter(k=>!green(k)),due.filter(green),nw].filter(x=>x.length),t=T.find(far)||T[0];if(t)return spec(other(t));
-      return all.length?spec(other(shuffle(all))):null;},
+      if(all.length)return spec(other(shuffle(all)));
+      /* cards that were never shown wait for a missed card: it comes back now, not after its minutes, so the level doesn't stop before them */
+      const LV=srLv(id),W=[...new Set(LV.filter(k=>!srRec(k)&&!srAvail(k,LV)).flatMap(k=>(SR_AFTER[k]||[]).filter(x=>x[0]==='!'&&LV.includes(x.slice(1))&&!srOk(srRec(x.slice(1)))).map(x=>srKey(x.slice(1)))))].filter(k=>c0(k)&&!SRSKIP.has(k));
+      return W.length?spec(other(W)):null;},
     result(s,ok,inst){srResult(s,ok,ctl,inst);},
     status(plain){const G=srLv(id).map(srColK),P=['r','o','l','g','y'].map(c=>[c,G.filter(x=>x===c).length]).filter(x=>x[1]);return plain?P.map(([c,n])=>`${n} ${SR_WORD[c]}`).join(' · '):`<span class="lvst">${P.map(([c,n])=>`<em class="kc${c}">${n} ${SR_WORD[c]}</em>`).join('')}</span>`;}};
   return ctl;}
@@ -5800,7 +5803,10 @@ ISO_STEP.groups=()=>[orderedCtrl(ISO_KEYS.map(isoTap))];
     if(RVONLY&&(RVBTN||!(c&&c.sr&&srLeft(c.sr))))return false;
     if(!ag&&c&&c.held&&(c.held()||c.close())){const k=srRvPick();if(k)return srRvPush(k);}}
   const n=slots.length,r=_pl.apply(this,arguments);if(r&&!ag&&slots.length>n&&!slots[slots.length-1].rev){const v=ST.rvn=ST.rvn||{l:0,r:0};v.l++;}return r;};
- const _sd=stepDone;stepDone=function(){const c=ctrls[0];if(!step||!srIs(step.id)||!c||!c.sr)return _sd.apply(this,arguments);
+ const _sd=stepDone;stepDone=function(){const c=ctrls[0];if(!step||!srIs(step.id)||!c||!c.sr){
+   /* teacher view: the NEW cards are done, but the level still has due cards (new ones or reviews): go on instead of back to the map (Alina, Dec 25) */
+   const go=TEACHER&&RUNMODE==='upd'&&step&&srIs(step.id)&&srLeft(step.id)?step.id:'';
+   if(go){actTick();updSeen(go);startStep(go);return;}return _sd.apply(this,arguments);}
   actTick();const id=step.id;c.rv=RVONLY;step=null;slots=[];RVONLY=RVBTN=false;saveStore();if(typeof cloudSave==='function')cloudSave(true);showMap(true);paint();srBye(id,c);};
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!step&&PID&&$('map')&&$('map').innerHTML&&!document.getElementById('celebrate')&&!$('donesend'))paint();});}
 /* messages at the end of a session (Alina, Dec 25: short, no time of the next card; a level that has just opened is named only when the due cards here are done).
