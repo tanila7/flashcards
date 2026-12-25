@@ -408,6 +408,13 @@ body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.
 @media (max-width:430px){.tabw{display:none}}body.ccmode .othertab{display:none!important}
 /* dark mode: lighter purple and blue on cards, darker blue under white words (Alina, Dec 24) */
 :root{--pu1:#8e4ec6;--pu2:#9333ea;--bl2:#2563eb}@media (prefers-color-scheme:dark){:root{--pu1:#c49bf2;--pu2:#c084fc;--bl2:#7aa8ff}.btn.primary:not(.sbtn){background:#3b72e0;border-color:#3b72e0}#chk{border-color:#3b72e0 #3b72e0 #1d4aa0}.newtag{background:#b85c10}}
+/* wide screens: the buttons stand in a column beside the card, always in the same place of the window: Check / Next first, "I don't know" second (Alina, Dec 25) */
+@media (min-width:1020px){
+#card .sidecol{position:absolute;left:calc(100% + 28px);top:0;width:180px}#card .sidein{position:fixed;top:12px;width:180px;display:flex;flex-direction:column;gap:10px}
+.sidein .ftr{flex-direction:column-reverse;margin:0!important}.sidein .ftr:has(#idk):not(:has(#chk)){padding-top:62px}.sidein .btn{flex:none!important;width:100%;padding:13px 10px}
+.sidein .tnav{flex-direction:column;margin:0;width:100%;padding-top:12px}
+}
+@media (min-width:1020px) and (max-width:1210px){body>.wrap{margin-right:208px;min-width:0}}
 </style>
 </head>
 <body>
@@ -1111,7 +1118,7 @@ function finish(ok,typed){const card=CUR.card,el=$('card'),idk=typed==="(I don't
     <div class="ftr"><button class="btn primary" id="nx">${PREVIEW==='list'?(RANDQ?'Done':'Close preview'):'Next'}</button></div>`;
   el.classList.add(nt?'bk-nt':ok?'bk-ok':'bk-no');if(!nt)el.insertAdjacentHTML('beforeend',`<div class="bkflash" style="color:var(--${ok?'good':'bad'})">${ok?'✓':'✗'}</div>`);
   if(PREVIEW==='list'&&RANDQ&&RANDQ.length)$('nx').textContent=`Next ${RANDN}card (${RANDQ.length} left)`;
-  $('nx').onclick=()=>{const wasP=PREVIEW==='list';if(wasP&&RANDQ){if(RANDQ.length)nextInQ();else endQ();return;}RANDQ=null;PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus(),30);paintStats();}
+  $('nx').onclick=e=>{/* Next has just taken the place of Check: the second click of a double click doesn't count */if(e.detail&&WIDE.matches&&Date.now()-FINT<500)return;const wasP=PREVIEW==='list';if(wasP&&RANDQ){if(RANDQ.length)nextInQ();else endQ();return;}RANDQ=null;PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus({preventScroll:true}),30);paintStats();}
 
 /* ===== Pre-Calc: exponent rules, radicals, logarithms =====
    exponent rules: each rule has a forward card (-F) and a backward card (-B); the student types the whole right side.
@@ -3110,6 +3117,12 @@ function alignBack(){const K=$('card');if(!K||!/\bbk-(ok|no|nt)\b/.test(K.classN
 {const mfOb=new MutationObserver(L=>{if(L.every(m=>m.target.closest&&m.target.closest('.xed')))return;fitMath($('card'));alignBack();mfOb.takeRecords();});mfOb.observe($('card'),{childList:true,subtree:true});}
 document.fonts&&document.fonts.ready.then(()=>{fitMath($('card'));alignBack();});addEventListener('resize',()=>{fitMath($('card'));alignBack();});
 /* ===== teacher view: Back and Skip (nothing is saved) ===== */
+/* wide screens: the card's buttons move to the column beside it (it is inside #card, so code that looks for them there still finds them) */
+const WIDE=matchMedia('(min-width:1020px)');
+function sideMove(){const K=$('card');let c=K.querySelector(':scope>.sidecol');if(!WIDE.matches){if(c){[...c.firstChild.children].forEach(e=>K.insertBefore(e,c));c.remove();}return;}
+  if(!CUR||!CUR.card)return;const L=[...K.querySelectorAll('.ftr,.tnav')].filter(e=>!e.closest('.sidecol')&&!e.querySelector('.tf,#upd,#mok'));if(!L.length)return;
+  if(!c){c=document.createElement('div');c.className='sidecol';c.innerHTML='<div class="sidein"></div>';K.appendChild(c);}L.forEach(e=>c.firstChild.appendChild(e));}
+new MutationObserver(sideMove).observe($('card'),{childList:true,subtree:true});WIDE.addEventListener('change',sideMove);
 const THIST=[];let TBACK=false;
 function addTNav(){if(!TEACHER||!CUR||!CUR.card||$('tnav'))return;const el=$('card');
   const d=document.createElement('div');d.id='tnav';d.className='tnav';
@@ -3136,9 +3149,12 @@ new MutationObserver(()=>{const c=$('card');if(c&&!c.querySelector('.verdict'))c
 function showUpdate(){$('card').innerHTML=`<div class="tag">Update</div><div style="font:700 20px Nunito,sans-serif;margin:18px 0 8px;text-align:center">There's a new version of the app.</div><div class="msg">Your progress is saved.</div><div class="ftr"><button class="btn primary" id="upd" style="flex:1">Tap to refresh</button></div>`;
   $('upd').onclick=()=>{try{saveStore();}catch(e){}setTimeout(()=>location.reload(),300);};}
 verCheck();setInterval(()=>{verCheck();relLoad();},180000);
-/* a card taller than the screen opens at its top, front and back (Alina, Dec 19) */
-function cardTop(){const k=$('card');if(!k)return;const r=k.getBoundingClientRect();if(r.top<0||(r.bottom>innerHeight&&r.height>innerHeight-20))window.scrollBy(0,r.top-6);}
-{const sc=showCard,fi=finish;showCard=function(){const r=sc.apply(this,arguments);requestAnimationFrame(()=>setTimeout(cardTop,30));return r;};finish=function(){const r=fi.apply(this,arguments);try{nlInit();}catch(e){console.error(e);}requestAnimationFrame(()=>setTimeout(cardTop,30));return r;};}
+/* every card starts at the top of the window, front and back, on all screens (Alina, Dec 25); the page is long enough for a short card too. The map starts at the top of the page */
+let FINT=0;
+function toTop(){const k=$('card');if(!k||!CUR||!CUR.card)return;const y=Math.max(0,Math.round((document.querySelector('.wswback')||k).getBoundingClientRect().top+scrollY)-6);document.body.style.minHeight=y+innerHeight+'px';if(Math.abs(scrollY-y)>1)scrollTo(0,y);}
+{const sc=showCard,fi=finish,sh=showHome,go2=()=>{toTop();requestAnimationFrame(()=>setTimeout(toTop,30));};showCard=function(){const r=sc.apply(this,arguments);go2();return r;};
+ finish=function(){FINT=Date.now();const r=fi.apply(this,arguments);try{nlInit();}catch(e){console.error(e);}go2();return r;};
+ showHome=function(){const on=!!(CUR&&CUR.card),r=sh.apply(this,arguments);if(!CUR){document.body.style.minHeight='';if(on)scrollTo(0,0);}return r;};}
 /* messages from Ms. Alina (msgs.json, by student code): shown once as a card before practice */
 let LASTMSG=Date.now();
 function showMsgs(done,quiet){fetch('msgs.json?'+Date.now()).then(r=>r.ok?r.json():{}).catch(()=>({})).then(all=>{const seen=(ST.msgSeen=ST.msgSeen||{});
@@ -4143,7 +4159,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 25, 1:05 AM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 25, 3:56 PM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <button class="chip" id="wswb" title="Which cards a class or group gets">Who sees what</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
@@ -4156,7 +4172,7 @@ function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
     inp.oninput=()=>{const q=nz(inp.value);if(!q){box.innerHTML='';return;}
       const hits=CARDS.flatMap(c=>{const all=nz(c.id).includes(q)||nz(shortId(c.id)).includes(q)||Object.keys(OLDID).some(o=>OLDID[o]===c.id&&nz(o).includes(q))||nz(SETS[c.set]||'').includes(q)||(c.dom&&'domain'.includes(q))||nz(levelOf(c).name).includes(q);/* a card with several kinds: one line for each kind */return variants(c).filter(x=>all||nz(x.n).includes(q));}).slice(0,40);
       box.innerHTML=hits.length?hits.map(({c,kd,v,n},j)=>`<button data-id="${c.id}" data-j="${j}">${esc(n)} <span>${esc(levelOf(c).name)}</span><i class="tswho">${esc(whoGets(c,kd,v))}</i></button>`).join(''):'<div class="sm" style="padding:6px">No cards</div>';
-      box.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{box.innerHTML='';inp.value='';RANDQ=null;clearInterval(WAIT_T);openVar(hits[+b.dataset.j]);/* bring the card into view */setTimeout(()=>{const k=$('card');if(k)k.scrollIntoView({block:'start',behavior:'smooth'});},60);});};
+      box.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{box.innerHTML='';inp.value='';RANDQ=null;clearInterval(WAIT_T);openVar(hits[+b.dataset.j]);});};
     inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!box.querySelector('[data-id]'))inp.oninput();const f=box.querySelector('[data-id]');if(f)f.click();}if(e.key==='Escape'){box.innerHTML='';inp.value='';}};}
   $('trand').onclick=()=>{const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);const pool=CARDS.filter(c=>!c.hidden);
     const bySet={};pool.forEach(c=>(bySet[c.set]=bySet[c.set]||[]).push(c));const sets=sh(Object.keys(bySet));const q=[];let r=0;
@@ -4199,7 +4215,7 @@ function whoSet(c0,kd,ver){const c1=kd?kcOf(c0,kd):c0,c=ver==null?c1:verC(c1,VER
   if(isAlg1(c)&&c.g7&&c.g7.some(g=>g[0]==='1'))S.add('7_1');return S;}
 function wswRows(){whoGets(CARDS[0]);const g=(f,k)=>[...new Set(WHOP.filter(f).map(k))].sort(),rows=[];
   CARDS.filter(c=>!c.hidden&&(!V7||isAlg1(c))).forEach(c=>variants(c).forEach(x=>rows.push({sec:levelOf(c).name,o:LEVELS.indexOf(levelOf(c)),code:x.n,name:esc(x.t),rel:x.kd&&c.kt?!c.kt[x.kd]:!c.tonly,set:whoSet(c,x.kd,x.v),who:esc(whoGets(c,x.kd,x.v)),
-    open(){RANDQ=null;clearInterval(WAIT_T);openVar(x);window.scrollTo(0,0);}})));
+    open(){RANDQ=null;clearInterval(WAIT_T);openVar(x);}})));
   const cl=[{k:'7_1',label:'7_1',kids:[]},...['2','3'].map(z=>({k:'7_'+z,label:'7_'+z,kids:g(p=>p.CLS==='X'&&p.G7[0]===z,p=>p.G7[1])}))];
   if(!V7)cl.push({k:'Pre-Calc',label:'Pre-Calc',kids:g(p=>p.CLS.includes('P'),p=>p.PGRP||'C')},{k:'Trig',label:'Trig',kids:g(p=>p.CLS.includes('T'),p=>p.GRP)});
   return {classes:cl.filter(x=>x.kids.length||rows.some(r=>r.set.has(x.k))),rows:rows.sort((a,b)=>a.o-b.o)};}
