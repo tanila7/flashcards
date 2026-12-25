@@ -173,7 +173,7 @@ i.v{font-style:italic;font-family:Georgia,serif;font-weight:700}
 #buddy.e-right{animation:fromRight .7s ease-out} #buddy.e-bottom{animation:fromBottom .7s ease-out}
 #buddy.bye{animation:leave .6s ease-in forwards}
 #buddy .body{animation:wob .45s ease-in-out infinite;transform-origin:50% 90%}
-@media (max-width:560px){ .opts{grid-template-columns:1fr} .opts.five{grid-template-columns:1fr 1fr} .term{font-size:32px} .def{font-size:20px} }
+@media (max-width:560px){ .grid.grid.g3{grid-template-columns:1fr 1fr} .opts{grid-template-columns:1fr} .opts.five{grid-template-columns:1fr 1fr} .term{font-size:32px} .def{font-size:20px} }
 .box{font:500 22px Nunito,sans-serif;padding:9px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:center;width:120px}
 .box:focus{outline:none;border-color:var(--accent)}.box.wide{width:min(440px,70vw);text-align:left}.box.wbox{width:150px}.box.lbox{width:54px;font-size:26px;text-transform:uppercase}
 /* typed answers look like the ones in the exponent cards of the /9 app: big, blue, a thin border; the words in front too (Alina, Dec 24) */
@@ -3309,7 +3309,7 @@ function checkTyped(){const s=slots[i];if(!s||s.answered)return;stepEnd($('card'
   else if(q.kind==='text'){const t=$('ans').value.trim();if(!t)return;s.given=t;const r=q.check(t);const v=typeof r==='object'?r:RES(r?'yes':'no');if(v.v==='again'){let m=$('againmsg');if(!m){m=document.createElement('div');m.id='againmsg';m.className='missone';$('ans').closest('.numrow').after(m);}m.innerHTML=v.hint;$('ans').value='';$('ans').focus();return;}s.hint=v.hint;s.soft=v.v==='soft';answered(v.v==='yes'?true:v.v==='no'?false:null,v.v!=='yes'&&v.v!=='no');}
   else if(q.kind==='words'){const w=[...card.querySelectorAll('.wbox')].map(x=>x.value.trim());if(!w.some(Boolean))return;s.words=w;const r=q.check(w.map(norm).filter(Boolean));const v=typeof r==='object'?r:RES(r?'yes':'no');answered(v.v==='yes'?true:v.v==='no'?false:null,v.v!=='yes'&&v.v!=='no');}
 }
-function turn(to){const card=$('card');card.classList.add('turn');const i0=i,s0=slots[i];setTimeout(()=>{card.classList.remove('turn');if(i!==i0||slots[i]!==s0)return;face=to;paint();if(to==='back'){const s=slots[i];if(s){s.animT0=Date.now();setTimeout(animWaitMark,0);s.animStarted=false;}}},150);}
+function turn(to){const card=$('card');card.classList.add('turn');const i0=i,s0=slots[i];setTimeout(()=>{card.style.transition='none';card.classList.remove('turn');const swing=()=>{card.style.transform='rotateY(90deg)';card.offsetWidth;card.style.transition='';card.style.transform='';};/* the back is built and measured flat, then it swings in */if(i!==i0||slots[i]!==s0){swing();return;}face=to;try{paint();}finally{swing();}if(to==='back'){const s=slots[i];if(s){s.animT0=Date.now();setTimeout(animWaitMark,0);s.animStarted=false;}}},150);}
 /* animations: on the first viewing (always, for strict ones) the student has to wait until the end */
 function animWaitMark(){const s=slots[i],nb=$('next');if(!nb)return;nb.classList.remove('animwait');clearTimeout(window.ANIMW);if(!TEACHER&&s&&face==='back'&&s.inst&&s.inst.anim&&s.animT0&&!(cardRec(s.spec.id).animOk&&!s.inst.animStrict)){const left=s.inst.anim*1000-(Date.now()-s.animT0);if(left>0){nb.classList.add('animwait');window.ANIMW=setTimeout(()=>nb.classList.remove('animwait'),left);}}}
 function animBlock(){const s=slots[i];if(s&&s.inst&&s.inst.anim&&s.inst.kind!=='flip'&&s.answered&&face==='front')return true;
@@ -5315,7 +5315,8 @@ function poke(){clearTimeout(idleT);idleT=setTimeout(()=>{if(Date.now()-lastShow
             open: {level: 1, '>level': 1 this level has let the next ones open}, rst: {level: time of a teacher reset}, mv: 1 old progress of these levels moved}
    record: mode lad / lapse / grow, iv = interval in days (grow), cur = interval on the short steps (ms), due, last, n answers, w misses, r right in a row,
            fw = the very first answer was a miss, o = opens the next level, keep = color taken over from before (1 green, 2 gold; only a miss ends it),
-           mk = the missed kind of a merged card, x = missed since the change, gr = has been green (comes up in other levels), cap = first wait after the move: 30 days at most */
+           mk = the missed kind of a merged card, x = missed since the change, gr = has been green (comes up in other levels), cap = first wait after the move: 30 days at most,
+           pl = the wait in days when the due day was moved to a less crowded one */
 const srCode=id=>cardCode({spec:{id}}).slice(-3);
 const T_OUT=tTwo('obtuse'),T_TWR=tTwo('right'),T_TAPR=tTapRight(),PAR_CLICK=S_('Parallel lines: click two angles',genParClick);
 /* every level: its cards, in the order in which new ones come up: [phase, card] */
@@ -5352,6 +5353,14 @@ const SR_TOP={};Object.entries({objects:'P8Z KX6 85G 7G4 C6B 42C K6G VZP KKQ HWA
   transversal:'ZJU CZG 35V BUZ',words:'5Q3 73C Y4P XN5 PED EXW W45 7K4 EKP 3BS mWRD',pairs:'RRP B2V 498 9TG 2FS UKN GEB NAH J3A 7BY YA6 mCOR mALT mSSD m9TG mUKN mNAH m7BY',parallel:'WTH 69X MTJ DDZ 479 HSE XRR mMTJ GNU MN9 944',
   trisides:'tCWJ tVX5 tB5X t3GR tGMN t98V tM23 tCSX tD4S mM23',triangles:'tDBM tFVV tBS7 tH4K tA4T t5GZ t8TP tQ9K tG63 t25X tZS4 tMYA m25X',trisum:'tWPC t99N t86D tP7V mP7V',
   segments:'tURP tA4P t429 tP4U tV4H t9BY t8TB t8AZ tFUS t6ZE t8UZ tBTY tFH4 tJ86 tQ72 tR8Z mV4H mFUS mJ86',construct:'median bis alt altout ALT',isosceles:'ISO '+ISO_KEYS.join(' ')}).forEach(([t,L])=>L.split(' ').forEach(k=>SR_TOP[k]=t));
+/* siblings: cards that ask the same question (Alina, Dec 24). Being learned: 3 other cards between two of them. In review: after one of a set the others wait 30 minutes,
+   unless nothing else is left. A merged card is one card and belongs to the sets of its kinds */
+const SR_SIB={};Object.entries({typ:'X9Z 355 NXE B5H NRN E73 RBC',whi:'DXD PR7 3R3 TZD HKK 6ZR WGH',build:'XHB KGZ',lines:'M2E KEW T73 YFJ PKH',abba:'WXH T8E E6R',angs:'X7J YQH CY3 TZT 4KY 4A2 BJN',cong:'6EX QV8 6NP 77J J6F TSN HRY Q7U',par:'QS2 2WD 96S 8BN',perp:'428 FP3 AZT',
+  meet:'HSK EG3',like:'VZP KKQ HWA N9P G7T',pwp:'V37 ESZ',defs:'6FS JGU RGM',degs:'WTB 6VJ',pairn:'88Y ZF9 N8X DZ2',two:'Q7T SEB',any:'YC3 SZV',meas:'GES VQK K48',words:'5Q3 73C Y4P XN5 EKP',side:'PED EXW',intext:'W45 7K4',any2:'9TG UKN NAH 7BY',whp:'B2V 2FS GEB J3A YA6',cor:'RRP 498',
+  shad:'MTJ DDZ 479 HSE XRR',dside:'tCWJ tVX5 tB5X',dang:'tDBM tFVV tBS7',byang:'tH4K tA4T t5GZ',byANG:'t25X tZS4 tMYA',bySIDE:'tM23 tCSX tD4S',can2:'t8TP tQ9K',all:'tG63 t3GR tGMN t98V',dseg:'tURP tA4P t429 tP4U',blue:'tV4H t9BY t8TB t8AZ tJ86 tQ72 tR8Z',many:'tFUS t6ZE t8UZ',
+  con:'median bis alt altout',iso:ISO_KEYS.join(' ')}).forEach(([t,L])=>L.split(' ').forEach(k=>(SR_SIB[k]=SR_SIB[k]||[]).push(t)));
+SR_MG.forEach(m=>SR_SIB[m.n]=[...new Set(m.K.flatMap(k=>SR_SIB[k]||[]))]);
+const srSibs=(a,b)=>a!==b&&(SR_SIB[a]||[]).some(x=>(SR_SIB[b]||[]).includes(x));
 /* share of wrong answers of all students since Dec 1, in % (review cards: the hardest first) */
 const SR_HARD={"KGZ":32,"V3P":30,"MYA":35,"5SJ":12,"XDD":29,"B9K":0,"XHB":21,"TSN":17,"V37":22,"QS2":8,"8BN":25,"FP3":0,"YFJ":8,"N9P":25,"G7T":25,"YQH":38,"E6R":27,"4KY":0,"PKH":52,"HWA":26,"VZP":0,"QV8":25,"ESZ":38,"TZT":0,"HSK":33,"KKQ":11,"CY3":39,"KEW":35,"J6F":18,"DN6":0,"T8E":36,"6EX":29,"96S":9,"HRY":23,"AZT":33,"WXH":12,"EG3":48,"428":40,"X7J":50,"T73":29,"X3M":53,"QA9":0,"6VJ":0,"SZV":33,"CG3":45,"DZ2":37,"WTB":8,"4EX":44,"88Y":14,"Q7T":27,"YC3":8,"SEB":14,"BSK":15,"RBC":0,"SNE":17,"WGH":0,"ZF9":21,"N8X":11,"Q7U":31,"S7D":28,"XRD":40,"VQK":22,"XY8":38,"GES":0,"BJN":57,"TYJ":16,"K48":15,"tWPC":0,"t99N":44,"t86D":25,"tP7V":31,"tVX5":0,"tCWJ":29,"t9BY":14,"tBTY":22,"t6ZE":33,"t8TB":13,"tV4H":17,"tFH4":0,"t8AZ":26,"tFUS":20,"t8UZ":27,"tQ72":8,"tJ86":4,"tR8Z":0,"tA4T":0,"t8TP":0,"t3GR":0,"tG63":11,"tGMN":25,"t5GZ":0,"tQ9K":25,"tH4K":6,"tCSX":0,"tZS4":0,"tD4S":0,"tMYA":0,"t98V":7,"t25X":0,"tM23":0,"B2V":39,"RRP":35,"YA6":10,"498":0,"9TG":0,"7BY":0,"J3A":0,"GEB":11,"2FS":10,"NAH":12,"UKN":0,"69X":0,"944":37,"HSE":27,"DDZ":29,"XRR":50,"MN9":36,"MTJ":41,"479":33,"GNU":47,"BUZ":21,"CZG":11,"35V":0,"PED":52,"7K4":9,"W45":0,"EXW":54,"B5H":25};
 /* real answers from before the change, by student (codes only as hashes): minutes since Dec 1, 2026 0:00 UTC in base 36, + right, - wrong */
@@ -5365,9 +5374,9 @@ function srDue(days,t){if(days<=3)return t+Math.round(days*DAY);const n=Math.flo
 /* time since the last answer: over 72 hours it counts whole calendar days (Friday to Friday = 7) */
 function srGap(a,b){const g=b-a;if(g<=3*DAY)return g;const x=new Date(a),y=new Date(b);return Math.round((Date.UTC(y.getFullYear(),y.getMonth(),y.getDate())-Date.UTC(x.getFullYear(),x.getMonth(),x.getDate()))/DAY)*DAY;}
 const SR_STEPS=[1*MIN,5*MIN,10*MIN,30*MIN,1*HR,2*HR,12*HR,24*HR];
-const srGrow=(c,iv,now)=>{delete c.cur;delete c.base;delete c.k;delete c.mk;c.mode='grow';c.iv=iv;c.due=srDue(iv,now);};
+const srGrow=(c,iv,now)=>{delete c.pl;delete c.cur;delete c.base;delete c.k;delete c.mk;c.mode='grow';c.iv=iv;c.due=srDue(iv,now);};
 /* the first wait after the move to this schedule is 30 days at most, later waits have no limit */
-const srCap=(c,iv,key)=>{if(!c.cap)return iv;delete c.cap;return iv>30?srCapDay(key):iv;};
+const srCap=(c,iv,key)=>{if(!c.cap)return iv;delete c.cap;return Math.min(30,iv);};
 function srAnswer(c,ok,now,key){const fresh=!c.mode,gap=c.last?srGap(c.last,now):0,never=(c.n||0)===(c.w||0),early=!fresh&&!c.again&&c.due>now;
   c.n=(c.n||0)+1;c.last=now;
   if(!ok){c.w=(c.w||0)+1;if(c.n===1)c.fw=1;c.r=0;c.x=1;delete c.keep;
@@ -5376,7 +5385,7 @@ function srAnswer(c,ok,now,key){const fresh=!c.mode,gap=c.last?srGap(c.last,now)
   c.run=0;delete c.again;c.r=(c.r||0)+1;if(!c.w||c.r>=2)c.o=1;
   if(early){const g=1.5*gap;if(c.mode==='grow')srGrow(c,srCap(c,Math.max(c.iv,Math.round(g/DAY*100)/100),key),now);else c.due=now+Math.round(Math.max(c.cur||SR_STEPS[0],g));return;}
   const step=c.mode==='lad'||c.mode==='lapse'?SR_STEPS.slice(0,c.mode==='lapse'?c.k||2:SR_STEPS.length).find(x=>x>(c.cur||0)):0;
-  const days=c.mode==='lad'?2:c.mode==='lapse'?Math.max(1,c.base/2):c.mode==='grow'?(c.iv<1?1:c.iv<2?2:c.iv*1.5):1;
+  const days=c.mode==='lad'?2:c.mode==='lapse'?Math.max(1,c.base/2):c.mode==='grow'?(c.iv<1?1:c.iv<2?2:Math.max(c.iv,(c.pl||c.iv)*1.5)):1;
   const next=Math.max(step||days*DAY,1.5*gap);if(step&&next<=DAY){c.cur=next;c.due=now+Math.round(next);return;}
   srGrow(c,srCap(c,Math.round(next/DAY*100)/100,key),now);}
 /* the record of a kind (a merged group has one record for all its kinds) */
@@ -5387,15 +5396,23 @@ const srIv=c=>c&&c.mode==='grow'?c.iv||0:0;
 function srCol(c){if(!c)return 'r';const d=srIv(c);if(c.keep===2||d>=21)return 'y';if(c.keep===1||d>=4.5)return 'g';return !c.w||(c.w===1&&c.fw)?'l':'o';}
 /* an unmarked card that is really gold (not only by the color it kept) is not shown any more */
 const srRest=k=>!srMarked(k)&&srIv(srStore().c[k])>=21;
-const srLate=(c,k)=>{if(!c||!c.due||(k&&srRest(k)))return false;const d=new Date(c.due);d.setDate(d.getDate()+14);return NOW()>=d.getTime()&&srDay()>srStore().day;};
+const srLate=(c,k)=>{if(!c||!c.due||(k&&(srRest(k)||srWait(k))))return false;const d=new Date(c.due);d.setDate(d.getDate()+14);return NOW()>=d.getTime()&&srDay()>srStore().day;};
 const srCards=id=>[...new Set(srLv(id).map(srKey))];
 const srDueNow=k=>{const c=srStore().c[k];return !!c&&c.due<=NOW()&&!srRest(k);};
 const srOk=c=>!!(c&&(c.o||c.keep));
 /* a new card may have to wait for another one (a question about medians comes after the definition) */
 const srAvail=(k,L)=>(SR_AFTER[k]||[]).every(x=>{const y=x.replace('!','');if(!L.includes(y))return true;const c=srRec(y);return x[0]==='!'?srOk(c):!!(c&&c.n);});
 const srNewOf=id=>{const L=srLv(id);return L.filter(k=>!srRec(k)&&srAvail(k,L));};
-const srDueN=id=>srCards(id).filter(srDueNow).length;
-const srLeft=id=>srDueN(id)+srNewOf(id).length;
+/* a review card whose sibling was answered less than 30 minutes ago waits: it doesn't count as due or late */
+const srWait=k=>{const o=srStore().c,c=o[k];return !!(c&&c.gr&&!c.again&&SR_SIB[k])&&Object.keys(o).some(x=>srSibs(x,k)&&o[x].last>NOW()-30*MIN&&o[x].last<=NOW());};
+const srDueN=id=>srCards(id).filter(k=>srDueNow(k)&&!srWait(k)).length;
+const srLeft=id=>srCards(id).filter(srDueNow).length+srNewOf(id).length;
+/* the kinds shown last; how many other cards ago a sibling of k was shown */
+const SRHIST=[];
+const srFar=k=>{const j=SRHIST.findIndex(x=>x!==k&&srSibs(x,k));return j<0?99:j;};
+const srSep=L=>{const f=L.filter(k=>srFar(k)>=3);if(f.length)return f;const m=Math.max(...L.map(srFar));return L.filter(k=>srFar(k)===m);};
+/* a level counts as started from the first answer in it; a card that stands in two levels and was answered in the other one doesn't start it (Alina, Dec 24) */
+const srBegun=id=>isDone(id)||!!((ST.lv||{})[id]||{}).total||srLv(id).some(k=>srRec(k)&&!SR_IDS.some(l=>l!==id&&srLv(l).includes(k)));
 /* cards of a level that still have to be learned there */
 const srOwn=id=>srNewOf(id).length+srCards(id).filter(k=>srDueNow(k)&&!srStore().c[k].gr).length;
 const srHome=k=>{const x=SR_MGN[k]?SR_MGN[k].K[0]:k;return SR_IDS.find(l=>srLv(l).includes(x))||SR_IDS.find(l=>SR_ALL[l].includes(x));};
@@ -5434,14 +5451,23 @@ function srMove(){const o=srStore(),now=NOW(),me=hc(PID),past=(!TEACHER&&SR_PAST
     if(fin)o.k[id]=Math.max(o.k[id]||0,all?2:1);
     if(fin||earlyOK(id))o.open['>'+id]=1;});
   srMerge1();
-  /* no wait is longer than 30 days for now, and what is due today is spread over about 10 days, the harder cards first (group A: at random) */
-  const L=Object.keys(o.c).filter(k=>o.c[k].cap&&o.c[k].gr&&!srRest(k)),eod=new Date(now);eod.setHours(24,0,0,0);
-  let D=shuffle(L.filter(k=>o.c[k].due<eod.getTime()));if(srG()!=='A')D.sort((a,b)=>srHard(b)-srHard(a));
-  const per=Math.max(6,Math.ceil(D.length/10));D.forEach((k,j)=>{const d=Math.floor(j/per);if(!d){o.c[k].due=now;return;}const e=new Date(now);e.setDate(e.getDate()+d);e.setHours(0,0,0,0);o.c[k].due=e.getTime();});
-  L.forEach(k=>{const c=o.c[k];if(c.due>now+30*DAY){const m=srCapDay(k);c.due=srDue(m,now);c.iv=m;delete c.cap;}});
+  /* everything that is due by its own last answer shows at once (Alina, Dec 24); no wait is longer than 30 days for now */
+  Object.keys(o.c).forEach(k=>{const c=o.c[k];if(c.cap&&c.gr&&!srRest(k)&&c.due>now+30*DAY){srGrow(c,30,now);c.gr=1;delete c.cap;srSpread(k,c);}});
   o.mv=1;}
-/* a wait that would be longer than 30 days right after the move: 21 to 30 days, the harder cards sooner */
-const srCapDay=k=>srG()==='A'?ri(21,30):Math.max(21,Math.min(30,Math.round(30-9*Math.min(1,srHard(k)/200)+rf(-1.5,1.5))));
+/* everything that was due before the move counts as due from the day of the move (so it isn't late yet). The version of Dec 24, 9:33 PM spread the first due dates:
+   a card not answered since then goes back to its own date */
+function srBack(){const o=srStore(),y=o.day,d0=new Date(Math.floor(y/10000),Math.floor(y/100)%100-1,y%100).getTime();Object.values(o.c).forEach(c=>{if(!c.cap||c.x||!c.last||!c.due)return;if(c.due<d0){c.due=d0;return;}
+  if(c.mode!=='grow'&&new Date(c.due).getHours()+new Date(c.due).getMinutes()+new Date(c.due).getSeconds())return;
+  const d=Math.max(d0,c.mode==='grow'?srDue(c.iv,c.last):c.last+(c.cur||0));if(d<c.due)c.due=d;});}
+/* after a right answer: when many cards would come back on the same day, the due day moves to a less crowded one, up to 9 days sooner (a 30-day wait: days 21 to 30),
+   the harder cards on the earlier days (group A: any). Only the due day moves: the color goes by the interval */
+function srSpread(k,c){if(c.mode!=='grow'||c.iv<4)return;const N=Math.floor(c.iv),lo=Math.max(Math.ceil(.7*N),N-9);if(lo>=N)return;
+  const o=srStore().c,m0=new Date();m0.setTime(NOW());m0.setHours(0,0,0,0);const at=t=>Math.round((t-m0.getTime())/DAY),end=at(c.due),n={};let left=0;
+  Object.keys(o).forEach(x=>{if(x===k||!o[x].due||srRest(x))return;if(o[x].due<=NOW()){left++;return;}const d=at(new Date(o[x].due).setHours(0,0,0,0));n[d]=(n[d]||0)+1;});
+  if((n[end]||0)+left<6)return;
+  const A=srG()==='A',H=Object.keys(o).filter(x=>!srRest(x)).map(srHard),h=srHard(k),pc=A?0:H.filter(x=>x<h).length/Math.max(1,H.length-1),e0=end-(N-lo),goal=e0+(N-lo)*(1-pc);let best=end,bs=1e9;
+  for(let d=e0;d<=end;d++){const s=(n[d]||0)+(A?0:.6*Math.abs(d-goal))+Math.random()*.5;if(s<bs){bs=s;best=d;}}
+  if(best===end)return;const e=new Date(m0);e.setDate(e.getDate()+best);e.setHours(0,0,0,0);c.due=e.getTime();c.pl=N-(end-best);}
 function srInit(){if(!ST||PID==='preview'||PID==='guest')return;const o=srStore(),now=NOW();if(!o.day)o.day=srDay();
   const past=TEACHER?null:SR_PAST[hc(PID)];
   ['tri6','iso1'].forEach(id=>{if(o.rst[id])return;
@@ -5452,7 +5478,7 @@ function srInit(){if(!ST||PID==='preview'||PID==='guest')return;const o=srStore(
     const rk=isDone(id)?mPct(id)>=100?2:1:0;if(rk>(o.k[id]||0)){o.k[id]=rk;SR_ALL[id].forEach(k=>{const kk=srKey(k),c=o.c[kk]=o.c[kk]||{mode:'grow',iv:1,due:now,n:0};if(!c.x)c.keep=Math.max(c.keep||0,rk);});}
     if(!o.open['>'+id]&&(isDone(id)||(id==='tri6'&&o.open.iso1)||earlyOld(id)))o.open['>'+id]=1;
     srCards(id).forEach(k=>{const c=o.c[k];if(c&&/[gy]/.test(srCol(c)))c.gr=1;});});
-  if(!o.mv&&srRdy())srMove();
+  if(!o.mv&&srRdy())srMove();srBack();
   /* shown per session: only the present session is ever used, so the older counts don't fill up the saved row */
   Object.values(ST.cards||{}).forEach(c=>{if(c.sv&&Object.keys(c.sv).length>1)c.sv=c.sv[SESS]?{[SESS]:c.sv[SESS]}:{};});
   if(o.mv)SR_IDS.forEach(id=>{['left','leftT','res'].forEach(f=>{if(ST[f]&&ST[f][id])delete ST[f][id];});});
@@ -5480,13 +5506,13 @@ function srMerged(g){const m=SR_MGN[g];if(m.one)return {...SRS[m.one],srk:g};
   const c=srStore().c[g],K=g==='ALT'?['in','out','leg']:srMembers(g);let k=c&&c.mk&&K.includes(c.mk)?c.mk:null;
   if(!k){let P=K.filter(x=>x!==SRLASTK[g]);if(!P.length)P=K;KZ={id:'SR-'+g,z:{}};try{k=kpick('k',P);}finally{KZ=null;}}
   SRLASTK[g]=k;return {...(g==='ALT'?srAlt(k):srSpec(k)),srk:g,srz:k};}
-const srCard=k=>{SRTOP=SR_TOP[k]||k;return SR_MGN[k]?srMerged(k):{...srSpec(k),srk:k};};
+const srCard=k=>{SRTOP=SR_TOP[k]||k;SRHIST.unshift(k);SRHIST.length=Math.min(SRHIST.length,40);return SR_MGN[k]?srMerged(k):{...srSpec(k),srk:k};};
 /* the help after a mistake: the word cards and the picture that belong to a card, and after 3 misses in a row its definition */
 function srHelp(s,c,inst){if((c.run||0)%2===1&&s.remedial&&!(inst&&inst.aOk===true))SRHELP.push(...s.remedial());else if((c.run||0)%3===0&&!s.remedial)SRHELP.push(...remindFor(s.id,s));}
 /* one answer, in the card's own level or as a review card */
 function srResult(s,ok,ctl,inst){const k=s.srk;if(!k||(ok!==true&&ok!==false))return;const sl=slots[i];if(sl&&sl.spec===s&&sl.correct===null){SRSKIP.add(k);return;}/* skipped: comes back next time */
   const o=srStore(),c=o.c[k]=o.c[k]||{},M=SR_MGN[k],home=M?SR_IDS.filter(l=>srLv(l).some(x=>M.K.includes(x))):SR_IDS.filter(l=>srLv(l).includes(k));
-  srAnswer(c,ok,NOW(),k);if(s.srz){kLearn('SR-'+k,{k:s.srz},ok);if(!ok)c.mk=s.srz;}
+  srAnswer(c,ok,NOW(),k);if(ok)srSpread(k,c);if(s.srz){kLearn('SR-'+k,{k:s.srz},ok);if(!ok)c.mk=s.srz;}
   if(/[gy]/.test(srCol(c)))c.gr=1;if(!ok)srHelp(s,c,inst);else SRHELP=[];
   srMerge1();
   home.forEach(id=>{if(ok&&!o.open['>'+id]&&earlyOK(id)){o.open['>'+id]=1;const N=srOpens(id);if(N.length&&ctl)ctl.pop=N;}
@@ -5496,11 +5522,17 @@ function srResult(s,ok,ctl,inst){const k=s.srk;if(!k||(ok!==true&&ok!==false))re
     if(ok&&y===n&&(ST.mp||{})[id]!==100){ST.mp=ST.mp||{};ST.mp[id]=100;o.k[id]=2;ST.mrep=ST.mrep||{};if(!ST.mrep[id]){ST.mrep[id]=1;say('MASTERED');}}});
   saveStore();}
 function srCtrl(id){const c0=k=>srStore().c[k];let last=null;const spec=k=>{last=k;return srCard(k);},live=()=>srCards(id).filter(k=>!SRSKIP.has(k));
-  const other=L=>L.find(k=>k!==last&&SR_TOP[k]!==SRTOP)||L.find(k=>k!==last)||L[0];
-  const ctl={sr:id,again:()=>live().some(k=>c0(k)&&c0(k).again),next(){const L=live(),ag=L.filter(k=>c0(k)&&c0(k).again);if(ag.length)return spec(ag.includes(last)?last:ag[0]);
-      const green=k=>/[yg]/.test(srCol(c0(k))),due=shuffle(L.filter(srDueNow)).sort((a,b)=>green(a)-green(b)||srDay(c0(a).due)-srDay(c0(b).due));
-      if(due.length){const f=due.filter(k=>green(k)===green(due[0]));return spec(other(f));}
-      const nw=shuffle(srNewOf(id).filter(k=>!SRSKIP.has(k)));if(!nw.length)return null;const ph=k=>SR_PH[id+'|'+k]||0,p=Math.min(...nw.map(ph));return spec(other(nw.filter(k=>ph(k)===p)));},
+  const other=L0=>{const L=srSep(L0);return L.find(k=>k!==last&&SR_TOP[k]!==SRTOP)||L.find(k=>k!==last)||L[0];},far=L=>L.some(k=>srFar(k)>=3);
+  const ctl={sr:id,again:()=>live().some(k=>c0(k)&&c0(k).again),
+    /* only cards whose sibling was just answered are left here */
+    held:()=>{const D=live().filter(srDueNow);return D.length>0&&D.every(srWait)&&!srNewOf(id).some(k=>!SRSKIP.has(k));},
+    /* every card that could come now is a sibling of one of the last 3 */
+    close:()=>{const D=[...live().filter(k=>srDueNow(k)&&!srWait(k)),...srNewOf(id).filter(k=>!SRSKIP.has(k))];return D.length>0&&!far(D);},
+    next(){const L=live(),ag=L.filter(k=>c0(k)&&c0(k).again);if(ag.length)return spec(ag.includes(last)?last:ag[0]);
+      const green=k=>/[yg]/.test(srCol(c0(k))),all=L.filter(srDueNow),due=shuffle(all.filter(k=>!srWait(k))).sort((a,b)=>green(a)-green(b)||srDay(c0(a).due)-srDay(c0(b).due));
+      const nw0=shuffle(srNewOf(id).filter(k=>!SRSKIP.has(k))),ph=k=>SR_PH[id+'|'+k]||0,P=[...new Set(nw0.map(ph))].sort((a,b)=>a-b),p=P.find(z=>nw0.some(k=>ph(k)===z&&srFar(k)>=3)),nw=nw0.filter(k=>ph(k)===(p===undefined?P[0]:p));
+      const T=[due.filter(k=>!green(k)),due.filter(green),nw].filter(x=>x.length),t=T.find(far)||T[0];if(t)return spec(other(t));
+      return all.length?spec(other(shuffle(all))):null;},
     result(s,ok,inst){srResult(s,ok,ctl,inst);},
     status(plain){const G=srLv(id).map(x=>srCol(srRec(x))),t=`Learned: ${G.filter(x=>/[yg]/.test(x)).length} of ${G.length} · Mastered: ${G.filter(x=>x==='y').length} of ${G.length}`;return plain?t:`<span class="gk ok">${t}</span>`;}};
   return ctl;}
@@ -5509,8 +5541,9 @@ function srCtrl(id){const c0=k=>srStore().c[k];let last=null;const spec=k=>{last
    The topic is drawn in proportion to the number of due cards in each topic, not the topic of the card before; inside a topic the hardest card comes first (group A: any) */
 const SR_REV={result(s,ok,inst){srResult(s,ok,null,inst);}};
 const srRvOn=()=>!!step&&!['pin','pquiz'].includes(step.id)&&step.cc===undefined&&RUNMODE!=='upd'&&!(typeof CC!=='undefined'&&CC&&CC.on)&&PID!=='guest';
-function srRvDue(){const own=new Set(step&&srIs(step.id)?srCards(step.id):[]),c=srStore().c;return Object.keys(c).filter(k=>c[k].gr&&!own.has(k)&&!SRSKIP.has(k)&&SR_TOP[k]&&srDueNow(k));}
-function srRvPick(){const D=srRvDue();if(!D.length)return null;const T={};D.forEach(k=>(T[SR_TOP[k]]=T[SR_TOP[k]]||[]).push(k));
+function srRvDue(w){const own=new Set(step&&srIs(step.id)?srCards(step.id):[]),c=srStore().c;return Object.keys(c).filter(k=>c[k].gr&&!own.has(k)&&!SRSKIP.has(k)&&SR_TOP[k]&&srDueNow(k)&&(w||!srWait(k)));}
+/* siblings that wait come only when nothing else is left */
+function srRvPick(){let D=srRvDue();if(!D.length&&RVONLY)D=srRvDue(true);if(!D.length)return null;D=srSep(D);const T={};D.forEach(k=>(T[SR_TOP[k]]=T[SR_TOP[k]]||[]).push(k));
   let P=D.filter(k=>SR_TOP[k]!==SRTOP);if(!P.length)P=D;const L=T[SR_TOP[pick(P)]];return srG()==='A'?pick(L):shuffle(L).sort((a,b)=>srHard(b)-srHard(a))[0];}
 function srRvTurn(){const v=ST.rvn=ST.rvn||{l:0,r:0};if(srG()!=='A')return v.l>=2;if(v.r&&v.r<10)return true;if(v.r>=10){v.l=0;v.r=0;}return v.l>=10;}
 const srRvPush=k=>{const spec=srCard(k),h=STEPS.find(x=>x.id===srHome(spec.srz&&SRS[spec.srz]?spec.srz:k));slots.push({spec,ctrl:SR_REV,rev:true,home:h,ccT0:Date.now()});return true;};
@@ -5526,7 +5559,7 @@ ISO_STEP.groups=()=>[orderedCtrl(ISO_KEYS.map(isoTap))];
 {const old=reviewDue,ids=new Set(Object.values(SRS).map(s=>s.id));reviewDue=function(id){return !ids.has(id)&&old(id);};ladReview=()=>null;krevList=()=>null;msRec=()=>{};msFix=()=>{};}
 {const _ro=resOK;resOK=function(){return !(step&&srIs(step.id))&&_ro();};
  const _ss=startStep;startStep=function(id){SRHELP=[];SRTOP=null;RVONLY=false;SRSKIP=new Set();if(!srIs(id))return _ss.apply(this,arguments);
-  const pu=TEACHER?pendUpd(id):[];if(!pu.length&&!srLeft(id)){lvRestore();step=STEPS.find(s=>s.id===id);if(srRvDue().length)RVONLY=true;else{step=null;slots=[];showMap(true);paint();srBye(id,{});return;}}
+  const pu=TEACHER?pendUpd(id):[];if(!pu.length&&!srLeft(id)){lvRestore();step=STEPS.find(s=>s.id===id);if(srRvDue(true).length)RVONLY=true;else{step=null;slots=[];showMap(true);paint();srBye(id,{});return;}}
   lvRestore();window.LVSTART=window.ACTLAST=Date.now();window.LVSEEN=new Set();window.LEFTRUN=new Set();LEFTMSG=null;JUSTDONE=null;RUNMODE='';UPDRUN=null;
   if(pu.length){RUNMODE='upd';UPDRUN={id,n:Math.max(...pu.map(u=>u.n))};ST.lvBak=ST.lvBak||{};ST.lvBak[id]=JSON.parse(JSON.stringify(lvRec(id)));}
   step=STEPS.find(s=>s.id===id);ctrls=pu.length?[blockCtrl(pu.flatMap(u=>u.specs()))]:[srCtrl(id)];window.MOBS=[];ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();};
@@ -5536,7 +5569,8 @@ ISO_STEP.groups=()=>[orderedCtrl(ISO_KEYS.map(isoTap))];
     ag=!!(c&&c.sr&&c.again());
     if(!ag&&(RVONLY||srRvTurn())){const k=srRvPick();if(k){const v=ST.rvn=ST.rvn||{l:0,r:0};if(srG()==='A')v.r++;else v.l=0;return srRvPush(k);}
       if(srG()==='A'&&ST.rvn&&ST.rvn.r)ST.rvn={l:0,r:0};}
-    if(RVONLY&&!(c&&c.sr&&srLeft(c.sr)))return false;}
+    if(RVONLY&&!(c&&c.sr&&srLeft(c.sr)))return false;
+    if(!ag&&c&&c.held&&(c.held()||c.close())){const k=srRvPick();if(k)return srRvPush(k);}}
   const n=slots.length,r=_pl.apply(this,arguments);if(r&&!ag&&slots.length>n&&!slots[slots.length-1].rev){const v=ST.rvn=ST.rvn||{l:0,r:0};v.l++;}
   if(r&&c&&c.sr&&c.pop){const N=c.pop;c.pop=null;srGreat(c.sr,N);}return r;};
  const _sd=stepDone;stepDone=function(){const c=ctrls[0];if(!step||!srIs(step.id)||!c||!c.sr)return _sd.apply(this,arguments);
@@ -5561,13 +5595,14 @@ function isoRef(){const A=[180,56],B=[62,236],C=[298,236],t=(x,y,s,c,a='middle')
 nextUp=function(){return STEPS.find(s=>(srIs(s.id)?srOwn(s.id)>0:!isDone(s.id))&&unlocked(s))||STEPS.find(s=>srIs(s.id)&&srLeft(s.id)>0&&unlocked(s))||STEPS.find(s=>!srIs(s.id)&&isDone(s.id)&&pendUpd(s.id).length);};
 const lvStarted=s=>isDone(s.id)||!!((ST.lv||{})[s.id]&&ST.lv[s.id].total)||!!((ST.res||{})[s.id]&&(ST.res[s.id].log||[]).length)||!!((ST.lad&&typeof LAD_LV!=='undefined'&&LAD_LV.includes(s.id)&&GRP==='A'&&!TEACHER)&&ladSpecs(s.id).some(x=>x&&ST.lad[x.id]));
 const SR_WORD={r:'not started',l:'learning',g:'learned',o:'needs work',y:'mastered'};
-function srBtn(s,open,next){const K=srLv(s.id),n=K.length,P=[];['y','g','l','o','r'].forEach(c=>[0,1].forEach(d=>{const m=K.filter(k=>{const r=srRec(k);return srCol(r)===c&&(/[yg]/.test(c)&&srLate(r,srKey(k))?1:0)===d;}).length;if(m)P.push({c,d,m});}));
+function srBtn(s,open,next){const K=srLv(s.id),n=K.length,P=[],on=open&&srBegun(s.id);/* locked or not started: plain red */
+  if(!on)P.push({c:'r',d:0,m:n});else ['y','g','l','o','r'].forEach(c=>[0,1].forEach(d=>{const m=K.filter(k=>{const r=srRec(k);return srCol(r)===c&&(/[yg]/.test(c)&&srLate(r,srKey(k))?1:0)===d;}).length;if(m)P.push({c,d,m});}));
   const all=c=>P.every(p=>c.includes(p.c)&&!p.d),one=P.length===1,cls=one&&P[0].c==='r'?'red':all('y')?'goldd':all('yg')?'green':'';let used=0;
   const parts=P.map((p,j)=>{const v=j===P.length-1?100-used:Math.round(100*p.m/n);used+=v;return `<b class="kc${p.c}${p.d?' du':''}" style="width:${100*p.m/n}%">${one||p.m/n<.14?'':`<u>${v}%</u>`}</b>`;}).join('');
-  const due=open?srDueN(s.id):0,tip=P.map(p=>`${p.m} of ${n} ${SR_WORD[p.c]}${p.d?' (late)':''}`).join(', ');
+  const due=on?srDueN(s.id):0,tip=P.map(p=>`${p.m} of ${n} ${SR_WORD[p.c]}${p.d?' (late)':''}`).join(', ');
   return `<button class="mstep lvb ${one?'one ':''}${cls} ${open?'':'locked'} ${next?'next':''}" data-id="${s.id}" ${open?'':'disabled'} title="${tip}"><i class="lvin">${parts}${one&&cls!=='red'&&cls?'<i class="lvsh"></i>':''}</i><i class="lvt">${open?'':'🔒 '}${s.name}${TEACHER&&pendUpd(s.id).length?' <i class="newtag">NEW</i>':''}</i>${due?`<i class="lvbd">${due} to review</i>`:''}</button>`;}
 /* Tracker, "Working on" */
-{const _ms=midSummary;midSummary=function(){const L=[_ms.apply(this,arguments)];try{const o=ST.sr;if(o&&o.c)SR_IDS.forEach(id=>{const C=srCards(id).map(k=>o.c[k]).filter(c=>c&&c.n);if(isDone(id)||!C.length)return;const st=STEPS.find(x=>x.id===id);
+{const _ms=midSummary;midSummary=function(){const L=[_ms.apply(this,arguments)];try{const o=ST.sr;if(o&&o.c)SR_IDS.forEach(id=>{const C=srCards(id).map(k=>o.c[k]).filter(c=>c&&c.n);if(isDone(id)||!C.length||!srBegun(id))return;const st=STEPS.find(x=>x.id===id);
   if(st)L.push(`${lvName(st)}: ${srLv(id).filter(k=>/[yg]/.test(srCol(srRec(k)))).length}/${srLv(id).length} learned, ${C.reduce((a,c)=>a+c.n,0)} cards in`);});}catch(_){}return L.filter(Boolean).join('; ');};}
 /* the color key: one line at the top of the map, the words inside the bars (Alina, Dec 24) */
 const srLegend=()=>`<div class="lvleg">${['r','o','l','g','y'].map(c=>`<em class="kc${c}">${SR_WORD[c]}</em>`).join('')}</div>`;
