@@ -4285,13 +4285,14 @@ const INFILE=new Set((`XN-PROD XS-SUM XN-QUOT XN-POW XN-PRODP-1F XN-PRODP-B XN-Q
   L-CBX-F L-WB-LOG TR-LSQ L-TAP-A D-MIX L-TAP-B ID-SIN2 ID-COS2 RS-4-2
   RS-4-3 RTF-1 RTB-1 RTB-2 RS-4-4 L-CBP-F L-CBP-B L-CBX-B L-CBR L-CBS TR-LBASE L-WB-LN L-TAP-E L-PW-F L-PW-B
   TS-1 TS-2 TS-3 TS-4 PER-REF PER-BOTH PER2-SIN T-FQ T-FDS T-FSS T-FC T-MSQ T-MDS T-HOM
-  EQ-AX1 RD-1 RD-2 RD-3 RD-4-1 RD-4-2 SQ-EQ5 L-RW-1 L-RW-2 L-RD L-AXB L-LIM RTF-2 RTF-3 RTB-3 RTB-4 RTB-5`).split(/\s+/));
+  EQ-AX1 RD-1 RD-2 RD-3 RD-4-1 SQ-EQ5 L-RW-1 L-RW-2 L-RD L-AXB L-LIM RTF-2 RTF-3 RTB-3 RTB-4 RTB-5`).split(/\s+/));
 CARDS.forEach(c=>{c.draft=!!c.tonly;});
 let REL={};try{REL=JSON.parse(localStorage.getItem('fc_released'))||{};}catch(e){}
-/* taken back for everybody (Alina, Dec 25: "unrelease for now for all"): a release before this time doesn't count, a later one does */
-const UNREL={'TR-RS':Date.UTC(2026,11,25,5,50)};
+/* taken back for everybody (Alina, Dec 25: "unrelease for now for all"; RD-4-2, Dec 26: "Unrelease this version for now"): a release before this time
+   doesn't count, a later one does. A card or one of its kinds */
+const UNREL={'TR-RS':Date.UTC(2026,11,25,5,50),'RD-4-2':Date.UTC(2026,11,26,16,44)};
 function relApply(){WHOP=null;CARDS.forEach(c=>{if(!c.draft)return;const w0=REL[c.id],w=UNREL[c.id]&&!(w0&&w0.t>UNREL[c.id])?{on:0,t:UNREL[c.id]}:w0;
-    if(c.kinds){c.kt={};c.kinds.forEach(k=>{const old=!c.whole||c.whole.includes(k),r=[REL[k],old&&w].filter(Boolean).sort((a,b)=>b.t-a.t)[0];c.kt[k]=!(r?r.on:INFILE.has(k)||(old&&INFILE.has(c.id)));});c.relB=c.kinds.some(k=>!c.kt[k]);}
+    if(c.kinds){c.kt={};c.kinds.forEach(k=>{const old=!c.whole||c.whole.includes(k),r=[REL[k],old&&w,UNREL[k]&&{on:0,t:UNREL[k]}].filter(Boolean).sort((a,b)=>b.t-a.t)[0];c.kt[k]=!(r?r.on:INFILE.has(k)||(old&&INFILE.has(c.id)));});c.relB=c.kinds.some(k=>!c.kt[k]);}
     else c.relB=w?!!w.on:INFILE.has(c.id);c.tonly=!c.relB;});}
 /* what a key of REL stands for: {c: card, k: code of the kind, or ''} */
 const relKey=id=>{let c=byId(id);if(c)return {c,k:''};c=CARDS.find(x=>x.kinds&&x.kinds.includes(id));return c?{c,k:id}:null;};
@@ -4351,7 +4352,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 26, 11:22 AM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 26, 11:44 AM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <button class="chip" id="wswb" title="Which cards a class or group gets">Who sees what</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
