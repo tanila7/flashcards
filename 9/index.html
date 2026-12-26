@@ -49,8 +49,11 @@ h1{font-size:26px;font-weight:700;margin:0 0 8px}
 .wsw .wb.cl{min-width:98px}.wsw .wb.g{background:#2e9e5b;border-color:#2e9e5b;color:#fff}.wsw .wb.r{background:#d64545;border-color:#d64545;color:#fff}.wsw .wn{font-size:13px;color:var(--muted);line-height:1.4;margin:4px 0 2px}.wsw .wc{font-size:17px;font-weight:800;margin:12px 0 4px}
 .wsw .ws{font-size:14px;font-weight:800;color:var(--muted);margin:14px 0 4px}.wsw .wl{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:7px 11px;margin:0 0 5px;font:600 15px Nunito,sans-serif;cursor:pointer}.wsw .wl b{white-space:nowrap}.wsw .wl span{overflow-wrap:anywhere}.wsw .wl i{font-style:normal;font-size:12.5px;color:var(--accent);flex-basis:100%}.wsw .wl em{font-style:normal;font-size:12px;font-weight:800;color:#b45309}
 .wswback{display:flex;justify-content:center;gap:4px;margin:0 0 8px}
-.whog{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 12px;text-align:center;line-height:1.35;max-width:100%;margin-top:2px}
-.relb{font:800 12px Nunito,sans-serif;color:#fff;background:var(--accent);border:0;border-radius:999px;padding:3px 11px;margin:2px 0 2px 4px;cursor:pointer}.relb[data-rel=undo],.relb[data-rel=no]{background:none;color:var(--accent);border:1px solid var(--accent);padding:2px 9px}@media (prefers-color-scheme:dark){.relb{color:#12151c}}
+.whog{max-width:100%;margin-top:2px}
+.gns{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px 6px}.gn{font:800 12px/1 Nunito,sans-serif;color:#5b6270;background:#e4e7ed;border:1.5px solid #e4e7ed;border-radius:999px;padding:5px 10px;white-space:nowrap}.gn.on{background:#23854a;border-color:#23854a;color:#fff}
+button.gn{cursor:pointer;touch-action:manipulation;position:relative}button.gn::after{content:"";position:absolute;inset:-6px -3px}@keyframes gnjt{0%,70%{box-shadow:0 0 0 3px #ffd34d}100%{box-shadow:0 0 0 3px transparent}}.gn.jt{animation:gnjt 1.5s}.wsw .gns,.tsres .gns{justify-content:flex-start;margin-top:3px}.tsres .gns{gap:3px}.wsw .gn,.tsres .gn{padding:3px 8px;font-size:11.5px}.tsres .gn{padding:3px 6px;font-size:11px}
+@media (prefers-color-scheme:dark){.gn{background:#3a3f4b;border-color:#3a3f4b;color:#c3c8d4}}
+
 .q{font-size:21px;font-weight:700;text-align:center;text-wrap:balance;max-width:100%}
 .m{font-family:"Times New Roman",Times,serif;font-style:normal;color:var(--accent);font-size:1.15em}
 .m i{font-style:italic}
@@ -443,8 +446,8 @@ ol li,.msg li{text-wrap:pretty}#support{white-space:nowrap;font-size:min(16px,3.
 @media(min-width:1020px){.sidein .ftr .key[data-xw]{order:-1;flex:none;width:100%;padding:9px 6px}}
 .mlr.mla .xed.slim.steps{min-width:0}.mlr.mla .xsp:only-child .xseg{min-width:2.4em}
 /* "How to work it out": a link next to the box, or a ? next to the card's code; the instructions open over the card */
-.howb{position:absolute;z-index:3;font:700 14px/1.15 Nunito,sans-serif;color:var(--accent);background:none;border:0;padding:3px;text-decoration:underline;text-underline-offset:3px;text-align:left;white-space:nowrap;cursor:pointer}
-.howb.q1{width:24px;height:24px;padding:0;border-radius:50%;background:var(--accent);color:#fff;text-align:center;text-decoration:none;font:800 15px/24px Nunito,sans-serif}.howb.q1::after{content:'';position:absolute;inset:-9px}
+.howb{position:absolute;z-index:3;font:600 12px/16px Nunito,sans-serif;color:var(--muted);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;cursor:pointer}.howb::after{content:'';position:absolute;inset:-18px -7px 3px}.howb.q1{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--muted);text-align:center;text-decoration:none;font:700 12px/18px Nunito,sans-serif}.howb.q1::after{inset:-17px -13px 3px}.howb.howx{line-height:14px;text-align:right}.howb.howx::after{inset:-8px -6px}.howb.howx.q1{text-align:center;line-height:18px}.howb.howx.q1::after{inset:-11px -8px}
+
 .hpop{position:absolute;left:0;right:0;top:32px;margin:0 auto;width:calc(100% - 16px);max-width:470px;background:var(--card);border:2px solid var(--accent);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:10px 14px 12px;z-index:20;font:600 16.5px/1.35 Nunito,sans-serif;color:var(--ink)}
 .hpop h4{margin:0 26px 5px 0;font:800 18px Nunito,sans-serif}.hpop .hx{position:absolute;right:6px;top:4px;border:0;background:none;font-size:21px;line-height:1;color:var(--muted);padding:8px 10px;cursor:pointer}.hpop ol{margin:0;padding-left:22px}.hpop li{margin:3px 0}
 .hpop .ex{display:flex;justify-content:center;align-items:center;gap:7px;margin:8px 0;font:24px 'Times New Roman',serif;color:var(--accent);white-space:nowrap}.hpop .ex .m{font-size:1em}.hpop .b{border:1.5px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:7px;padding:1px 9px}.hpop .ex.col{flex-direction:column;gap:4px}
@@ -460,8 +463,8 @@ ol li,.msg li{text-wrap:pretty}#support{white-space:nowrap;font-size:min(16px,3.
 #mkb svg{width:34px!important;height:27px!important}
 @media(prefers-color-scheme:dark){#mkb{background:#23262e;border-color:#3a3e49}#mkb button{background:#4a4f5c;color:#f3f5f9;box-shadow:0 1px 0 #111}#mkb .kl{background:#3f4a63}#mkb .kg{background:#343843}#mkb .x button{background:#6a5524}#mkb button.dn{background:#3b72e0}}
 @media(max-height:520px){#mkb{gap:4px}#mkb button{height:30px}#mkb .s button{height:28px}}
-/* while it is open, the card's own typing buttons are away: the same keys are on it */
-body.kb{padding-bottom:calc(var(--kbh,256px) + 12px)!important}body.kb #card :is([data-xk],.rcol:has([data-xk]),.fgrid,.ptip,.xkeys,.mlkeys,.t2keys:not(:has([data-iop],[data-tbnone]))){display:none!important}
+/* where it is used, the card's own typing buttons are away, also before the first tap (Alina, Dec 26): the same keys are on it */
+body.kb{padding-bottom:calc(var(--kbh,256px) + 12px)!important}body:is(.kb,.kbt) #card :is([data-xk],.rcol:has([data-xk]),.fgrid,.ptip,.xkeys,.mlkeys,.t2keys:not(:has([data-iop],[data-tbnone]))){display:none!important}
 </style>
 </head>
 <body>
@@ -534,32 +537,46 @@ let G7='';
 const x7ok=(c,g7)=>!((c.g7&&!c.g7.includes(g7))||(c.no72||c.only73)&&g7[0]!=='3'||(c.from72&&g7[0]==='2'&&Date.now()<c.from72));
 const isAlg1=c=>c.cls==='P'&&(ALG1.test(c.id)||!!c.alg1);
 /* the one rule for who gets a card, by class (CLS), Trig group (GRP), Pre-Calc group (PGRP) and Algebra I class (G7);
-   MYC uses it for the student, whoGets uses it for the line the teacher sees on every card */
+   MYC uses it for the student, grps() uses it for the names the teacher sees on every card */
 /* a card with several kinds (card.kinds): each kind can have its own groups, card.kg = {code of the kind: {pgroups, from72 ...}}, on top of the card's own */
 const kcOf=(c,k)=>{c.kcs=c.kcs||{};return c.kcs[k]||(c.kcs[k]={...c,kinds:null,kcs:null,...(c.kg&&c.kg[k])});};
 const fits=(c,p)=>c.kinds?c.kinds.some(k=>fits(kcOf(c,k),p)):p.CLS==='X'?isAlg1(c)&&x7ok(c,p.G7):(!c.only7&&p.CLS.includes(c.cls||'T')&&(!c.groups||c.groups.includes(p.GRP))&&(!c.pgroups||!!(p.PGRP&&c.pgroups.includes(p.PGRP))));
-/* the kinds of a card that this student gets, as places in card.kinds: only released ones of the student's group (c.kt = the kinds not released yet). The teacher: all */
-const kOn=c=>c.kinds.map((k,i)=>i).filter(i=>TEACHER||((canReset()||!(c.kt&&c.kt[c.kinds[i]]))&&fits(kcOf(c,c.kinds[i]),{CLS,GRP,PGRP,G7})));
-const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||!c.lock||!c.lock())&&(!c.tonly||canReset())&&(TEACHER?(V7?isAlg1(c):!c.only7):c.kinds?kOn(c).length>0:fits(c,{CLS,GRP,PGRP,G7})));
-/* teacher view: which classes and groups get a card (Alina, Dec 23). Worked out from the students' own codes with fits() above */
-let WHOP=null;
-/* kd = the code of one kind of a card with several kinds */
-/* ver = the place in VERS of one version */
-function whoGets(c0,kd,ver){const vr=ver==null?null:VERS[c0.id][ver],c1=kd?kcOf(c0,kd):c0,c=vr?verC(c1,vr):c1,un=kd?!!(c0.kt&&c0.kt[kd]):c0.tonly,rl=kd?c0.draft&&!un:c0.relB;
-  if(!WHOP){const m={};Object.keys(CODE_G).filter(h=>h!==TEST_H).forEach(h=>{const p={CLS:CODE_C[h]||'T',GRP:CODE_G[h],PGRP:CODE_PG[h]||'',G7:CODE_7[h]||''};m[JSON.stringify(p)]=p;});WHOP=Object.values(m);}
-  if(c.hidden)return 'Hidden: no student gets this card';
-  const out=[],list=(ps,k)=>[...new Set(ps.map(k))].sort();
-  /* Algebra I: whole class ("7_3") or some of its groups ("7_2 A") */
-  {const all=WHOP.filter(p=>p.CLS==='X'),t=[];
-    ['2','3'].forEach(k=>{const cl=all.filter(p=>p.G7[0]===k),later=c.from72&&k==='2'&&Date.now()<c.from72,c2=later?{...c,from72:0}:c;const got=cl.filter(p=>fits(c2,p));if(!got.length)return;
-      t.push('7_'+k+(got.length<cl.length?' '+list(got,p=>p.G7[1]).join(', '):'')+(later?' from '+new Date(c.from72).toLocaleDateString('en-US',{month:'short',day:'numeric'}):''));});
-    if(isAlg1(c)&&c.g7&&c.g7.some(g=>g[0]==='1'))t.unshift('7_1 (no codes yet)');
-    if(t.length)out.push('Algebra I: '+t.join(', '));}
-  {const g=list(WHOP.filter(p=>p.CLS.includes('P')&&(c.cls||'T')==='P'&&fits(c,p)),p=>p.PGRP||'C');if(g.length)out.push('Pre-Calc: '+g.map(x=>x==='B'&&c.nB?'B (negative base only)':x).join(', '));}
-  {const g=list(WHOP.filter(p=>p.CLS.includes('T')&&(c.cls||'T')==='T'&&fits(c,p)),p=>p.GRP);
-    if(g.length){const lk=c.gate0?g.filter(x=>x!=='C'):[];out.push('Trig: '+g.join(', ')+(lk.length?` (${lk.join(', ')}: after ${shortId(c.gate0)})`:''));}}
-  const w=out.join(' · ')||'no group';
-  const n=vr?(kd||shortId(c0.id))+' '+vr.n+' ':kd?kd+' ':'',U=(a,b)=>n?n+b:a;return un?(c.hold?'On hold, not released · for ':U('Not released yet','not released yet')+' · for ')+w:rl?U('Released','released')+' · for '+w:vr?n.trim()+': '+w:w;}
+/* the kinds of a card that this student gets, as places in card.kinds. The teacher: all */
+const kOn=c=>c.kinds.map((k,i)=>i).filter(i=>mineV(c,c.kinds[i],null));
+const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||!c.lock||!c.lock())&&(TEACHER?(V7?isAlg1(c):!c.only7):mineC(c)));
+/* ----- groups (Alina, Dec 26): every card, and every version of a card, can be given to one group or taken from it -----
+   72, 73: Algebra I classes; PA, PB, PC: Pre-Calc groups; TA, TB, TC: Trig groups. A tap on a name on the card (teacher view) saves REL['<code>@<group>'],
+   with '~a' after the code for version a. Without such a record the plan counts: fits(), the date, and the release of the whole card */
+const GN={72:['7_2',''],73:['7_3',''],PA:['A','Pre-Calc '],PB:['B','Pre-Calc '],PC:['C','Pre-Calc '],TA:['A','Trig '],TB:['B','Trig '],TC:['C','Trig ']};
+/* the group a student is in for this card; '' = the card isn't made for the student's class */
+const gkOf=(c,p)=>p.CLS==='X'?(isAlg1(c)?'7'+p.G7[0]:''):!p.CLS.includes(c.cls||'T')||c.only7?'':(c.cls||'T')==='P'?'P'+(p.PGRP||'C'):'T'+p.GRP;
+let WHOP=null;/* the students' classes and groups, each once */
+function whop(){if(!WHOP){const m={};Object.keys(CODE_G).filter(h=>h!==TEST_H).forEach(h=>{const p={CLS:CODE_C[h]||'T',GRP:CODE_G[h],PGRP:CODE_PG[h]||'',G7:CODE_7[h]||''};m[JSON.stringify(p)]=p;});WHOP=Object.values(m);}return WHOP;}
+const relId=(c,k,v)=>(k||c.id)+(v==null?'':'~'+VERS[c.id][v].n);
+/* the codes that a card, a kind (k) or a version (v) on screen stands for */
+const relIds=(c,k,v)=>v!=null?[relId(c,k,v)]:c.kinds&&!k?c.kinds.flatMap(x=>relIds(c,x)):(V=>V.length?V.map(i=>relId(c,k,i)):[relId(c,k)])(versOf(c,k));
+/* for every group that can have the card: {g, on: they have it, who: its students (a part of a class: 7_3 A, B), all, date: they get it then, pl: made for them, not released} */
+function grps(c0,k,v){
+  if(v==null){const V=versOf(c0,k),L=c0.kinds&&!k?c0.kinds.map(x=>grps(c0,x)):V.length?V.map(i=>grps(c0,k,i)):null;
+    if(L){const m={};L.flat().forEach(x=>{const y=m[x.g];if(!y){m[x.g]={...x};return;}
+      if(x.on&&y.on)y.who=[...new Set([...y.who,...x.who])];else if(x.on)y.who=x.who;y.on=y.on||x.on;y.date=y.on?0:y.date||x.date;y.pl=!y.on&&(y.pl||x.pl);});return Object.values(m);}}
+  const c1=k?kcOf(c0,k):c0,c=v==null?c1:verC(c1,VERS[c0.id][v]),out=!c0.draft||(k?!(c0.kt&&c0.kt[k]):c0.relB),nodate={...c,from72:0},m={};
+  if(c.hidden)return [];
+  whop().forEach(p=>{const g=gkOf(c,p);if(!g)return;const x=m[g]=m[g]||{g,all:[],pn:[]};x.all.push(p);if(fits(nodate,p))x.pn.push(p);});
+  return Object.keys(GN).filter(g=>m[g]).map(g=>{const {all,pn}=m[g],o=REL[relId(c0,k,v)+'@'+g],d=g==='72'&&c.from72||0,has=pn.length>0,late=d>Date.now();
+    /* taken away before the date: back to the plan, they get it on that day */
+    const on=o&&o.on?true:o&&!(d&&o.t<d)?false:out&&has&&!late;
+    return {g,on,who:has?pn:all,all,date:!on&&late&&out&&has?d:0,pl:!on&&has&&!out};});}
+/* does this student get version v (or kind k, or the whole card)? The test code sees the cards that aren't released too */
+let MINE={},MINET=0;const mineClear=()=>{MINE={};};
+function mineV(c,k,v){if(TEACHER)return true;const now=Date.now();if(now-MINET>60e3||now<MINET){MINE={};MINET=now;}const id=c.id+'|'+(k||'')+'|'+(v==null?'':v);if(id in MINE)return MINE[id];
+  const g=gkOf(c,{CLS,GRP,PGRP,G7}),x=g&&grps(c,k,v).find(y=>y.g===g);return MINE[id]=!!x&&(x.on||(canReset()&&x.pl))&&(CLS!=='X'||x.who.some(p=>p.G7===G7));}
+const mineC=c=>mineV(c,'',null);
+/* the names on a card. tap: they are buttons */
+let RELJT=null;/* the name tapped last on this card, it flashes once: {id, g} */
+function relNames(c,k,v,tap){let pre='';const id=relIds(c,k,v)[0],jt=tap&&RELJT&&RELJT.id===id?RELJT.g:'';if(c.hidden)return '<span class="gns"><span class="gn">hidden</span></span>';
+  return '<span class="gns">'+grps(c,k,v).map(x=>{const [n,p]=GN[x.g],part=x.who.length<x.all.length?' '+[...new Set(x.who.map(q=>q.G7[1]))].sort().join(', '):'',t=(p===pre?'':p)+n+part+(x.date?' '+new Date(x.date).toLocaleDateString('en-US',{month:'short',day:'numeric'}):'');pre=p;
+    const cl=`gn${x.on?' on':''}${jt===x.g?' jt':''}`;return tap?`<button class="${cl}" data-g="${x.g}" aria-pressed="${x.on}" title="${p+n}: ${x.on?'has this card. Tap to take it away':'does not have this card. Tap to give it'}">${t}</button>`:`<span class="${cl}">${t}</span>`;}).join('')+'</span>';}
 const LEVELS=[{name:'Definitions',sets:[0,5,1],map:'Trig'},{name:'Basic identities',sets:[2,7],map:'Trig'},{name:'Main trig identity',sets:[3,6,4],map:'Trig'},{name:'Exponent rules',sets:[20],map:'Pre-Calc'},{name:'Radicals',sets:[21],map:'Pre-Calc'},{name:'Logarithms',sets:[22],map:'Pre-Calc'},
   {name:'General and reference angles',sets:[30],map:'Trig'},{name:'Radians and degrees',sets:[31],map:'Trig'},{name:'Special angles',sets:[32],map:'Trig'},{name:'Unit circle',sets:[33],map:'Trig'},{name:'Periods',sets:[34],map:'Trig'},{name:'Signs of trig functions',sets:[35],map:'Trig'},{name:'Reduction formulas',sets:[36],map:'Trig'},{name:'Domain',sets:[23],map:'Pre-Calc'},{name:'Review of Algebra II',sets:[24],map:'Pre-Calc'},{name:'Absolute value',sets:[25],map:'Pre-Calc'},{name:'Monomials',sets:[26],map:'Pre-Calc'},{name:'Signs and fractions',sets:[27],map:'Pre-Calc'},
   {name:'Powers of 2, 3, 5, 6, 7',sets:[37],map:'Pre-Calc'},{name:'Squares of 2-digit numbers',sets:[38],map:'Pre-Calc'},{name:'Prime numbers',sets:[39],map:'Pre-Calc'}];
@@ -829,12 +846,14 @@ function availFor(sub){const sv=[SUBJ,FOCUS,FCLS,CHG];SUBJ=sub;FOCUS=null;FCLS=n
 /* TSKIP: cards the teacher skipped; hidden for the rest of her session, not counted as answered */
 const TSKIP=new Set();let RANDQ=null; /* the teacher's queue of cards to look at: "10 random cards", or "Only in teacher view" (RANDN = the word in "Next … card") */
 let RANDN='random ';
-/* one entry: a card, or {c, k} = kind k of a card with several kinds */
+/* one entry: a card, or one of its variants() */
 /* after the last one: say so and go to the map, never on to a practice card (Alina, Dec 24) */
 function endQ(){const t=RANDN?'That was the last of the 10 random cards.':'That was the last card that is only in teacher view.';RANDQ=null;PREVIEW=false;AUTO=false;CUR=null;showHome(t);const b=document.querySelector('#card .home .big');if(b)b.remove();}
-function nextInQ(){const x=RANDQ.shift();if(x.c){if(x.k>=0){KF.id=x.c.id;KF.k=x.k;}showCard(x.c,'list');}else showCard(x,'list');}
+function nextInQ(){const x=RANDQ.shift();if(x.c)openVar(x);else showCard(x,'list');}
 /* a card can wait for another card (req: id), or for a test (req: function) */
-const reqOK=c=>!c.req||(typeof c.req==='function'?c.req():!!(ST.cards[c.req]&&ST.cards[c.req].n));
+/* only for one that this student gets: if it was taken away, what that one waits for counts */
+const reqOK=c=>{const p=!canReset()&&byId(c.need||(typeof c.req==='string'?c.req:''));return p&&!mineC(p)?reqOK(p):reqOK0(c);};
+const reqOK0=c=>!c.req||(typeof c.req==='function'?c.req():!!(ST.cards[c.req]&&ST.cards[c.req].n));
 /* a card the student left comes back after 0–9 other cards (or sooner, if nothing else is left) */
 function nextCard(){const rc=repeatCard();if(rc)return rc;if(FORCE){const c=byId(FORCE.id);if(!c||TSKIP.has(c.id)||!MYC().includes(c))FORCE=null;else if(FORCE.n<=0&&!twWait(c.id))return c;}
   const r=nextApart();if(r)return r;return FORCE&&!twWait(FORCE.id,0,true)?byId(FORCE.id):null;}
@@ -988,10 +1007,10 @@ const newLabel=card=>TEACHER&&CUR&&CUR.card===card&&CUR.fromNew?`<div class="new
 const kindCode=card=>TEACHER&&card.kinds&&CUR&&CUR.card===card&&CUR.inst&&CUR.inst.kind!=null?card.kinds[CUR.inst.kind]:'';
 /* the version on screen, when the classes don't get the same ones */
 const curVer=card=>TEACHER&&CUR&&CUR.card===card&&CUR.inst&&CUR.inst.ver!=null&&VERS[card.id]?CUR.inst.ver:null;
-function header(card){const vn=curVer(card);return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${kindCode(card)||shortId(card.id)}${vn==null?'':' '+VERS[card.id][vn].n}</div>${newLabel(card)}${TEACHER?`<div class="whog" data-id="${kindCode(card)||card.id}" data-v="${vn==null?'':vn}">${relLine(card,kindCode(card),vn)}</div>`:''}`;}
+function header(card){const vn=curVer(card);return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid">${kindCode(card)||shortId(card.id)}${vn==null?'':' '+VERS[card.id][vn].n}</div>${newLabel(card)}${TEACHER?`<div class="whog" data-id="${card.id}" data-k="${kindCode(card)}" data-v="${vn==null?'':vn}">${relNames(card,kindCode(card),vn,true)}</div>`:''}`;}
 /* a version left on screen before its kind stopped being this student's: a new one is made */
 const keptOK=card=>{const o=ST.kept[card.id]&&ST.kept[card.id].inst,v=o&&o.v;if(!v)return true;if(card.kinds&&!(v.kind!=null&&kOn(card).includes(v.kind)))return false;return !VERS[card.id]||verOK(card,verOf(card,v,o.kz));};
-function showCard(card,preview){if(UPDATE&&!preview&&!TEACHER){showUpdate();return;}REFK=-1;if(!preview&&FORCE){if(card.id===FORCE.id)FORCE=null;else FORCE.n--;}$('card').classList.remove('plain','ang','bk-ok','bk-no','bk-nt');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);if(!preview){SEEN1.add(card.id);if(RECENT[0]!==card.id)RECENT.unshift(card.id);RECENT.length=Math.min(RECENT.length,8);}CUR={card,fromNew:!preview&&CHG.includes(card.id),T:null,typed:'',t0:Date.now(),made:{},kept:!preview&&ST.kept&&keptOK(card)&&ST.kept[card.id]||null};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;CUR.wasSeen=!!((ST.seenv||{})[card.id]||(ST.cards[card.id]||{}).n);
+function showCard(card,preview){RELJT=null;if(UPDATE&&!preview&&!TEACHER){showUpdate();return;}REFK=-1;if(!preview&&FORCE){if(card.id===FORCE.id)FORCE=null;else FORCE.n--;}$('card').classList.remove('plain','ang','bk-ok','bk-no','bk-nt');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);if(!preview){SEEN1.add(card.id);if(RECENT[0]!==card.id)RECENT.unshift(card.id);RECENT.length=Math.min(RECENT.length,8);}CUR={card,fromNew:!preview&&CHG.includes(card.id),T:null,typed:'',t0:Date.now(),made:{},kept:!preview&&ST.kept&&keptOK(card)&&ST.kept[card.id]||null};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;CUR.wasSeen=!!((ST.seenv||{})[card.id]||(ST.cards[card.id]||{}).n);
   const el=$('card');
   if(card.R){CUR.noSched=false;card.R.show(card);return;}
   if(card.cls==='P'||card.xe){xShow(card);return;}
@@ -1464,7 +1483,7 @@ const R_DOM={
       <div class="mlkeys">${mlKeys(['≤','≥','>','<','=','|'])}</div>
       <div class="msg" id="dmsg" style="min-height:0"></div><div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
     else $('card').innerHTML=header(card)+(I.q?`<div class="q">${I.q}</div>`:`<div class="q">Write all applicable restrictions for ${M(I.L)}.</div><div class="sm" style="text-align:center">You don't have to solve them or find the final domain: correct statements are enough. </div>`)+`
-      <div class="dbr mldbr one">${BRACE}${mlHTML()}</div><div class="sm" style="text-align:center">Press ↵ to add a line.</div>
+      <div class="dbr mldbr one">${BRACE}${mlHTML()}</div>${howMark(card.oneIneq?'dom':'conds')}
       <div class="mlkeys">${mlKeys(['≠','≤','≥','>','<','=','rad','pow','/'])}</div>
       <div class="msg" id="dmsg" style="min-height:0"></div><div class="ftr"><button class="btn" id="idk">I don't know</button><button class="btn primary" id="chk">Check</button></div>`;
     mlDraw();xBind();
@@ -1675,7 +1694,7 @@ function negGen(k,par){return ()=>{let p,q;
 /* = opens the next answer box on every card with a typed math answer; only the last box counts (Alina, Dec 24, rule 10).
    Not where = is part of the answer (equations, domains, inequalities). howMark() puts the link with the instructions on the front, EQKEY is the = button on phones */
 /* solve cards: their own lines (Alina, Dec 24) */
-/* the hint about working it out is a link next to the box, "How to work it out" (Alina, Dec 26). A card's markup says where: howMark('step' | 'solve' | 'line'); howPlace() puts the link there */
+/* the hint about working it out is a link on the card's top line, "How to work it out" (Alina, Dec 26). A card's markup says which instructions: howMark('step' | 'solve' | 'line' | 'dom' | 'conds'); howPlace() puts the link in */
 const howMark=k=>`<i class="howm" data-how="${k}" hidden></i>`;
 const EQKEY='<button class="key word eqk" data-xk="ch:=" title="New box">=</button>';
 let XE=null,XFL={};
@@ -2772,7 +2791,7 @@ function perSVG(half){const W=200,c=100,R=70,a=50*Math.PI/180;const P=[c+R*Math.
     <circle cx="${P[0]}" cy="${P[1]}" r="4" fill="var(--ink)"/><text x="${P[0]+6}" y="${P[1]-6}" font-size="13" font-family="Times New Roman,serif"><tspan font-style="italic">P</tspan>(<tspan font-style="italic">x</tspan>, <tspan font-style="italic">y</tspan>)</text>
     ${half?`<circle cx="${Q[0]}" cy="${Q[1]}" r="4" fill="var(--warn)"/><text x="${Q[0]-6}" y="${Q[1]+16}" font-size="13" text-anchor="end" font-family="Times New Roman,serif" fill="var(--warn)">(−<tspan font-style="italic">x</tspan>, −<tspan font-style="italic">y</tspan>)</text>`:''}</svg>`;}
 /* the button under every explanation of a period: the big card. Students see it once that card is out */
-const perOut=()=>!byId('PER-REF').tonly||canReset();
+const perOut=()=>mineC(byId('PER-REF'))||canReset();
 const perMore=()=>perOut()?`<div class="eqrow" style="margin:10px 0 4px"><button class="btn" onclick="perWhy()" style="flex:none">Detailed explanation</button></div>`:'';
 /* cos x = cos(x ± [ ]) for all x (Alina, Dec 24) */
 const perLine=(f,b)=>`<div class="eqrow bl tbx perl"><span class="m">${f} <i>x</i> = ${f}(<i>x</i> ±</span>${b}<span class="m">)</span><span class="perall">for all ${M('<i>x</i>')}</span></div>`;
@@ -3003,19 +3022,19 @@ CARDS.push({id:'CONV-R',set:31,dir:'r',R:R_CONV},{id:'CONV-D',set:31,dir:'d',R:R
 const passed=id=>!!(ST&&ST.cards[id]&&ST.cards[id].pass);
 CARDS.push({id:'SP-L45',set:32,xe:true,gate:4,groups:'AB',spec:{gen:triGen('L45')}},
   {id:'SP-S30',set:32,xe:true,gate:4,groups:'AB',spec:{gen:triGen('S30')}},
-  {id:'SP-A30',set:32,R:R_TRI3,gate:6,groups:'AB',req:()=>TEACHER||passed('SP-S30')});
+  {id:'SP-A30',set:32,R:R_TRI3,gate:6,groups:'AB',req:()=>TEACHER||passed('SP-S30')||!mineC(byId('SP-S30'))});
 /* groups A and B: the ratio cards are hidden until their gate is passed, even for students who already started them (Alina: they start over) */
-CARDS.filter(c=>/^SP-(SIN|COS|TAN|COT)\d+$/.test(c.id)).forEach(c=>{const g=/45$/.test(c.id)?'SP-L45':'SP-A30';c.gate0=g;c.lock=()=>GRP!=='C'&&!passed(g);(byId(g).unlocks=byId(g).unlocks||[]).push(c.id);});
+CARDS.filter(c=>/^SP-(SIN|COS|TAN|COT)\d+$/.test(c.id)).forEach(c=>{const g=/45$/.test(c.id)?'SP-L45':'SP-A30';c.gate0=g;c.lock=()=>GRP!=='C'&&!passed(g)&&mineC(byId(g));(byId(g).unlocks=byId(g).unlocks||[]).push(c.id);});
 ['sin','cos','tan','cot'].forEach(f=>CARDS.push({id:'SEG-'+f.toUpperCase(),set:33,f,R:R_SEG}));
 ['sin','cos','tan','cot'].forEach(f=>CARDS.push({id:'PER-'+f.toUpperCase(),set:34,f,R:R_PER}));
 /* Dec 24: read the explanation first, then type both periods, then the other period cards. The order holds only once the two cards are out,
    and never for someone who has already started the period cards */
 CARDS.splice(CARDS.findIndex(c=>c.set===34),0,{id:'PER-REF',set:34,R:R_PERREF,tonly:true},{id:'PER-BOTH',set:34,R:R_PERBOTH,tonly:true,req:'PER-REF'});
-{const did=id=>!!(ST.cards[id]&&ST.cards[id].n),old=CARDS.filter(c=>/^PER-(SIN|COS|TAN|COT)$/.test(c.id)),open=()=>(byId('PER-BOTH').tonly&&!canReset())||did('PER-BOTH')||old.some(c=>did(c.id));old.forEach(c=>c.req=open);
+{const did=id=>!!(ST.cards[id]&&ST.cards[id].n),old=CARDS.filter(c=>/^PER-(SIN|COS|TAN|COT)$/.test(c.id)),open=()=>(!mineC(byId('PER-BOTH'))&&!canReset())||did('PER-BOTH')||old.some(c=>did(c.id));old.forEach(c=>c.req=open);
   /* PER2-: all four open together, once the explanation was read and every period card was right 3 times in a row with 4 days or more between the last two
      (Alina, Dec 24), and stay open. No exception for old answers: every student starts them as new cards (fresh, see dropOld). need: what the Release line says it waits for */
   const G=['PER-BOTH',...old.map(c=>c.id)],P2=CARDS.filter(c=>/^PER2-/.test(c.id));G.forEach(id=>{byId(id).gate2=4;});
-  P2.forEach(c=>{c.fresh=2;c.need='PER-BOTH';c.req=()=>canReset()||(did('PER-REF')&&G.every(id=>gateMet(id,'g2')));});}
+  P2.forEach(c=>{c.fresh=2;c.need='PER-BOTH';c.req=()=>canReset()||((did('PER-REF')||!mineC(byId('PER-REF')))&&G.every(id=>gateMet(id,'g2')||!mineC(byId(id))));});}
 /* released to all Trig groups Dec 24 (Alina: "we will release as soon as we agree on everything") */
 [1,2,3,4].forEach(k=>CARDS.push({id:'RF-'+k,set:36,qk:k,R:R_RF,req:dirFirst('RF-'+k)}));
 /* All Students Take Calculus: tap what is positive in each quadrant */
@@ -3228,30 +3247,34 @@ function snug(){const K=$('card');if(!K)return;
 /* anything painted into the card gets the same look, also parts redrawn later; typing in the answer box repaints only the box */
 {const mfOb=new MutationObserver(L=>{if(L.every(m=>m.target.closest&&m.target.closest('.xed')))return;fitMath($('card'));alignBack();snug();howPlace();mfOb.takeRecords();});mfOb.observe($('card'),{childList:true,subtree:true});}
 document.fonts&&document.fonts.ready.then(()=>{fitMath($('card'));alignBack();snug();howPlace();});addEventListener('resize',()=>{fitMath($('card'));alignBack();snug();howPlace();});
-/* ===== "How to work it out" (Alina, Dec 26): instead of the long hint, a link right of the answer box, on solve cards right of the equation.
-   It takes no height: it lies in the free space, the row moves a bit to the left for it if need be, and without room it is a round ? next to the card's code ===== */
+/* ===== "How to work it out" (Alina, Dec 26): instead of the long hint, a small gray link on the card's top line, left of the card's code.
+   It takes no height and moves nothing; without room next to the section's name it is a round ? ===== */
 const HOWTXT={
   step:()=>`<ol><li>Write your first step in the box.</li><li>Press <kbd>=</kbd> and a new box opens for the next step.</li><li>Go on until you get the answer.</li></ol><div class="ex">${M('2·3 + 4 =')}<span class="b">${M('6 + 4')}</span>${M('=')}<span class="b">${M('10')}</span></div>Only the last box counts.`,
-  solve:()=>`<ol><li>Write each new equation on its own line. Press <kbd>↵</kbd> for a new line.</li><li>Write your answer in the ${M(X_+' =')} box.</li><li>If there is another answer, press <kbd>↵</kbd> next to that box to get one more.</li></ol><div class="ex col"><span>${M('2'+X_+' + 3 = 11')}</span><span class="b">${M('2'+X_+' = 8')}</span><span>${M(X_+' =')} <span class="b">${M('4')}</span></span></div>Only the ${M(X_+' =')} boxes count.`,
-  line:()=>`<ol><li>Write each new step on its own line. Press <kbd>↵</kbd> for a new line.</li></ol><div style="margin-top:6px">Your last line is your answer.</div>`};
+  /* solve cards: the working lines only; what to do with several answers has its own link next to the first "x =" (Alina, Dec 26) */
+  solve:()=>`<ol><li>Write each new equation on its own line. Press <kbd>↵</kbd> for a new line.</li><li>Use as many or as few lines as you need.</li></ol><div class="ex col"><span>${M('2'+X_+' + 3 = 11')}</span><span class="b">${M('2'+X_+' = 8')}</span></div>`,
+  multi:()=>`<ol><li>Write one answer in the ${M(X_+' =')} box.</li><li>Press <kbd>↵</kbd> next to it to open another ${M(X_+' =')} box for the next answer.</li></ol><div class="ex col"><span>${M(X_+' =')} <span class="b">${M('5')}</span></span><span>${M(X_+' =')} <span class="b">${M('−5')}</span></span></div>`,
+  line:()=>`<ol><li>Write a condition in the box.</li><li>Press <kbd>↵</kbd> for a new line and write the next step there.</li><li>Use as many or as few lines as you need.</li></ol><div style="margin-top:6px">Only your last line counts as an answer.</div>`,
+  /* domain cards, link next to the first line: one inequality to solve (SQD-1, SQD-2; AV-GE and AV-LE have the same words), or all conditions (D-MIX, L-DOM-X, L-DOM-B) */
+  dom:()=>HOWTXT.line(),
+  conds:()=>`<ol><li>Write a restriction in the box.</li><li>If there is another one, press <kbd>↵</kbd> and write it on a new line.</li></ol><div style="margin-top:6px">All your lines count together.</div>`};
 function howClose(){const p=document.querySelector('#card .hpop');if(!p)return false;p.remove();return true;}
-function howOpen(kind){if(howClose())return;const K=$('card'),back=document.activeElement===$('xin')||matchMedia('(hover:hover)').matches,p=document.createElement('div');p.className='hpop';
-  p.innerHTML=`<button class="hx" title="Close" aria-label="Close">✕</button><h4>How to work it out</h4>${HOWTXT[kind]()}`;K.appendChild(p);p.querySelector('.hx').onclick=()=>{howClose();if(back&&$('xin'))$('xin').focus({preventScroll:true});};}
+function howOpen(kind){const was=(document.querySelector('#card .hpop')||{dataset:{}}).dataset.how;if(howClose()&&was===kind)return;const K=$('card'),back=document.activeElement===$('xin')||matchMedia('(hover:hover)').matches,p=document.createElement('div');p.className='hpop';p.dataset.how=kind;
+  p.innerHTML=`<button class="hx" title="Close" aria-label="Close">✕</button><h4>${kind==='multi'?'How to submit multiple answers':'How to work it out'}</h4>${HOWTXT[kind]()}`;K.appendChild(p);p.querySelector('.hx').onclick=()=>{howClose();if(back&&$('xin'))$('xin').focus({preventScroll:true});};}
 document.addEventListener('pointerdown',e=>{if(e.target.closest&&!e.target.closest('.hpop,.howb'))howClose();},true);
 document.addEventListener('keydown',e=>{if(/^(Shift|Control|Alt|Meta)$/.test(e.key)||!howClose())return;if(e.key==='Escape'||e.key==='Enter'){e.preventDefault();e.stopPropagation();}},true);
-function howPlace(){const K=$('card'),mk=K&&K.querySelector('.howm');let b=K&&K.querySelector('.howb');if(!mk){if(b)b.remove();return;}
+/* "How to submit multiple answers": left of the first "x =", on every solve card with a ↵ there, so it doesn't tell how many answers there are.
+   It lies in the free space and moves nothing; a long answer leaves room for a ? only */
+function howxPlace(){const K=$('card'),x=K&&K.querySelector('.mla .mlx');let b=K&&K.querySelector('.howx');if(!x){if(b)b.remove();return;}
+  if(!b){b=document.createElement('button');b.className='howb howx';b.title='How to submit multiple answers';b.onclick=()=>howOpen('multi');K.appendChild(b);}
+  const k=K.getBoundingClientRect(),r=x.getBoundingClientRect(),y=x.parentNode.getBoundingClientRect(),set=(q,gap)=>{if(b.classList.contains('q1')!==q||!b.innerHTML){b.classList.toggle('q1',q);b.innerHTML=q?'?':'How to submit<br>multiple answers';}
+    b.style.cssText=`left:${Math.round(r.left-gap-b.offsetWidth-k.left-K.clientLeft)}px;top:${Math.round((y.top+y.bottom)/2-b.offsetHeight/2-k.top-K.clientTop)}px`;return b.getBoundingClientRect().left>=k.left+5;};
+  if(!set(false,16)&&!set(false,9)&&!set(true,12))b.style.visibility='hidden';}
+function howPlace(){const K=$('card'),mk=K&&K.querySelector('.howm');let b=K&&K.querySelector('.howb:not(.howx)');howxPlace();if(!mk){if(b)b.remove();return;}
   if(!b){b=document.createElement('button');b.className='howb';b.title='How to work it out';b.onclick=()=>howOpen(mk.dataset.how);K.appendChild(b);}
-  const set=(q,css)=>{if(b.classList.contains('q1')!==q||!b.innerHTML){b.classList.toggle('q1',q);b.innerHTML=q?'?':'How to<br>work it out';}b.style.cssText=css||'';},k=K.getBoundingClientRect(),at=(x,y)=>set(false,`left:${Math.round(x-k.left-K.clientLeft)}px;top:${Math.round(y-k.top-K.clientTop)}px`);
-  set(false);const w=b.offsetWidth,h=b.offsetHeight,R=k.right-7,L=k.left+7,box=K.querySelector('[data-bx="a1"],[data-bx]')||$('xed'),pic=box&&box.closest('.t3w');
-  const hit=(x,y,skip)=>[...K.querySelectorAll('.q,.sm,.whog,.newl,.spnote,.xed,.mlx,.dnl,.key,.btn,.tag,.cid,.xcond,svg,.spl')].some(e=>{if(skip.contains(e)||e.closest('.howb,.hpop,.sidecol'))return false;const r=e.getBoundingClientRect();return r.width&&r.left<x+w&&r.right>x&&r.top<y+h-3&&r.bottom>y+3;});
-  /* both legs typed on the triangle: the free corner above it */
-  if(pic){const r=pic.getBoundingClientRect(),x=Math.min(R-w,r.right-w+20),y=r.top;return at(x,y);}
-  const row=mk.dataset.how==='step'?box&&box.closest('.angans,.eqrow'):K.querySelector('.howq');if(row){row.style.position='';row.style.left='';
-    const c=(mk.dataset.how==='step'?box:row).getBoundingClientRect(),cy=mk.dataset.how==='step'&&c.height>75?c.top+c.height/2:(c.top+c.bottom)/2,g=document.createRange();g.selectNodeContents(row);
-    const S=[...g.getClientRects(),...[...row.querySelectorAll('.xed,.xseg')].map(e=>e.getBoundingClientRect())].filter(r=>r.width>1&&r.top<cy+h/2-3&&r.bottom>cy-h/2+3&&r.width<row.offsetWidth+1);
-    if(S.length){const l=Math.min(...S.map(r=>r.left)),r=Math.max(...S.map(r=>r.right)),min=Math.max(0,Math.ceil(r+10+w-R)),need=mk.dataset.how==='step'&&!row.matches('.angans')?Math.max(min,Math.min(Math.round((w+10)/2),Math.floor(l-L))):min;/* the box and the link together stand in the middle */
-      if(l-need>=L&&(!row.matches('.angans')||!row.classList.contains('long'))&&!hit(r+10-need,cy-h/2,row)){if(need){row.style.position='relative';row.style.left=-need+'px';}return at(r+10-need,cy-h/2);}}}
-  const cid=K.querySelector('.cid');set(true,`right:${(cid?cid.offsetWidth:0)+18}px;top:3px`);}
+  const c=K.querySelector('.cid'),t=K.querySelector('.tag'),k=K.getBoundingClientRect(),C=c.getBoundingClientRect(),set=q=>{if(b.classList.contains('q1')!==q||!b.innerHTML){b.classList.toggle('q1',q);b.innerHTML=q?'?':'How to work it out';}
+    b.style.cssText=`right:${Math.round(k.right-K.clientLeft-C.left+14)}px;top:${Math.round((C.top+C.bottom)/2-k.top-K.clientTop-b.offsetHeight/2)}px`;};
+  set(false);if(t){const g=document.createRange();g.selectNodeContents(t);if(g.getBoundingClientRect().right+12>b.getBoundingClientRect().left)set(true);}}
 /* ===== "mission impossible" explained (Alina, Dec 26): on the 10th card of a session, once a day at most, three times; after that once a week.
    No such button on the 10th card: the next card that has one. It never depends on what the right answer is. ST.mi = {n: how many times, t: the last time} */
 let MITEST=false; /* teacher: once after "Show 10 random cards" */
@@ -3276,7 +3299,7 @@ let KBREP=0;
 function kbClose(){clearInterval(KBREP);const d=$('mkb');if(!d)return;d.remove();document.body.classList.remove('kb');howPlace();}
 function kbOpen(){if(!kbOn()||$('mkb'))return;const top=kbTop(),ic={'^':LINEKEYS.pow,'√':RADICON,'/':FRICON},nm={'^':'Power','√':'Root','/':'Fraction','⌫':'Delete','←':'Left','→':'Right','↵':'New line'},cl=k=>/^[0-9.=]$/.test(k)?'kn'+(k==='.'?' kd':''):/^[a-zπ]$/.test(k)?'kl':/^[←→⌫↵]$/.test(k)?'kg':/^[a-z]{3}$/.test(k)?'kf':k==='·'?'kd':'';
   const d=document.createElement('div');d.id='mkb';d.innerHTML=[...(top.length?[top]:[]),...KBROWS].map(r=>`<div class="r${r.length<9?' s':''}${r===top?' x':''}">${r.map(k=>`<button type="button" tabindex="-1" class="${cl(k)}" data-k="${k==='<'?'&lt;':k}"${nm[k]?` aria-label="${nm[k]}"`:''}>${ic[k]||(k==='<'?'&lt;':k)}</button>`).join('')}</div>`).join('');
-  document.body.appendChild(d);document.body.classList.add('kb');document.body.style.setProperty('--kbh',d.offsetHeight+'px');
+  document.body.appendChild(d);document.body.classList.add('kb','kbt');document.body.style.setProperty('--kbh',d.offsetHeight+'px');
   /* the focus stays in the box: nothing here takes it. ⌫ and the arrows repeat while they are held */
   ['mousedown','touchend','contextmenu'].forEach(n=>d.addEventListener(n,e=>e.preventDefault()));let on=null;const up=()=>{clearInterval(KBREP);if(on)on.classList.remove('dn');on=null;};
   d.addEventListener('pointerdown',e=>{e.preventDefault();up();const b=e.target.closest('button');if(!b)return;on=b;b.classList.add('dn');const k=b.dataset.k;kbKey(k);if(/^[⌫←→]$/.test(k)){let n=0;KBREP=setInterval(()=>{if(++n>4)kbKey(k);},90);}});
@@ -3296,7 +3319,7 @@ document.addEventListener('focusin',e=>{if(kbBox(e.target)){kbOpen();if($('mkb')
 /* gone when the cursor is in no box any more, also after Check, and with a tap next to the boxes and buttons */
 const kbLeft=()=>setTimeout(()=>{if($('mkb')&&!kbBox(document.activeElement))kbClose();},60);document.addEventListener('focusout',kbLeft);
 document.addEventListener('pointerdown',e=>{if($('mkb')&&e.target.closest&&!e.target.closest('#mkb,button,input,.xed,.xwrap,.tbx,.xrows,.angans,.hpop,svg,a')){const a=document.activeElement;if(kbBox(a))a.blur();}},true);
-document.addEventListener('keydown',e=>{if(e.isTrusted&&$('mkb')&&!/^(Unidentified|Shift|Control|Alt|Meta)$/.test(e.key))kbClose();},true);
+document.addEventListener('keydown',e=>{if(e.isTrusted&&$('mkb')&&!/^(Unidentified|Shift|Control|Alt|Meta)$/.test(e.key)){document.body.classList.remove('kbt');kbClose();}},true);
 {const f=()=>{if(kbOn())document.querySelectorAll('#card input').forEach(i=>{if(kbBox(i)&&i.inputMode!=='none')i.inputMode='none';});if($('mkb'))kbLeft();};new MutationObserver(f).observe($('card'),{childList:true,subtree:true});}
 /* ===== teacher view: Back and Skip (nothing is saved) ===== */
 /* wide screens: the card's buttons move to the column beside it (it is inside #card, so code that looks for them there still finds them) */
@@ -3314,7 +3337,7 @@ function addTNav(){if(!TEACHER||!CUR||!CUR.card||$('tnav'))return;const el=$('ca
   $('tskip').onclick=()=>{if(PREVIEW==='list'&&RANDQ){if(RANDQ.length)nextInQ();else endQ();return;}const cur=CUR&&CUR.card;if(cur)TSKIP.add(cur.id);if(cur&&CARD_V[cur.id]){ST.seenv=ST.seenv||{};ST.seenv[cur.id]=CARD_V[cur.id];try{saveStore();}catch(e){}}const c=nextCard();if(c)showCard(c);else showHome();};}
 {const _sr=showRef;showRef=function(k){_sr(k);fitMath($('card'));};
  const _sh=showHome;showHome=function(m){_sh(m);};
- const _sc=showCard;showCard=function(card,preview){howClose();kbClose();if(TEACHER){if(!TBACK&&THIST[THIST.length-1]!==card.id)THIST.push(card.id);TBACK=false;if(THIST.length>200)THIST.shift();}_sc(card,preview);keepCard(card);addTNav();fitMath($('card'));howPlace();miMsg();};
+ const _sc=showCard;showCard=function(card,preview){howClose();kbClose();document.body.classList.toggle('kbt',kbOn());if(TEACHER){if(!TBACK&&THIST[THIST.length-1]!==card.id)THIST.push(card.id);TBACK=false;if(THIST.length>200)THIST.shift();}_sc(card,preview);keepCard(card);addTNav();fitMath($('card'));howPlace();miMsg();};
  const _ft=fitMath;fitMath=function(root){_ft(root);if(root)cyFit(root);};
  const _fi=finish;finish=function(ok,typed){_fi(ok,typed);addTNav();fitMath($('card'));};}
 /* ===== main loop: map screen, Practice button, cards ===== */
@@ -3482,7 +3505,7 @@ function xnGen(rule,kind){
     const r=comb(c1,c2);
     const L=rule==='POW'?XPAR(b+supH(eS(c1,v)),String(c2)):op(b+supH(eS(c1,v)),b+supH(eS(c2,v)));
     return {q:Q,L,R:b+supH(eS(r,v)),numPow:true,autoPow:1,expL:v==='x'||v==='k'?v:'',A:[],want:`${b}^{${eS(r,v)}}`,form:fPow(String(b)),alt:fRecip(b),ne:c1<0||c2<0,note:WK(EQS([L,b+SUP(eJoin(rule,w(c1),rule==='POW'?c2:w(c2))),b+supH(eS(r,v))]))};}
-  /* Pre-Calc group B gets negative bases only (Alina, Dec 24) */const nb=!TEACHER&&CLS!=='X'&&PGRP==='B',b=nb||NEG7()?-rnd(2,5):rnd(2,9);let m,n;do{m=rnd(2,9);n=rnd(2,9);if(b>0&&NEG7()){if(Math.random()<.5)m=-m;else n=-n;}}while([0,1].includes(comb(m,n)));const r=comb(m,n);
+  /* Pre-Calc group B gets negative bases only (Alina, Dec 24): VERS, pg */const b=NEG7()?-rnd(2,5):rnd(2,9);let m,n;do{m=rnd(2,9);n=rnd(2,9);if(b>0&&NEG7()){if(Math.random()<.5)m=-m;else n=-n;}}while([0,1].includes(comb(m,n)));const r=comb(m,n);
   const L=rule==='POW'?XPG(nbH(b)+supH(m),supH(n)):op(nbH(b)+supH(m),nbH(b)+supH(n));
   /* a negative base to an even power ends without the minus: (−2)¹² = 2¹². Both are right (Alina, Dec 24) */
   const c=b<0&&r%2===0?-b:b,R=nbH(c)+supH(r);
@@ -4205,8 +4228,8 @@ const VERS={};{const add=(id,k,L)=>(VERS[id]=VERS[id]||[]).push(...L.map(([n,c,t
 const verOf=(c,I,z)=>(VERS[c.id]||[]).findIndex(v=>(!v.k||v.k===c.kinds[I.kind])&&v.is(z||{},I));
 /* the versions of a card (or of one kind) as places in VERS */
 const versOf=(c,kd)=>(VERS[c.id]||[]).map((v,i)=>i).filter(i=>!VERS[c.id][i].k||VERS[c.id][i].k===kd);
-/* does this student get version i? Only Algebra I is limited */
-const verOK=(c,i)=>TEACHER||CLS!=='X'||i<0||VERS[c.id][i].c.includes(G7[0]);
+/* does this student get version i? */
+const verOK=(c,i)=>TEACHER||i<0||mineV(c,VERS[c.id][i].k,i);
 /* the card (or its kind) as it is for one version, for fits() */
 const verC=(c,v)=>({...c,...(v.c==='23'?{}:{g7:['A','B','C'].map(g=>v.c+g).filter(g=>!c.g7||c.g7.includes(g))}),...(v.pg?{pgroups:v.pg}:{}),nB:false});
 /* a version the student doesn't get is made again; the kind stays, so the odds of the kinds don't change. VF: the teacher asked to see this version */
@@ -4291,31 +4314,27 @@ let REL={};try{REL=JSON.parse(localStorage.getItem('fc_released'))||{};}catch(e)
 /* taken back for everybody (Alina, Dec 25: "unrelease for now for all"; RD-4-2, Dec 26: "Unrelease this version for now"): a release before this time
    doesn't count, a later one does. A card or one of its kinds */
 const UNREL={'TR-RS':Date.UTC(2026,11,25,5,50),'RD-4-2':Date.UTC(2026,11,26,16,44)};
-function relApply(){WHOP=null;CARDS.forEach(c=>{if(!c.draft)return;const w0=REL[c.id],w=UNREL[c.id]&&!(w0&&w0.t>UNREL[c.id])?{on:0,t:UNREL[c.id]}:w0;
+function relApply(){mineClear();CARDS.forEach(c=>{if(!c.draft)return;const w0=REL[c.id],w=UNREL[c.id]&&!(w0&&w0.t>UNREL[c.id])?{on:0,t:UNREL[c.id]}:w0;
     if(c.kinds){c.kt={};c.kinds.forEach(k=>{const old=!c.whole||c.whole.includes(k),r=[REL[k],old&&w,UNREL[k]&&{on:0,t:UNREL[k]}].filter(Boolean).sort((a,b)=>b.t-a.t)[0];c.kt[k]=!(r?r.on:INFILE.has(k)||(old&&INFILE.has(c.id)));});c.relB=c.kinds.some(k=>!c.kt[k]);}
-    else c.relB=w?!!w.on:INFILE.has(c.id);c.tonly=!c.relB;});}
-/* what a key of REL stands for: {c: card, k: code of the kind, or ''} */
-const relKey=id=>{let c=byId(id);if(c)return {c,k:''};c=CARDS.find(x=>x.kinds&&x.kinds.includes(id));return c?{c,k:id}:null;};
-/* only cards that exist and are drafts here */
-function relMerge(R){let ch=false;if(R&&typeof R==='object')Object.entries(R).forEach(([id0,r])=>{const id=OLDID[id0]||id0,x=relKey(id);if(!x||!x.c.draft||!r||typeof r.t!=='number'||r.t>Date.now()+DAY)return;const o=REL[id];if(!o||r.t>o.t){REL[id]={on:r.on?1:0,t:r.t};ch=true;}});
+    else c.relB=w?!!w.on:INFILE.has(c.id);});
+  /* tonly: no group has it, only the teacher */CARDS.forEach(c=>{if(!c.hidden)c.tonly=!grps(c).some(x=>x.on||x.date);});}
+/* what a key of REL stands for: {c: card, k: code of the kind, or '', g: the group, or '' = the whole card or kind (before Dec 26)} */
+const relKey=id=>{const m=/^([^~@]+)(?:~(\w+))?(?:@(\w+))?$/.exec(id);if(!m||(m[3]?!GN[m[3]]:m[2]))return null;let k='',c=byId(m[1]);if(!c){k=m[1];c=CARDS.find(x=>x.kinds&&x.kinds.includes(k));}
+  return c&&(!m[2]||(VERS[c.id]||[]).some(v=>v.n===m[2]&&(!v.k||v.k===k)))?{c,k,g:m[3]||''}:null;};
+/* only cards that exist; the release of a whole card counts only for drafts */
+function relMerge(R){let ch=false;if(R&&typeof R==='object')Object.entries(R).forEach(([id0,r])=>{const id=id0.replace(/^[^~@]+/,z=>OLDID[z]||z),x=relKey(id);if(!x||(!x.g&&!x.c.draft)||!r||typeof r.t!=='number'||r.t>Date.now()+DAY)return;const o=REL[id];if(!o||r.t>o.t){REL[id]={on:r.on?1:0,t:r.t};ch=true;}});
   if(ch){try{localStorage.setItem('fc_released',JSON.stringify(REL));}catch(e){}relApply();}return ch;}
 relMerge({});relApply();
 const relGet=()=>fetch(SAVE_URL+'?code=teacher-trig').then(r=>r.json()).then(j=>j&&j.ok&&j.data?(JSON.parse(j.data)||{}).rel||{}:{});
 function relLoad(){if(!SAVE_URL||TEACHER||!PID)return;relGet().then(R=>{if(!relMerge(R))return;paintStats();if(!CUR&&$('card').querySelector('.home'))showHome();}).catch(()=>{});}
-/* drafts that this card waits for */
-function relNeeds(c){const o=[];let x=c;for(let k=0;k<30;k++){const id=x.need||(typeof x.req==='string'?x.req:'');x=id&&byId(id);if(!x)break;if(x.tonly)o.push(x.id);}return o;}
-const relLine=(c,k,v)=>{const t=esc(whoGets(c,k,v)),on=k&&c.kt?!c.kt[k]:c.relB;if(!c.draft||/no group$/.test(t))return t;return `${t} <button class="relb" data-rel="${on?'undo':'ask'}" data-id="${k||c.id}">${on?'Undo':'Release'}${v!=null?' (all versions)':''}</button>`;};
 function relSet(ids,on){const t=Date.now();const R={};ids.forEach(id=>R[id]={on:on?1:0,t});relMerge(R);ST.rel=REL;saveStore();cloudSave(true);teacherBar();paintStats();
   /* did it arrive? if not, once more, then say so */
   if(!SAVE_URL)return;const ok=S=>ids.every(id=>S[id]&&S[id].t>=t),again=n=>setTimeout(()=>relGet().catch(()=>({})).then(S=>{if(ok(S))return;if(n){CLOUD_LAST='';cloudSave(true);again(n-1);return;}
-    document.querySelectorAll('.whog').forEach(w=>{if(ids.includes(w.dataset.id))w.insertAdjacentHTML('beforeend',' <b style="color:var(--bad)">Not saved online yet. Check the internet and try again.</b>');});}),8000);again(1);}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.relb');if(!b||!TEACHER)return;e.preventDefault();e.stopPropagation();const x=relKey(b.dataset.id),w=b.closest('.whog');if(!x||!w)return;const c=x.c,id=x.k||c.id;
-  const paint=()=>{w.innerHTML=relLine(c,x.k,w.dataset.v?+w.dataset.v:null);},k=b.dataset.rel;
-  if(k==='undo'){relSet([id],false);paint();return;}if(k==='no'){paint();return;}
-  const need=relNeeds(c);
-  if(k==='ask'&&need.length){const N=need.map(id=>esc(shortId(id))).join(', '),q=(r,t)=>`<button class="relb" data-rel="${r}" data-id="${id}">${t}</button>`;
-    w.innerHTML=`${esc(shortId(c.id))} waits for ${N}, not released yet. ${q('all',need.length===1?'Release both':`Release all ${need.length+1}`)} ${q('one','Only this one')} ${q('no','Cancel')}`;return;}
-  relSet(k==='all'?[...need,id]:[id],true);paint();},true);
+    document.querySelectorAll('.whog').forEach(w=>{if(RELJT&&ids.includes(RELJT.id+'@'+RELJT.g)&&!w.querySelector('.nosv'))w.insertAdjacentHTML('beforeend',' <b class="nosv sm" style="color:var(--bad)">Not saved. Check the internet and tap again.</b>');});}),8000);again(1);}
+/* a tap on a name: that group gets the card (the version on screen), or doesn't get it any more. Their progress on it stays saved. The next tap turns it back */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.whog button.gn');if(!b||!TEACHER)return;e.preventDefault();e.stopPropagation();const w=b.closest('.whog'),c=byId(w.dataset.id),k=w.dataset.k,v=w.dataset.v?+w.dataset.v:null;if(!c)return;
+  const g=b.dataset.g,x=grps(c,k,v).find(y=>y.g===g);if(!x)return;const ids=relIds(c,k,v);
+  RELJT={id:ids[0],g};relSet(ids.map(i=>i+'@'+g),!x.on);w.innerHTML=relNames(c,k,v,true);},true);
 const REFN=['REF-B','REF-I1','REF-I2','REF-X','REF-R','REF-L','REF-A','REF-C','REF-S','REF-U','REF-P','REF-G','REF-RF','REF-D','REF-T','REF-AV','REF-MO','REF-SF'];
 /* sections with no reference page (Alina, Dec 23) */
 const NOREF=['Signs and fractions','Reduction formulas','Powers of 2, 3, 5, 6, 7','Squares of 2-digit numbers','Prime numbers'];
@@ -4352,7 +4371,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 26, 11:44 AM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 26, 11:59 AM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <button class="chip" id="wswb" title="Which cards a class or group gets">Who sees what</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
@@ -4364,7 +4383,7 @@ function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   {const inp=$('tsrch'),box=$('tsres'),nz=t=>String(t).toLowerCase().replace(/[^a-z0-9]/g,'');
     inp.oninput=()=>{const q=nz(inp.value);if(!q){box.innerHTML='';return;}
       const hits=CARDS.flatMap(c=>{const all=nz(c.id).includes(q)||nz(shortId(c.id)).includes(q)||Object.keys(OLDID).some(o=>OLDID[o]===c.id&&nz(o).includes(q))||nz(SETS[c.set]||'').includes(q)||(c.dom&&'domain'.includes(q))||nz(levelOf(c).name).includes(q);/* a card with several kinds: one line for each kind */return variants(c).filter(x=>all||nz(x.n).includes(q));}).slice(0,40);
-      box.innerHTML=hits.length?hits.map(({c,kd,v,n},j)=>`<button data-id="${c.id}" data-j="${j}">${esc(n)} <span>${esc(levelOf(c).name)}</span><i class="tswho">${esc(whoGets(c,kd,v))}</i></button>`).join(''):'<div class="sm" style="padding:6px">No cards</div>';
+      box.innerHTML=hits.length?hits.map(({c,kd,v,n},j)=>`<button data-id="${c.id}" data-j="${j}">${esc(n)} <span>${esc(levelOf(c).name)}</span><i class="tswho">${relNames(c,kd,v)}</i></button>`).join(''):'<div class="sm" style="padding:6px">No cards</div>';
       box.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{box.innerHTML='';inp.value='';RANDQ=null;clearInterval(WAIT_T);openVar(hits[+b.dataset.j]);});};
     inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(!box.querySelector('[data-id]'))inp.oninput();const f=box.querySelector('[data-id]');if(f)f.click();}if(e.key==='Escape'){box.innerHTML='';inp.value='';}};}
   $('trand').onclick=()=>{const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);const pool=CARDS.filter(c=>!c.hidden);
@@ -4376,7 +4395,9 @@ function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
 /* every version of a card that the teacher can open: {c, k: its kind or -1, kd: the code of the kind, v: its place in VERS or null, n: what it is called, t: in words} */
 const variants=c=>(c.kinds||['']).flatMap((kd,k)=>{const n=kd||shortId(c.id),b={c,k:kd?k:-1,kd},V=versOf(c,kd);return V.length?V.map(v=>({...b,v,n:n+' '+VERS[c.id][v].n,t:VERS[c.id][v].t})):[{...b,v:null,n,t:''}];});
 function openVar(x){if(x.k>=0){KF.id=x.c.id;KF.k=x.k;}if(x.v!=null){VF.id=x.c.id;VF.v=x.v;}else VF.id='';showCard(x.c,'list');}
-const tonlyCards=()=>CARDS.filter(c=>!c.hidden&&(c.kinds&&c.kt?c.kinds.some(k=>c.kt[k]):c.tonly)&&(!V7||isAlg1(c))).sort((a,b)=>LEVELS.indexOf(levelOf(a))-LEVELS.indexOf(levelOf(b))).flatMap(c=>c.kinds?c.kinds.map((n,k)=>({c,k,n})).filter(x=>c.kt[x.n]):[{c,k:-1}]);
+const tonlyCards=()=>CARDS.filter(c=>!c.hidden&&(!V7||isAlg1(c))).sort((a,b)=>LEVELS.indexOf(levelOf(a))-LEVELS.indexOf(levelOf(b))).flatMap(variants).filter(x=>!relOut(x));
+/* does any group have it, or get it on a date? */
+const relOut=x=>grps(x.c,x.kd,x.v).some(y=>y.on||y.date);
 /* ---------- teacher: who sees what (Alina, Dec 24) ----------
    A button for every class and group: white = doesn't matter, green = they get the card, red = they don't. A class is green when anyone in it gets the card.
    wswRows() (each app has its own) works out who gets a card with the same rule as the line on the card */
@@ -4391,7 +4412,7 @@ function wswOpen(){const old=document.querySelector('.wsw');if(old)old.remove();
   const hit=r=>all.every(k=>!WSW[k]||(k==='rel'?r.rel:r.set.has(k))===(WSW[k]==='g'));
   const paint=()=>{ov.querySelectorAll('[data-k]').forEach(b=>{b.classList.toggle('g',WSW[b.dataset.k]==='g');b.classList.toggle('r',WSW[b.dataset.k]==='r');if(b.dataset.k==='rel')b.textContent=WSW.rel==='r'?'Not released':'Released';});
     const L=rows.filter(hit),S=[];L.forEach(r=>{const s=S.find(x=>x[0]===r.sec);if(s)s[1].push(r);else S.push([r.sec,[r]]);});
-    ov.querySelector('.wo').innerHTML=`<div class="wc">${L.length} ${L.length===1?'card':'cards'}</div>`+S.map(([s,R])=>`<div class="ws">${s} (${R.length})</div>`+R.map(r=>`<button class="wl" data-i="${rows.indexOf(r)}"><b>${r.code}</b>${r.name?`<span>${r.name}</span>`:''}${r.rel?'':'<em>not released</em>'}<i>${r.who}</i></button>`).join('')).join('');
+    ov.querySelector('.wo').innerHTML=`<div class="wc">${L.length} ${L.length===1?'card':'cards'}</div>`+S.map(([s,R])=>`<div class="ws">${s} (${R.length})</div>`+R.map(r=>`<button class="wl" data-i="${rows.indexOf(r)}"><b>${r.code}</b>${r.name?`<span>${r.name}</span>`:''}<i>${r.who}</i></button>`).join('')).join('');
     ov.querySelectorAll('.wl').forEach(b=>b.onclick=()=>{WSWTOP=ov.scrollTop;ov.remove();rows[+b.dataset.i].open();wswBack(true);});};
   ov.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,now=Date.now();
     if(WSWCL&&WSWCL[0]===k&&now-WSWCL[1]<320&&k!=='rel'){/* only this one, everybody else red */WSWCL=null;const c=classes.find(x=>x.k===k||kids(x).includes(k)),rel=WSW.rel;WSW={};if(rel)WSW.rel=rel;
@@ -4402,12 +4423,11 @@ function wswOpen(){const old=document.querySelector('.wsw');if(old)old.remove();
   paint();document.body.appendChild(ov);ov.scrollTop=WSWTOP;}
 /* over a card opened from the list: back to the list */
 function wswBack(on){document.querySelectorAll('.wswback').forEach(x=>x.remove());if(!on)return;const d=document.createElement('div');d.className='wswback';d.innerHTML='<button class="chip">← Back to the list</button>';d.firstChild.onclick=()=>wswOpen();$('card').insertAdjacentElement('beforebegin',d);}
-/* which groups get a card (or one version, kd): the same rule as whoGets() */
-function whoSet(c0,kd,ver){const c1=kd?kcOf(c0,kd):c0,c=ver==null?c1:verC(c1,VERS[c0.id][ver]),S=new Set(),k=c.cls||'T',add=(a,b)=>{S.add(a);if(b)S.add(a+' '+b);};if(c.hidden)return S;
-  WHOP.forEach(p=>{if(!fits(c,p))return;if(p.CLS==='X')add('7_'+p.G7[0],p.G7[1]);else if(k==='P'&&p.CLS.includes('P'))add('Pre-Calc',p.PGRP||'C');else if(k==='T'&&p.CLS.includes('T'))add('Trig',p.GRP);});
+/* which groups get a card (or one version, kd): the same rule as on the card */
+function whoSet(c,kd,ver){const S=new Set();grps(c,kd,ver).forEach(x=>{if(!x.on&&!x.pl)return;const [n,p]=GN[x.g];if(p){S.add(p.trim());S.add(p+n);}else{S.add(n);x.who.forEach(q=>S.add(n+' '+q.G7[1]));}});
   if(isAlg1(c)&&c.g7&&c.g7.some(g=>g[0]==='1'))S.add('7_1');return S;}
-function wswRows(){whoGets(CARDS[0]);const g=(f,k)=>[...new Set(WHOP.filter(f).map(k))].sort(),rows=[];
-  CARDS.filter(c=>!c.hidden&&(!V7||isAlg1(c))).forEach(c=>variants(c).forEach(x=>rows.push({sec:levelOf(c).name,o:LEVELS.indexOf(levelOf(c)),code:x.n,name:esc(x.t),rel:x.kd&&c.kt?!c.kt[x.kd]:!c.tonly,set:whoSet(c,x.kd,x.v),who:esc(whoGets(c,x.kd,x.v)),
+function wswRows(){whop();const g=(f,k)=>[...new Set(WHOP.filter(f).map(k))].sort(),rows=[];
+  CARDS.filter(c=>!c.hidden&&(!V7||isAlg1(c))).forEach(c=>variants(c).forEach(x=>rows.push({sec:levelOf(c).name,o:LEVELS.indexOf(levelOf(c)),code:x.n,name:esc(x.t),rel:relOut(x),set:whoSet(c,x.kd,x.v),who:relNames(c,x.kd,x.v),
     open(){RANDQ=null;clearInterval(WAIT_T);openVar(x);}})));
   const cl=[{k:'7_1',label:'7_1',kids:[]},...['2','3'].map(z=>({k:'7_'+z,label:'7_'+z,kids:g(p=>p.CLS==='X'&&p.G7[0]===z,p=>p.G7[1])}))];
   if(!V7)cl.push({k:'Pre-Calc',label:'Pre-Calc',kids:g(p=>p.CLS.includes('P'),p=>p.PGRP||'C')},{k:'Trig',label:'Trig',kids:g(p=>p.CLS.includes('T'),p=>p.GRP)});
@@ -4447,7 +4467,7 @@ function start(code){PID=TEACHER?'teacher-trig':code;GRP=TEACHER?'A':(CODE_G[hc(
     CARDS.filter(c=>c.set===37).forEach(c=>{c.set=20;delete c.req;delete c.need;});CARDS.filter(c=>c.set===38).forEach(c=>{delete c.req;delete c.need;});}
   if(CLS==='X')LEVELS[4].name='Square root'; /* Algebra I calls the Radicals section "Square root" */
   {const t=CLS==='X'?'Algebra I Flashcards':CLS==='P'?'Pre-Calc Flashcards':CLS==='TP'?'Trig & Pre-Calc Flashcards':'Trig Flashcards';document.querySelector('h1').textContent=t;document.title=t;tabsPaint();}$('who').textContent=TEACHER?'Ms. Alina':code;$('codebox').style.display='none';
-  loadStore();if(TEACHER){relMerge(ST.rel);ST.rel=REL;}else relLoad();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showMsgs(()=>{if(!CUR)showHome();});});oneWindow();
+  mineClear();loadStore();if(TEACHER){relMerge(ST.rel);ST.rel=REL;}else relLoad();teacherBar();$('card').innerHTML='<div class="msg">Loading your progress…</div>';cloudLoad(()=>{if(!CUR)showMsgs(()=>{if(!CUR)showHome();});});oneWindow();
 }
 /* canCancel: opened by "Change code" — the current code stays until a new valid one is entered */
 function askCode(msg,canCancel){$('codebox').style.display='flex';$('codemsg').textContent=msg||'';const i=$('codein');i.value='';i.focus();
