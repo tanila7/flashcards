@@ -451,6 +451,7 @@ ol li,.msg li{text-wrap:pretty}#support{white-space:nowrap;font-size:min(16px,3.
 @media(min-width:1020px){.sidein .ftr .key[data-xw]{order:-1;flex:none;width:100%;padding:9px 6px}}
 .mlr.mla .xed.slim.steps{min-width:0}.mlr.mla .xsp:only-child .xseg{min-width:2.4em}
 /* "How to work it out": a link next to the box, or a ? next to the card's code; the instructions open over the card */
+.cph{display:inline-block;vertical-align:middle;margin-left:3px;font:600 11px/1.15 Nunito,sans-serif;letter-spacing:0;color:var(--muted);text-align:center;white-space:nowrap;cursor:pointer}.caret+.cph{margin-left:1px}#card{touch-action:manipulation}#card .xed{-webkit-user-select:none;user-select:none}
 .howb{position:absolute;z-index:3;font:600 12px/16px Nunito,sans-serif;color:var(--muted);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;cursor:pointer}.howb::after{content:'';position:absolute;inset:-18px -7px 3px}.howb.q1{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--muted);text-align:center;text-decoration:none;font:700 12px/18px Nunito,sans-serif}.howb.q1::after{inset:-17px -13px 3px}.howb.howx{line-height:14px;text-align:right}.howb.howx::after{inset:-8px -6px}.howb.howx.q1{text-align:center;line-height:18px}.howb.howx.q1::after{inset:-11px -8px}
 
 .hpop{position:absolute;left:0;right:0;top:32px;margin:0 auto;width:calc(100% - 16px);max-width:470px;background:var(--card);border:2px solid var(--accent);border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.25);padding:10px 14px 12px;z-index:20;font:600 16.5px/1.35 Nunito,sans-serif;color:var(--ink)}
@@ -1941,6 +1942,23 @@ let XREG=null;
 function xpTerms(p){const o=[];let d=0,a=0;for(let j=0;j<p.length;j++){const c=p[j];if(c==='(')d++;else if(c===')')d--;else if(!d&&j&&/[+-]/.test(c)&&!/[+\-\/(]/.test(p[j-1])){o.push([a,j]);a=j;}}o.push([a,p.length]);return o;}
 const xpSlash=(p,a,b)=>{let d=0;for(let j=a;j<b;j++){if(p[j]==='(')d++;else if(p[j]===')')d--;else if(p[j]==='/'&&d<=0)return j;}return -1;};
 const xpClose=(p,a)=>{let d=0;for(let j=a;j<p.length;j++){if(p[j]==='(')d++;else if(p[j]===')'&&!--d)return j;}return -1;};
+/* ===== a new box after = and a new line after ↵ can start with a copy of the one before (Alina, Dec 26): two taps, or a double click.
+   While it is empty it says so. Not in another "x =" box (that is another answer) and not where a part is already written (XE.tm), where there is nothing to work out */
+const xPlain=it=>it.t==='op'&&it.v==='='&&!it.pl;
+/* the part to copy, or null */
+function cpSrc(){if(!XE||XE.tm||XE.buf||!CUR)return null;const R=XE.root;
+  if(XE.steps){if(!R.length||!xPlain(R[R.length-1]))return null;let k=R.length-1;while(k>0&&!xPlain(R[k-1]))k--;return k<R.length-1?R.slice(k,-1):null;}
+  const m=CUR.ml,i=m?m.rows.indexOf(XE):-1;if(i<1||R.length||XE.ax)return null;const p=m.rows[i-1].root;return p.length?p:null;}
+const cpDo=L=>L.map(it=>{const o={...it,up:null};['n','d','in','base','arg'].forEach(k=>{if(Array.isArray(o[k]))o[k]=cpDo(o[k]);});return o;});
+function cpPut(){const S=cpSrc();if(!S)return;XE.root.push(...cpDo(S));xOwn(XE.root,null);XE.pw=null;XE.ri=null;XE.sel=null;XE.cur=XE.root;XE.pos=XE.root.length;xPaint();}
+/* the box as it stands on the card, with the small gray words when it is new and empty */
+function xBox(caret){const h=xHTML(XE.root,caret);if(!cpSrc())return h;const w=matchMedia('(hover:hover) and (pointer:fine)').matches?'Click':'Tap',t=`<span class="cph">${w} twice${XE.steps?'<br>':' '}to copy</span>`;
+  return XE.steps?h.slice(0,-14)+t+h.slice(-14):h+t;}
+{let T=0,X=0,Y=0,eat=0;document.addEventListener('pointerdown',e=>{const n=performance.now(),two=n-T<450&&Math.hypot(e.clientX-X,e.clientY-Y)<30;T=0;
+    if(two&&$('xin')&&cpSrc()){e.preventDefault();e.stopPropagation();eat=n;cpPut();$('xin').focus({preventScroll:true});return;}
+    const b=e.target.closest&&e.target.closest('#card .xseg,#card .xed');eat=e.target.closest&&e.target.closest('#card .xed')?n:0;if(b&&b.querySelector('.cph')&&(b.matches('.xseg')||!b.querySelector('.xseg'))){T=n;X=e.clientX;Y=e.clientY;}},true);
+  /* a tap in the box can bring up the keyboard and move the card while the finger is still down: it must not press the button that is there now (it could press Check) */
+  document.addEventListener('click',e=>{if(eat&&e.isTrusted&&!(e.target.closest&&e.target.closest('#card .xed'))&&$('xin')){e.preventDefault();e.stopPropagation();$('xin').focus({preventScroll:true});}eat=0;},true);}
 function xHTML(L,caret){const reg=XREG;const lid=reg?reg.L.push(L)-1:0;
   const isCur=caret&&XE.cur===L&&!XE.pw&&!XE.ri&&!XE.sel;const SL=caret&&XE.sel&&XE.sel.L===L?XE.sel:null;
   const car=()=>`${XE.buf?`<span class="xbuf">${XE.buf}</span>`:''}<span class="caret xc"></span>`;
@@ -1996,7 +2014,7 @@ const mlTop=()=>{XE.pw=null;XE.ri=null;while(XE.cur.up){const o=XE.cur.up;XE.cur
 function mlHTML(){return `<div class="xrows"><div id="xrl"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div>`;}
 function mlDraw(){const br=document.querySelector('#card .mldbr');if(br)br.classList.toggle('one',CUR.ml.rows.length<2);const m=CUR.ml,L=m.rows.length,A=mlA(),on=document.activeElement===$('xin');
   $('xrl').innerHTML=m.rows.map((r,k)=>`<div class="mlr${r.ax?' mla':''}" data-row="${k}">${r.ax?`<span class="mlx">${M(X_+' =')}</span>`:''}<div class="ed xed slim${r.steps?' steps':''}${k===m.act&&on?' on':''}"${k===m.act?' id="xed"':''}></div>${k===A-1?'<button class="dnl" data-add="line" title="New line" aria-label="New line">↵</button>':r.ax&&k===L-1?'<button class="dnl" data-add="x" title="Another answer" aria-label="Another answer">↵</button>':''}</div>`).join('');
-  const act=m.rows[m.act];document.querySelectorAll('#xrl .xed').forEach((e,k)=>{if(k!==m.act){XE=m.rows[k];e.innerHTML=xHTML(XE.root,false);}});XE=act;xPaint();
+  const act=m.rows[m.act];document.querySelectorAll('#xrl .xed').forEach((e,k)=>{if(k!==m.act){XE=m.rows[k];e.innerHTML=xBox(false);}});XE=act;xPaint();
   const xi=$('xin'),r=$('xed').parentNode;xi.style.top=(r.offsetTop+r.offsetHeight/2)+'px';
   document.querySelectorAll('#xrl [data-add]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{if(b.dataset.add==='x')mlAddX();else mlAdd(mlA());$('xin').focus({preventScroll:true});};});fitMath($('xrl'));}
 function mlGo(k){const m=CUR.ml;XE.buf='';XE.pw=null;XE.ri=null;XE.sel=null;m.act=k;XE=m.rows[k];XE.pw=null;XE.ri=null;XE.cur=XE.root;XE.pos=XE.root.length;mlDraw();}
@@ -2190,7 +2208,7 @@ function xCheck(card){XFL={};const s=xStr(lastSeg());/* step cards: only the las
 const xTrigStr=()=>xStr(lastSeg()).replace(/a(?=(sin|cos|tan|cot|sec|csc))/g,'a*');
 /* XS-SUM: a power box that opened by itself and was left empty goes away: 3·2ˣ */
 function xNoEmpty(L){L.forEach(it=>{if(it.t==='num'&&it.auto&&it.p===''&&XE.pw!==it){it.p=null;it.auto=0;}['in','n','d'].forEach(k=>{if(Array.isArray(it[k]))xNoEmpty(it[k]);});});}
-function xPaint(){const b=$('xed');if(!b)return;if(XE.baseN)xNoEmpty(XE.root);XREG={L:[],I:[]};b.innerHTML=xHTML(XE.root,true)||'<span class="caret xc"></span>';b._reg=XREG;XREG=null;fitMath(b);if(CUR&&CUR.ml)mlFit();if(CUR&&CUR.mb&&CUR.mb.after)CUR.mb.after();howPlace();kbSee();}
+function xPaint(){const b=$('xed');if(!b)return;if(XE.baseN)xNoEmpty(XE.root);XREG={L:[],I:[]};b.innerHTML=xBox(true)||'<span class="caret xc"></span>';b._reg=XREG;XREG=null;fitMath(b);if(CUR&&CUR.ml)mlFit();if(CUR&&CUR.mb&&CUR.mb.after)CUR.mb.after();howPlace();kbSee();}
 /* a click only moves the cursor, to exactly where it was clicked */
 function xClick(e){const b=$('xed'),reg=b&&b._reg;if(!XE||!reg)return;XE.buf='';const t=e.target;
   const half=(el)=>{const r=el.getBoundingClientRect();return e.clientX<r.left+r.width/2;};
@@ -2202,6 +2220,7 @@ function xClick(e){const b=$('xed'),reg=b&&b._reg;if(!XE||!reg)return;XE.buf='';
   const ri=t.closest('[data-ri]');if(ri&&!XE.flat){const it=reg.I[+ri.dataset.ri];if(it&&!it.lock){XE.pw=null;XE.ri=it;}return;}
   XE.pw=null;XE.ri=null;
   const sl=t.closest('.xslot[data-l]');if(sl){const L=reg.L[+sl.dataset.l];if(L&&XE.tm)tmPick(L);if(L&&xInHome(L)){XE.cur=L;XE.pos=0;return;}}
+  if(cpSrc()&&XE.steps){const g=t.closest('.xseg');if(g&&g.querySelector('.cph')){XE.cur=XE.root;XE.pos=XE.root.length;return;}}
   const xi=t.closest('.xi[data-l]');if(xi&&b.contains(xi)){const L=reg.L[+xi.dataset.l],i=+xi.dataset.i;if(L&&XE.tm&&L!==XE.root)tmPick(L);if(L&&xInHome(L)&&!L[i].lock){XE.cur=L;XE.pos=half(xi)?i:i+1;return;}}
   /* the empty part of the box: the end of the answer, or the start if clicked left of it */
   const H=XE.start&&XE.start!==XE.home?XE.start:XE.home;XE.cur=H;XE.pos=half(b)?0:H.length;}
@@ -2542,10 +2561,10 @@ const TBXIN='<input id="xin" class="xin" type="text" autocomplete="off" autocapi
 const tbPi=x=>`<div class="t2keys"><button class="key word" data-xk="ch:π">π</button>${x||''}<span class="sm ptip">You can type p for ${M('π')}.</span></div>`,tbTip=howMark('step');
 /* boxes: {id: options}; none = the box also takes the word none, steps = typing = starts a new box */
 function tbWire(boxes,onCheck,after){const rows={};for(const [id,o] of Object.entries(boxes)){xNew(null);Object.assign(XE,{conv:true},o);rows[id]=XE;}
-  CUR.mb={rows,act:null,after};document.querySelectorAll('#card [data-bx]').forEach(e=>{if(boxes[e.dataset.bx].steps)e.classList.add('steps');XE=rows[e.dataset.bx];e.innerHTML=xHTML(XE.root,false);});tbGo(Object.keys(boxes)[0]);xBind();
+  CUR.mb={rows,act:null,after};document.querySelectorAll('#card [data-bx]').forEach(e=>{if(boxes[e.dataset.bx].steps)e.classList.add('steps');XE=rows[e.dataset.bx];e.innerHTML=xBox(false);});tbGo(Object.keys(boxes)[0]);xBind();
   document.querySelectorAll('#card [data-tbnone]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{tbGo(b.dataset.tbnone);XE.root.length=0;XE.cur=XE.root;XE.pos=0;xType('n');xPaint();$('xin').focus({preventScroll:true});};});
   $('chk').onclick=onCheck;$('idk').onclick=()=>finish(false,"(I don't know)");}
-function tbGo(id){const m=CUR.mb,o=$('xed'),on=o&&o.classList.contains('on');if(o){XE.sel=null;o.removeAttribute('id');o.classList.remove('on');o.innerHTML=xHTML(XE.root,false);o._reg=null;fitMath(o);}
+function tbGo(id){const m=CUR.mb,o=$('xed'),on=o&&o.classList.contains('on');if(o){XE.sel=null;o.removeAttribute('id');o.classList.remove('on');o.innerHTML=xBox(false);o._reg=null;fitMath(o);}
   m.act=id;XE=m.rows[id];XE.pw=null;XE.sel=null;XE.cur=XE.root;XE.pos=XE.root.length;const n=document.querySelector(`#card [data-bx="${id}"]`);n.id='xed';if(on)n.classList.add('on');xPaint();}
 /* what is in a box: the last part after = that isn't empty. s: as the math readers take it; v: as plain text */
 const tbSeg=L=>{let g=[],last=[];L.forEach(i=>{if(i.t==='op'&&i.v==='='&&!i.pl){if(g.length)last=g;g=[];}else g.push(i);});return g.length?g:last;};
@@ -4447,7 +4466,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 26, 12:03 PM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 26, 12:17 PM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <button class="chip" id="wswb" title="Which cards a class or group gets">Who sees what</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
