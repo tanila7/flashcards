@@ -464,6 +464,28 @@ body{padding:10px 10px 40px}body.tabs .top{margin:0 -8px}body.tabs #tabpanel{mar
 @media(max-width:520px){#card .numsgrid.nar{gap:8px 12px}#card .numsgrid.nar .nl{font-size:18px}#card .numsgrid.nar:has(>:nth-child(3)){flex-direction:column;align-items:center}}
 #card.shortb .inlsent .wbox{width:128px;padding-left:6px;padding-right:6px;text-align:center}#card.shortb .kbl .kin{width:144px}#card.shortb input#ans.box.wide{width:330px!important;max-width:100%!important;flex:none!important}#card.shortb .numrow.wrap{justify-content:center}#card.shortb .numrow>.box:not(.wide){width:76px}
 @media(max-width:600px){#card.shortb .inlsent .wbox{width:112px;font-size:18px}#card.shortb .kbl .kin{width:128px}}
+/* the new cards of Dec 26 (Triangle basics 5, Isosceles 1 to 3): clear gaps between the parts and a taller card where the window has room (Alina, Dec 26) */
+@media(min-width:1020px){#card.roomy{min-height:max(400px,min(540px,calc(100vh - 170px)))}}
+#card.roomy{padding:44px 20px 42px}#card.roomy .q .nt,#card.roomy .ntq .nt{font-size:1em}
+#card.roomy>.q{font-size:24px;line-height:1.5;margin-bottom:16px;text-align:left}#card.roomy .kq{line-height:1.5;margin-bottom:14px;font-size:21px}
+#card.roomy .opts{gap:14px;margin-top:8px}#card.roomy .opt-btn{padding:12px 12px;min-height:58px}#card.roomy .sba>.opts{gap:14px}#card.roomy .opts.figopts{gap:9px}#card.roomy .opts.figopts .opt-btn{padding:4px}
+#card.roomy .verdict{margin-bottom:14px}#card.roomy .def,#card.roomy .explain{line-height:1.5}#card.roomy .explain{margin-top:16px}#card.roomy .def .sm{margin-top:14px;font-size:19px;line-height:1.5}
+#card.roomy .sbs.bk{gap:36px}#card.roomy .sbs.bk>.sba{gap:18px}#card.roomy .numrow,#card.roomy .numsgrid{margin-top:18px}
+#card.roomy .inlsent{line-height:2.7}#card.roomy .inlsent.kbl{line-height:2.6;margin-top:8px}#card.roomy .kthm{margin:20px auto 6px;padding:14px 16px;font-size:22px;line-height:1.5}#card.roomy>.q:has(.nt){font-size:22px}
+#card.roomy .cvx{margin:16px auto;padding:14px 22px;font-size:20px;line-height:1.7}#card.roomy .crows{gap:20px;margin-top:10px}#card.roomy .crows .cro{gap:14px}#card.roomy .crows.tc{gap:30px}#card.roomy .crows.tc .cro{margin-top:12px}
+#card.roomy .wrk{line-height:1.9}#card.roomy .k3{gap:14px}#card.roomy .k3>div>div>b:first-child{font-size:16px}#card.roomy .k3>div{line-height:1.45}#card.roomy .k3>div>div{margin-top:12px}#card.roomy .kps{gap:44px}#card.roomy .kps .kp span{display:block;margin-top:8px}
+#card.roomy .kns{margin:12px auto}#card.roomy .kns>div{padding:10px 20px;margin:12px 0}#card.roomy .k6{gap:18px 30px;margin:12px auto}#card.roomy .k6>div{white-space:nowrap}#card.roomy .k6t{margin:16px 0 4px}
+#card.roomy .ctrio{gap:24px;margin-bottom:14px}#card.roomy .ctrio>div{font-size:17px}
+#card.roomy .whog:not(:has(*)){position:absolute;bottom:9px;left:50%;transform:translateX(-50%);margin:0;white-space:nowrap}#card.roomy:has(.whog) .hint{bottom:38px}
+/* two boxes: the direct theorem and its converse */
+#card.roomy .tcb{gap:26px;width:100%;margin:6px 0;align-items:stretch}.tcx{border:2px solid var(--line);border-radius:18px;padding:14px 14px 16px}.tcx .tch{display:block;text-align:center;font-size:21px;font-weight:800;color:var(--accent);margin-bottom:8px}.tcx p{margin-top:14px!important;line-height:1.45!important}
+.tcx .tcr{gap:10px!important}.tcx .tcr svg{width:42%!important}.tcx .tcr i{font-size:26px}#card.roomy .tcb:has(.ktc){flex-direction:row;align-items:stretch}.tcx .tcr.ktc{flex-direction:column;gap:6px!important}.tcx .tcr.ktc i{transform:rotate(90deg)}.tcx .tcr.ktc span{flex:none;width:100%;max-width:none;box-sizing:border-box;min-height:70px;display:block;align-content:center}.tcx:has(.ktc) p{text-align:center}
+#card.roomy .tcb+.def{margin-top:14px}
+@media(max-width:1019px){#card.roomy .k6{gap:16px 18px;font-size:19px}#card.roomy .crows.tc .tcr:not(.ktc) svg{width:150px!important}#card.roomy{padding:40px 14px 36px}#card.roomy .crows.tc{gap:20px}#card.roomy .inlsent{line-height:2.4}}
+@media(min-width:601px) and (max-width:1019px){#card.roomy{min-height:max(400px,min(480px,calc(100vh - 260px)))}}
+@media(max-width:600px){#card.roomy .k6{font-size:16px}#card.roomy .crows.tc .tcr:not(.ktc) svg{width:36vw!important}#card.roomy{padding:38px 12px 40px}#card.roomy>.q{font-size:21px;line-height:1.4;margin-bottom:12px}#card.roomy>.q:has(.nt),#card.roomy .kthm{font-size:19px}#card.roomy .kq{font-size:18px;margin-bottom:12px}#card.roomy .k6>div{white-space:normal}#card.roomy .opts{gap:11px}#card.roomy .opt-btn{min-height:52px}
+#card.roomy .cvx{font-size:17px;padding:10px 12px;margin:12px auto}#card.roomy .crows{gap:16px}#card.roomy .crows.tab .crw{gap:8px}#card.roomy .crows .cro{gap:7px}#card.roomy .k3{gap:14px}#card.roomy .k3>div>div>b:first-child{font-size:16px}#card.roomy .k3>div>div{margin-top:0}#card.roomy .kps{gap:12px}#card.roomy .k6{gap:12px 14px}#card.roomy .kns>div{margin:10px 0;padding:8px 14px}#card.roomy .ctrio{gap:8px}#card.roomy .ctrio>div{font-size:14px}
+#card.roomy .tcb,#card.roomy .tcb:has(.ktc){flex-direction:column;gap:18px}.tcx .tcr svg{width:36vw!important}#card.roomy .wrk{line-height:1.75}#card.roomy .def .sm{font-size:17px}#card.roomy .whog:not(:has(*)){left:8px;transform:none}}
 </style></head>
 <body>
 <div class="wrap">
@@ -2940,7 +2962,7 @@ function ccList(){const a=ccReports();
 /* =====================================================================
    STRUCTURE
    ===================================================================== */
-const SHORTB=new Set();
+const SHORTB=new Set(),ROOMY=new Set();
 const S_=(id,gen,o={})=>({id,gen,...o});
 const notation=notationSpecs().map(s=>S_(s.id,notationGen(s),{min:()=>({A:3,B:3,C:2,D:1})[GRP]||2,max:5}));
 const PART={'Alternate interior':['alternate','interior'],'Alternate exterior':['alternate','exterior'],'Same-side interior':['same side','interior'],'Same-side exterior':['same side','exterior'],'Corresponding':['corresponding']};
@@ -3369,7 +3391,7 @@ function paint0(){
   $('openmap').onclick=()=>{const open=$('map').classList.contains('closed');if(open)TOPK='-';showMap(open);if(!open)toTop();};
   const s=slots[i];if(!s)return;
   if(!s.inst){const seen=slots.slice(0,i).some(x=>x.spec.id===s.spec.id);FIRST=step.topic==='Basics'&&!seen;try{s.inst=kGen(s.spec);}finally{FIRST=false;}}
-  const card=$('card');card.innerHTML=symFix(cardHTML(s));card.classList.toggle('clickable',s.inst.kind==='flip'||s.answered);card.classList.toggle('shortb',SHORTB.has(s.spec.id));
+  const card=$('card');card.innerHTML=symFix(cardHTML(s));card.classList.toggle('clickable',s.inst.kind==='flip'||s.answered);card.classList.toggle('shortb',SHORTB.has(s.spec.id));card.classList.toggle('roomy',ROOMY.has(s.spec.id));
   if(face==='back')tAnimStart(card,.35);else if(!s.f0)s.f0=Date.now();
   if(face==='front'&&s.inst.frontClick&&!s.answered)card.querySelectorAll('svg [id]').forEach(g=>{if(card.querySelector(`[begin^="${g.id}.click"]`))g.addEventListener('click',()=>{if(!s.fc)s.fc=Date.now();});});
   try{nbFix(card);mathFix(card);alignBack();}catch(_){}tagFix(card);
@@ -3474,7 +3496,7 @@ function seenIn(b){const R=[],push=r=>{if(r.width>1&&r.height>1)R.push([r.left,r
 function closeUp(){ansGap();const K=$('card'),B=[...K.children].filter(e=>getComputedStyle(e).position!=='absolute'&&e.offsetHeight>0&&!e.matches('.whog')),has=e=>bigFigs(e).length>0;B.forEach(e=>{if(e._mt!==undefined){e.style.marginTop=e._mt;e.style.left=e._lf;e.style.position=e._ps;}});
   const kr=K.getBoundingClientRect();let A=[];
   B.forEach((e,i)=>{let S=seenIn(e);if(!S.length)return;if(i&&A.length&&(has(e)||has(B[i-1]))){const fig=has(e),last=A.length?Math.max(...A.map(r=>r[1])):0,top=Math.min(...S.map(r=>r[1])),low=Math.max(...A.map(r=>r[3]));
-      const free=dx=>{let m=1e9;for(const b of S)for(const a of A)if(b[0]+dx<a[2]+12&&b[2]+dx>a[0]-12){const d=b[1]-a[3];if(d<m)m=d;}return m-(fig?10:12);},cap=fig?top-last-2:top-low+30;
+      const free=dx=>{let m=1e9;for(const b of S)for(const a of A)if(b[0]+dx<a[2]+12&&b[2]+dx>a[0]-12){const d=b[1]-a[3];if(d<m)m=d;}return m-(fig?10:12)-(K.matches('.roomy')?8:0);},cap=fig?K.matches('.roomy')&&face==='front'?top-low-8:top-last-2:top-low+30;
       let best=Math.min(free(0),cap),dx=0;if(fig&&e.matches('svg')&&best<cap){const l=Math.min(...S.map(r=>r[0]))-kr.left-14,r=kr.right-14-Math.max(...S.map(r=>r[2]));for(let x=15;x<=150;x+=15)for(const d of [x,-x]){if(d>0?d>r:-d>l)continue;const g=Math.min(free(d),cap);if(g-x*.12>best-Math.abs(dx)*.12+8){best=g;dx=d;}}}
       if(Math.abs(best)>1||dx){if(e._mt===undefined){e._mt=e.style.marginTop;e._lf=e.style.left;e._ps=e.style.position;}const h=e.getBoundingClientRect().top;e.style.setProperty('margin-top',parseFloat(getComputedStyle(e).marginTop)-best+'px','important');if(dx){e.style.position='relative';e.style.left=dx+'px';}/* the card is centered: everything may have moved */A=B.slice(0,i).flatMap(seenIn);S=seenIn(e);}}
     A.push(...S);});}
@@ -3482,7 +3504,7 @@ function closeUp(){ansGap();const K=$('card'),B=[...K.children].filter(e=>getCom
 /* these drawings were big enough before and don't grow (Alina, Dec 25, about T2-A4T) */
 const BIGFIG=new Set('T1-99N T2-25X T2-5GZ T2-A4T T2-D4S T2-H4K T3-6ZE T3-8UZ T5-7NF T5-PPP T5-SVA T5-UHZ T5-ZUH'.split(' '));
 function sizeFigs(){const K=$('card'),big=BIGFIG.has((K.querySelector('.code')||{}).textContent),F=bigFigs(K).filter(e=>e._ink&&!e._ink.frame).map(e=>{const w=boxW(e),h=boxH(e),k=w/vbOf(e)[2];let t=0;e.querySelectorAll('text').forEach(x=>{t=Math.max(t,parseFloat(getComputedStyle(x).fontSize)*k);});const b=e.closest('button,.sbf,.rcell');return {e,w,h,b:b&&b.matches('button')?b:null,cap:big?1:Math.max(1,t?Math.min(2,26/t):1.7),st:[...e.querySelectorAll('[stroke-width]')].map(x=>[x,x._sw=x._sw||+x.getAttribute('stroke-width')])};});
-  closeUp();if(!F.length)return;const m=$('mainrow').getBoundingClientRect().bottom-K.getBoundingClientRect().bottom,lim=innerHeight-12-(WIDE.matches?0:Math.max(0,m)),cap=Math.min(...F.map(f=>f.cap)),D=K.querySelector('.sbs'),a=D&&D.lastChild,a0=a?Math.min(a.offsetWidth,D.matches('.bk')?250:0):0,h1=K.offsetHeight;
+  closeUp();if(!F.length)return;const m=$('mainrow').getBoundingClientRect().bottom-K.getBoundingClientRect().bottom,lim=innerHeight-12-(WIDE.matches?0:Math.max(0,m)),cap=Math.min(...F.map(f=>f.cap)),D=K.querySelector('.sbs'),a=D&&D.lastChild,a0=a?Math.min(a.offsetWidth,D.matches('.bk')?K.matches('.roomy')?290:250:0):0,h1=K.offsetHeight;
   const ok=q=>{F.forEach(f=>{f.e.style.width=f.w*q+'px';f.e.style.height=f.h*q+'px';/* bigger drawing, about the same lines */if(q>1.05)f.st.forEach(([x,w])=>{if(w<12)x.setAttribute('stroke-width',(w*Math.pow(q,-.75)).toFixed(2));});});closeUp();if(K.offsetHeight>lim||K.scrollWidth>K.clientWidth+1&&!D)return false;const R=cardRoom()+2;
     if(F.some(f=>f.b?f.w*q>f.b.clientWidth-8:f.w*q>R))return false;if(D){const E=D.getBoundingClientRect(),L=a.getBoundingClientRect(),C=D.firstChild.getBoundingClientRect(),out=e=>{const z=e.getBoundingClientRect();return z.right>E.right+1||z.left<L.left-1;};if(a.offsetWidth<a0||L.right>E.right+1||C.left<E.left-1||F.some(f=>{const z=f.e.getBoundingClientRect(),B=(a.contains(f.e)?L:C);return z.left<B.left-1||z.right>B.right+1;})||[...a.querySelectorAll('.opt-btn,.twolab,.selinfo,input,.btn,.def,.explain,.ifthen')].some(out))return false;}
     const P=F[0].e.parentElement;return !(P!==K&&P.matches('.grid,.row,.ops')&&P.scrollWidth>P.clientWidth+1);};
@@ -3502,7 +3524,7 @@ function oneLine(){$('card').querySelectorAll('.opts:not(.figopts)').forEach(o=>
 function oneLineQ(){if(face!=='front')return;$('card').querySelectorAll(':scope>.q,:scope>.term').forEach(e=>{if(e.querySelector('svg:not(.sy),br,input,button,div,p')||!twoLines(e))return;const f=parseFloat(getComputedStyle(e).fontSize);for(const q of [.95,.9,.85]){e.style.fontSize=f*q+'px';if(!twoLines(e))return;}e.style.fontSize='';});}
 /* back: beside the drawing or under it, whichever leaves the bigger drawing */
 function fitBack(){const K=$('card'),wd=()=>{const f=bigFigs(K)[0];return f?boxW(f):0;};if(face!=='back'||!BESIDE()){sizeFigs();return;}const hold=bigFigs(K).map(e=>[e,e.getAttribute('style')]);sizeFigs();const under=wd(),h=K.offsetHeight,back=()=>{hold.forEach(([e,s])=>e.setAttribute('style',s));[...K.children].forEach(e=>{if(e._mt!==undefined){e.style.marginTop=e._mt;e.style.left=e._lf;e.style.position=e._ps;delete e._mt;}});};back();sideBack();const D=K.querySelector('.sbs');sizeFigs();const I=D&&[...D.lastChild.querySelectorAll('.ifthen')].some(e=>e.offsetHeight>=130);/* a rule squeezed into many short lines */
-  if(D&&D._undo&&(under>wd()*1.25||I&&under>wd()*.8)&&h<=innerHeight-12-(WIDE.matches?0:90)){D._undo();back();sizeFigs();}}
+  if(D&&D._undo&&(under>wd()*(K.matches('.roomy')?1.7:1.25)||I&&under>wd()*.8)&&h<=innerHeight-12-(WIDE.matches?0:90)){D._undo();back();sizeFigs();}}
 /* cut to what is drawn already; a frame that stays keeps its sides */
 const figEnds=(e,v)=>[v[0],v[0]+v[2]];
 /* a word that sticks out of its button */
@@ -3522,18 +3544,18 @@ function sideAns(){if(!BESIDE()||face!=='front')return;const K=$('card'),kids=[.
   a.classList.add('nw');const N=[...a.querySelectorAll('.opt-btn,.twolab,.selinfo')],n0=N.map(e=>parseFloat(getComputedStyle(e).fontSize));let q=0,g=30;
   for(g of [30,GAP]){for(const z of [1,.94,.88,.82]){if(z<1)N.forEach((e,i)=>e.style.fontSize=n0[i]*z+'px');else N.forEach(e=>e.style.fontSize='');a.style.width='max-content';const need=Math.max(150,Math.max(a.scrollWidth,a.offsetWidth)+2);a.style.width='';q=Math.min(1,(cardRoom()-g-need)/w);if(q>=.8)break;}if(q>=(g>GAP?.72:.8))break;}
   D._gap=g;D.style.gap=g+'px';if(q<1)size(Math.max(.5,q));a.style.maxWidth=cardRoom()-g-w*q+'px';
-  if(two||q<(g>GAP?.72:.8)||K.offsetHeight>Math.max(440,h0,(innerHeight-12-(WIDE.matches?0:90))*.85)||[...a.querySelectorAll('button')].some(btnOver)){D.before(f,...A);D.remove();O.forEach(o=>o.classList.remove('two'));f.setAttribute('viewBox',vb);f.setAttribute('style',st);N.forEach(e=>e.style.fontSize='');}
+  if(two||q<(g>GAP?.72:.8)||K.offsetHeight>Math.max(K.matches('.roomy')?(parseFloat(getComputedStyle(K).minHeight)||400)+40:440,h0,(innerHeight-12-(WIDE.matches?0:90))*.85)||[...a.querySelectorAll('button')].some(btnOver)){D.before(f,...A);D.remove();O.forEach(o=>o.classList.remove('two'));f.setAttribute('viewBox',vb);f.setAttribute('style',st);N.forEach(e=>e.style.fontSize='');}
   if(act&&act!==document.activeElement&&K.contains(act))act.focus({preventScroll:true});}
 /* back: the explanation beside the drawing (at least 250 px wide; what is too wide goes under both), or two drawings beside each other */
 function sideBack(){if(!BESIDE()||face!=='back')return;const K=$('card'),kids=[...K.children].filter(e=>!e.matches('.code,.tag,.whog')),fi=kids.findIndex(e=>e.matches('svg.fig,svg.k11,.tanimbox')&&bigFigs(e).length);if(fi<0)return;
   const f=kids[fi],A=kids.slice(fi+1).filter(e=>e.getBoundingClientRect().height>0);if(!A.length)return;const h0=K.offsetHeight,f2=A.findIndex(e=>bigFigs(e).length),sv=bigFigs(f)[0],st=sv.getAttribute('style')||'',vb=sv.getAttribute('viewBox');
   const slim=max=>{const v=vbOf(sv);if(v.length!==4)return 0;const k=boxW(sv)/v[2],[x0,x1]=figEnds(sv,v),w=(x1-x0)*k,q=Math.min(1,max/w);if(q<.8)return 0;
     sv.setAttribute('viewBox',[x0,v[1],x1-x0,v[3]].join(' '));sv.style.maxWidth='none';sv.style.width=w*q+'px';sv.style.height=v[3]*k*q+'px';return w*q;};
-  if(!slim(f2>=0?(cardRoom()-GAP)/2:cardRoom()-GAP-250))return;
+  if(!slim(f2>=0?(cardRoom()-GAP)/2:cardRoom()-GAP-(K.matches('.roomy')?300:250)))return;
   const D=document.createElement('div');D.className='sbs bk';D.innerHTML='<div class="sbf"></div><div class="sba"></div>';f.before(D);const a=D.lastChild,undo=D._undo=()=>{const N=[...K.querySelectorAll('.sbs .tj')],n=D.nextSibling;D.before(f);A.forEach(e=>{if(!D.contains(e))return;D.before(e);});D.remove();sv.setAttribute('style',st);sv.setAttribute('viewBox',vb);};
   if(f2>=0){D.classList.add('pair');D.firstChild.append(f,...A.slice(0,f2));a.append(...A.slice(f2));if(K.offsetHeight>=h0)undo();return;}
   D.firstChild.append(f);a.append(...A);const n=A.findIndex(e=>e.scrollWidth>e.clientWidth+2||[...e.querySelectorAll('*')].some(c=>c.getBoundingClientRect().right>a.getBoundingClientRect().right+2));
-  if(n>0)D.after(...A.slice(n));if(n===0||K.offsetHeight>=Math.max(441,h0))undo();}
+  if(n>0)D.after(...A.slice(n));if(n===0||K.offsetHeight>=Math.max(K.matches('.roomy')?(parseFloat(getComputedStyle(K).minHeight)||400)+41:441,h0))undo();}
 /* the same rule against holes between words for the narrower text beside a drawing */
 function sideJust(){$('card').querySelectorAll('.sbs.bk .tj').forEach(d=>{d.classList.remove('tjl');d.classList.add('tjm');const r=document.createRange(),R=d.getBoundingClientRect(),N=[],w=document.createTreeWalker(d,NodeFilter.SHOW_TEXT);let x;
   const line=b=>{const y=(b.top+b.bottom)/2;let L=N.find(q=>y>q.t&&y<q.b);if(!L)N.push(L={t:b.top,b:b.bottom,r:b.right,n:0});L.r=Math.max(L.r,b.right);return L;};
@@ -4396,6 +4418,7 @@ const UPDATES=[
   {n:47,step:'conc1',who:'teacher',specs:()=>Object.values(CONC_CARDS)},
   {n:48,step:'conc1',who:'teacher',specs:()=>['xhow','xmed','xbis','xalt'].map(k=>SRS[k])},
   {n:48,step:'iso1',who:'teacher',specs:()=>[SRS.ibase,SRS.ipera,SRS.iperb]},
+  {n:50,step:'conc1',who:'teacher',specs:()=>Object.values(CONC_CARDS)},{n:50,step:'iso1',who:'teacher',specs:()=>Object.values(ISO_MORE)},{n:50,step:'iso2',who:'teacher',specs:()=>Object.values(ISO2_CARDS)},{n:50,step:'iso3',who:'teacher',specs:()=>Object.values(ISO3_CARDS)},
   {n:49,step:'iso2',who:'teacher',specs:()=>[SRS.jwhy,SRS.jbac,SRS.jtc,SRS.jtce]},
   {n:48,step:'iso2',who:'teacher',specs:()=>[SRS.jcnv,SRS.jang,SRS.jrot,SRS.j45,SRS.j60]},
   {n:48,step:'iso3',who:'teacher',specs:()=>Object.values(ISO3_CARDS)},
@@ -5203,10 +5226,10 @@ const miss=(p,s)=>{const c=[0,1,2].map(k=>({v:p[k],f:footOf(p,k,s[k])}));return 
 function toPoint(p,s,k){let q=p.slice();for(let n=0;n<14;n++){const d=miss(q,s);if(Math.abs(d)<1e-7)return q;const g=['x','y'].map(c=>{const a=q.slice(),b=q.slice();a[k]={...q[k],[c]:q[k][c]+.01};b[k]={...q[k],[c]:q[k][c]-.01};return (miss(a,s)-miss(b,s))/.02;}),m=g[0]*g[0]+g[1]*g[1];if(!(m>1e-9))return null;q=q.slice();q[k]={x:q[k].x-d*g[0]/m,y:q[k].y-d*g[1]/m};}return Math.abs(miss(q,s))<1e-4?q:null;}
 /* the list. can: possible with this many heights? */
 const LIST=[['small','really small','1% or less',()=>true],['big','really big','25% or more',h=>h>0],['over','bigger than the whole triangle','',h=>h>0],['part','go partly outside','',h=>h>0],['out','go completely outside','',h=>h>1],['gone','disappear','',()=>true]];
-const H1='You need a <b>height</b> from at least one vertex.',H2='Put the other two vertices on the <b>same side</b> of the height.',H3='You need <b>at least 2 heights</b>.',H4='Make the angle <b>obtuse</b> at the vertex that doesn\'t have a height.',H5='Make one angle <b>very obtuse</b>.';
+const H1='You need a <b>height</b> from at least one vertex.',H2='Put two vertices on the <b>same side</b> of the height.',H3='You need <b>at least 2 heights</b>.',H4='Make the angle <b>obtuse</b> at the vertex that doesn\'t have a height.',H5='Make one angle <b>very obtuse</b>.';
 const hints=(id,h)=>id==='big'||id==='part'?[...(h?[]:[H1]),H2]:id==='over'?[...(h?[]:[H1]),H2,H5]:id==='out'?[...(h?[]:[H1]),...(h<2?[H2,H3]:[H2,H4])]:[];
-const TRY=[['Make it <b>really small</b>','1% or less',''],['Make it <b>really big</b>','25% or more','Pick a height for at least one vertex. Then put the other two vertices on the same side of the height.'],['Make it <b>bigger than the whole triangle</b>','','Pick a height for at least one vertex, put the other two vertices on the same side of it, and make one angle very obtuse.'],
- ['Make it go <b>partly outside</b>','','Pick a height for at least one vertex. Then put the other two vertices on the same side of the height.'],['Make it go <b>completely outside</b>','','Pick at least 2 heights. Then make the angle obtuse at the vertex that doesn\'t have a height.'],['Make it <b>disappear for good</b>, even when you move the vertices','','Pick the same kind of segment for all three vertices.']];
+const TRY=[['Make it <b>really small</b>','1% or less',''],['Make it <b>really big</b>','25% or more','Pick a height for at least one vertex. Then put two vertices on the same side of the height.'],['Make it <b>bigger than the whole triangle</b>','','Pick a height for at least one vertex, put two vertices on the same side of it, and make one angle very obtuse.'],
+ ['Make it go <b>partly outside</b>','','Pick a height for at least one vertex. Then put two vertices on the same side of the height.'],['Make it go <b>completely outside</b>','','Pick at least 2 heights. Then make the angle obtuse at the vertex that doesn\'t have a height.'],['Make it <b>disappear for good</b>, even when you move the vertices','','Pick the same kind of segment for all three vertices.']];
 const HINT3=['Look at the <b>names</b> of your segments.','What if some of them were <b>the same</b>?'],SOON='Not so soon! Try first.',MORE3=n=>`Try a combination you haven't tried yet that is similar to the solution${n>1?'s':''} you found.`;
 const PINK='<span class="hotw">pink triangle</span>';
 
@@ -5321,12 +5344,11 @@ return function(host,st,o={}){
   const CAN='Can you pick a combination of segments that makes ';
   /* after a finished list: what was never done on any list (st.got), and a suggestion */
   function again(){const L=st.lists,left=LIST.filter(l=>!st.got.includes(l[0])).map(l=>l[1]),two=L.includes(2),none='What if there were no heights at all?';let t;
+    /* something was still impossible on every list: more heights. Making things impossible: to be decided (Alina, Dec 26) */
+    if(!two){const n=left.length>1;return `${L.length>1?'You still haven\'t made':'With these segments, you couldn\'t make'} the pink triangle${n?`:<br>${left.map(x=>`<b>${x}</b>`).join('<br>')}<p>`:` <b>${left[0]}</b>. `}Now pick different special segments, so that you <b>can</b> do it.${n?'</p>':''}`;}
     if(L.length<2&&!st.rep)t=CAN+'the impossible possible, or the possible impossible?';
-    else if(two)t=`You did everything on the list! ${CAN}${L.includes(1)?'even more':'some'} of it impossible?`;
-    else if(!left.length)t=CAN+'everything on the list possible?';
-    else if(left.length<2)t=`You still haven't made the pink triangle <b>${left[0]}</b>. ${CAN}it possible?`;
-    else t=`You still haven't made the pink triangle:<br>${left.map(x=>`<b>${x}</b>`).join('<br>')}<p>${CAN}them possible?</p>`;
-    return t+(st.rep?`<p>${two?none:H3}</p>`:'');}
+    else t=`You did everything on the list! ${CAN}${L.includes(1)?'even more':'some'} of it impossible?`;
+    return t+(st.rep?`<p>${none}</p>`:'');}
   const MSG={
     pick:()=>['<h2>Pick a special segment to draw from each vertex.</h2>',[['OK',()=>{st.fl=1;root.classList.add('flash');later(()=>root.classList.remove('flash'),1500);}]]],
     big:()=>[`<h2>Look, a pink triangle!</h2>Your three segments make it. Move the vertices around. Can you make it really small? Really big? Bigger than the whole triangle? Go outside? Disappear?<p>Watch the <b>percent</b>. It shows how big the pink triangle is compared to the whole triangle.</p>`,[['Let\'s go',()=>{st.ph='list';side0();}]]],
@@ -5392,28 +5414,27 @@ return function(host,st,o={}){
   /* the start: nothing on the list may be true already, so the triangle moves a little if it has to */
   let bigT=0,go1=false;/* no message while a vertex is being moved: picked() runs again when it is let go */
   function picked(){if(st.ph!=='pick'||!full()||st.msg)return;const none=p=>!Object.values(now(p)).some(Boolean);if(none(st.P)){clearTimeout(bigT);bigT=later(()=>{if(st.ph==='pick'&&!st.msg&&!drag)say('big');},700);return;}
-    const k0=st.P;let to=null,bz=1e9;for(let n=0;n<4000;n++){const k=n%3,q=k0.slice();q[k]=add(q[k],{x:rnd(-170,170),y:rnd(-170,170)});if(!okTri(q)||[0,1,2].some(i=>ang(q,i)>86||ang(q,i)<27)||!none(q)||pct(q)<1.2)continue;const z=len(sub(q[k],k0[k]));if(z<bz){bz=z;to=q;}}
+    const k0=st.P;let to=null,bz=1e9;for(let n=0;n<4000;n++){const k=n%3,q=k0.slice();q[k]=add(q[k],{x:rnd(-170,170),y:rnd(-170,170)});if(!okTri(q)||!seen(q[k],20)||[0,1,2].some(i=>ang(q,i)>86||ang(q,i)<27)||!none(q)||pct(q)<1.2)continue;const z=len(sub(q[k],k0[k]));if(z<bz){bz=z;to=q;}}
     if(!to)return later(()=>{if(st.ph==='pick'&&!st.msg&&!drag)say('big');},700);if(!glide(t=>{st.P=k0.map((a,i)=>add(a,sub(to[i],a),t));},500,view))settled();}
   function settled(){root.classList.remove('moving');draw();if(!moved)seePoint();if(st.ph==='pick')picked();if(go1){go1=false;did();}}
   /* after a move: a tiny pink triangle very close to a point becomes the point; else the nearest place where the angles are whole degrees, if it is only a few pixels away and what was true stays true */
-  function snap(k){const jump=q=>len(sub(q[k],st.P[k]))*view.s;if(full()&&!same()){const z=size(little())*view.s;if(z<GONE)return;if(z<13){const q=toPoint(st.P,st.sel,k);if(q&&okTri(q)&&jump(q)<(touch?12:8)){st.P=q;return;}}}
-    const P=st.P,[i,j]=oth(k),a=Math.max(1,Math.round(ang(P,i))),b=Math.max(1,Math.round(ang(P,j)));if(a+b>179)return;const A=P[i],d=sub(P[j],A),sg=Math.sign(crs(d,sub(P[k],A)))||1,l=len(d)*Math.sin(b*R)/Math.sin((a+b)*R),w=Math.atan2(d.y,d.x)+sg*a*R,q=P.slice();q[k]={x:A.x+l*Math.cos(w),y:A.y+l*Math.sin(w)};if(jump(q)>7||!okTri(q))return;
+  const seen=(p,m=11)=>{const v=S(p);return v.x>=m&&v.x<=W-m&&v.y>=m&&v.y<=H-m;};
+  function snap(k){const jump=q=>len(sub(q[k],st.P[k]))*view.s;if(full()&&!same()){const z=size(little())*view.s;if(z<GONE)return;if(z<13){const q=toPoint(st.P,st.sel,k);if(q&&okTri(q)&&seen(q[k])&&jump(q)<(touch?12:8)){st.P=q;return;}}}
+    const P=st.P,[i,j]=oth(k),a=Math.max(1,Math.round(ang(P,i))),b=Math.max(1,Math.round(ang(P,j)));if(a+b>179)return;const A=P[i],d=sub(P[j],A),sg=Math.sign(crs(d,sub(P[k],A)))||1,l=len(d)*Math.sin(b*R)/Math.sin((a+b)*R),w=Math.atan2(d.y,d.x)+sg*a*R,q=P.slice();q[k]={x:A.x+l*Math.cos(w),y:A.y+l*Math.sin(w)};if(jump(q)>7||!okTri(q)||!seen(q[k]))return;
     const f=now(P),g=now(q);if(Object.keys(f).every(x=>!f[x]||g[x]))st.P=q;}
   /* phones: a finger on a vertex moves the vertex and never the page (touch-action alone is not enough inside a drawing) */
   svg.addEventListener('touchstart',e=>{if(e.target.closest('.cv')&&e.cancelable&&!st.msg)e.preventDefault();},{passive:false});
   svg.addEventListener('pointerdown',e=>{if(!e.target.closest('.cv')||st.msg||drag||!view)return;e.preventDefault();raf++;if(go1){go1=false;did();}/* the next move started before the last one was checked */const b=svg.getBoundingClientRect(),at={x:e.clientX-b.left,y:e.clientY-b.top},D=st.P.map(v=>len(sub(S(v),at))),k=D.indexOf(Math.min(...D));/* dots can lie on top of each other in a thin triangle: the nearest one */
     drag={k,id:e.pointerId,off:sub(S(st.P[k]),at),from:S(st.P[k]),far:0};busyTime();try{svg.setPointerCapture(e.pointerId);}catch(_){}});
-  /* the vertex goes exactly where the mouse is. Only a triangle that is flat as a line is not allowed: then right beside the line */
+  /* the vertex goes exactly where the mouse is and stops at the edge of the picture, so the triangle that is measured is always the one on the screen; the pink triangle may go out of sight (Alina, Dec 26). Only a triangle that is flat as a line is not allowed: then right beside the line */
   function follow(){const k=drag.k,g={x:Math.max(12,Math.min(W-12,drag.to.x)),y:Math.max(12,Math.min(H-12,drag.to.y))},goal=U(g),q=st.P.slice();q[k]=goal;if(okTri(q)){st.P=q;return;}
-    const [i,j]=oth(k),d=uni(sub(st.P[j],st.P[i])),n={x:-d.y,y:d.x},sg=Math.sign(dot(n,sub(st.P[k],st.P[i])))||1;for(let t=1;t<=24;t++)for(const z of [sg,-sg]){q[k]=add(goal,n,z*t/view.s);if(okTri(q)){st.P=q;return;}}}
-  /* at the edge of the drawing everything gets smaller, so there is always room to go on */
-  const edge=()=>drag&&drag.far>6&&(drag.to.x<12||drag.to.x>W-12||drag.to.y<12||drag.to.y>H-12);let zoom=false;
-  function zoomOut(){if(!alive()||!edge()){zoom=false;return;}const [i,j]=oth(drag.k),z=.985;if(len(sub(S(st.P[i]),S(st.P[j])))>42){view={s:view.s*z,x:W/2+(view.x-W/2)*z,y:H/2+(view.y-H/2)*z};follow();draw(true);}requestAnimationFrame(zoomOut);}
+    const [i,j]=oth(k),d=uni(sub(st.P[j],st.P[i])),n={x:-d.y,y:d.x},sg=Math.sign(dot(n,sub(st.P[k],st.P[i])))||1;for(let t=1;t<=24;t++)for(const z of [sg,-sg]){q[k]=add(goal,n,z*t/view.s);if(okTri(q)&&seen(q[k])){st.P=q;return;}}}
   svg.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;busyTime();const b=svg.getBoundingClientRect();drag.to={x:e.clientX-b.left+drag.off.x,y:e.clientY-b.top+drag.off.y};drag.far=Math.max(drag.far,len(sub(drag.to,drag.from)));if(touch&&drag.far<5)return;/* a tap */
-    hov=tapped=-1;follow();root.classList.add('moving');draw(true);if(!zoom&&edge()){zoom=true;requestAnimationFrame(zoomOut);}});
+    hov=tapped=-1;follow();root.classList.add('moving');draw(true);});
   /* the drawing always fills the card, so after many moves the triangle itself can get tiny or huge: bring it back to a normal size. Nothing moves on the screen */
   function rescale(){const m=Math.max(...[0,1,2].map(k=>len(sub(st.P[k],st.P[(k+1)%3]))));if(m>170&&m<900)return;const z=330/m,o=st.P[0];st.P=st.P.map(p=>({x:o.x+(p.x-o.x)*z,y:o.y+(p.y-o.y)*z}));view={s:view.s/z,x:view.x+o.x*view.s*(1-1/z),y:view.y+o.y*view.s*(1-1/z)};}
-  const up=e=>{if(!drag||e.pointerId!==drag.id)return;const k=drag.k,far=drag.far,tap=touch&&far<5;if(tap){drag=null;tapped=tapped===k?-1:k;lists();return;}if(far>1)snap(k);rescale();drag=null;if(far>12)st.mv=(st.mv||0)+1;if(far>1)go1=true;busyTime();if(!fit(true))settled();};
+  const up=e=>{if(!drag||e.pointerId!==drag.id)return;const k=drag.k,far=drag.far,tap=touch&&far<5;if(tap){drag=null;tapped=tapped===k?-1:k;lists();return;}if(far>1)snap(k);rescale();drag=null;if(far>12)st.mv=(st.mv||0)+1;if(far>1)go1=true;busyTime();
+    /* nothing jumps after a move; only a triangle that got too small to work with is drawn bigger again */const V=st.P.map(S),big=Math.max(...[0,1,2].map(k=>len(sub(V[k],V[(k+1)%3]))));if(big>.22*Math.min(W,H)||!fit(true,true))settled();};
   ['pointerup','pointercancel','lostpointercapture'].forEach(n=>svg.addEventListener(n,up));
   /* the drawing takes all the height that the screen has */
   function measureBox(anim){const c=host.closest('.card'),nar=innerWidth<=600,wide=matchMedia('(min-width:1020px)').matches;
@@ -5518,23 +5539,23 @@ const legTicks=(p,n=1)=>[E.tick(p[0],p[1],n),E.tick(p[0],p[2],n)],baseArcs=(p,o=
 const sideLab=(p,i,j,t,o={})=>{const m=lerp(p[i],p[j],o.t||.5),k=3-i-j;return E.lab(m,t,{dir:rot(sub(p[j],p[i]),Math.PI/2*(crs2(sub(p[j],p[i]),sub(p[k],p[i]))>0?-1:1)),dist:18,size:21,col:o.col||ACC});};
 const crs2=(a,b)=>a.x*b.y-a.y*b.x,ISOF={W:420,H:270,pad:30,cls:'wide'},ISOB={W:420,H:250,pad:30,cls:'wide'};
 const I_LEG=S_('Isosceles: length of the other leg',()=>{const n=2*ri(2,10),p=isoAt(pick([ri(32,44),ri(78,115)])),L=shuffle(letters(3)),tf=TF(),k=ri(1,2),ab=shuffle([L[0],L[3-k]]).join('');
-  return choice(`How long is ${LEN(ab)}?`,fig([...triEls(p,L),...legTicks(p),sideLab(p,0,k,String(n))],tf,ISOF),[String(n),String(n/2),'Can\'t tell'],0,
+  return choice(`How long is ${SEG(ab)}?`,fig([...triEls(p,L),...legTicks(p),sideLab(p,0,k,String(n))],tf,ISOF),[String(n),String(n/2),'Can\'t tell'],0,
     fig([...triEls(p,L),E.seg(p[0],p[1],{col:GOOD,w:4.5}),E.seg(p[0],p[2],{col:GOOD,w:4.5}),...legTicks(p),sideLab(p,0,1,String(n),{col:GOOD}),sideLab(p,0,2,String(n),{col:GOOD})],tf,ISOB)+DEF('The two marked sides are congruent, so they have the same length.'),{cols:3});});
 const I_BASE=S_('Isosceles: length of the base or leg',()=>{const g=kpick('v',['leg','base']),n=2*ri(2,10),p=isoAt(29),L=shuffle(letters(3)),tf=TF(),k=ri(1,2),leg=g==='leg',ab=shuffle(leg?[L[1],L[2]]:[L[0],L[k]]).join('');
   const giv=(t,q)=>leg?sideLab(q,0,t,String(n)):sideLab(q,1,2,String(n)),two=leg?[isoAt(26,150),isoAt(84,150)]:[isoAt(74,75),isoAt(33,158.6)];
   /* two triangles that both fit: the same length is given, the other one differs */
   const wd=q=>Math.max(...q.map(v=>v.x)),low=q=>{const y=Math.max(...q.map(v=>v.y));return q.map(v=>P(v.x,v.y-y));},A=low(two[0]),B0=low(two[1]),B=B0.map(v=>P(v.x+wd(A)+wd(B0)+62,v.y)),q=leg?(t=>E.seg(t[1],t[2],{col:RED,w:5})):(t=>[E.seg(t[0],t[1],{col:RED,w:5}),E.seg(t[0],t[2],{col:RED,w:5})]);
-  return choice(`How long is ${LEN(ab)}?`,fig([...triEls(p,L),...legTicks(p),giv(leg?k:0,p)],tf,ISOF),[String(n),String(leg?n/2:2*n),'Can\'t tell'],2,
+  return choice(`How long is ${SEG(ab)}?`,fig([...triEls(p,L),...legTicks(p),giv(leg?k:0,p)],tf,ISOF),[String(n),String(leg?n/2:2*n),'Can\'t tell'],2,
     fig([A,B].flatMap(t=>[E.poly(t),q(t),...legTicks(t),...(leg?[sideLab(t,0,1,String(n)),sideLab(t,0,2,String(n))]:[sideLab(t,1,2,String(n))])]),null,{W:460,H:260,pad:30,cls:'wide'})+DEF(`We can't tell. For example, both of these triangles have ${leg?`a leg of ${n}, but their bases are different.`:`a base of ${n}, but their legs are different.`}`),{cols:3});});
 /* the picture has the real shape: base and leg as in the numbers */
 const perPic=(leg,base,lb,tf,o,L,one)=>{const p=isoAt(2*Math.asin(base/2/leg)/D2R);return fig([...triEls(p,L),...legTicks(p),...(lb[0]?[sideLab(p,1,2,lb[0],{col:lb[2]||ACC})]:[]),...(lb[1]?[1,2].filter(k=>!one||k===one).map(k=>sideLab(p,0,k,lb[1],{t:.45,col:lb[3]||ACC})):[])],tf,o);};
 const perOK=(l,b)=>b>=3&&b<=15&&b!==l&&b>=l/2&&b<=1.6*l&&2*l+b<=40;
 const WRK=L=>`<div class="wrk">${L.map(x=>`<div>${x}</div>`).join('')}</div>`;
 const I_PERA=S_('Isosceles perimeter: legs',()=>{let l,b;do{l=ri(4,12);b=ri(3,15);}while(!perOK(l,b));const S=2*l+b,tf=TF(),L=shuffle(letters(3)),k=ri(1,2),ab=shuffle([L[0],L[k]]).join(''),bc=shuffle([L[1],L[2]]).join('');
-  return {kind:'num',q:`${TRI([...L].sort().join(''))} is isosceles. The base ${SEG(bc)} is ${b}. The perimeter is ${S}. How long is ${LEN(ab)}?`,fig:perPic(l,b,[String(b),'?'],tf,ISOF,L,k),ans:l,unit:'',wrongHint:v=>v===2*l?`${2*l} is both legs together.`:v===S-2*b?`${b} is the base, not a leg.`:'',
+  return {kind:'num',q:`${TRI([...L].sort().join(''))} is isosceles. The base ${SEG(bc)} is ${b}. The perimeter is ${S}. <span style="white-space:nowrap">How long is ${SEG(ab)}?</span>`,fig:perPic(l,b,[String(b),'?'],tf,ISOF,L,k),ans:l,unit:'',wrongHint:v=>v===2*l?`${2*l} is both legs together.`:v===S-2*b?`${b} is the base, not a leg.`:'',
     back:perPic(l,b,[String(b),String(l),ACC,GOOD],tf,ISOB,L)+WRK([`Both legs together: ${S} − ${b} = ${2*l}`,`Each leg: ${2*l} ÷ 2 = ${l}, so ${LEN(ab)} = <b>${l}</b>`])};});
 const I_PERB=S_('Isosceles perimeter: base',()=>{const up=kpick('v',['longer','shorter'])==='longer';let l,d,b;do{l=ri(4,12);d=ri(1,5);b=up?l+d:l-d;}while(!perOK(l,b)||(up&&2*b===3*l));const S=2*l+b,tf=TF(),g=up?'+':'−',L=shuffle(letters(3)),bc=shuffle([L[1],L[2]]).join('');
-  return {kind:'num',q:`${TRI([...L].sort().join(''))} is isosceles. The base ${SEG(bc)} is ${d} ${up?'longer':'shorter'} than the leg. The perimeter is ${S}. How long is ${LEN(bc)}?`,fig:perPic(l,b,['?',''],tf,ISOF,L),ans:b,unit:'',wrongHint:v=>v===l?`${l} is the leg. The question asks for the base.`:'',
+  return {kind:'num',q:`${TRI([...L].sort().join(''))} is isosceles. The base ${SEG(bc)} is ${d} ${up?'longer':'shorter'} than the leg. The perimeter is ${S}. <span style="white-space:nowrap">How long is ${SEG(bc)}?</span>`,fig:perPic(l,b,['?',''],tf,ISOF,L),ans:b,unit:'',wrongHint:v=>v===l?`${l} is the leg. The question asks for the base.`:'',
     back:perPic(l,b,[`x ${g} ${d}`,'x',ACC,GOOD],tf,ISOB,L)+WRK([`x + x + x ${g} ${d} = ${S}`,`3x = ${S-(up?d:-d)}`,`x = ${l}`,`Base: ${l} ${g} ${d} = <b>${b}</b>`])};});
 
 /* ---------- Isosceles 2 ---------- */
@@ -5564,9 +5585,9 @@ const J_45=S_('Isosceles right triangle: angles',()=>{const p=[P(-55,55),P(-55,-
   return {kind:'nums',q:'What are the acute angles in a right triangle that is isosceles?',fig:'',items:[{n:'angle 1',ans:45,unit:'°'},{n:'angle 2',ans:45,unit:'°'}],ansText:'45° and 45°',nar:true,nx:new Set(['45']),
     back:fig([E.poly(p),...legTicks(p),E.right(p[0],p[1],p[2],{s:15}),...baseArcs(p),E.alab(p[1],p[0],p[2],'45°',{r:58,size:19}),E.alab(p[2],p[0],p[1],'45°',{r:58,size:19})],null,ISOB)+WRK(['Both acute angles together: 180 − 90 = 90','Each acute angle: 90 ÷ 2 = <b>45°</b>'])};});
 const eqTri=(r=80)=>[pol(r,90),pol(r,210),pol(r,330)],eqTicks=p=>[0,1,2].map(k=>E.tick(p[k],p[(k+1)%3],1)),eqArcs=(p,o={})=>[0,1,2].map(k=>E.arc(p[k],p[(k+1)%3],p[(k+2)%3],{r:24,...o}));
-const J_EQ=S_('Is an equilateral triangle isosceles?',()=>{const p=eqTri();return choice('Is an equilateral triangle isosceles?','',['Yes','No'],0,fig([E.poly(p),...eqTicks(p)],null,ISOB)+DEF('An isosceles triangle has <b>at least 2</b> congruent sides. An equilateral triangle has 3.'),{cols:2});});
+const J_EQ=S_('Is an equilateral triangle isosceles?',()=>{const p=eqTri();return choice('Is an equilateral triangle isosceles?','',['Yes','No'],0,fig([E.poly(p),...eqTicks(p)],null,ISOB)+DEF('An isosceles triangle has <b>at least 2</b> congruent sides. An equilateral triangle <span style="white-space:nowrap">has 3.</span>'),{cols:2});});
 const J_60=S_('Equilateral triangle: angles',()=>{const p=eqTri();return {kind:'nums',q:'What are the measures of the angles in an equilateral triangle?',fig:'',items:[1,2,3].map(n=>({n:'angle '+n,ans:60,unit:'°'})),ansText:'60°, 60°, 60°',nar:true,nx:new Set(['60']),
-  back:fig([E.poly(p),...eqTicks(p),...eqArcs(p),...[0,1,2].map(k=>E.alab(p[k],p[(k+1)%3],p[(k+2)%3],'60°',{r:52,size:18}))],null,ISOB)+DEF('This is its own theorem, <b>Angles of an Equilateral Triangle</b>: each angle of an equilateral triangle is 60°.')};});
+  back:fig([E.poly(p),...eqTicks(p),...eqArcs(p),...[0,1,2].map(k=>E.alab(p[k],p[(k+1)%3],p[(k+2)%3],'60°',{r:52,size:18}))],null,ISOB)+DEF('This is its own theorem, <b>Angles of an Equilateral Triangle</b>: each angle of an equilateral triangle <span style="white-space:nowrap">is 60°.</span>')};});
 /* the proof as a film: base angles are x; the triangle turns and rests on a leg; the new base angles are x too */
 const EQ_T=10.6;
 function eqProof(){const C=P(170,128),R=100,V=[90,210,330].map(a=>P(C.x+R*Math.cos(a*D2R),C.y-R*Math.sin(a*D2R))),on=(t0,t1)=>`<set attributeName="opacity" to="1" begin="indefinite" data-b="${t0}" fill="freeze"/>${t1?`<set attributeName="opacity" to="0" begin="indefinite" data-b="${t1}" fill="freeze"/>`:''}`,g=(h,t0,t1)=>`<g opacity="0">${h}${on(t0,t1)}</g>`;
@@ -5578,11 +5599,11 @@ function eqProof(){const C=P(170,128),R=100,V=[90,210,330].map(a=>P(C.x+R*Math.c
     <g>${turn}<polygon points="${V.map(q=>f(q.x)+','+f(q.y)).join(' ')}" fill="none" stroke="currentColor" stroke-width="3"/>${[0,1,2].map(tk).join('')}${g(arc(1)+arc(2)+x(1)+x(2),1.4)}${g(arc(0)+x(0),7)}</g>${nm(.3,3.4)}${nm(5.7)}</svg><svg class="tanim eqp" viewBox="312 28 212 164" xmlns="http://www.w3.org/2000/svg">
     ${say('The base angles',46,1.4)}${say('are congruent.',68,1.4)}${say('Turn it: the new base',98,3.6)}${say('angles are congruent too.',120,7)}<g class="eqb">${say('3x = 180°',156,8.4)}${say('x = 60°',184,9.4)}</g></svg></div>`;}
 const J_WHY=S_('Equilateral triangle: why congruent angles',()=>({kind:'flip',front:TERMQ('How can we prove that all angles are congruent in an equilateral triangle?'),back:eqProof(),anim:EQ_T,animStrict:true,markLate:true}),{self:true});
-const J_BAC=S_('Base Angles Converse',()=>fillQ('',['The <b>Base Angles Converse</b> states that if 2 angles in a triangle are',null,', then the triangle is',null,'.'],(a,b)=>saysCong(a)&&near(b,'isosceles'),'congruent, isosceles',isoMark()+DEF('Important: the sides <b>opposite</b> the angles are congruent.')+EXP('The same works for all three angles: if all three angles of a triangle are congruent, then the triangle is equilateral. This is the converse of <b>Angles of an Equilateral Triangle</b>.')));
+const J_BAC=S_('Base Angles Converse',()=>fillQ('',['The <b>Base Angles Converse</b> states that if 2 angles in a triangle are',null,', then the triangle is',null,'.'],(a,b)=>saysCong(a)&&near(b,'isosceles'),'congruent, isosceles',isoMark()+DEF('Important: the sides <b>opposite</b> the angles are congruent.')+EXP('If all three angles are congruent, then the triangle is equilateral. This is the converse of <b>Angles of an Equilateral Triangle</b>.')));
 /* two rows: given -> follows. Which one is the theorem, which one the converse? */
 function thmOrConv(eq){const p=eq?eqTri(75):isoAt(50),o={W:200,H:150,pad:12},dr=L=>fig([E.poly(p),...L],null,o).replace('class="fig','class="tcf'),s=dr(eq?eqTicks(p):legTicks(p)),a=dr(eq?eqArcs(p):baseArcs(p)),row=(x,y)=>`<div class="tcr">${x}<i>→</i>${y}</div>`,A=[[row(s,a),['Direct','Converse'],'Direct'],[row(a,s),['Direct','Converse'],'Converse']];
   const T=eq?['If all three sides are congruent, then all three angles are congruent.','If all three angles are congruent, then all three sides are congruent.']:['If a triangle is isosceles, then its base angles are congruent.','If two angles in a triangle are congruent, then the triangle is isosceles.'],n=kflip('o',.5);
-  return rowsCard('Which one is the theorem and which one is the converse?',n?A:[A[1],A[0]],`<div class="tcb"><div>${row(s,a)}<p><b>Theorem:</b> ${T[0]}</p></div><div>${row(a,s)}<p><b>Converse:</b> ${T[1]}</p></div></div>`+(eq?DEF('An equilateral triangle is also isosceles, so the Base Angles Theorem and its converse work here too.'):''),{cls:'tc'});}
+  return rowsCard('Which one is the theorem and which one is the converse?',n?A:[A[1],A[0]],`<div class="tcb"><div class="tcx"><b class="tch">Direct</b>${row(s,a)}<p>${T[0]}</p></div><div class="tcx"><b class="tch">Converse</b>${row(a,s)}<p>${T[1]}</p></div></div>`+(eq?DEF('An equilateral triangle is also isosceles, so the Base Angles Theorem and its converse work here too.'):''),{cls:'tc'});}
 const J_TC=S_('Theorem or converse: isosceles',()=>thmOrConv(false)),J_TCE=S_('Theorem or converse: equilateral',()=>thmOrConv(true));
 const ISO_MORE={ileg:I_LEG,ibase:I_BASE,ipera:I_PERA,iperb:I_PERB},ISO2_CARDS={jcnv:J_CONV,jbat:J_BAT,jang:J_ANG,jrot:J_ROT,jsa:J_SA,j45:J_45,jeq:J_EQ,j60:J_60,jwhy:J_WHY,jbac:J_BAC,jtc:J_TC,jtce:J_TCE,jas:J_AS};
 const ISO2_STEP={id:'iso2',topic:'Triangles',name:'Level 6: Base Angles Theorem and Converse',teacherOnly:true,req:['iso1'],groups:()=>[orderedCtrl(srLv('iso2').map(k=>SRS[k]))]};
@@ -5677,12 +5698,14 @@ const K_SIDES=S_('Criteria Theorems: which sides',()=>{const N=threeL(),v=pick(N
   return choice(`In ${TRI(N.join(''))}, ${SEG(v+d)} is ${kA(k1)} ${kc(k1)} and ${kA(k2)} ${kc(k2)}. Which two sides are congruent?`,'',[A([v,a],[v,b]),A([a,b],[v,a]),A([a,b],[v,b]),'Can\'t tell'],0,
     fig([...triEls(p,O),E.seg(p[0],p[1],{col:GOOD,w:4.5}),E.seg(p[0],p[2],{col:GOOD,w:4.5}),...legTicks(p),E.seg(p[0],M,{col:col(k1),w:3.8}),...mk[k1],...mk[k2],E.lab(M,d,{dir:P(0,1),dist:22})],null,ISOB)+DEF(`${SEG(v+a)} ≅ ${SEG(v+b)}`,`${SEG(v+d)} goes to ${SEG(a+b)}, so ${SEG(a+b)} is the base.`),{cols:2});});
 const K_TC=S_('Theorem or converse: special segments',()=>{const iso='The triangle is <b>isosceles</b>',row=(x,y)=>`<div class="tcr ktc"><span>${x}</span><i>→</i><span>${y}</span></div>`,t=row(iso,'<b>All</b> special segments to the base coincide'),c=row('<b>Any two</b> special segments from one vertex coincide',iso),O=['Direct','Converse'],A=[[t,O,'Direct'],[c,O,'Converse']],n=kflip('o',.5);
-  return rowsCard('Which one is the theorem and which one is the converse?',n?A:[A[1],A[0]],`<div class="tcb"><div>${t}<p><b>Theorem:</b> the Coincidence Theorems.</p></div><div>${c}<p><b>Converse:</b> the Criteria Theorems.</p></div></div>`,{cls:'tc'});});
+  return rowsCard('Which one is the theorem and which one is the converse?',n?A:[A[1],A[0]],`<div class="tcb"><div class="tcx"><b class="tch">Direct</b>${t}<p>Coincidence Theorems</p></div><div class="tcx"><b class="tch">Converse</b>${c}<p>Criteria Theorems</p></div></div>`,{cls:'tc'});});
 const ISO3_CARDS={kbld:K_BUILD,kdep:K_DEP,knum:K_NUM,knam:K_NAME,kgrp:K_GROUP,kex1:K_EX,kcri:K_CRI,ksix:K_SIX,kex2:K_EX2,ksid:K_SIDES,ktc:K_TC};
 const ISO3_STEP={id:'iso3',topic:'Triangles',name:'Level 7: Coincidence Theorems and Converse',teacherOnly:true,req:['iso2'],groups:()=>[orderedCtrl(srLv('iso3').map(k=>SRS[k]))]};
 {const _t=triInstall;triInstall=function(){_t();const at=STEPS.findIndex(s=>s.id==='iso3');if(!(TEACHER||ISO3_ON)){if(at>=0)STEPS.splice(at,1);return;}if(at<0){const j=Math.max(STEPS.findIndex(s=>s.id==='iso2'),STEPS.findIndex(s=>s.id==='iso1'));if(j>=0)STEPS.splice(j+1,0,ISO3_STEP);}};}
 /* answer boxes just long enough for the answer, one length on a card (Alina, Dec 26) */
 Object.values({...ISO_MORE,...ISO2_CARDS,...ISO3_CARDS}).forEach(s=>SHORTB.add(s.id));
+/* clear gaps and a taller card: all new cards except the play card, which has its own layout (Alina, Dec 26) */
+Object.entries({...CONC_CARDS,...ISO_MORE,...ISO2_CARDS,...ISO3_CARDS}).forEach(([k,s])=>{if(k!=='xplay')ROOMY.add(s.id);});
 REF_PAGES.iso3=[REFP('iso3-1','Coincidence Theorems',cohAll()+rNote('We can write <b>Coincidence Theorem</b> as the reason, or the full name.')),REFP('iso3-2','Criteria Theorems for Isosceles Triangles',cohFig(['median','alt'],{base:true,W:420,H:240})+rNote('If two special segments from the same vertex of <b>any</b> triangle coincide, then the triangle is isosceles. The base is the side that the segment goes to.<br>We can write <b>Criteria Theorem</b> or <b>Coincidence Theorem Converse</b>. To say which segments: <b>Criteria Theorem (median ≡ height)</b>. ≡ means coincides with.'))];
 
 
