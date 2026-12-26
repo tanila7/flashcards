@@ -5121,7 +5121,7 @@ const footOf=(p,k,t)=>{const [i,j]=oth(k),A=p[i],B=p[j],V=p[k],d=sub(B,A);let u=
 const meet=(a,b)=>{const d=sub(a.f,a.v),e=sub(b.f,b.v),c=crs(d,e);return add(a.v,d,Math.abs(c)<1e-6*len(d)*len(e)?1e6:crs(sub(b.v,a.v),e)/c);};
 const pink=(p,s)=>{const c=[0,1,2].map(k=>({v:p[k],f:footOf(p,k,s[k])}));return [meet(c[1],c[2]),meet(c[0],c[2]),meet(c[0],c[1])];};
 const size=q=>Math.max(len(sub(q[0],q[1])),len(sub(q[1],q[2])),len(sub(q[0],q[2]))),area=q=>{let a=0;q.forEach((v,i)=>{a+=crs(v,q[(i+1)%q.length]);});return Math.abs(a)/2;};
-const okTri=p=>[0,1,2].every(k=>{const a=ang(p,k);return a>=20&&a<=125;})&&[0,1,2].every(k=>len(sub(p[k],p[(k+1)%3]))>70);
+const okTri=p=>[0,1,2].every(k=>{const a=ang(p,k);return a>=20&&a<=125;});
 /* the part of the pink triangle that is inside the triangle */
 function common(q,p){const s=Math.sign(crs(sub(p[1],p[0]),sub(p[2],p[0])));let o=q;for(let k=0;k<3&&o.length;k++){const a=p[k],d=sub(p[(k+1)%3],a),n=[];const h=v=>s*crs(d,sub(v,a));o.forEach((v,i)=>{const w=o[(i+1)%o.length],x=h(v),y=h(w);if(x>=0)n.push(v);if(x*y<0)n.push(add(v,sub(w,v),x/(x-y)));});o=n;}return o.length>2?area(o):0;}
 /* distance from the third segment to the point where the first two meet: 0 = all three meet at one point */
@@ -5304,7 +5304,9 @@ return function(host,st,o={}){
     let bz=len(sub(goal,a))-.01,bp=null;const v=sub(goal,a);for(const w of [0,35,-35,70,-70])for(const t of [1,.6,.3,.1]){const m=t*Math.cos(w*R),x=Math.cos(w*R)*m,y=Math.sin(w*R)*m,p=st.P.slice();p[k]={x:a.x+v.x*x-v.y*y,y:a.y+v.x*y+v.y*x};if(okTri(p)){const z=len(sub(goal,p[k]));if(z<bz){bz=z;bp=p;}if(!w&&t===1)break;}}if(bp)st.P=bp;
     if(full()&&!same()&&size(little())*view.s<7){const q=toPoint(st.P,st.sel,k);if(q&&okTri(q)&&len(sub(q[k],st.P[k]))*view.s<16)st.P=q;}
     root.classList.add('moving');draw(true);});
-  const up=e=>{if(!drag||e.pointerId!==drag.id)return;const k=drag.k,far=len(sub(st.P[k],drag.from))*view.s;if(far>1)snap(k);drag=null;if(far>12)st.mv=(st.mv||0)+1;busyTime();if(!fit(true))settled();};
+  /* the drawing always fills the card, so after many moves the triangle itself can get tiny or huge: bring it back to a normal size. Nothing moves on the screen */
+  function rescale(){const m=Math.max(...[0,1,2].map(k=>len(sub(st.P[k],st.P[(k+1)%3]))));if(m>170&&m<900)return;const z=330/m,o=st.P[0];st.P=st.P.map(p=>({x:o.x+(p.x-o.x)*z,y:o.y+(p.y-o.y)*z}));view={s:view.s/z,x:view.x+o.x*view.s*(1-1/z),y:view.y+o.y*view.s*(1-1/z)};}
+  const up=e=>{if(!drag||e.pointerId!==drag.id)return;const k=drag.k,far=len(sub(st.P[k],drag.from))*view.s;if(far>1)snap(k);rescale();drag=null;if(far>12)st.mv=(st.mv||0)+1;busyTime();if(!fit(true))settled();};
   ['pointerup','pointercancel','lostpointercapture'].forEach(n=>svg.addEventListener(n,up));
   /* the drawing takes all the height that the screen has */
   function measureBox(anim){const c=host.closest('.card'),nar=innerWidth<=600,wide=matchMedia('(min-width:1020px)').matches;
