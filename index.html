@@ -445,6 +445,23 @@ body{padding:10px 10px 40px}body.tabs .top{margin:0 -8px}body.tabs #tabpanel{mar
 #card .givenlist:not(.back){padding-left:8px}
 #count{margin:2px 0 4px}
 @media (max-width:560px){body{padding:8px 8px 40px}body.tabs .top,body.tabs #tabpanel{margin:0 -6px}body.tabs #tabpanel{padding:8px 4px 12px}#card{padding:32px 8px 26px}#card .opts.figopts.pt{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}#card .figopts .opt-btn{min-width:0}#card .q .careful{text-align:left;text-align-last:left}}
+/* Isosceles 3: a color for each special segment */
+:root{--k-median:#1d5fd0;--k-bis:#0b8a4b;--k-alt:#c25400}@media(prefers-color-scheme:dark){:root{--k-median:#7fb0ff;--k-bis:#4fd894;--k-alt:#ffa04d}}
+.ks-median{color:var(--k-median)}.ks-bis{color:var(--k-bis)}.ks-alt{color:var(--k-alt)}
+.kq{font-size:20px;line-height:1.35;font-weight:500;text-align:left;max-width:none;margin:2px auto 6px}.kq.kgo{font-weight:700}
+#card .inlsent.kbl{margin:4px auto 2px;max-width:none;line-height:2.05;text-align:left;font-size:21px}#card .kbl .kin{width:158px;padding:5px 6px;font-size:19px}
+.kdone{display:flex;flex-wrap:wrap;gap:2px 16px;max-width:640px;margin:0 auto 4px;color:var(--good);font-weight:700;font-size:17px}#kmsg:empty{display:none}
+.kthm{margin:8px auto 2px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;width:fit-content;font-weight:600;text-align:left}
+.k3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;margin:2px 0}.k3>div{min-width:0;font-size:17px;line-height:1.3;text-align:left}.k3 .fig{width:100%!important;height:auto!important}
+.kps{display:flex;justify-content:center;gap:16px}.kp{text-align:center;font-size:18px;min-width:0}.kps .kp{flex:0 1 290px}.kps .kp .fig{width:100%!important;height:auto!important}
+.kns{width:fit-content;max-width:100%;margin:4px auto 8px;text-align:left}.kns>div{font-size:21px;font-weight:600;line-height:1.3;padding:5px 12px;margin:5px 0;border:1.5px solid var(--line);border-radius:10px}
+.kmk{background:#ffe88a;color:#222;font-weight:800;border-radius:5px;padding:0 4px}
+.k6{display:grid;grid-template-columns:auto auto;gap:4px 34px;width:fit-content;margin:4px auto;font-size:21px;font-weight:500;text-align:left}.k6t{text-align:center;font-size:21px;font-weight:700;margin:4px 0 8px}
+.tcb:has(.ktc){flex-direction:column;gap:12px;align-items:center}.tcr.ktc span{flex:1 1 0;width:270px;max-width:270px;font-size:19px;line-height:1.3;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+@media(max-width:600px){.kq{font-size:17px}#card .inlsent.kbl{font-size:18px}#card .kbl .kin{width:136px;font-size:17px}.k3{grid-template-columns:1fr;gap:6px}.k3>div{display:grid;grid-template-columns:112px 1fr;gap:8px;align-items:center;font-size:15px}.kps{gap:6px}.kp{font-size:15px}.k6{gap:3px 12px;font-size:16px}.k6t{font-size:18px}.kns>div{font-size:17px}#card .crl,.tcb>div{min-width:0;max-width:100%}.tcr.ktc span{font-size:15px;padding:7px 6px;width:auto;min-width:0}.kthm{font-size:18px;padding:6px 10px}}
+.cvt{font-style:normal;font-weight:800;color:var(--good);margin-left:6px}.cvt.cvf{color:var(--bad)}
+#card .numsgrid.nar{flex-wrap:nowrap;gap:8px 26px}#card .numsgrid.nar .nl{font:600 20px Nunito,sans-serif;color:var(--ink);white-space:nowrap}#card .numsgrid.nar .nbox{width:64px;padding-left:4px;padding-right:4px}
+@media(max-width:520px){#card .numsgrid.nar{gap:8px 12px}#card .numsgrid.nar .nl{font-size:18px}#card .numsgrid.nar:has(>:nth-child(3)){flex-direction:column;align-items:center}}
 </style></head>
 <body>
 <div class="wrap">
@@ -3251,7 +3268,7 @@ function frontHTML(s,q){
   else if(q.kind==='reveal'){h+=s.revealed?`<div class="revealbox">${q.reason}</div>${done?'':'<div class="numrow"><button class="btn got" id="rvyes">I knew it ✓</button><button class="btn miss" id="rvno">I didn\'t know</button></div>'}`:`<div class="numrow"><button class="btn primary chk" id="rvshow">Check</button></div>`;}
   else if(q.kind==='seqyn'){const d=done;s.nv=s.nv||[];h+=`<div class="seqrow"><span class="seqchip">${q.start}</span>${q.items.map((it,k)=>{const v=s.nv[k];const c=d?(Math.abs(v-it.ans)<0.51?'right':'wrong'):'';return `<span class="sarr">→</span><span class="sitem"><input class="box nbox sbox ${c}" data-n="${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${d?'disabled':''} value="${d&&v!==undefined&&!isNaN(v)?v:''}">${it.unit?`<span class="nu">${it.unit}</span>`:''}</span>`;}).join('')}</div><div class="ask2">${q.q2}</div>${d?`<div class="ynres">You answered: <b>${s.choice===0?'Yes':'No'}</b></div>`:'<div class="numrow"><button class="btn" id="yn0">Yes</button><button class="btn" id="yn1">No</button></div>'}`;}
   else if(q.kind==='match'){const d=done;s.mv=s.mv||[];h+=`<div class="matchgrid">${q.left.map((l,k)=>{const v=s.mv[k]||'';const c=d?(v===q.ans[k]?'right':'wrong'):'';return `<div class="mrow"><span class="ml">${l}</span><select class="msel ${c}" data-n="${k}" ${d?'disabled':''}><option value="">choose…</option>${q.right.map(r=>`<option value="${r}" ${v===r?'selected':''}>${r}</option>`).join('')}</select></div>`;}).join('')}</div>${d?'':'<div class="numrow"><button class="btn primary chk" id="check">Check</button></div>'}`;}
-  else if(q.kind==='nums'){const d=done;s.nv=s.nv||[];h+=`<div class="numsgrid">${q.items.map((it,k)=>{const v=s.nv[k];const c=d?(Math.abs(v-it.ans)<0.51?'right':'wrong'):'';return `<div class="numsitem"><span class="nl">${it.n} =</span><input class="box nbox ${c}" data-n="${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${d?'disabled':''} value="${d&&v!==undefined&&!isNaN(v)?v:''}"><span class="nu">${it.unit||''}</span></div>`;}).join('')}</div>${d?'':`<div class="numrow"><button class="btn primary chk" id="check">Check</button></div>`}`;}
+  else if(q.kind==='nums'){const d=done;s.nv=s.nv||[];h+=`<div class="numsgrid${q.nar?" nar":""}">${q.items.map((it,k)=>{const v=s.nv[k];const c=d?(Math.abs(v-it.ans)<0.51?'right':'wrong'):'';return `<div class="numsitem"><span class="nl">${it.n} =</span><input class="box nbox ${c}" data-n="${k}" type="text" inputmode="decimal" autocomplete="off" placeholder="?" ${d?'disabled':''} value="${d&&v!==undefined&&!isNaN(v)?v:''}"><span class="nu">${it.unit||''}</span></div>`;}).join('')}</div>${d?'':`<div class="numrow"><button class="btn primary chk" id="check">Check</button></div>`}`;}
   else if(q.kind==='custom'){h+=q.html(s);}
   else if(q.kind==='text'){h+=`<div class="numrow wrap"><input id="ans" class="box wide" type="text" autocomplete="off" placeholder="${q.ph||'Type what it means'}" ${done?'disabled':''} value="${done?(s.given||'').replace(/"/g,'&quot;'):''}">${done?'':'<button class="btn primary chk" id="check">Check</button>'}</div>`;}
   else if(q.kind==='words'&&q.inline){let n=0;h+=`<div class="inlsent">${q.boxes.map(b=>b?`<span>${b} </span>`:`<input class="box wbox" data-n="${n++}" type="text" autocomplete="off" ${done?'disabled':''} value="${done?(s.words||[])[n-1]||'':''}">`).join('')}</div>${done?'':'<div class="numrow"><button class="btn primary chk" id="check">Check</button></div>'}`;}
@@ -3321,7 +3338,7 @@ const CHAPS=[
   {t:'Angles',rows:[{n:'',L:[['a0','Definitions'],['a1','Names and notation'],['l1','Transversals: angle positions'],['l2','Transversals: angle pairs'],['l3','Parallel lines properties/criteria']]}]},
   {t:'Triangle basics',rows:[{n:'',L:[['tri1','Definitions, angle sum, exterior angles'],['tri2','Classifying triangles'],['tri3','Special segments'],['tri6','Construct special segments'],['conc1','Concurrency points']]}]},
   {t:'Congruence',rows:[{n:'',L:[['c0','Definitions and examples'],['cm','Find the missing measurements'],['c1','Congruence rules'],['c2','Which rule? (easy)'],['c3','Which rule? (medium)'],['c4','Which rule? (tricky)'],['cz','Z-angles'],['c5','Which rule? (hard)']]}]},
-  {t:'Special triangles',rows:[{n:'Isosceles',L:[['iso1','Definitions'],['iso2','Base Angles Theorem and Converse']]},/* next: 3 Coincidence Theorem */{n:'Right',L:[]}]},
+  {t:'Special triangles',rows:[{n:'Isosceles',L:[['iso1','Definitions'],['iso2','Base Angles Theorem and Converse'],['iso3','Coincidence Theorems and Converse']]},{n:'Right',L:[]}]},
   {t:'Circles',rows:[{n:'',L:[]}]},{t:'Quadrilaterals',rows:[{n:'',L:[]}]}];/* a row or chapter without sections doesn't show */
 const CHAT={};CHAPS.forEach(c=>c.rows.forEach(w=>w.L.forEach(([id,t],k)=>{CHAT[id]={row:w.say||w.n||c.t,no:k+1,t};})));
 const lvNo=st=>CHAT[st.id]?String(CHAT[st.id].no):(String(st.name).match(/^Level (\d+): /)||[])[1]||'',lvRow=st=>CHAT[st.id]?CHAT[st.id].row:st.topic,lvTtl=st=>CHAT[st.id]?CHAT[st.id].t:st.name.replace(/^Level \d+: /,'');
@@ -3345,7 +3362,7 @@ function paint0(){
   $('banner').style.display=TEACHER?'':'none';
   const has=!!step;$('study').style.display=has?'':'none';$('lvlinfo').style.display=has?'':'none';document.querySelector('.keys').style.display=has?'':'none';if(!has)$('supportbox').style.display='none';
   if(!has){$('lvlinfo').innerHTML='';$('count').textContent='';return;}
-  const st=ctrls[Math.min(ci,ctrls.length-1)];$('lvlinfo').innerHTML=`<span>${lvNo(step)?`<b>${lvShort(step)}</b>: ${lvIn(step).replace(/^\d+\. /,'')}`:`<b>${step.topic}</b> · ${step.name}`}</span><button class="btn mapbtn" id="openmap">🗺️ Back to map</button><div class="gstat">${st&&st.status?st.status():''}</div>`;
+  const st=ctrls[Math.min(ci,ctrls.length-1)];const lh=step.tonly&&slots[i]&&slots[i].home||step;$('lvlinfo').innerHTML=`<span>${lvNo(lh)?`<b>${lvShort(lh)}</b>: ${lvIn(lh).replace(/^\d+\. /,'')}`:`<b>${lh.topic}</b> · ${lh.name}`}${lh!==step?' · only in teacher view':''}</span><button class="btn mapbtn" id="openmap">🗺️ Back to map</button><div class="gstat">${st&&st.status?st.status():''}</div>`;
   $('openmap').onclick=()=>{const open=$('map').classList.contains('closed');if(open)TOPK='-';showMap(open);if(!open)toTop();};
   const s=slots[i];if(!s)return;
   if(!s.inst){const seen=slots.slice(0,i).some(x=>x.spec.id===s.spec.id);FIRST=step.topic==='Basics'&&!seen;try{s.inst=kGen(s.spec);}finally{FIRST=false;}}
@@ -3633,7 +3650,7 @@ function enterKey(s){const b=document.querySelector('.btn.chk');
   if(b&&!s.answered&&face==='front'&&b.offsetParent){if(b.disabled||b.id==='checkmulti'&&!s.msel.size||b.id==='zcheck'&&!s.zp.length)return;b.click();return;}
   if((s.done||onlyNext(s))&&Date.now()-ANST>=500)go(1);}
 document.addEventListener('keydown',e=>{
-  poke();const s=slots[i];if(!s||!step)return;
+  poke();const s=slots[i];if(!s||!step)return;{const d=$('thdeck');if(d&&d.style.display!=='none'&&d.innerHTML){if(e.key==='Escape')thClose();return;}}
   if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if(!e.repeat&&e.target.closest('#card'))checkTyped();}return;}
   if(e.key===' '){e.preventDefault();flip();}else if(e.key==='Enter'){e.preventDefault();if(!e.repeat)enterKey(s);}
   else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
@@ -4373,7 +4390,11 @@ const UPDATES=[
   {n:14,step:'a1',who:'teacher',specs:()=>['Matching marks: angles','∠ vs m∠','Which angle? one leg outside','Which angle? whole','Which angle? both legs inside','Name: all correct names for an angle','Angle bisector'].map(k=>SPEC_BY_ID[k])},
   {n:46,step:'c1',who:'teacher',specs:()=>[S_('Or are you?',exprCard),S_('Some parts are enough',somePartsCard),S_('One angle enough?',oneAngleCard),S_('How many parts?',howManyCard),S_('Match the rules',matchRulesCard,{self:true}),SPEC_BY_ID['Why do we have congruence rules?'],...['SSS','SAS','ASA'].flatMap(r=>[S_(r+': why does it work?',whyRuleCard(r),{self:true}),SPEC_BY_ID[r+': how does it work?']]),S_('AAS: a new rule',aasIntroCard),S_('AAS: how does it work?',howWorks('AAS'),{self:true})]},
   {n:46,step:'c0',who:'teacher',specs:()=>[SPEC_BY_ID['Walk around the triangles']]},
-  {n:47,step:'conc1',who:'teacher',specs:()=>[...Object.values(CONC_CARDS).slice(1),CONC_SPEC]},
+  {n:47,step:'conc1',who:'teacher',specs:()=>Object.values(CONC_CARDS)},
+  {n:48,step:'conc1',who:'teacher',specs:()=>['xhow','xmed','xbis','xalt'].map(k=>SRS[k])},
+  {n:48,step:'iso1',who:'teacher',specs:()=>[SRS.ibase,SRS.ipera,SRS.iperb]},
+  {n:48,step:'iso2',who:'teacher',specs:()=>[SRS.jcnv,SRS.jang,SRS.jrot,SRS.j45,SRS.j60]},
+  {n:48,step:'iso3',who:'teacher',specs:()=>Object.values(ISO3_CARDS)},
   {n:47,step:'iso1',who:'teacher',specs:()=>Object.values(ISO_MORE)},
   {n:47,step:'iso2',who:'teacher',specs:()=>Object.entries(ISO2_CARDS).flatMap(([k,s])=>k==='jeq'?[SRS.tVX5,s]:[s])},
   {n:46,step:'sr3',who:'teacher',specs:()=>['SR: what is transitivity','SR: height is transitive','SR: segment congruence is transitive'].map(x=>SR_CARDS.find(c=>c[0]===x||'SR: '+c[0]===x)).filter(Boolean).map(SR_SPEC)},
@@ -5394,7 +5415,7 @@ return function(host,st,o={}){
   function measureBox(anim){const c=host.closest('.card'),nar=innerWidth<=600,wide=matchMedia('(min-width:1020px)').matches;
     const rest=(c?c.offsetHeight-box.offsetHeight:0)-(nar?0:Math.max(0,side.offsetHeight-box.offsetHeight))+(c&&c.id==='card'?(wide?14:nar?78:74):150);
     box.style.height=Math.max(nar?340:380,Math.min(nar?560:760,innerHeight-rest,box.clientWidth*1.3))+'px';const w=box.clientWidth,h=box.clientHeight;if(!w||w===W&&h===H)return;const first=!W;W=w;H=h;spot=null;moved=false;if(!fit(!first&&anim,true))settled();}
-  function start(){Object.assign(st,{ph:free?'free':'pick',lists:[],found:[],got:[],t0:Date.now(),sel:o.look?[o.look,o.look,o.look]:free?['median','bis','alt']:[null,null,null],msg:null,mv:0,act:0,hn:0,open:-1,rep:false,h:0});newList();
+  function start(){Object.assign(st,{ph:free?'free':'pick',lists:[],found:[],got:[],t0:Date.now(),sel:o.look?[o.look,o.look,o.look]:o.pre?[o.pre,o.pre,o.pre]:free?['median','bis','alt']:[null,null,null],msg:null,mv:0,act:0,hn:0,open:-1,rep:false,h:0});newList();
     let P;for(let n=0;n<9999;n++){P=[0,1,2].map(()=>({x:rnd(0,380),y:rnd(0,340)}));const A=[0,1,2].map(k=>ang(P,k));if(okTri(P)&&A.every(a=>a>40&&a<82)&&Math.abs(A[0]-A[1])>6&&Math.abs(A[1]-A[2])>6&&Math.abs(A[0]-A[2])>6&&Math.max(...[0,1,2].map(k=>len(sub(P[k],P[(k+1)%3]))))>260)break;}
     if(crs(sub(P[1],P[0]),sub(P[2],P[0]))<0)P=[P[1],P[0],P[2]];st.P=P;
     if(!free){const s=o.saved;if(s){st.lists=s.l||[];st.found=s.f||[];/* saved before Dec 26: worked out from the finished lists */const L=st.lists;st.got=s.g||(L.includes(2)?LIST.map(l=>l[0]):L.includes(1)?['small','big','over','part','gone']:L.length?['small','gone']:[]);
@@ -5424,7 +5445,9 @@ function concNext(){const s=slots[i],b=$('next'),on=!!(s&&s.moveOn&&!s.replay&&f
  const _f=flip;flip=function(){const s=slots[i];if(s&&s.inst&&s.inst.oneSide)return;return _f.apply(this,arguments);};}
 /* to play with: in the reference pages, and from any card with concPlay() */
 window.concFree=el=>concGame(el,{},{free:true});
-function concPlay(){thOpen('conc1');}
+function concPlay(k){let ov=$('thdeck');if(!ov){ov=document.createElement('div');ov.id='thdeck';document.body.appendChild(ov);}TH=null;ov.style.display='';
+  ov.innerHTML='<div class="thbox wide"><div class="thhead"><span>Play with the pink triangle</span><button class="link" id="thx">✕ Close</button></div><div class="card thcard"><div id="concpl" style="width:100%"></div></div></div>';
+  concGame($('concpl'),{},{free:true,pre:k});$('thx').onclick=thClose;ov.onclick=e=>{if(e.target===ov)thClose();};}
 
 /* ---------- Triangle basics 5, the cards after the play card (Alina, Dec 25) ---------- */
 const CKIND={median:{n:'medians',one:'median',pt:'centroid'},bis:{n:'angle bisectors',one:'angle bisector',pt:'incenter'},alt:{n:'heights',one:'height',pt:'orthocenter'}};
@@ -5450,14 +5473,19 @@ function cSegPic(kind,how,o={}){const alt=kind==='alt',c=`var(--${kind})`,sb=(a,
 const cTrio=L=>`<div class="ctrio">${L.map(([p,t])=>`<div>${p}<span>${t}</span></div>`).join('')}</div>`;
 /* rows with a choice in each: [picture or word, choices, right one]; Check when every row has an answer */
 function rowsCard(q,rows,back,o={}){const ok=s=>rows.every((r,k)=>s.rw[k]===r[2]);
-  return {kind:'custom',q,ansText:o.ansText||'',back,html:s=>{s.rw=s.rw||[];const d=s.answered;return `<div class="crows ${o.cls||''}">${rows.map((r,k)=>`<div class="crw"><div class="crl">${r[0]}</div><div class="cro">${r[1].map(t=>`<button type="button" class="gopt ${d?t===r[2]?'right':s.rw[k]===t?'wrong':'':s.rw[k]===t?'picked':''}" data-r="${k}" data-t="${t}" ${d?'disabled':''}>${t}</button>`).join('')}</div></div>`).join('')}</div>${d?'':`<div class="numrow"><button class="btn primary chk" id="cstcheck" ${rows.every((r,k)=>s.rw[k])?'':'disabled'}>Check</button></div>`}`;},
+  return {kind:'custom',q,ansText:o.ansText||'',back,...(o.anim?{anim:o.anim}:{}),html:s=>{s.rw=s.rw||[];const d=s.answered;return `<div class="crows ${o.cls||''}">${rows.map((r,k)=>`<div class="crw"><div class="crl">${r[0]}</div><div class="cro">${r[1].map(t=>`<button type="button" class="gopt ${d?t===r[2]?'right':s.rw[k]===t?'wrong':'':s.rw[k]===t?'picked':''}" data-r="${k}" data-t="${t}" ${d?'disabled':''}>${t}</button>`).join('')}</div></div>`).join('')}</div>${d?'':`<div class="numrow"><button class="btn primary chk" id="cstcheck" ${rows.every((r,k)=>s.rw[k])?'':'disabled'}>Check</button></div>`}`;},
     mount(card,s){if(s.answered)return;const b=$('cstcheck');card.querySelectorAll('.crw .gopt').forEach(x=>x.onclick=e=>{e.stopPropagation();s.rw[+x.dataset.r]=x.dataset.t;card.querySelectorAll(`.crw .gopt[data-r="${x.dataset.r}"]`).forEach(y=>y.classList.toggle('picked',y===x));b.disabled=!rows.every((r,k)=>s.rw[k]);});
       if(b)b.onclick=e=>{e.stopPropagation();answered(ok(s));};},onEnter:s=>{const b=$('cstcheck');if(!s.answered&&b&&!b.disabled)b.click();}};}
+const HOWD=2;
 const X_HOW=S_('Conc: how many of each',()=>rowsCard('How many special segments does a triangle have?',['median','bis','alt'].map(k=>[CKIND[k].n,['1','2','3','depends'],'3']),
-  cTrio(['median','bis','alt'].map(k=>[cSegPic(k,'in'),'3 '+CKIND[k].n]))+DEF('3 of each kind, one from each vertex.'),{ansText:'3 of each',cls:'tab'}));
+  cTrio(['median','bis','alt'].map(k=>[howPic(k),'3 '+CKIND[k].n]))+DEF('3 of each kind, one from each vertex.'),{ansText:'3 of each',cls:'tab',anim:HOWD*3}));
+/* the segment from each vertex in turn; each one is gone before the next one starts. The 3 never show together: where they meet comes later (Alina, Dec 26) */
+function howPic(kind){const p=[P(95,12),P(20,132),P(185,132)],D=HOWD,col=`var(--k-${kind})`;
+  return fig([E.poly(p),...[0,1,2].flatMap(k=>{const [i,j]=others(k),V=p[k],A=p[i],B=p[j],F=tLand(p,k,kind).p,m=kind==='median'?[E.tick(A,F,1,{col}),E.tick(F,B,1,{col})]:kind==='alt'?[E.right(F,V,A,{s:9,col})]:[E.arc(V,A,F,{r:24,col}),E.arc(V,F,B,{r:30,col})];
+    return [E.seg(V,F,{col,w:3.6,on:[k*D,k*D+D-.3,3*D],grow:.7}),...m.map(e=>({...e,on:[k*D+.7,k*D+D-.3,3*D]}))];})],null,{W:210,H:152,pad:9});}
 /* click all possible scenarios. A miss: the triangle of the play card with these 3 segments, then the same card once more (the first try counts) */
 const X_ALL=k=>S_('Conc: possible scenarios, '+k,()=>{const alt=k==='alt',K=CKIND[k],cap=[['in','One point, inside the triangle'],['on',alt?'One point, at a vertex':'One point, on a side'],['out','One point, outside the triangle'],['mid','Not one point: a small triangle inside'],['part','Not one point: a small triangle, partly outside']];
-  const ord=shuffle([0,1,2,3,4]),ok=ord.map((c,j)=>c<(alt?3:1)?j:-1).filter(j=>j>=0),nm=`<b class="cname">${K.pt.toUpperCase()}</b>`,btn='<div class="numrow"><button class="btn small" type="button" onclick="event.stopPropagation();concPlay()">Play with animation again</button></div>';
+  const ord=shuffle([0,1,2,3,4]),ok=ord.map((c,j)=>c<(alt?3:1)?j:-1).filter(j=>j>=0),nm=`<b class="cname">${K.pt.toUpperCase()}</b>`,btn='<div class="numrow"><button class="btn small" type="button" onclick="event.stopPropagation();concPlay(\''+k+'\')">Play with animation again</button></div>';
   const T=[P(95,12),P(20,132),P(185,132)];
   const back=alt?DEF(`The 3 heights (or their extensions) always meet at one point: the ${nm}.`)+cTrio([['in','Acute triangle: inside'],['on','Right triangle: at the vertex of the right angle'],['out','Obtuse triangle: outside']].map(([h,t])=>[cSegPic(k,h),t]))+btn
     :cSegPic(k,'in',{tight:true})+DEF(`The 3 ${K.n} always meet at one point, inside the triangle: the ${nm}.`)+btn;
@@ -5493,30 +5521,30 @@ const I_BASE=S_('Isosceles: length of the base or leg',()=>{const g=kpick('v',['
   /* two triangles that both fit: the same length is given, the other one differs */
   const wd=q=>Math.max(...q.map(v=>v.x)),low=q=>{const y=Math.max(...q.map(v=>v.y));return q.map(v=>P(v.x,v.y-y));},A=low(two[0]),B0=low(two[1]),B=B0.map(v=>P(v.x+wd(A)+wd(B0)+62,v.y)),q=leg?(t=>E.seg(t[1],t[2],{col:RED,w:5})):(t=>[E.seg(t[0],t[1],{col:RED,w:5}),E.seg(t[0],t[2],{col:RED,w:5})]);
   return choice(`How long is ${LEN(ab)}?`,fig([...triEls(p,L),...legTicks(p),giv(leg?k:0,p)],tf,ISOF),[String(n),String(leg?n/2:2*n),'Can\'t tell'],2,
-    fig([A,B].flatMap(t=>[E.poly(t),q(t),...legTicks(t),...(leg?[sideLab(t,0,1,String(n)),sideLab(t,0,2,String(n))]:[sideLab(t,1,2,String(n))])]),null,{W:460,H:260,pad:30,cls:'wide'})+DEF(leg?`Both triangles have legs of ${n}, but their bases have different lengths.`:`Both triangles have a base of ${n}, but their legs have different lengths.`),{cols:3});});
+    fig([A,B].flatMap(t=>[E.poly(t),q(t),...legTicks(t),...(leg?[sideLab(t,0,1,String(n)),sideLab(t,0,2,String(n))]:[sideLab(t,1,2,String(n))])]),null,{W:460,H:260,pad:30,cls:'wide'})+DEF(`We can't tell. For example, both of these triangles have ${leg?`a leg of ${n}, but their bases are different.`:`a base of ${n}, but their legs are different.`}`),{cols:3});});
 /* the picture has the real shape: base and leg as in the numbers */
-const perPic=(leg,base,lb,tf,o)=>{const p=isoAt(2*Math.asin(base/2/leg)/D2R);return fig([E.poly(p),...legTicks(p),...(lb[0]?[sideLab(p,1,2,lb[0],{col:lb[2]||ACC})]:[]),...(lb[1]?[sideLab(p,0,1,lb[1],{t:.45,col:lb[3]||ACC}),sideLab(p,0,2,lb[1],{t:.45,col:lb[3]||ACC})]:[])],tf,o);};
+const perPic=(leg,base,lb,tf,o,L,one)=>{const p=isoAt(2*Math.asin(base/2/leg)/D2R);return fig([...triEls(p,L),...legTicks(p),...(lb[0]?[sideLab(p,1,2,lb[0],{col:lb[2]||ACC})]:[]),...(lb[1]?[1,2].filter(k=>!one||k===one).map(k=>sideLab(p,0,k,lb[1],{t:.45,col:lb[3]||ACC})):[])],tf,o);};
 const perOK=(l,b)=>b>=3&&b<=15&&b!==l&&b>=l/2&&b<=1.6*l&&2*l+b<=40;
 const WRK=L=>`<div class="wrk">${L.map(x=>`<div>${x}</div>`).join('')}</div>`;
-const I_PERA=S_('Isosceles perimeter: legs',()=>{let l,b;do{l=ri(4,12);b=ri(3,15);}while(!perOK(l,b));const S=2*l+b,tf=TF();
-  return {kind:'num',q:`The base is ${b}. The perimeter is ${S}. How long is each leg?`,fig:perPic(l,b,[String(b),'?'],tf,ISOF),ans:l,unit:'',wrongHint:v=>v===2*l?`${2*l} is both legs together.`:v===S-2*b?`${b} is the base, not a leg.`:'',
-    back:perPic(l,b,[String(b),String(l),ACC,GOOD],tf,ISOB)+WRK([`Both legs together: ${S} − ${b} = ${2*l}`,`Each leg: ${2*l} ÷ 2 = <b>${l}</b>`])};});
-const I_PERB=S_('Isosceles perimeter: base',()=>{const up=kpick('v',['longer','shorter'])==='longer';let l,d,b;do{l=ri(4,12);d=ri(1,5);b=up?l+d:l-d;}while(!perOK(l,b)||(up&&2*b===3*l));const S=2*l+b,tf=TF(),g=up?'+':'−';
-  return {kind:'num',q:`The base is ${d} ${up?'longer':'shorter'} than the leg. The perimeter is ${S}. How long is the base?`,fig:perPic(l,b,['?',''],tf,ISOF),ans:b,unit:'',wrongHint:v=>v===l?`${l} is the leg. The question asks for the base.`:'',
-    back:perPic(l,b,[`x ${g} ${d}`,'x',ACC,GOOD],tf,ISOB)+WRK([`x + x + x ${g} ${d} = ${S}`,`3x = ${S-(up?d:-d)}`,`x = ${l}`,`Base: ${l} ${g} ${d} = <b>${b}</b>`])};});
+const I_PERA=S_('Isosceles perimeter: legs',()=>{let l,b;do{l=ri(4,12);b=ri(3,15);}while(!perOK(l,b));const S=2*l+b,tf=TF(),L=shuffle(letters(3)),k=ri(1,2),ab=shuffle([L[0],L[k]]).join(''),bc=shuffle([L[1],L[2]]).join('');
+  return {kind:'num',q:`${TRI([...L].sort().join(''))} is isosceles. The base ${SEG(bc)} is ${b}. The perimeter is ${S}. How long is ${LEN(ab)}?`,fig:perPic(l,b,[String(b),'?'],tf,ISOF,L,k),ans:l,unit:'',wrongHint:v=>v===2*l?`${2*l} is both legs together.`:v===S-2*b?`${b} is the base, not a leg.`:'',
+    back:perPic(l,b,[String(b),String(l),ACC,GOOD],tf,ISOB,L)+WRK([`Both legs together: ${S} − ${b} = ${2*l}`,`Each leg: ${2*l} ÷ 2 = ${l}, so ${LEN(ab)} = <b>${l}</b>`])};});
+const I_PERB=S_('Isosceles perimeter: base',()=>{const up=kpick('v',['longer','shorter'])==='longer';let l,d,b;do{l=ri(4,12);d=ri(1,5);b=up?l+d:l-d;}while(!perOK(l,b)||(up&&2*b===3*l));const S=2*l+b,tf=TF(),g=up?'+':'−',L=shuffle(letters(3)),bc=shuffle([L[1],L[2]]).join('');
+  return {kind:'num',q:`${TRI([...L].sort().join(''))} is isosceles. The base ${SEG(bc)} is ${d} ${up?'longer':'shorter'} than the leg. The perimeter is ${S}. How long is ${LEN(bc)}?`,fig:perPic(l,b,['?',''],tf,ISOF,L),ans:b,unit:'',wrongHint:v=>v===l?`${l} is the leg. The question asks for the base.`:'',
+    back:perPic(l,b,[`x ${g} ${d}`,'x',ACC,GOOD],tf,ISOB,L)+WRK([`x + x + x ${g} ${d} = ${S}`,`3x = ${S-(up?d:-d)}`,`x = ${l}`,`Base: ${l} ${g} ${d} = <b>${b}</b>`])};});
 
 /* ---------- Isosceles 2 ---------- */
 const c1b=t=>`<b style="color:${ACC}">${t}</b>`,c2o=t=>`<b class="corr">${t}</b>`;
 const J_CONV=S_('Converse: what is it',()=>({kind:'flip',front:TERMQ('What is the converse of a theorem?'),back:DEF('To get the converse, switch the <b>if</b> part and the <b>then</b> part.')+
-  `<div class="cvx"><div>If ${c1b('it is raining')}, then ${c2o('the ground is wet')}.</div><div>If ${c2o('the ground is wet')}, then ${c1b('it is raining')}.</div><small>The converse is false: maybe the sprinkler was on.</small></div>
-   <div class="cvx"><div>If ${c1b('today is Monday')}, then ${c2o('tomorrow is Tuesday')}.</div><div>If ${c2o('tomorrow is Tuesday')}, then ${c1b('today is Monday')}.</div><small>Here the converse is true too.</small></div>`+DEF('A theorem can be true and its converse false.')}),{self:true});
+  `<div class="cvx"><div>If ${c1b('it is raining')}, then ${c2o('the ground is wet')}. <em class="cvt">True</em></div><div>If ${c2o('the ground is wet')}, then ${c1b('it is raining')}. <em class="cvt cvf">False</em></div><small>Maybe the sprinkler was on.</small></div>
+   <div class="cvx"><div>If ${c1b('today is Monday')}, then ${c2o('tomorrow is Tuesday')}. <em class="cvt">True</em></div><div>If ${c2o('tomorrow is Tuesday')}, then ${c1b('today is Monday')}. <em class="cvt">True</em></div></div>`+DEF('When a theorem is true, its converse can be true or false.')}),{self:true});
 const saysCong=w=>near(w,'congruent')||near(w,'equal')||w==='same'||w==='equals',fillQ=(q,boxes,ok,model,back)=>({...wordsQ(q,boxes,w=>w.length===2&&ok(w[0],w[1])?eqYes(w.join(' ')):RES('no'),model,back),inline:true,wh:true});
 const isoMark=()=>{const p=isoAt(48);return fig([E.poly(p),...legTicks(p),...baseArcs(p)],null,ISOB);};
 const J_BAT=S_('Base Angles Theorem',()=>fillQ('',['The <b>Base Angles Theorem</b> states that in an',null,'&nbsp;triangle the base angles are',null,'.'],(a,b)=>near(a,'isosceles')&&saysCong(b),'isosceles, congruent',isoMark()+DEF('In an <b>isosceles</b> triangle, the base angles are <b>congruent</b>.')));
 /* find the apex angle or a base angle; the second card asks the other way around */
 const APX=[30,40,50,70,80,100,110,120];/* sharper ones leave no room for the number. Not 60 and 90: there a wrong way gives the right answer, or it is the right triangle */
 function isoAngQ(g,flat){const a=pick(APX),b=(180-a)/2,p=isoAt(a),k=ri(1,2),ap=g==='apex';let tf=TF();if(flat)tf={angle:0,fl:1};else{let t;do{t=rf(0,2*Math.PI);}while(Math.abs(Math.sin(t))<Math.sin(25*D2R));tf={angle:t,fl:Math.random()<.5?-1:1};}
-  const R=(m)=>Math.min(105,Math.max(44,19/Math.sin(m/2*D2R))),z=a<=30?16:19,A=(t,o={})=>[E.arc(p[0],p[1],p[2],{r:24,...o}),E.alab(p[0],p[1],p[2],t,{r:R(a),size:z,col:o.col})],B=(j,t,o={})=>[E.arc(p[j],p[0],p[3-j],{r:24,...o}),E.alab(p[j],p[0],p[3-j],t,{r:R(b),size:z,col:o.col})];
+  const R=(m)=>Math.min(105,Math.max(44,19/Math.sin(m/2*D2R))),z=a<=30?16:19,A=(t,o={})=>[E.arc(p[0],p[1],p[2],{r:19,n:2,...o}),E.alab(p[0],p[1],p[2],t,{r:R(a),size:z,col:o.col})],B=(j,t,o={})=>[E.arc(p[j],p[0],p[3-j],{r:24,...o}),E.alab(p[j],p[0],p[3-j],t,{r:R(b),size:z,col:o.col})];
   return {kind:'num',q:'Find the measure of the angle marked with a question mark.',fig:fig([E.poly(p),...legTicks(p),...(ap?[A(a+'°'),B(k,'?')]:[A('?'),B(k,b+'°')])],tf,ISOF),ans:ap?b:a,unit:'°',
     wrongHint:v=>ap?v===2*b?`${2*b}° is both base angles together.`:'':v===180-b?`Both base angles are ${b}°.`:Math.abs(v-(180-b)/2)<=.51?`${b}° is a base angle, not the apex angle.`:'',
     back:fig([E.poly(p),...legTicks(p),A(a+'°',ap?{}:{col:GOOD}),B(1,b+'°',ap?{col:GOOD}:{}),B(2,b+'°',ap?{col:GOOD}:{})],tf,ISOB)+WRK(ap?[`Both base angles together: 180 − ${a} = ${2*b}`,`Each base angle: ${2*b} ÷ 2 = <b>${b}°</b>`]:[`The base angles are congruent: ${b}° each`,`Apex angle: 180 − ${b} − ${b} = <b>${a}°</b>`])};}
@@ -5529,11 +5557,11 @@ const J_SA=S_('Isosceles: sides given, which angles',()=>{const N=threeL(),v=pic
 const J_AS=S_('Isosceles: angles given, which sides',()=>{const N=threeL(),v=pick(N),[a,b]=N.filter(x=>x!==v),A=(x,y)=>{const[m,n]=shuffle([x,y]);return `${segR(...m)} and ${segR(...n)}`;};
   return choice(`In ${TRI(N.join(''))}, ${ANG(a)} ≅ ${ANG(b)}. Which sides are congruent?`,'',[A([v,a],[v,b]),A([a,b],[v,a]),A([a,b],[v,b]),'Can\'t tell'],0,isoBack(N,v)+DEF(`${SEG(v+a)} ≅ ${SEG(v+b)}`,'The sides opposite the congruent angles are congruent.'),{cols:2});});
 const J_45=S_('Isosceles right triangle: angles',()=>{const p=[P(-55,55),P(-55,-55),P(55,55)];
-  return {kind:'nums',q:'What are the acute angles in a right triangle that is isosceles?',fig:'',items:[{n:'angle 1',ans:45,unit:'°'},{n:'angle 2',ans:45,unit:'°'}],ansText:'45° and 45°',nx:new Set(['45']),
+  return {kind:'nums',q:'What are the acute angles in a right triangle that is isosceles?',fig:'',items:[{n:'angle 1',ans:45,unit:'°'},{n:'angle 2',ans:45,unit:'°'}],ansText:'45° and 45°',nar:true,nx:new Set(['45']),
     back:fig([E.poly(p),...legTicks(p),E.right(p[0],p[1],p[2],{s:15}),...baseArcs(p),E.alab(p[1],p[0],p[2],'45°',{r:58,size:19}),E.alab(p[2],p[0],p[1],'45°',{r:58,size:19})],null,ISOB)+WRK(['Both acute angles together: 180 − 90 = 90','Each acute angle: 90 ÷ 2 = <b>45°</b>'])};});
 const eqTri=(r=80)=>[pol(r,90),pol(r,210),pol(r,330)],eqTicks=p=>[0,1,2].map(k=>E.tick(p[k],p[(k+1)%3],1)),eqArcs=(p,o={})=>[0,1,2].map(k=>E.arc(p[k],p[(k+1)%3],p[(k+2)%3],{r:24,...o}));
 const J_EQ=S_('Is an equilateral triangle isosceles?',()=>{const p=eqTri();return choice('Is an equilateral triangle isosceles?','',['Yes','No'],0,fig([E.poly(p),...eqTicks(p)],null,ISOB)+DEF('An isosceles triangle has <b>at least 2</b> congruent sides. An equilateral triangle has 3.'),{cols:2});});
-const J_60=S_('Equilateral triangle: angles',()=>{const p=eqTri();return {kind:'nums',q:'What are the measures of the angles in an equilateral triangle?',fig:'',items:[1,2,3].map(n=>({n:'angle '+n,ans:60,unit:'°'})),ansText:'60°, 60°, 60°',nx:new Set(['60']),
+const J_60=S_('Equilateral triangle: angles',()=>{const p=eqTri();return {kind:'nums',q:'What are the measures of the angles in an equilateral triangle?',fig:'',items:[1,2,3].map(n=>({n:'angle '+n,ans:60,unit:'°'})),ansText:'60°, 60°, 60°',nar:true,nx:new Set(['60']),
   back:fig([E.poly(p),...eqTicks(p),...eqArcs(p),...[0,1,2].map(k=>E.alab(p[k],p[(k+1)%3],p[(k+2)%3],'60°',{r:52,size:18}))],null,ISOB)+DEF('This is its own theorem, <b>Angles of an Equilateral Triangle</b>: each angle of an equilateral triangle is 60°.')};});
 /* the proof as a film: base angles are x; the triangle turns and rests on a leg; the new base angles are x too */
 const EQ_T=10.6;
@@ -5556,7 +5584,101 @@ const ISO_MORE={ileg:I_LEG,ibase:I_BASE,ipera:I_PERA,iperb:I_PERB},ISO2_CARDS={j
 const ISO2_STEP={id:'iso2',topic:'Triangles',name:'Level 6: Base Angles Theorem and Converse',teacherOnly:true,req:['iso1'],groups:()=>[orderedCtrl(srLv('iso2').map(k=>SRS[k]))]};
 {const _t=triInstall;triInstall=function(){_t();const at=STEPS.findIndex(s=>s.id==='iso2');if(!(TEACHER||ISO2_ON)){if(at>=0)STEPS.splice(at,1);return;}if(at<0){const j=STEPS.findIndex(s=>s.id==='iso1');if(j>=0)STEPS.splice(j+1,0,ISO2_STEP);}};}
 REF_PAGES.iso2=[(()=>{const p=isoAt(50),q=eqTri(70);return REFP('iso2-1','Base Angles Theorem and Converse',rGrid([rCell(RF([E.poly(p),...legTicks(p),...baseArcs(p)]),'<b>Base Angles Theorem</b><br>If a triangle is isosceles, then its base angles are congruent.'),rCell(RF([E.poly(p),...legTicks(p),...baseArcs(p)]),'<b>Base Angles Converse</b><br>If two angles in a triangle are congruent, then the triangle is isosceles. The sides <b>opposite</b> the angles are congruent.'),
-  rCell(RF([E.poly(q),...eqTicks(q),...eqArcs(q)]),'<b>Angles of an Equilateral Triangle</b><br>Each angle of an equilateral triangle is 60°. The converse: if all three angles are congruent, the triangle is equilateral.')])+rNote('To get the converse, switch the <b>if</b> part and the <b>then</b> part. A theorem can be true and its converse false.'));})()];
+  rCell(RF([E.poly(q),...eqTicks(q),...eqArcs(q)]),'<b>Angles of an Equilateral Triangle</b><br>Each angle of an equilateral triangle is 60°. The converse: if all three angles are congruent, the triangle is equilateral.')])+rNote('To get the converse, switch the <b>if</b> part and the <b>then</b> part. When a theorem is true, its converse can be true or false.'));})()];
+/* ================= Isosceles 3: Coincidence Theorems and Converse (Alina, Dec 26) =================
+   New cards: students get them when ISO3_ON is true. */
+const ISO3_ON=false;
+const KS=['median','bis','alt'],KN={median:'median',bis:'angle bisector',alt:'height'},kCap=k=>tCap(KN[k]),kA=k=>k==='bis'?'an':'a';
+/* the name of a segment in its color, everywhere in this topic */
+const kc=(k,t)=>`<b class="ks ks-${k}">${t||KN[k]}</b>`,kNm=k=>k==='bis'?'Bisector':kCap(k),kThm=k=>`${kNm(k)} to the Base Theorem`;
+/* which segment was typed: height or altitude, bisector or angle bisector; small typing mistakes are fine. Two different ones: '' */
+const segOf=t=>{const w=norm(t).split(' ').filter(x=>x!=='the'),S=new Set();if(w.some(x=>near(x,'perpendicular')))return '';w.forEach(x=>{if(near(x,'median'))S.add('median');else if(near(x,'bisector'))S.add('bis');else if(near(x,'altitude')||near(x,'height'))S.add('alt');});return S.size===1?[...S][0]:'';};
+/* a card that is learned already asks in its review form (first the whole card, later one question) */
+const kLearned=k=>{const c=ST&&ST.sr&&ST.sr.c&&ST.sr.c[k];return !!(c&&c.mode==='grow'&&!c.again);};
+/* another segment than the one that was answered last time on this card */
+const kTurn=(k,L)=>pick(L.filter(x=>x!==((ST&&ST.kt)||{})[k])),kUsed=(k,x)=>{if(ST){ST.kt=ST.kt||{};ST.kt[k]=x;}};
+/* isosceles triangle, base at the bottom, with segments from the apex: each in its color with its own marks */
+function cohFig(L,o={}){const p=isoAt(o.a||52),M=lerp(p[1],p[2],.5),col=k=>`var(--k-${k})`;
+  const mk={median:[E.tick(p[1],M,2,{col:col('median')}),E.tick(M,p[2],2,{col:col('median')})],bis:[E.arc(p[0],p[1],M,{r:30,col:col('bis')}),E.arc(p[0],M,p[2],{r:30,col:col('bis')})],alt:[E.right(M,p[0],p[2],{s:13,col:col('alt')})]};
+  return fig([E.poly(p),...legTicks(p),...(o.base?[E.seg(p[1],p[2],{col:GOOD,w:5}),E.tlab(p[1],p[2],'base',{aw:p[0],size:20,off:18,col:GOOD,fw:800})]:[]),E.seg(p[0],M,{col:col(L[0]),w:4}),...(o.marks||L).flatMap(k=>mk[k])],null,{W:o.W||300,H:o.H||230,pad:o.pad||(o.base?28:14)});}
+const kRest=k=>KS.filter(x=>x!==k),kSay=k=>{const [a,b]=kRest(k);return `In an isosceles triangle, the ${kc(k)} from the apex to the base is also the ${kc(a)} and the ${kc(b)} to the base.`;};
+const cohAll=()=>`<div class="k3">${KS.map(k=>`<div>${cohFig([k,...kRest(k)])}<div><b>${kThm(k)}</b><br>${kSay(k)}</div></div>`).join('')}</div>`;
+/* fill in the blanks, up to 3 rounds. rounds: [segment that the card chose] or [null, null, null] (they choose) */
+const kIn=(n,v,d,w)=>`<input class="box wbox kin" data-n="${n}" type="text" autocomplete="off" autocapitalize="off" ${d?'disabled':''} value="${String(v||'').replace(/"/g,'&quot;')}"${w?` style="width:${w}px"`:''}>`;
+const K_BUILD=S_('Coincidence Theorems: build one',()=>{const one=kLearned('kbld')?kTurn('kbld',KS):'';
+  return {kind:'custom',q:'',ansText:'',back:cohAll(),html:s=>{const v=s.kw||[],d=s.answered,D=s.kd=s.kd||[],nm=one?`<b>${kNm(one)}</b>`:kIn(0,v[0],d,150),n=one?0:1;
+    return `<div class="kq">There are several <b>Coincidence Theorems</b>. Each one says that in an isosceles triangle, one special segment to the base is also the other two.</div>`+
+      (D.length?`<div class="kdone">${D.map(k=>`<span>✓ ${kThm(k)}</span>`).join('')}</div>`:'')+`<div class="kq kgo">${one?'Build this one:':D.length===2?'Now build the last one:':D.length?'Right! Now build another one:':'Build one of them:'}</div>
+      <div class="inlsent kbl"><div>${nm} <b>to the Base Theorem:</b></div>In an isosceles triangle, the ${kIn(n,v[n],d)} from the apex to the base is also the ${kIn(n+1,v[n+1],d)} and the ${kIn(n+2,v[n+2],d)} to the base.</div><div class="missone" id="kmsg">${s.km||''}</div>${d?'':'<div class="numrow"><button class="btn primary chk" id="cstcheck">Check</button></div>'}`;},
+    mount(card,s){if(s.answered)return;const bx=[...card.querySelectorAll('.kin')];if(matchMedia('(hover:hover)').matches&&bx[0])bx[0].focus({preventScroll:true});$('cstcheck').onclick=e=>{e.stopPropagation();this.onEnter(s);};},
+    onEnter(s){if(s.answered)return;const bx=[...$('card').querySelectorAll('.kin')],e=bx.find(x=>!x.value.trim());if(e){e.focus();return;}
+      const w=bx.map(x=>x.value.trim());s.kw=w;if(one)kUsed('kbld',one);const g=w.map(segOf),k=one||g[0],r=one?g:g.slice(1);
+      if(!k||r[0]!==k||!r[1]||!r[2]||new Set(r).size<3)return answered(false);
+      if(s.kd.includes(k)){s.km='You already built this one. Pick another segment.';paint();return;}
+      s.km='';s.kd.push(k);if(one||s.kd.length===3){if(!one)s.kw=w;return answered(true);}s.kw=[];paint();}};});
+const twoSeg=()=>shuffle(KS).slice(0,2);
+/* two different segments from the vertex v of a triangle: the median (to the middle), the bisector and the height land on different points */
+function kPair(p,v,ks,L,lens,cap){const [i,j]=[0,1,2].filter(x=>x!==v),A=p[v],B=p[i],C=p[j],land=k=>{if(k==='median')return lerp(B,C,.5);if(k==='bis'){const a=len(sub(B,A)),b=len(sub(C,A));return lerp(B,C,a/(a+b));}const d=sub(C,B),t=((A.x-B.x)*d.x+(A.y-B.y)*d.y)/(d.x*d.x+d.y*d.y);return lerp(B,C,t);};
+  const col=k=>`var(--k-${k})`,same=len(sub(land(ks[0]),land(ks[1])))<1,ext=land(ks.find(k=>k==='alt')||ks[0]);
+  const els=[...(ks.includes('alt')&&!same&&(()=>{const d=sub(C,B),t=((ext.x-B.x)*d.x+(ext.y-B.y)*d.y)/(d.x*d.x+d.y*d.y);return t<0||t>1;})()?[E.seg(land('alt'),len(sub(land('alt'),B))<len(sub(land('alt'),C))?B:C,{col:GRAY,w:2,dash:'6 6'})]:[]),...triEls(p,L)];
+  if(!lens)els.push(...(()=>{const eq=[[0,1,2],[1,0,2],[2,0,1]].find(([a,b,c])=>Math.abs(len(sub(p[a],p[b]))-len(sub(p[a],p[c])))<.5);return eq?[E.tick(p[eq[0]],p[eq[1]],1),E.tick(p[eq[0]],p[eq[2]],1)]:[];})());
+  else lens.forEach(([a,b,t])=>{const m=lerp(p[a],p[b],.5),u=unit(perp(sub(p[b],p[a]))),z=sub(m,p[3-a-b]);els.push(E.lab(m,t,{dir:mul(u,u.x*z.x+u.y*z.y>0?1:-1),dist:a?22:20,size:21,col:ACC,fixed:true}));});
+  ks.forEach((k,n)=>{const q=land(k);if(same&&n)return;els.push(E.seg(A,q,{col:col(k),w:3.8}));if(k==='alt'||same&&ks.includes('alt'))els.push(E.right(land('alt'),A,len(sub(q,B))>len(sub(q,C))?B:C,{s:11,col:col('alt')}));if(k==='median'||same&&ks.includes('median')){const m=land('median');els.push(E.tick(B,m,2,{col:col('median')}),E.tick(m,C,2,{col:col('median')}));}if(k==='bis'||same&&ks.includes('bis')){const m=land('bis');els.push(E.arc(A,B,m,{r:24,col:col('bis')}),E.arc(A,m,C,{r:24,col:col('bis')}));}});
+  const F=fig(els,null,{W:cap?250:420,H:cap?210:270,pad:cap?26:34,cls:cap?'':'wide'});return cap?`<div class="kp">${F}<span>${cap}</span></div>`:F;}
+const COH_ALL='From the apex to the base, the median, the angle bisector and the height are the same segment.';
+const kAsk=(k1,k2,v,a,b)=>`Is the ${kc(k1)} from ${v} to ${SEG(a+b)} also ${kA(k2)} ${kc(k2)}?`;
+const K_DEP=S_('Coincidence: which vertex is the apex',()=>{const [k1,k2]=twoSeg(),N=threeL(),[v,a,b]=shuffle(N),p=isoAt(44),q=[p[1],p[0],p[2]];
+  return choice(`${TRI(N.join(''))} is isosceles. ${kAsk(k1,k2,v,a,b)}`,'',['Yes','No','Depends'],2,
+    `<div class="kps">${kPair(p,0,[k1,k2],[v,a,b],null,`<b>Yes</b> if ${v} is the apex`)}${kPair(q,0,[k1,k2],[v,a,b],null,`<b>No</b> if ${v} is not the apex`)}</div>`+DEF(`We don't know which vertex is the apex.`,COH_ALL),{cols:3});});
+const K_NUM=S_('Coincidence: three side lengths',()=>{const [k1,k2]=twoSeg(),N=threeL(),[v,a,b]=shuffle(N),yes=kpick('v',['yes','no'])==='yes';let l,c;do{l=ri(4,12);c=ri(3,15);}while(c===l||c>1.6*l||c<.45*l);
+  /* yes: the two sides from the vertex are equal; no: the base starts at the vertex */
+  const S=yes?{va:l,vb:l,ab:c}:Math.random()<.5?{va:l,vb:c,ab:l}:{va:c,vb:l,ab:l},x=(S.va*S.va-S.vb*S.vb+S.ab*S.ab)/(2*S.ab),h=Math.sqrt(Math.max(0,S.va*S.va-x*x)),z=150/Math.max(l,c),raw=[P(x*z,-h*z),P(0,0),P(S.ab*z,0)],m=cen(raw),p=raw.map(q=>sub(q,m));
+  const nm=(q,w)=>shuffle([q,w]).join(''),sides=shuffle([[nm(v,a),S.va],[nm(v,b),S.vb],[nm(a,b),S.ab]]),eq=yes?[v,a,v,b]:S.va===S.ab?[a,v,a,b]:[b,v,b,a],ap=yes?v:S.va===S.ab?a:b;
+  return choice(`In ${TRI(N.join(''))}, ${sides.map(([n,t])=>`${LEN(n)} = ${t}`).join(', ')}. ${kAsk(k1,k2,v,a,b)}`,'',['Yes','No','Depends'],yes?0:1,
+    kPair(p,0,[k1,k2],[v,a,b],[[0,1,String(S.va)],[0,2,String(S.vb)],[1,2,String(S.ab)]])+DEF(`${LEN(eq[0]+eq[1])} = ${LEN(eq[2]+eq[3])}, so ${ap} is the apex.`,yes?COH_ALL:`The segment from ${v} doesn't start at the apex, so it isn't both.`),{cols:3});});
+const near1=(t,x)=>norm(t).split(' ').some(w=>near(w,x));
+const K_NAME=S_('Coincidence: name this theorem',()=>{const k=kTurn('knam',KS),o=shuffle(kRest(k));
+  return typedQ(`What is the name of this theorem?<div class="kthm">In an isosceles triangle, the ${KN[k]} from the apex to the base is also the ${KN[o[0]]} and the ${KN[o[1]]} to the base.</div>`,t=>{kUsed('knam',k);
+    const w=norm(t).split(' '),has=x=>w.some(y=>near(y,x));if(has('converse')||has('criteria')||w.includes('leg'))return RES('no');const s=segOf(t),any=['median','bisector','altitude','height'].some(has);
+    if(!any&&has('coincidence'))return RES('again','Right, it is one of the Coincidence Theorems. Which one of them?');
+    if(s!==k)return RES('no');if(!w.includes('base'))return has('coincidence')?RES('yes'):RES('again','Almost! Write the full name.');return RES('yes');},
+    kThm(k),cohFig([k,...o])+DEF(`<b>${kThm(k)}</b>`,'The name starts with the segment that the theorem starts with.'),'Type the name');});
+const K_GROUP=S_('Coincidence: name of the group',()=>typedQ('What do we call the group of theorems about special segments from the apex to the base of an isosceles triangle?',t=>{const w=norm(t).split(' '),has=x=>w.some(y=>near(y,x));return RES(has('coincidence')&&!has('converse')&&!has('criteria')?'yes':'no');},
+  'Coincidence Theorems',cohFig(KS)+DEF('<b>Coincidence Theorems</b>','They say that the special segments to the base <b>coincide</b>: they are the same segment.'),'Type the name'));
+/* names for the Statement | Reason format: the first time a card to read, in review "Tap all the names we can use" */
+const KB={...KN,bis:'bisector'};
+const EQV='<b>≡</b> means <b>coincides with</b>. Median ≡ height: the median and the height are the same segment.',kNames=L=>`<div class="kns">${L.map(x=>`<div>${x}</div>`).join('')}</div>`;
+function kTap(q,good,bad,back,o){const L=shuffle([...good.map(t=>[t,1]),...bad.map(t=>[t,0])]);return multi(q,'',L.map(x=>x[0]),L.map((x,j)=>x[1]?j:-1).filter(j=>j>=0),back,{cols:o||2,ansText:''});}
+const K_EX=S_('Coincidence: names in Statement | Reason',()=>{const ex=['Bisector to the Base Theorem','Coincidence Theorem','Coincidence Theorem (median to the base)'],[a,b]=twoSeg(),q='What names can we use for a <b>Coincidence Theorem</b> in the Statement | Reason format?';
+  if(!kLearned('kex1'))return {kind:'flip',only:true,front:TERMQ(q),back:DEF('Examples:')+kNames(ex)};
+  const g=[kThm(a),'Coincidence Theorem',`Coincidence Theorem (${KB[b]} to the base)`];
+  return kTap('Tap <b>all</b> the names we can use for a <b>Coincidence Theorem</b> in the Statement | Reason format.',g,['Base Angles Theorem','Criteria Theorem','Coincidence Theorem Converse'],DEF('These names work:')+kNames(g)+DEF('The other names belong to different theorems.'));});
+/* the converse. Back: the base is the side that the segment goes to */
+const crBack=(a,b)=>cohFig([a,b],{base:true,W:420,H:250})+DEF(`The ${kc(a)} is also the ${kc(b)}, so the triangle is isosceles.`)+EXP('<b>Important:</b> the base is the side that this segment goes to.');
+const CRI='If a ___ of a triangle is also a ___, then the triangle is isosceles.';
+const K_CRI=S_('Criteria Theorems: build one',()=>{const q={kind:'custom',q:'',ansText:'',back:crBack('median','alt'),html:s=>{const v=s.kw||[],d=s.answered;
+    return `<div class="kq">The Coincidence Theorems also have converses. We also call them <mark class="kmk">Criteria Theorems</mark> for Isosceles Triangles. If two special segments from the same vertex of <b>any</b> triangle coincide, then the triangle is isosceles.</div><div class="kq kgo">Build one of them. It works for any two special segments.</div>
+      <div class="inlsent kbl">If a ${kIn(0,v[0],d)} of a triangle is also a ${kIn(1,v[1],d)} , then the triangle is isosceles.</div><div class="missone" id="kmsg">${s.km||''}</div>${d?'':'<div class="numrow"><button class="btn primary chk" id="cstcheck">Check</button></div>'}`;},
+    mount(card,s){if(s.answered)return;const bx=[...card.querySelectorAll('.kin')];if(matchMedia('(hover:hover)').matches&&bx[0])bx[0].focus({preventScroll:true});$('cstcheck').onclick=e=>{e.stopPropagation();q.onEnter(s);};},
+    onEnter(s){if(s.answered)return;const bx=[...$('card').querySelectorAll('.kin')],e=bx.find(x=>!x.value.trim());if(e){e.focus();return;}s.kw=bx.map(x=>x.value.trim());const [a,b]=s.kw.map(segOf);
+      if(a&&a===b){s.km='Pick two different segments.';paint();return;}s.km='';if(a&&b)q.back=crBack(a,b);answered(!!(a&&b));}};return q;});
+const K_SIX=S_('Criteria Theorems: how many',()=>({kind:'num',q:`How many different statements like this can we build with the 3 special segments?<div class="kthm">${CRI}</div>`,fig:'',ans:6,unit:'',wrongHint:v=>v===9?'The two segments have to be different.':'',
+  back:`<div class="k6">${KS.flatMap(a=>kRest(a).map(b=>`<div>If ${kA(a)} ${kc(a)} is also ${kA(b)} ${kc(b)}</div>`)).join('')}</div><div class="k6t">…then the triangle is isosceles.</div>`+EXP('“A median is also a height” and “a height is also a median” count as two statements.')}));
+const K_EX2=S_('Criteria Theorems: names in Statement | Reason',()=>{const ex=['Criteria Theorem','Coincidence Theorem Converse','Criteria Theorem (median ≡ height)','Coincidence Theorem Converse (bisector ≡ median)'],[a,b]=twoSeg(),q='What names can we use for the <b>converse</b> of a Coincidence Theorem in the Statement | Reason format?';
+  if(!kLearned('kex2'))return {kind:'flip',only:true,front:TERMQ(q),back:DEF('Examples:')+kNames(ex)+EXP(EQV)};
+  const g=['Criteria Theorem','Coincidence Theorem Converse',Math.random()<.5?`Criteria Theorem (${KB[a]} ≡ ${KB[b]})`:`Coincidence Theorem Converse (${KB[a]} ≡ ${KB[b]})`];
+  return kTap('Tap <b>all</b> the names we can use for the <b>converse</b> of a Coincidence Theorem in the Statement | Reason format.',g,['Coincidence Theorem',kThm(a),'Base Angles Converse'],DEF('These names work:')+kNames(g)+EXP(EQV));});
+const K_SIDES=S_('Criteria Theorems: which sides',()=>{const N=threeL(),v=pick(N),[a,b]=N.filter(x=>x!==v),d=pick(LET.filter(x=>!'IOQ'.includes(x)&&!N.includes(x))),[k1,k2]=twoSeg(),A=(x,y)=>{const [m,n]=shuffle([x,y]);return `${segR(...m)} and ${segR(...n)}`;};
+  const p=isoAt(48),M=lerp(p[1],p[2],.5),O=[v,...shuffle([a,b])],col=k=>`var(--k-${k})`,mk={median:[E.tick(p[1],M,2,{col:col('median')}),E.tick(M,p[2],2,{col:col('median')})],bis:[E.arc(p[0],p[1],M,{r:30,col:col('bis')}),E.arc(p[0],M,p[2],{r:30,col:col('bis')})],alt:[E.right(M,p[0],p[2],{s:13,col:col('alt')})]};
+  return choice(`In ${TRI(N.join(''))}, ${SEG(v+d)} is ${kA(k1)} ${kc(k1)} and ${kA(k2)} ${kc(k2)}. Which two sides are congruent?`,'',[A([v,a],[v,b]),A([a,b],[v,a]),A([a,b],[v,b]),'Can\'t tell'],0,
+    fig([...triEls(p,O),E.seg(p[0],p[1],{col:GOOD,w:4.5}),E.seg(p[0],p[2],{col:GOOD,w:4.5}),...legTicks(p),E.seg(p[0],M,{col:col(k1),w:3.8}),...mk[k1],...mk[k2],E.lab(M,d,{dir:P(0,1),dist:22})],null,ISOB)+DEF(`${SEG(v+a)} ≅ ${SEG(v+b)}`,`${SEG(v+d)} goes to ${SEG(a+b)}, so ${SEG(a+b)} is the base.`),{cols:2});});
+const K_TC=S_('Theorem or converse: special segments',()=>{const iso='The triangle is <b>isosceles</b>',row=(x,y)=>`<div class="tcr ktc"><span>${x}</span><i>→</i><span>${y}</span></div>`,t=row(iso,'<b>All</b> special segments to the base coincide'),c=row('<b>Any two</b> special segments from one vertex coincide',iso),O=['Theorem','Converse'],A=[[t,O,'Theorem'],[c,O,'Converse']],n=kflip('o',.5);
+  return rowsCard('Which one is the theorem and which one is the converse?',n?A:[A[1],A[0]],`<div class="tcb"><div>${t}<p><b>Theorem:</b> the Coincidence Theorems.</p></div><div>${c}<p><b>Converse:</b> the Criteria Theorems.</p></div></div>`,{cls:'tc'});});
+const ISO3_CARDS={kbld:K_BUILD,kdep:K_DEP,knum:K_NUM,knam:K_NAME,kgrp:K_GROUP,kex1:K_EX,kcri:K_CRI,ksix:K_SIX,kex2:K_EX2,ksid:K_SIDES,ktc:K_TC};
+const ISO3_STEP={id:'iso3',topic:'Triangles',name:'Level 7: Coincidence Theorems and Converse',teacherOnly:true,req:['iso2'],groups:()=>[orderedCtrl(srLv('iso3').map(k=>SRS[k]))]};
+{const _t=triInstall;triInstall=function(){_t();const at=STEPS.findIndex(s=>s.id==='iso3');if(!(TEACHER||ISO3_ON)){if(at>=0)STEPS.splice(at,1);return;}if(at<0){const j=Math.max(STEPS.findIndex(s=>s.id==='iso2'),STEPS.findIndex(s=>s.id==='iso1'));if(j>=0)STEPS.splice(j+1,0,ISO3_STEP);}};}
+REF_PAGES.iso3=[REFP('iso3-1','Coincidence Theorems',cohAll()+rNote('We can write <b>Coincidence Theorem</b> as the reason, or the full name.')),REFP('iso3-2','Criteria Theorems for Isosceles Triangles',cohFig(['median','alt'],{base:true,W:420,H:240})+rNote('If two special segments from the same vertex of <b>any</b> triangle coincide, then the triangle is isosceles. The base is the side that the segment goes to.<br>We can write <b>Criteria Theorem</b> or <b>Coincidence Theorem Converse</b>. To say which segments: <b>Criteria Theorem (median ≡ height)</b>. ≡ means coincides with.'))];
+
 
 /* ---- progress saved under the student's code (Google Apps Script web app); off while SAVE_URL is empty ---- */
 /* on only when the app runs on its own website (GitHub Pages / tersaakov.com); the claude.ai page may not contact other sites */
@@ -5700,7 +5822,9 @@ function openCardByCode(code){const f=findCardByCode(code);const msg=$('cfmsg');
   lvRestore();RUNMODE='';step={...f.st,id:'pin',lv:f.st.id,groups:()=>[orderedCtrl([f.spec])]};ctrls=step.groups();ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();}
 /* every card students don't have yet (the levels only the teacher sees), one after another (Alina, Dec 24) */
 function tonlySpecs(){return dryRun(tonlySpecs0);}
-function tonlySpecs0(){const oS=step,out=new Map(),M=whoMap();try{STEPS.filter(s=>s.teacherOnly).forEach(st=>{step=st;for(const g of st.groups()){let s,k=0;while(k<500&&(s=g.next())){k++;if(!M[s.id]&&!out.has(s.id))out.set(s.id,s);try{g.result&&g.result(s,true,{});}catch(_){}}}});}catch(_){}finally{step=oS;}return [...out.values()];}
+function tonlySpecs0(){const oS=step,out=new Map(),M=whoMap();try{STEPS.filter(s=>s.teacherOnly).forEach(st=>{step=st;for(const g of st.groups()){let s,k=0;while(k<500&&(s=g.next())){k++;if(!M[s.id]&&!out.has(s.id))out.set(s.id,{...s,tst:st});try{g.result&&g.result(s,true,{});}catch(_){}}}});}catch(_){}finally{step=oS;}return [...out.values()];}
+/* each card of that list shows the name and the code of its own topic (Alina, Dec 26) */
+{const _pl=pull;pull=function(){const n=slots.length,r=_pl.apply(this,arguments);if(step&&step.tonly)slots.slice(n).forEach(x=>{if(x.spec&&x.spec.tst&&!x.home)x.home=x.spec.tst;});return r;};}
 function openTonly(){const L=tonlySpecs();if(!L.length)return;lvRestore();RUNMODE='';step={...SR_STEP,id:'pin',tonly:true,name:'Only in teacher view',groups:()=>[orderedCtrl(L)]};ctrls=step.groups();ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();}
 
 /* ---------- teacher: who sees what (Alina, Dec 24) ----------
@@ -5932,7 +6056,7 @@ function teacherReset(id){ST.done=(ST.done||[]).filter(x=>x!==id);['lv','gm','mp
   if(ST.pend)ST.pend=ST.pend.filter(x=>x!==id);ST.wipe=ST.wipe||{};const now=Date.now();Object.keys(ST.wipe).forEach(k=>{if(now-ST.wipe[k]>86400000)delete ST.wipe[k];});ST.wipe[id]=now;
   if(JUSTDONE===id)JUSTDONE=null;if(step&&step.id===id){step=null;slots=[];RUNMODE='';}saveStore();if($('map')){$('map').innerHTML=mapHTML();wireMap();}}
 {const _mh2=mapHTML;mapHTML=function(){let h=_mh2.apply(this,arguments);if(!TEACHER)return h;
-  STEPS.forEach(s=>{const has=isDone(s.id)||((ST.lv||{})[s.id]&&ST.lv[s.id].total)||((ST.res||{})[s.id]&&(ST.res[s.id].log||[]).length)||((ST.gm||{})[s.id]);if(!has)return;
+  STEPS.forEach(s=>{const has=isDone(s.id)||((ST.lv||{})[s.id]&&ST.lv[s.id].total)||((ST.res||{})[s.id]&&(ST.res[s.id].log||[]).length)||((ST.gm||{})[s.id])||(srIs(s.id)&&srBegun(s.id))||(s.id==='conc1'&&Object.keys(ST.conc||{}).length>0);if(!has)return;
     h=h.replace(new RegExp(`(<span class="mwrap"><button class="mstep[^"]*"[^>]*data-id="${s.id}"[\\s\\S]*?)(</span>)(?=<span class="mwrap">|</div>)`),`$1<button class="rstbtn" data-rst="${s.id}" title="Reset ${lvShort(s)} (only your teacher progress)">↺</button>$2`);});
   return h;};}
 {const _wm2=wireMap;wireMap=function(){_wm2.apply(this,arguments);if(!TEACHER)return;
@@ -6108,12 +6232,12 @@ Object.entries({c5SF:'c6SF',c4SF:'c5SF',cBTF:'c5SF',cXHP:'c6SF c5SF',c7D7:'cXHP'
   cZSN:'cWHA',c2SN:'cWHA',cEAS:'cWHA',cBAS:'cWHA',cNJG:'cWHA',cPJG:'cWHA',c924:'cZSN cEAS cNJG',cH2J:'c924',cCXY:'cH2J',
   cCWT:'cGJR',cCKK:'cCWT',cH9G:'cCKK',cMCK:'cH9G',cC59:'cMCK',cDZR:'cC59',c6M9:'cC59',cSHK:'cC59',cGUY:'cDZR',cSE8:'c6M9',cVFT:'cSHK',cJB3:'cDZR',cHW7:'c6M9',cT3W:'cSHK',cWB2:'cJB3',cSS2:'cHW7',cKJJ:'cT3W',cWP3:'!cWB2 !cSS2 !cKJJ',c9R6:'cWP3',cT86:'cWP3',cVTH:'c9R6',
   eZJX:'eWWS',c53M:'c23M',cJK6:'c53M',c2HA:'c53M',c43M:'!cJK6 !c2HA',cMK5:'c43M'}).forEach(([k,v])=>SR_AFTER[k]=v.split(' '));
-SR_ALL.tri6=['median','bis','alt','altout'];SR_ALL.iso1=[...ISO_KEYS,...Object.keys(ISO_MORE)];SR_ALL.conc1=Object.keys(CONC_CARDS);SR_ALL.iso2=Object.keys(ISO2_CARDS);
-Object.assign(SRS,CONC_CARDS,ISO_MORE,ISO2_CARDS);
+SR_ALL.tri6=['median','bis','alt','altout'];SR_ALL.iso1=[...ISO_KEYS,...Object.keys(ISO_MORE)];SR_ALL.conc1=Object.keys(CONC_CARDS);SR_ALL.iso2=Object.keys(ISO2_CARDS);SR_ALL.iso3=Object.keys(ISO3_CARDS);
+Object.assign(SRS,CONC_CARDS,ISO_MORE,ISO2_CARDS,ISO3_CARDS);
 /* these come one after another, in this order (Isosceles 1: after the five tap cards) */
-SR_AFTER.ileg=ISO_KEYS.slice();[SR_ALL.conc1,Object.keys(ISO_MORE),SR_ALL.iso2].forEach(L=>L.slice(1).forEach((k,j)=>SR_AFTER[k]=[L[j]]));SR_AFTER.xhow=['!xplay'];
+SR_AFTER.ileg=ISO_KEYS.slice();[SR_ALL.conc1,Object.keys(ISO_MORE),SR_ALL.iso2,SR_ALL.iso3].forEach(L=>L.slice(1).forEach((k,j)=>SR_AFTER[k]=[L[j]]));SR_AFTER.xhow=['!xplay'];
 /* new cards that only the teacher sees until they are released */
-const SR_TNEW=new Set([...(CONC_ON?[]:SR_ALL.conc1),...(ISO_MORE_ON?[]:Object.keys(ISO_MORE)),...(ISO2_ON?[]:SR_ALL.iso2)]),SR_TLV=['conc1','iso1','iso2'];
+const SR_TNEW=new Set([...(CONC_ON?[]:SR_ALL.conc1),...(ISO_MORE_ON?[]:Object.keys(ISO_MORE)),...(ISO2_ON?[]:SR_ALL.iso2),...(ISO3_ON?[]:SR_ALL.iso3)]),SR_TLV=['conc1','iso1','iso2','iso3'];
 /* a topic that starts, or goes on, with a card of Triangle basics 1: [card, when]. It keeps its own record there: shown also when it isn't due, and a right answer never makes its wait shorter (Alina, Dec 25) */
 const SR_FIRST={iso1:['tCWJ',()=>!ISO_KEYS.some(k=>srRec(k))],iso2:['tVX5',()=>!!srRec('j45')&&!srRec('jeq')]};let SRFRUN='';
 /* the group whose cards and marks count: the list being made for "who gets it", the student's own; the teacher view goes by group B */
@@ -6126,12 +6250,12 @@ const SR_GONE={cA34:'c824',c724:'c824'};
 function srFold(){const o=srStore();Object.keys(SR_GONE).filter(k=>o.c[k]).sort((a,b)=>(o.c[b].last||0)-(o.c[a].last||0)).forEach(k=>{const t=SR_GONE[k],c=o.c[k],l=SR_IDS.find(x=>SR_ALL[x].includes(t));
   if(!o.c[t]&&(c.last||0)>(o.rst[l]||-1))o.c[t]=c;delete o.c[k];});}
 const srIs=id=>Object.prototype.hasOwnProperty.call(SR_ALL,id);
-const SR_NEW=Object.keys(SR_SRC).filter(l=>!SR_CON.includes(l)),SR_IDS=[...SR_NEW,'tri6','conc1','iso1','iso2',...SR_CON];
+const SR_NEW=Object.keys(SR_SRC).filter(l=>!SR_CON.includes(l)),SR_IDS=[...SR_NEW,'tri6','conc1','iso1','iso2','iso3',...SR_CON];
 /* cards that become one card with random versions: name, groups, kinds, when (g: each kind when it is green, y: gold, Y: all together at gold), the card that takes their place */
 const SR_MG=[['mRBC','B','X9Z 355 NXE B5H NRN E73','g','RBC'],['mWGH','B','DXD PR7 3R3 TZD HKK 6ZR','g','WGH'],['mGES','BCD','GES VQK K48','g'],['mWRD','B','5Q3 73C Y4P XN5 EKP','g'],['mCOR','ABCD','RRP B2V 498','g'],
   ['mALT','BCD','9TG 2FS UKN GEB','g'],['mSSD','BCD','NAH J3A 7BY YA6','g'],['m9TG','A','9TG 2FS','g'],['mUKN','A','UKN GEB','g'],['mNAH','A','NAH J3A','g'],['m7BY','A','7BY YA6','g'],['mMTJ','BCD','MTJ DDZ 479 HSE XRR','g'],
   ['mP7V','CD','t99N t86D tP7V','y'],['m25X','AB','t25X tZS4 tMYA','y'],['mM23','ABCD','tM23 tCSX tD4S','y'],['mV4H','CD','tV4H t9BY t8TB t8AZ','y'],['mFUS','ABCD','tFUS t6ZE t8UZ','y'],['mJ86','CD','tJ86 tQ72 tR8Z','y'],
-  ['ALT','ABCD','alt altout','Y'],['ISO','ABCD',ISO_KEYS.join(' '),'Y'],['mLEG','ABCD','ileg ibase','y'],['mPER','ABCD','ipera iperb','y'],['mANG','ABCD','jang jrot','y'],['mPAI','ABCD','jsa jas','y'],['mTOC','ABCD','jtc jtce','y'],
+  ['ALT','ABCD','alt altout','Y'],['ISO','ABCD',ISO_KEYS.join(' '),'Y'],['mLEG','ABCD','ileg ibase','y'],['mPER','ABCD','ipera iperb','y'],['mANG','ABCD','jang jrot','y'],['mPAI','ABCD','jsa jas','y'],['mTOC','ABCD','jtc jtce','y'],['mAPX','ABCD','kdep knum','y'],
   ['cmMIS','A','cZSN c2SN cEAS cBAS cNJG cPJG','y'],['cmSOM','ABCD','cH2J cCXY','y'],['cmABB','A','cGUY cSE8 cVFT cT86','y'],['cmHOW','A','cJB3 cHW7 cT3W c9R6','y'],['cmPIC','ABCD','cWB2 cSS2 cKJJ cVTH','y'],['cmEAS','A','cZFQ c56Q cPP8 c877 cNAQ','y'],
   ['cmMED','ABCD','eZFQ e56Q ePP8 e877 eNAQ','y'],['cmTRI','ABCD','cQA7 cH5V cTAE cEKG','y'],['cmFAN','ABCD','cEUP c4QB cSDB','y'],['cmOVR','ABCD','cH5Y cNTY cQNB cA9B','y'],['cmPAR','ABCD','cDAH cPRW cAYQ c627','y']].map(([n,g,k,at,one])=>({n,g,K:k.split(' '),at,one}));
 const SR_MGN={};SR_MG.forEach(m=>SR_MGN[m.n]=m);
@@ -6139,7 +6263,7 @@ const srMg=k=>SR_MG.find(m=>m.g.includes(srG())&&m.K.includes(k));
 /* marks: the groups in which a card stays on the schedule; the kinds of a merged card stay with it. Everything else rests at gold */
 const SR_MK={};Object.entries({a:'P8Z KX6 85G 5SJ XDD VZP KKQ HWA KEW T73 YFJ X3M 6NP 77J HRY 96S FP3 DN6 6FS JGU RGM WTB 6VJ X9Z 355 NXE B5H NRN E73 DXD PR7 3R3 TZD HKK 6ZR 593 4A2 YC3 QA9 Q7U XRD GES VQK K48 ZJU CZG 35V 5Q3 73C Y4P XN5 PED EXW W45 7K4 EKP WTH MTJ DDZ 479 HSE XRR tDBM tFVV tBS7 tG63 cB9Z',
   ab:'K6G Q8U MA8 X7J QS2 428 6EX QV8 CY3 J6F TSN TZT tCWJ tVX5 tB5X tWPC t99N t86D tP7V t8TP tQ9K t3GR tGMN t98V tV4H t9BY t8TB t8AZ tJ86 tQ72 tR8Z',bcd:'RBC WGH',
-  abcd:'42C XHB KGZ V3P M2E N9P G7T PKH YQH HSK EG3 2WD 8BN AZT WXH T8E E6R V37 ESZ 88Y 4EX Q7T SEB CG3 ZF9 N8X SZV SNE TYJ BJN XY8 BUZ 69X GNU MN9 944 tBTY c2XU cDZR c6M9 cSHK e4UR eWWS eZJX median bis alt altout '+[...SR_ALL.iso1,...SR_ALL.iso2,...SR_ALL.conc1.slice(2)].join(' ')}).forEach(([g,L])=>L.split(' ').forEach(k=>SR_MK[k]=g.toUpperCase()));
+  abcd:'42C XHB KGZ V3P M2E N9P G7T PKH YQH HSK EG3 2WD 8BN AZT WXH T8E E6R V37 ESZ 88Y 4EX Q7T SEB CG3 ZF9 N8X SZV SNE TYJ BJN XY8 BUZ 69X GNU MN9 944 tBTY c2XU cDZR c6M9 cSHK e4UR eWWS eZJX median bis alt altout '+[...SR_ALL.iso1,...SR_ALL.iso2,...SR_ALL.iso3,...SR_ALL.conc1.slice(2)].join(' ')}).forEach(([g,L])=>L.split(' ').forEach(k=>SR_MK[k]=g.toUpperCase()));
 /* cards that students grade themselves (Alina, Dec 24 and 25): with a mark they stay on the schedule like any other card. Without a mark, groups B, C and D learn them once
    in the level (right on the first try, or 2 right in a row after a mistake), then they rest for good and count as gold; group A keeps them in review until they are really gold.
    SR_EXP: cards that only explain something are never in review, in any group */
@@ -6151,7 +6275,7 @@ const SR_TOP={};Object.entries({objects:'P8Z KX6 85G 7G4 C6B 42C K6G VZP KKQ HWA
   congruent:'6EX QV8 6NP 77J J6F TSN HRY Q7U',pwp:'V37 ESZ DN6 XRD GES VQK K48 mGES',angletypes:'6FS JGU RGM X9Z 355 NXE B5H NRN E73 DXD PR7 3R3 TZD HKK 6ZR RBC WGH mRBC mWGH WTB 6VJ SNE QA9 S7D XY8',anglepairs:'88Y BSK 4EX Q7T SEB ZF9 N8X DZ2 YC3 SZV',bisector:'593 CG3',
   transversal:'ZJU CZG 35V BUZ',words:'5Q3 73C Y4P XN5 PED EXW W45 7K4 EKP 3BS mWRD',pairs:'RRP B2V 498 9TG 2FS UKN GEB NAH J3A 7BY YA6 mCOR mALT mSSD m9TG mUKN mNAH m7BY',parallel:'WTH 69X MTJ DDZ 479 HSE XRR mMTJ GNU MN9 944',
   trisides:'tCWJ tVX5 tB5X t3GR tGMN t98V tM23 tCSX tD4S mM23',triangles:'tDBM tFVV tBS7 tH4K tA4T t5GZ t8TP tQ9K tG63 t25X tZS4 tMYA m25X',trisum:'tWPC t99N t86D tP7V mP7V',
-  segments:'tURP tA4P t429 tP4U tV4H t9BY t8TB t8AZ tFUS t6ZE t8UZ tBTY tFH4 tJ86 tQ72 tR8Z mV4H mFUS mJ86',construct:'median bis alt altout ALT',isosceles:'ISO mLEG mPER '+SR_ALL.iso1.join(' '),baseangles:'mANG mPAI mTOC '+SR_ALL.iso2.join(' '),concurrency:SR_ALL.conc1.join(' '),
+  segments:'tURP tA4P t429 tP4U tV4H t9BY t8TB t8AZ tFUS t6ZE t8UZ tBTY tFH4 tJ86 tQ72 tR8Z mV4H mFUS mJ86',construct:'median bis alt altout ALT',isosceles:'ISO mLEG mPER '+SR_ALL.iso1.join(' '),baseangles:'mANG mPAI mTOC '+SR_ALL.iso2.join(' '),coincide:'mAPX '+SR_ALL.iso3.join(' '),concurrency:SR_ALL.conc1.join(' '),
   iscong:'cB9Z c6SF c5SF c4SF cBTF cXHP c7D7 c6D7 c5D7 cCE7 cYWH c2XU',corr:'cPHB cMVK c824 cD34 eWWS eZJX',missing:'cWHA cZSN c2SN cEAS cBAS cNJG cPJG c924 cH2J cCXY cmMIS cmSOM',rules:'cGJR cCWT cCKK cH9G cMCK cC59 cDZR c6M9 cSHK cGUY cSE8 cVFT cJB3 cHW7 cT3W cWP3 cT86 c9R6 cmABB cmHOW',
   whichrule:'cWB2 cSS2 cKJJ cVTH cmPIC cZFQ c56Q cPP8 c877 cNAQ cmEAS eZFQ e56Q ePP8 e877 eNAQ e4UR cmMED cQA7 cH5V cTAE cEKG cmTRI cEUP c4QB cSDB cmFAN cH5Y cNTY cQNB cA9B cmOVR cDAH cPRW cAYQ c627 cmPAR',zangles:'c23M c53M c43M cJK6 c2HA cMK5'}).forEach(([t,L])=>L.split(' ').forEach(k=>SR_TOP[k]=t));
 /* siblings: cards that ask the same question (Alina, Dec 24). Being learned: 3 other cards between two of them. In review: after one of a set the others wait 30 minutes,
@@ -6159,7 +6283,7 @@ const SR_TOP={};Object.entries({objects:'P8Z KX6 85G 7G4 C6B 42C K6G VZP KKQ HWA
 const SR_SIB={};Object.entries({typ:'X9Z 355 NXE B5H NRN E73 RBC',whi:'DXD PR7 3R3 TZD HKK 6ZR WGH',build:'XHB KGZ',lines:'M2E KEW T73 YFJ PKH',abba:'WXH T8E E6R',angs:'X7J YQH CY3 TZT 4KY 4A2 BJN',cong:'6EX QV8 6NP 77J J6F TSN HRY Q7U',par:'QS2 2WD 96S 8BN',perp:'428 FP3 AZT',
   meet:'HSK EG3',like:'VZP KKQ HWA N9P G7T',pwp:'V37 ESZ',defs:'6FS JGU RGM',degs:'WTB 6VJ',pairn:'88Y ZF9 N8X DZ2',two:'Q7T SEB',any:'YC3 SZV',meas:'GES VQK K48',words:'5Q3 73C Y4P XN5 EKP',side:'PED EXW',intext:'W45 7K4',any2:'9TG UKN NAH 7BY',whp:'B2V 2FS GEB J3A YA6',cor:'RRP 498',
   shad:'MTJ DDZ 479 HSE XRR',dside:'tCWJ tVX5 tB5X',dang:'tDBM tFVV tBS7',byang:'tH4K tA4T t5GZ',byANG:'t25X tZS4 tMYA',bySIDE:'tM23 tCSX tD4S',can2:'t8TP tQ9K',all:'tG63 t3GR tGMN t98V',dseg:'tURP tA4P t429 tP4U',blue:'tV4H t9BY t8TB t8AZ tJ86 tQ72 tR8Z',many:'tFUS t6ZE t8UZ',
-  con:'median bis alt altout',iso:ISO_KEYS.join(' '),cpics:'xmed xbis xalt',cnames:'xcen xinc xort',
+  con:'median bis alt altout',iso:ISO_KEYS.join(' '),cpics:'xmed xbis xalt',ktoc:'jtc jtce ktc',ksides:'jas ksid',kname:'kbld knam',cnames:'xcen xinc xort',
   iscong:'c6SF c5SF c4SF cBTF c7D7 c6D7 c5D7 cCE7',seq:'c824 cD34',miss:'cZSN c2SN cEAS cBAS cNJG cPJG cH2J cCXY',whyr:'cDZR c6M9 cSHK',abbr:'cGUY cSE8 cVFT cT86 eWWS',how:'cJB3 cHW7 cT3W c9R6',cpic:'cWB2 cSS2 cKJJ cVTH',zid:'c23M c43M',zf:'cJK6 c2HA cMK5',
   rule:'cZFQ c56Q cPP8 c877 cNAQ eZFQ e56Q ePP8 e877 eNAQ cTAE cEKG cEUP c4QB cSDB cH5Y cNTY cQNB cA9B cDAH cPRW cAYQ c627'}).forEach(([t,L])=>L.split(' ').forEach(k=>(SR_SIB[k]=SR_SIB[k]||[]).push(t)));
 SR_MG.forEach(m=>SR_SIB[m.n]=[...new Set(m.K.flatMap(k=>SR_SIB[k]||[]))]);
@@ -6317,7 +6441,7 @@ function srJoin(L,R){if(!R||!R.c)return L;if(!L||!L.c)return R;const o={day:Math
   Object.keys(o.m).forEach(g=>{if(!o.c[g])delete o.m[g];});return o;}
 {const _ls=loadStore;loadStore=function(){_ls.apply(this,arguments);srGo();};
  const _cm=cloudMerge;cloudMerge=function(R){const L=ST.sr?JSON.parse(JSON.stringify(ST.sr)):null,ch=_cm.apply(this,arguments);if(R&&typeof R==='object')ST.sr=srJoin(L,R.sr)||undefined;const a=JSON.stringify(ST.sr);try{srInit();}catch(e){console.error(e);}return ch||a!==JSON.stringify(L)||a!==JSON.stringify(ST.sr);};
- const _tr=teacherReset;teacherReset=function(id){if(srIs(id)){const o=srStore();o.rst[id]=NOW();SR_ALL[id].forEach(k=>{delete o.c[k];const m=srMg(k);if(m&&(o.j[k]||o.m[m.n])){delete o.j[k];if(o.m[m.n]||!m.K.some(x=>o.j[x])){delete o.m[m.n];delete o.c[m.n];}}});if(o.fst)delete o.fst[id];delete o.open['>'+id];delete o.k[id];if(o.pop)delete o.pop[id];}return _tr.apply(this,arguments);};}
+ const _tr=teacherReset;teacherReset=function(id){if(srIs(id)){const o=srStore();o.rst[id]=NOW();SR_ALL[id].forEach(k=>{delete o.c[k];const m=srMg(k);if(m&&(o.j[k]||o.m[m.n])){delete o.j[k];if(o.m[m.n]||!m.K.some(x=>o.j[x])){delete o.m[m.n];delete o.c[m.n];}}});if(o.fst)delete o.fst[id];delete o.open['>'+id];delete o.k[id];if(o.pop)delete o.pop[id];updSeen(id);if(ST.updn)delete ST.updn[id];if(id==='conc1')delete ST.conc;}return _tr.apply(this,arguments);};}
 /* ---------- a session: missed card again, then due cards (not green first), then new ones; review cards from other levels in between ---------- */
 let SRSKIP=new Set(),SRLASTK={},SRTOP=null,SRHELP=[],RVONLY=false,RVBTN=false;
 const srSpec=k=>SRS[k]?{...SRS[k]}:k==='median'||k==='bis'?tConstruct(k,Math.random()<.5?6:7):k==='alt'?tConstruct('alt',6):k==='altout'?ALTOUT:isoTap(k);
@@ -6337,7 +6461,7 @@ function srResult(s,ok,ctl,inst){const k=s.srk;if(!k||(ok!==true&&ok!==false))re
   if(s.fst){o.fst=o.fst||{};o.fst[s.fst]=NOW();SRFRUN=s.fst;if(w0&&c.mode==='grow'){c.iv=Math.max(c.iv,w0.iv);c.due=Math.max(c.due,w0.due);}}
   if(ok)srSpread(k,c,w0&&w0.due);if(s.srz){kLearn('SR-'+k,{k:s.srz},ok);if(!ok)c.mk=s.srz;}
   if(/[gy]/.test(srCol(c)))c.gr=1;if(!ok)srHelp(s,c,inst);else SRHELP=[];
-  srMerge1();
+  updDone(s);srMerge1();
   home.forEach(id=>{if(ok&&!o.open['>'+id]&&earlyOK(id)){o.open['>'+id]=1;const N=srOpens(id);if(N.length&&ctl){const P=o.pop=o.pop||{};P[ctl.sr]=[...new Set([...(P[ctl.sr]||[]),...N])];}}
     const G=srLv(id).map(srColK),n=G.length,g=G.filter(x=>/[yg]/.test(x)).length,y=G.filter(x=>x==='y').length;if((ST.lv||{})[id]||(ctl&&ctl.sr===id))lvRec(id).extra=`Graduated: ${g} of ${n} · Mastered: ${y} of ${n}`;
     const st=STEPS.find(x=>x.id===id),say=w=>{if(!TEACHER)try{fetch(formHref(`${w}: ${lvName(st)}`,lvLine(id)),{mode:'no-cors',keepalive:true});}catch(_){}};if(!st)return;
@@ -6377,7 +6501,14 @@ function srRvPick(){let D=srRvDue();if(!D.length&&RVONLY)D=srRvDue(true);if(!D.l
 function srRvTurn(){const v=ST.rvn=ST.rvn||{l:0,r:0};if(srG()!=='A')return v.l>=2;if(v.r&&v.r<10)return true;if(v.r>=10){v.l=0;v.r=0;}return v.l>=10;}
 const srRvPush=(k,fst)=>{const spec=srCard(k);if(fst)spec.fst=fst;const h=STEPS.find(x=>x.id===srHome(spec.srz&&SRS[spec.srz]?spec.srz:k));slots.push({spec,ctrl:SR_REV,rev:true,home:h,ccT0:Date.now()});return true;};
 /* the round of updated cards: an answer there counts like any other answer, so the card isn't due again right after (Alina, Dec 24) */
-function updCtrl(id,pu){const L=srLv(id),o=srStore(),c=blockCtrl(updSpecs(pu).map(s=>{const k=srKind(s.id),one=SR_MG.find(m=>m.one===k&&m.g.includes(srG()));
+/* teacher view, a topic with a NEW tag (Alina, Dec 26: "see how the topic works for students"): not started = the whole topic as a student gets it. Started: first
+   the cards with changes that weren't answered yet, in the order of the topic. The tag stays until every changed card was answered. ST.updn[id] = {at: last update, k: [answered], st: started this way} */
+const updKey=s=>srKey(srKind(s.id)||s.id),updRec=id=>{const m=Math.max(0,...pendUpd(id).map(u=>u.n)),r=(ST.updn||{})[id];return r&&r.at===m?r:{at:m,k:[],st:0};};
+const updLeft=id=>{const r=updRec(id);return updSpecs(pendUpd(id)).filter(s=>!r.k.includes(updKey(s)));};
+function updNow(id){if(!TEACHER)return [];const pu=pendUpd(id);if(!pu.length)return [];const r=updRec(id);if(!srBegun(id)){if(!r.st&&id==='conc1')delete ST.conc;r.st=1;}if(r.st){ST.updn=ST.updn||{};ST.updn[id]=r;}if(r.st&&srLeft(id))return [];return pu;}
+function updDone(s){if(!TEACHER)return;const k=srKey(s.srz||s.srk);SR_IDS.forEach(id=>{const pu=pendUpd(id);if(!pu.length||!updSpecs(pu).some(x=>updKey(x)===k))return;const r=updRec(id);if(!r.k.includes(k))r.k.push(k);ST.updn=ST.updn||{};ST.updn[id]=r;if(!updLeft(id).length){updSeen(id);delete ST.updn[id];}});}
+const updSort=(id,S)=>{const L=srLv(id),F=SR_FIRST[id],at=s=>{const k=srKind(s.id);if(F&&F[0]===k)return id==='iso2'?L.indexOf('jeq')-.5:-1;const n=L.indexOf(k);return n<0?999:n;};return S.map((s,n)=>[s,at(s),n]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);};
+function updCtrl(id,pu){const L=srLv(id),o=srStore(),c=blockCtrl(updSort(id,updLeft(id)).map(s=>{const k=srKind(s.id),one=SR_MG.find(m=>m.one===k&&m.g.includes(srG()));
     if(one&&o.c[one.n])return {...s,srk:one.n};if(k&&SR_FIRST[id]&&SR_FIRST[id][0]===k)return {...s,srk:k,fst:id};if(!k||!L.includes(k))return s;const key=srKey(k);return key===k?{...s,srk:k}:{...s,srk:key,srz:k};}));
   c.result=(s,ok,inst)=>srResult(s,ok,null,inst);return c;}
 /* what opens the next levels: every card right on the first try, or 2 right in a row after a mistake */
@@ -6406,7 +6537,7 @@ ISO_STEP.groups=()=>[orderedCtrl(srLv('iso1').map(srSpec))];
 {const old=reviewDue,ids=new Set(Object.values(SRS).map(s=>s.id));reviewDue=function(id){return !ids.has(id)&&old(id);};ladReview=()=>null;krevList=()=>null;msRec=()=>{};msFix=()=>{};}
 {const _ro=resOK;resOK=function(){return !(step&&srIs(step.id))&&_ro();};
  const _ss=startStep;startStep=function(id){SRHELP=[];SRTOP=null;RVONLY=RVBTN=false;SRSKIP=new Set();srSeenNew(id);if(!srIs(id))return _ss.apply(this,arguments);
-  const pu=TEACHER?pendUpd(id):[];if(!pu.length&&!srLeft(id)){lvRestore();step=STEPS.find(s=>s.id===id);if(srRvDue(true).length)RVONLY=true;else{step=null;slots=[];showMap(true);paint();srBye(id,{});return;}}
+  const pu=updNow(id);if(!pu.length&&!srLeft(id)){lvRestore();step=STEPS.find(s=>s.id===id);if(srRvDue(true).length)RVONLY=true;else{step=null;slots=[];showMap(true);paint();srBye(id,{});return;}}
   lvRestore();window.LVSTART=window.ACTLAST=Date.now();window.LVSEEN=new Set();window.LEFTRUN=new Set();LEFTMSG=null;JUSTDONE=null;RUNMODE='';UPDRUN=null;
   if(pu.length){RUNMODE='upd';UPDRUN={id,n:Math.max(...pu.map(u=>u.n))};ST.lvBak=ST.lvBak||{};ST.lvBak[id]=JSON.parse(JSON.stringify(lvRec(id)));}
   step=STEPS.find(s=>s.id===id);ctrls=pu.length?[updCtrl(id,pu)]:[srCtrl(id)];window.MOBS=[];ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();};
@@ -6440,9 +6571,9 @@ function srBye(id,c){const now=NOW(),N=srPopOf(id),nm=`<b>${srLvTxt(id)}</b>`,on
   const ov=showLeftPop(only?'All done for now!':(N.length?`Nice work! You opened <b>${N.map(srLvTxt).join('</b>, <b>').replace(/,(?=[^,]*$)/,' and')}</b>.`:c.green?`You learned all the cards in ${nm}!`:`All done with ${nm} for now!`)+(skipped?'<br>Skipped cards are still here.':'')+(id==='iso1'?isoRef():''),'Back to map',null,true);
   ov.querySelector('.celebbig').textContent=N.length?'🌟':'✅';if(id==='iso1'&&!only)ov.classList.add('srref');if(N.length)srBtnAdd(ov,'Next: '+srLvTxt(N[0]),()=>startStep(N[0]));if(rv)srBtnAdd(ov,'Review other cards',()=>srReview(id));}
 function isoRef(){const A=[180,56],B=[62,236],C=[298,236],t=(x,y,s,c,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="17" font-weight="800" fill="${c}">${s}</text>`,
-    arc=(p,q,r,R)=>{const u=v=>{const l=Math.hypot(v[0]-p[0],v[1]-p[1]);return [p[0]+(v[0]-p[0])/l*R,p[1]+(v[1]-p[1])/l*R];},a=u(q),b=u(r),cr=(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return `<path d="M${p} L${a} A${R},${R} 0 0 ${cr>0?1:0} ${b} Z" fill="${WARN}" fill-opacity=".3" stroke="${WARN}" stroke-width="3"/>`;},
+    arc=(p,q,r,R,n)=>{const u=v=>{const l=Math.hypot(v[0]-p[0],v[1]-p[1]);return [p[0]+(v[0]-p[0])/l*R,p[1]+(v[1]-p[1])/l*R];},a=u(q),b=u(r),cr=(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return `<path d="M${p} L${a} A${R},${R} 0 0 ${cr>0?1:0} ${b} Z" fill="${WARN}" fill-opacity=".3" stroke="${WARN}" stroke-width="3"/>${n?`<path d="M${u(q).map((v,i)=>v+(v-p[i])*.17)} A${R*1.17},${R*1.17} 0 0 ${cr>0?1:0} ${u(r).map((v,i)=>v+(v-p[i])*.17)}" fill="none" stroke="${WARN}" stroke-width="3"/>`:''}`;},
     tick=(p,q)=>{const m=[(p[0]+q[0])/2,(p[1]+q[1])/2],l=Math.hypot(q[0]-p[0],q[1]-p[1]),n=[-(q[1]-p[1])/l*9,(q[0]-p[0])/l*9];return `<path d="M${m[0]-n[0]},${m[1]-n[1]} L${m[0]+n[0]},${m[1]+n[1]}" stroke="${ACC}" stroke-width="3"/>`;};
-  return `<div class="isoref"><div class="isoreft">Isosceles triangle</div><svg viewBox="0 0 360 274" width="100%" style="max-width:380px" font-family="inherit">${arc(A,B,C,44)}${arc(B,C,A,36)}${arc(C,A,B,36)}<path d="M${A} L${B} L${C} Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>${tick(A,B)}${tick(A,C)}<circle cx="${A[0]}" cy="${A[1]}" r="6" fill="${GOOD}"/>
+  return `<div class="isoref"><div class="isoreft">Isosceles triangle</div><svg viewBox="0 0 360 274" width="100%" style="max-width:380px" font-family="inherit">${arc(A,B,C,38,2)}${arc(B,C,A,36)}${arc(C,A,B,36)}<path d="M${A} L${B} L${C} Z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>${tick(A,B)}${tick(A,C)}<circle cx="${A[0]}" cy="${A[1]}" r="6" fill="${GOOD}"/>
    ${t(180,38,'apex',GOOD)}${t(100,140,'leg',ACC,'end')}${t(260,140,'leg',ACC,'start')}${t(180,255,'base',ACC)}${t(228,89,'apex angle',WARN,'start')}<path d="M223,83 H182 M189,78.5 L181,83 L189,87.5" fill="none" stroke="${WARN}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${t(82,255,'base angle',WARN)}${t(278,255,'base angle',WARN)}</svg></div>`;}
 /* ---------- map ---------- */
 /* the next level: the first one with cards still to learn, then one with review cards */
