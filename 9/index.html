@@ -3421,10 +3421,10 @@ function miMsg(){const b=document.querySelector('#card .ftr [data-xw]'),now=Date
   /* it goes when the student starts typing or taps, but not before 6 seconds */
   const off=()=>{d.remove();b.classList.remove('miglow');},act=()=>{if(!d.isConnected)return end();const left=now+6000-Date.now();if(left<=0){end();off();}else{end();setTimeout(off,left);}},end=()=>['pointerdown','keydown','input'].forEach(n=>document.removeEventListener(n,act,true));
   ['pointerdown','keydown','input'].forEach(n=>document.addEventListener(n,act,true));}
-/* ===== our own keyboard instead of the phone's (Alina, Dec 26): teacher view only for now, on phones and tablets, in every answer box of a card.
+/* ===== our own keyboard instead of the phone's (Alina, Dec 26): for everybody, on phones and tablets, in every answer box of a card.
    The boxes get inputmode="none", so the phone's keyboard stays away. The main keys never change; log, π, trig functions and side letters stand in a row above them,
    on all versions of the cards that need them. A key on a real keyboard hides it */
-const kbOn=()=>TEACHER&&matchMedia('(hover:none) and (pointer:coarse)').matches,kbBox=e=>!!e&&e.tagName==='INPUT'&&(e.id==='xin'||(e.matches('.lbox')&&!!e.closest('#card')));
+const kbOn=()=>matchMedia('(hover:none) and (pointer:coarse)').matches,kbBox=e=>!!e&&e.tagName==='INPUT'&&(e.id==='xin'||(e.matches('.lbox')&&!!e.closest('#card')));
 const KBROWS=[['<','>','≤','≥','≠'],['a','b','c','1','2','3','+','(',')'],['e','k','m','4','5','6','−','^','√'],['n','p','x','7','8','9','·','/','|'],['y','z','↵','.','0','=','←','→','⌫']];
 function kbTop(){const K=$('card'),id=CUR&&CUR.card&&CUR.card.id,has=q=>!!K.querySelector(q),o=[];if(id==='SOH')return ['s','o','h','t'];if(has('#ln'))return ['d','f','q','r'];
   K.querySelectorAll('.fgrid [data-xk^="fn:"]').forEach(b=>{const f=b.dataset.xk.split(':')[1];if(!o.includes(f))o.push(f);});
@@ -4514,7 +4514,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 26, 12:56 PM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 26, 1:46 PM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <button class="chip" id="wswb" title="Which cards a class or group gets">Who sees what</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
