@@ -54,7 +54,7 @@ h1{font-size:28px;font-weight:700;margin:0 0 12px;letter-spacing:-.3px}
 .sym{font-size:46px;font-weight:400;line-height:1.4;word-spacing:.15em;text-align:center;text-align-last:center}
 .vs{font-size:20px;color:var(--muted);margin:6px 0;letter-spacing:.1em}
 .ask{font-size:18px;color:var(--muted);margin-top:14px;font-weight:400}
-.def{font-size:24px;font-weight:500;line-height:1.4;max-width:580px}
+.trio{color:#9a4fdc;font-weight:800;white-space:nowrap}@media(max-width:480px){.sym .trio{font-size:min(1em,9vw)}}.def{font-size:24px;font-weight:500;line-height:1.4;max-width:580px}
 .def .sm{display:block;font-size:17px;font-weight:400;color:var(--muted);margin-top:8px}
 .q{font-size:22px;font-weight:500;line-height:1.45;max-width:600px;margin-bottom:6px}
 .fig{width:100%;max-width:440px;height:auto;margin:6px 0 12px;overflow:visible}
@@ -341,6 +341,41 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 .lvbd{position:absolute;z-index:2;right:-6px;top:-14px;background:#2456d6;color:#fff;border:2px solid #fff;border-radius:12px;font-size:12px;line-height:1.3;padding:2px 8px;box-shadow:0 1px 4px rgba(0,0,0,.4);text-shadow:none;white-space:nowrap}
 .lvb:has(.lvbd) .lvt{padding-top:4px}.lvt .newtag{text-shadow:none}#gonext{white-space:normal!important;text-align:left;min-width:0;max-width:100%}
 .mstep.lvred.locked,.mstep.lvb.locked{opacity:.7}.mstep.lvred.next,.mstep.lvb.next{outline:3px solid var(--accent);outline-offset:2px}
+.chap{display:flex;gap:8px;border-top:1px solid var(--line);padding:10px 0 6px}.chapt{width:110px;flex:none;font-weight:800;font-size:16px;line-height:1.2;padding-top:5px}.chapr{flex:1;min-width:0;display:flex;flex-direction:column;gap:11px}
+.srow{display:flex;gap:8px}.srowt{width:84px;flex:none;font-weight:600;font-size:14px;line-height:1.15;padding-top:6px}.srow.nol .srowt{display:none}.srow .mapsteps{flex:1;min-width:0;gap:11px 4px;align-items:flex-start}
+.srow .mwrap{gap:0;max-width:100%}.srow .mstep{min-width:0!important}.srow .mstep.lvb{padding:5px 10px 21px;font-size:13.5px;line-height:1.2;min-width:136px!important}.srow .mstep.lvb.one{padding:6px 10px;min-width:0!important}.srow .lvin u{bottom:3px;font-size:12px}.srow .thbtn{margin-left:-9px;flex:none}
+.srow .lvbd{top:-11px;right:2px;font-size:11px;padding:1px 6px}.srow .lvb:has(.lvbd) .lvt{padding-top:3px}
+@media(max-width:560px){.chap{display:block;padding:5px 0 7px}.chapt{width:auto;padding:0 0 2px;font-size:17px}.srow{display:block}.srowt{width:auto;padding:0 0 9px}.srow.nol .srowt{display:none}.srow.nol .mapsteps{padding-top:7px}.chapr{gap:8px}.srow .mapsteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.srow .mwrap{display:flex}.srow .mstep.mstep{flex:1;min-width:0!important}.srow .thbtn{margin-left:-14px}.srow .mwrap:has(.thbtn) .lvt{padding-right:5px}.srow .mwrap:has(.thbtn) .lvbd{right:6px}}
+/* ---------- the pink triangle: concurrency points (Alina, Dec 25) ---------- */
+#card:has(.cnc){min-height:0;padding:38px 8px 8px;justify-content:flex-start;cursor:default}#card:has(.cnc):not(:has(.whog)){padding-bottom:24px}body:has(#card .cnc):not(:has(#card .cnc.over)) #flip,body:has(#card .cnc) #stuckwrap{display:none}
+.cnc{--tri:#eaf0fb;--csoft:#fff6d6;--median:#1d5fd0;--bis:#0b8a4b;--alt:#c25400;--hot:#ff2fa8;--hott:#d1107e;--kt:#fff;position:relative;width:100%;display:flex;gap:8px;text-align:left;font-size:16px;line-height:1.25;color:var(--ink)}
+@media(prefers-color-scheme:dark){.cnc{--tri:#2b344c;--csoft:#3d3620;--median:#7fb0ff;--bis:#4fd894;--alt:#ffa04d;--hott:#ff7cc8;--kt:#10131a}}
+.cnc .cbox{position:relative;flex:1;min-width:0;user-select:none;-webkit-user-select:none}
+.cnc svg{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;display:block;overflow:hidden}
+.cnc .cv{cursor:grab;touch-action:none}.cnc .cv:active{cursor:grabbing}
+.cnc .ch{position:absolute;display:flex;flex-direction:column;gap:2px;transition:opacity .15s}.cnc.moving .ch{opacity:0;pointer-events:none}
+.cnc .ch button{font:700 13px/1 Nunito,system-ui,sans-serif;height:26px;padding:0 6px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.cnc .ch button[aria-pressed=true]{color:var(--kt);border-color:transparent;background:var(--k)}.cnc .ch button:disabled{opacity:.35;cursor:default;text-decoration:line-through}
+.cnc.frozen .cv,.cnc.frozen .ch,.cnc.frozen .cside{pointer-events:none}.cnc.frozen .ch,.cnc.frozen .cside{opacity:.3}
+@keyframes cncwait{50%{box-shadow:0 0 0 4px var(--hot)}}.cnc.pick:not(.frozen) .ch:not(:has([aria-pressed=true])){animation:cncwait 1.3s infinite;border-radius:10px}
+.cnc svg text{font:700 14.5px Nunito,system-ui,sans-serif;fill:var(--ink);text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;pointer-events:none}.cnc svg .an{stroke:var(--tri)}
+.cnc svg .cpct{font-size:32px;font-weight:800;fill:var(--hot);stroke-width:5px}
+@keyframes cncring{from{r:6px;opacity:1}to{r:30px;opacity:0}}.cnc .ring{animation:cncring 1.1s ease-out 4;opacity:0}
+.cnc .cpop{position:absolute;z-index:3;width:max-content;max-width:min(500px,calc(100% - 8px));background:var(--csoft);border:4px solid var(--hot);border-radius:20px;padding:10px 16px 14px;font-size:21px;line-height:1.28;font-weight:700;text-align:center;text-wrap:balance;box-shadow:0 10px 40px rgb(0 0 0/.38)}.cnc .cpop[hidden]{display:none}
+@keyframes cncpop{from{transform:scale(.6);opacity:0}}.cnc .cpop.new{animation:cncpop .38s cubic-bezier(.2,1.6,.4,1)}
+.cnc .cpop h2{margin:0 0 2px;font-size:29px;line-height:1.15;color:var(--hott)}.cnc .cpop p{margin:8px 0 0}.cnc .cpop b{font-weight:800}.cnc .hotw{color:var(--hott);font-weight:800}
+.cnc mark{background:var(--hot);color:#fff;font-weight:900;font-size:1.25em;border-radius:9px;padding:1px 9px 3px;white-space:nowrap;display:inline-block;line-height:1.1;margin:3px 0}
+.cnc .cbs{display:flex;gap:10px;justify-content:center;margin-top:10px}.cnc .cb{font:700 16px Nunito,system-ui,sans-serif;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:8px 14px;cursor:pointer;white-space:nowrap}.cnc .cb.pri{background:#2f6fde;border-color:#2f6fde;color:#fff}.cnc .cb:disabled{opacity:.4;cursor:default}.cnc .cpop .cb{font-size:19px;padding:8px 24px}
+.cnc .cq{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}.cnc .cq span{min-width:178px;text-align:right}.cnc .cpop .cq .cb{padding:6px 16px}.cnc .cq .on{background:#2f6fde;border-color:#2f6fde;color:#fff}
+.cnc .cnb{white-space:nowrap}.cnc .cside{width:222px;flex:none;display:flex;flex-direction:column;gap:6px;padding-top:2px}.cnc .cside[hidden]{display:none}.cnc .cside h3{margin:0;font-size:17px;line-height:1.2;font-weight:800}
+.cnc .crow{display:grid;grid-template-columns:1fr 40px 52px;align-items:center;border-top:1px solid var(--line);padding:5px 0;font-weight:700}.cnc .crow.hd{border:0;padding:0;font-size:12.5px;line-height:1.05;color:var(--muted);text-align:center;align-items:end}.cnc .crow small{display:block;font-weight:600;font-size:13px;color:var(--muted)}
+.cnc .ck{justify-self:center;width:30px;height:30px;border-radius:9px;border:2px solid var(--muted);background:var(--card);color:transparent;font:900 19px/1 Nunito,sans-serif;padding:0;cursor:pointer}.cnc .ck.on{color:#fff;background:var(--good);border-color:var(--good)}.cnc .ck.no.on{background:var(--muted);border-color:var(--muted)}.cnc .ck.off:not(.on){opacity:.3}.cnc .ck.can:not(.on){border-color:var(--hot);animation:cncwait 1s infinite}
+.cnc .crow .cmsg{grid-column:1/-1;font-size:14px;color:var(--bad);line-height:1.15}.cnc .crow .chint{grid-column:1/-1;font-size:14.5px;font-weight:600;line-height:1.25;background:var(--csoft);border-radius:8px;padding:5px 8px;margin-top:4px}
+.cnc .bulb{border:0;background:none;padding:0 2px;font-size:16px;line-height:1;cursor:pointer;vertical-align:-1px}
+.cnc.free .crow{grid-template-columns:1fr auto}.cnc .cfound{font-weight:700;color:var(--good)}.cnc .cfind{display:flex;align-items:center;gap:9px;font-weight:800;border:1.5px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);color:var(--ink);font-family:Nunito,sans-serif;font-size:17px;cursor:pointer}.cnc .cfind .ck{flex:none;pointer-events:none}
+.cnc .crep{position:absolute;right:0;top:-31px;font-size:13px;padding:3px 9px}#thcard:has(.cnc){min-height:0;padding:8px 8px 20px;justify-content:flex-start}#thcard .ref:has(.cnc){width:100%}#thcard:has(.cnc) .rtitle{margin-bottom:4px}
+@media(max-width:600px){.cnc .crep span{display:none}.cnc{flex-direction:column;gap:4px}.cnc .cbox{flex:none}.cnc .cside{width:auto;gap:3px}.cnc .crow{padding:2px 0;grid-template-columns:1fr 56px 70px}.cnc .crow small{display:inline}.cnc .ck{width:27px;height:27px}.cnc .cpop{font-size:18px;padding:8px 10px 11px}.cnc .cpop h2{font-size:24px}.cnc svg text{font-size:13px;stroke-width:3px}.cnc svg .cpct{font-size:27px}.cnc .ch button{height:29px;font-size:12.5px;padding:0 5px}.cnc .cq span{min-width:150px}}
+@media(prefers-reduced-motion:reduce){.cnc *{animation:none!important}}
 .lvst{display:flex;flex-wrap:wrap;gap:4px}.lvst em{font:800 12px/1.25 Nunito,system-ui,sans-serif;white-space:nowrap;padding:2px 7px 3px;border-radius:7px;border:1px solid rgba(0,0,0,.4);color:#1d1408;text-shadow:0 0 2px #fff,0 0 3px #fff}.lvst .kcr{color:#fff;text-shadow:0 0 2px #3a0a00,0 0 2px #3a0a00}
 .lvleg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:2px 0 10px}.lvleg em{font:800 clamp(8.5px,2.6vw,12.5px)/1.25 Nunito,system-ui,sans-serif;text-align:center;white-space:nowrap;padding:2px 0 3px;border-radius:7px;border:1px solid rgba(0,0,0,.4);color:#1d1408;text-shadow:0 0 2px #fff,0 0 3px #fff}.lvleg .kcr{color:#fff;text-shadow:0 0 2px #3a0a00,0 0 2px #3a0a00}
 .mstep.lvb.one{min-width:0;padding:5px 11px;font-size:13.5px;border-radius:12px}.mstep.lvb.one .lvin{border-radius:10px}
@@ -1520,7 +1555,9 @@ function pwpStateTyped(){return typedQ(SYM('PWP','What does PWP state?'),s=>{if(
    CONGRUENCE
    ===================================================================== */
 const RD=r=>r==='AAS'?'AAS (SAA)':r;
-const RULEFULL={SSS:'Side, Side, Side',SAS:'Side, Angle, Side',ASA:'Angle, Side, Angle',AAS:'Angle, Angle, Side (SAA: Side, Angle, Angle)'};
+/* groups like "angle, side, angle" in the text of Congruence 3: in quotes, in one color, never on two lines (Alina, Dec 25) */
+const TRIO=t=>`<span class="trio">“${t}”</span>`;
+const RULEFULL={SSS:TRIO('Side, Side, Side'),SAS:TRIO('Side, Angle, Side'),ASA:TRIO('Angle, Side, Angle'),AAS:TRIO('Angle, Angle, Side')+' (SAA: '+TRIO('Side, Angle, Angle')+')'};
 const RULEIF={SSS:'IF two triangles have 3 matching sides, THEN they are congruent.',
   SAS:'IF two triangles have 2 matching sides and a matching angle BETWEEN those sides, THEN they are congruent.',
   ASA:'IF two triangles have 2 matching angles and a matching side BETWEEN those angles, THEN they are congruent.',
@@ -2511,7 +2548,7 @@ function walkCard(){const T=realTri();const r1=rf(-.4,.4),r2=r1+rf(90,270)*D2R;c
   const fix=p=>{const o=ccwOrder(p);return o[0]===0?p:p;};
   const svg=SVGW(ringSVG(pp1,Tr,{anim:A,dirArrow:{t:(b+D).toFixed(2)}})+ringSVG(pp2,Tr,{anim:A,dirArrow:{t:(b+D).toFixed(2)}}),900,470);
   const seq=allSeqText(pp1,Tr,{t:'a',k:0});
-  return {kind:'flip',anim:b+D+0.4,animStrict:true,front:`<div class="term" style="font-size:22px;line-height:1.45">These two triangles are congruent. Let's take a walk around each one! 🐞<br>We'll walk <b>in the same direction</b> around both and write down everything we meet.</div>`+SVGW([pp1,pp2].map(v=>triSVG(v.map(q=>add(mul(sub(q,cen(v)),1.6),cen(v))),Tr,{show:{s:[],a:[]}})).join(''),900,470)+`<div style="text-align:center;margin:6px 0 2px"><button class="btn primary" style="font-size:18px;padding:10px 22px">🐞 Start the walk!</button></div>`,
+  return {kind:'flip',only:true,anim:b+D+0.4,animStrict:true,front:`<div class="term" style="font-size:22px;line-height:1.45">These two triangles are congruent. Let's take a walk around each one! 🐞<br>We'll walk <b>in the same direction</b> around both and write down everything we meet.</div>`+SVGW([pp1,pp2].map(v=>triSVG(v.map(q=>add(mul(sub(q,cen(v)),1.6),cen(v))),Tr,{show:{s:[],a:[]}})).join(''),900,470)+`<div style="text-align:center;margin:6px 0 2px"><button class="btn primary" style="font-size:18px;padding:10px 22px">🐞 Start the walk!</button></div>`,
     back:svg+`<div class="fadein" style="animation-delay:${b+D}s">${DEF('Compare the circles: we met the same numbers in the <b>same order</b> around each triangle.','When triangles are congruent, we meet all the sides and angles in the same order if we walk around each triangle in the same direction. That order is the triangle\'s <b>sequence</b>.')}<div class="seqline">${seq} → …</div><div class="seqline">${seq} → …</div></div>`};}
 /* card: type the sequence of the left triangle; does the right one have the same sequence? */
 function genSeqCard(cong){const T=realTri();const start=(!cong||kflip('side',.5))?{t:'s',k:ri(0,2)}:{t:'a',k:ri(0,2)};
@@ -2548,7 +2585,7 @@ function flipCard(){const T=realTri();const r1=rf(0,2*Math.PI),r2=rf(0,2*Math.PI
   const seqH=s=>s.map(it=>`<span style="color:${it.t==='a'?KC.ang:KC.side};font-weight:800">${it.txt}</span>`).join(' → ');
   const q=choice('These are congruent. I am sure I didn\'t have to tell you this. 😉',front+'<div class="ask2">Do you think they will <b>still be congruent</b> if we <b>flip</b> one of the triangles?</div>',['Still congruent','Not congruent anymore'],0,
     backSvg+EXP('They are still congruent! They have the same measures for all 3 angles and all 3 sides.','We just have to walk around them in <b>different directions</b> to see the same sequence.')+`<div class="seqline">↺ ${seqH(s1)}</div><div class="seqline">↻ ${seqH(s2)}</div>`,{cols:2});
-  return q;}
+  q.frontClick=1.1;return q;}
 /* card: two copies of the same ____ (animation: rotate/flip one onto the other; can't be skipped) */
 function copiesCard(){const T=realTri(),W=900,H=700,O=P(W/2,H/2),dist=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y);
   /* twice as big as before (Alina, Dec 25), 1.5 times where twice doesn't fit. Each triangle turns around the middle of the smallest circle around it, so it stays inside the drawing; no triangle stands on another one */
@@ -2601,24 +2638,24 @@ function exprCard(){const T=realTri();const [p1,p2]=pairPts(T,false);
   const fig=SVGW(triSVG(p1,T,{show:{s:[],a:[]}})+triSVG(p2,T,{show:{s:[],a:[]}})+labs(p1,L1)+labs(p2,L2),900,390);
   const col=L=>`<div class="exprcol">${L.map((l,k)=>`<div>∠${l} = ${exprFor(T.ang[k])}°</div>`).join('')}${L.map((l,k)=>`<div><i>${l.toLowerCase()}</i> = ${exprFor(T.side[k])}</div>`).join('')}</div>`;
   const bud=`<div class="laugh"><div class="lbud">${buddySVG(false,'laugh')}<span class="ha h1">HA!</span><span class="ha h2">HA!</span><span class="ha h3">HA!</span></div><div class="bub">NOT WHAT YOU EXPECTED, HUH? 😈</div></div>`;
-  return {kind:'flip',front:DEF('Sometimes we have to figure out whether or not two triangles are congruent. Easy, right? Just check if all pairs of sides and angles are congruent! You\'ve done it today, you are an expert!'),
+  return {kind:'flip',only:true,front:DEF('Sometimes we have to figure out whether or not two triangles are congruent. Easy, right? Just check if all pairs of sides and angles are congruent! You\'ve done it today, you are an expert!'),
     back:`<div class="term">…Or are you? 😏</div><div class="term" style="font-size:20px">Are these congruent?</div>${fig}<div class="exprwrap">${col(L1)}${col(L2)}</div>${bud}${EXP('Move on before I make you evaluate all of these and compare them! 😈')}`};}
-const somePartsCard=()=>({kind:'flip',front:DEF('So sometimes we can\'t, or REALLY don\'t want to, compare all 6 parts of two triangles.'),back:DEF('Luckily for us, comparing just SOME parts of the triangle sequences is enough! 🎉')});
+const somePartsCard=()=>({kind:'flip',only:true,front:DEF('So sometimes we can\'t, or REALLY don\'t want to, compare all 6 parts of two triangles.'),back:DEF('Luckily for us, comparing just SOME parts of the triangle sequences is enough! 🎉')});
 function oneAngleCard(){const a=ri(40,75);const tris=[];for(let n=0;n<200&&tris.length<3;n++){const b=ri(30,110),c=180-a-b;if(c<25)continue;if(tris.some(t=>Math.abs(t.b-b)<14))continue;tris.push({b,c});}
   const pics=tris.map((t,k)=>{const L=ri(110,170),A=P(0,0),B=P(L,0),AC=L*Math.sin(t.b*D2R)/Math.sin(t.c*D2R),C=P(AC*Math.cos(a*D2R),-AC*Math.sin(a*D2R));const g=cen([A,B,C]);const c=P(150+k*300,160);
     const p=[A,B,C].map(q=>add(sub(q,g),c));return `<polygon points="${p.map(q=>K2(q.x)+','+K2(q.y)).join(' ')}" fill="none" stroke="${KC.ink}" stroke-width="3"/><path d="${pathD(arcPath(p[0],p[1],p[2],22))}" fill="none" stroke="${KC.ang}" stroke-width="3.2"/>`+txt(partPos(p,'a',0,{ang:[a,60,60]}),a+'°',KC.ang,{size:17});}).join('');
-  return choice(`But which parts exactly? Do you think knowing that both triangles have an angle of <b>${a}°</b> is enough to say they are congruent?`,'',['Yes','No'],1,SVGW(pics,900,300)+EXP('Not really. There are so many differently shaped triangles with this angle!'),{cols:2});}
+  return choice(`But which parts exactly? Do you think knowing that both triangles have an angle of <b>${a}°</b> is enough to say they are congruent?`,'',['Yes','No'],1,SVGW(pics,900,300)+EXP('Knowing one angle isn\'t enough. There are so many differently shaped triangles with this angle!'),{cols:2});}
 function howManyCard(){const T=realTri();const r1=rf(-.35,.35);const p1=placeTri(T.pts,r1,false,P(225,235),1.1),p2=placeTri(T.pts,r1,false,P(675,235),1.1);
   const fig=SVGW(ringSVG(p1,T,{})+ringSVG(p2,T,{}),900,470);const opts=['1','2','3','4','5','6'];
   const q=choice('Mathematicians have figured out exactly which parts have to match for us to be sure two triangles are congruent.<br><br><b>At least</b> how many parts out of 6 do you think have to match to guarantee that the triangles are congruent?',fig,opts,2,
-    DEF('We need to know at least 3, and it can be different sets of 3.','Not every set of 3 works, though. Let\'s see which ones do!'),{cols:3});
+    DEF('We need to know at least 3, and it can be different sets of 3.<br>Not every set of 3 works, though. Let\'s see which ones do!'),{cols:3});
   q.wrongWhy={0:'1 part is not enough: lots of different triangles share 1 side or 1 angle.',1:'2 parts are still not enough: you can build different triangles with them.',3:'4 matching parts would work, but you don\'t need that many!',4:'5 would work, but that\'s more than you need!',5:'All 6 is what congruent means. We want a shortcut!'};return q;}
 /* C59: why do we have congruence rules? real measures, 3 bright + 3 gray */
 const whyRulesCard2=()=>{const T=realTri();const [p1,p2]=pairPts(T,true);const rule=pick(['SSS','SAS','ASA']);
   let bright;if(rule==='SSS')bright={s:[0,1,2],a:[]};else if(rule==='SAS'){const v=ri(0,2);bright={s:others(v),a:[v]};}else{const k=ri(0,2);bright={s:[k],a:sideEnds(k)};}
   const dim={s:[0,1,2].filter(x=>!bright.s.includes(x)),a:[0,1,2].filter(x=>!bright.a.includes(x))};const PALc=['#2f6fd6','#d6409f','#1f9d6b'];
   const order=[...bright.s.map(k=>'s'+k),...bright.a.map(k=>'a'+k)];const col=(t,k)=>order.includes(t+k)?PALc[order.indexOf(t+k)]:null;
-  return {kind:'flip',front:TERMQ('So, why do we have congruence rules?'),back:SVGW(triSVG(p1,T,{dim,col})+triSVG(p2,T,{dim,col}))+DEF('To save effort!','Congruent triangles have all 6 pairs of parts congruent (3 sides and 3 angles). A congruence rule lets us check just 3 pairs (example shown in color). If those 3 pairs are congruent, the other 3 pairs must be congruent too (in gray).')};};
+  return {kind:'flip',only:true,front:TERMQ('So, why do we have congruence rules?'),back:SVGW(triSVG(p1,T,{dim,col})+triSVG(p2,T,{dim,col}))+DEF('To save effort!','Congruent triangles have all 6 pairs of parts congruent (3 sides and 3 angles). A congruence rule lets us check just 3 pairs (example shown in color). If those 3 pairs are congruent, the other 3 pairs must be congruent too (in gray).')};};
 /* three circles: which subsequence is which rule? (match) */
 function ruleRing(c,R,hi,arc){const ang=k=>(-90+k*60)*D2R;const at=(k,r)=>P(c.x+r*Math.cos(ang(k)),c.y+r*Math.sin(ang(k)));
   /* equilateral triangle: corners line up with the "angle" words (0,2,4), sides with the "side" words (1,3,5) */
@@ -2628,9 +2665,9 @@ function ruleRing(c,R,hi,arc){const ang=k=>(-90+k*60)*D2R;const at=(k,r)=>P(c.x+
   [0,1,2,3,4,5].forEach(k=>{const w=k%2===0?'angle':'side';const on=hi.includes(k);h+=txt(at(k,R),w,on?(w==='angle'?KC.ang:KC.side):'var(--muted)',{size:on?19:15,fw:on?900:600,attr:on?'':'opacity=".28"'});});
   return h;}
 function matchRulesCard(){const R=104;const sets=[{k:'ASA',hi:[0,1,2],arc:[0,2],name:'angle, side, angle'},{k:'SAS',hi:[1,2,3],arc:[1,3],name:'side, angle, side'},{k:'SSS',hi:[1,3,5],arc:null,name:'side, side, side'}];
-  const svg=SVGW(sets.map((st,n)=>{const c=P(150+n*300,145);return ruleRing(c,R,st.hi,st.arc)+txt(P(c.x,292),st.name,'var(--ink)',{size:19})+txt(P(c.x,318),'('+st.k+')','var(--ink)',{size:19,fw:900});}).join(''),900,335);
-  return {kind:'flip',front:DEF('If any of these 3 subsequences is the same in two triangles, those triangles are congruent. We call these subsequences <b>CONGRUENCE RULES</b>.')+svg,
-    back:svg+EXP('In angle, side, angle and side, angle, side the 3 parts come right after each other in the sequence.','In side, side, side the sides are not next to each other in the sequence (there is an angle between each two sides).')};}
+  const svg=SVGW(sets.map((st,n)=>{const c=P(150+n*300,145);return ruleRing(c,R,st.hi,st.arc)+txt(P(c.x,292),'“'+st.name+'”','#9a4fdc',{size:19})+txt(P(c.x,318),'('+st.k+')','var(--ink)',{size:19,fw:900});}).join(''),900,335);
+  return {kind:'flip',only:true,front:DEF('If any of these 3 subsequences is the same in two triangles, those triangles are congruent. We call these subsequences <b>CONGRUENCE RULES</b>.')+svg,
+    back:svg+EXP(`In ${TRIO('angle, side, angle')} and ${TRIO('side, angle, side')} the 3 parts come right after each other in the sequence.<br>In ${TRIO('side, side, side')} the sides are not next to each other in the sequence (there is an angle between each two sides).`)};}
 /* why does SSS / SAS / ASA work? (animations) */
 const WHYTXT={SSS:'If we have 3 segments of fixed length, there is only ONE way to build a triangle from them. There\'s no room to make a different one.',
   SAS:'If we have 2 sides of fixed length and the angle between them is fixed, there is only ONE way to close the triangle: connect the two free ends.',
@@ -2672,7 +2709,7 @@ function whyRuleCard(rule){return ()=>{const T=realTri();const W=900,H=400;const
     h+=`<g opacity="0"><set attributeName="opacity" to="1" begin="${at(5.9)}" fill="freeze"/>${seg(dist(B,Cp),B,B,null,back,[back,fB+50,fB-20,fB+9,fB-3,fB],5.9,KC.dim,true,4)}</g>`;
     done=8.4;h+=lab('s',2,done,cols[2])+lab('a',0,done,KC.ang)+lab('a',1,done,KC.ang);}
   const btn=`<g id="${id}" data-anim-start="1" style="cursor:pointer"><rect x="350" y="352" width="200" height="40" rx="13" fill="${KC.start}"/>${txt(P(450,372),'▶ Click to try','#fff',{size:18,noHalo:true})}<set attributeName="opacity" to="0" begin="${B0}" fill="freeze"/></g>`;
-  return {kind:'flip',anim:done+0.3,animClick:true,front:SYM(rule==='SSS'?'side, side, side (SSS)':rule==='SAS'?'side, angle, side (SAS)':'angle, side, angle (ASA)','Why does this rule work?'),
+  return {kind:'flip',only:true,anim:done+0.3,animClick:true,front:SYM(TRIO(rule==='SSS'?'side, side, side':rule==='SAS'?'side, angle, side':'angle, side, angle')+` (${rule})`,'Why does this rule work?'),
     back:DEF(WHYTXT[rule])+SVGW(h+btn,W,H)+`<div class="afteranim">${EXP('So any two triangles with these 3 parts matching must be exact copies of each other: they\'re congruent!')}</div>`};};}
 /* AAS: none of our rules apply... */
 function aasIntroCard(){const T=realTri();const [p1,p2]=pairPts(T,true);const s0=ri(0,2);const x=(s0+1)%3;const third=3-s0-x;/* angles at s0 and x; side s0 is not between them */
@@ -2684,10 +2721,10 @@ function aasIntroCard(){const T=realTri();const [p1,p2]=pairPts(T,true);const s0
   const opts=['AAS','SAA','SSA','AAA','SAAS','AASA','SASA','SAAA'];
   const q=choice(`<div class="longq"><p>None of our three rules works here: we have two angles and a side, but the side is <b>NOT between</b> the angles.</p>
 <p>But we can find the third angle: 180° − ${T.ang[s0]}° − ${T.ang[x]}° = ${T.ang[third]}°. Click the button to add it.</p>
-<p>Now we can use <b>angle, side, angle</b> (${T.ang[x]}°, ${T.side[s0]}, ${T.ang[third]}°)!</p>
+<p>Now we can use ${TRIO('angle, side, angle')} <span style="white-space:nowrap">(${T.ang[x]}°, ${T.side[s0]}, ${T.ang[third]}°)!</span></p>
 <p>We don't want to do this every time, so there is a rule for when the side is NOT between the angles. <b>What do you think it's called?</b></p></div>`,
-    fig,opts,0,figBack+EXP('Both AAS and SAA are correct! It\'s all about which direction we walk around the triangle: angle, angle, side or side, angle, angle.','We usually say AAS. (SSA would be two sides and an angle, and that is NOT a rule!)'),{cols:4});
-  q.alt=[1];q.wrongWhy={2:'SSA would mean two sides and one angle. Here we have two angles and one side. (And SSA is not a rule at all!)',3:'AAA has no side at all. Same angles but different sizes: not congruent!'};return q;}
+    fig,opts,0,figBack+EXP('Both AAS and SAA are correct! It\'s all about which direction we walk around the triangle: '+TRIO('angle, angle, side')+' or '+TRIO('side, angle, angle')+'.','We usually say AAS. (SSA would be two sides and an angle, and that is NOT a rule!)'),{cols:4});
+  q.frontClick=.6;q.alt=[1];q.wrongWhy={2:'SSA would mean two sides and one angle. Here we have two angles and one side. (And SSA is not a rule at all!)',3:'AAA has no side at all. Same angles but different sizes: not congruent!'};return q;}
 
 /* ---------- controllers ---------- */
 /* serve blocks in order; inside a block [..] the cards are shuffled */
@@ -3146,13 +3183,14 @@ function mapHTML(){
   const pm=PINMSG?`<div class="donebox">${PINMSG}</div>`:'';PINMSG='';
   let h=pm+lm+(jd?`<div class="donebox">🎉 You finished <b>${lvSh(jd)}</b>!${jdP?`<a class="btn primary" id="donesend" data-id="${jd.id}" href="${levelDoneHref(jd.id)}" target="_blank" rel="noopener">💾 Click this button to save your progress<span class="btnsub">(a page might open - just close it)</span></a>`:''}</div>`:'')+`${TEACHER?'<div class="codefind"><input id="cfbox" class="codein" placeholder="Card code, e.g. B3-EG3" autocomplete="off"><button class="btn small" id="cfgo">Open card</button><span id="cfmsg"></span><button class="btn small" id="wswb" title="Which cards a group gets">Who sees what</button>'+(()=>{const n=tonlySpecs().length;return n?`<button class="btn small" id="tonlyb" title="Cards that students don\'t have yet">Only in teacher view (${n})</button>`:'';})()+'</div><div class="pvlinks">Preview: <a href="#" data-pv="fin-new">Finished</a> · <a href="#" data-pv="fin-old">Finished (old link)</a> · <a href="#" data-pv="move-none">Moving screen</a> · <a href="#" data-pv="move-go">Moving (a little done)</a> · <a href="#" data-pv="move-stay">Moving (¾ done)</a></div>':''}<div class="maphead"><b>${TEACHER?'Teacher view: everything is unlocked':'Your path'}</b>${nu?`<button class="btn primary small" id="gonext">▶ Next up: ${lvLong(nu)}</button>`:jdP?'':STEPS.every(s=>isDone(s.id))?'<span class="champ">🏆 You finished everything!</span>':'<span class="champ">✓ All done for now</span>'}</div>`;
   h+=srLegend();
-  TOPIC_ORDER.forEach(t=>{h+=`<div class="maprow"><div class="maptopic">${t}</div><div class="mapsteps">`+STEPS.filter(s=>s.topic===t).map(s=>{const nw=isDone(s.id)&&pendUpd(s.id).length>0,d=isDone(s.id)&&!nw,u=unlocked(s)||nw;
+  const chs=[...CHAPS,...TOPIC_ORDER.map(t=>({t,rows:[{n:'',L:STEPS.filter(s=>s.topic===t&&!CHAT[s.id]).map(s=>[s.id])}]}))];/* a section that is not in CHAPS still shows, under its topic */
+  const has=w=>w.L.some(([id])=>STEPS.some(s=>s.id===id));chs.forEach(c=>{if(!c.rows.some(has))return;h+=`<div class="chap"><div class="chapt">${c.t}</div><div class="chapr">`;c.rows.filter(has).forEach(w=>{h+=`<div class="srow${w.n?'':' nol'}"><div class="srowt">${w.n}</div><div class="mapsteps">`+w.L.map(([id])=>STEPS.find(s=>s.id===id)).filter(Boolean).map(s=>{const nw=isDone(s.id)&&pendUpd(s.id).length>0,d=isDone(s.id)&&!nw,u=unlocked(s)||nw;
       const mp=d&&s.mastery?mPct(s.id):null,gold=mp>=100;const tip=s.mastery?(()=>{const m=String(((ST.lv||{})[s.id]||{}).extra||'').match(/Graduated: (\d+) of (\d+).*Mastered: (\d+) of (\d+)/);if(m){const g=((ST.gm||{})[s.id])||{},N=g.n||+m[4],mm=Math.min(N,Math.max(+m[3],Math.round(mPct(s.id)*N/100)));return `${d?N:Math.min(+m[1],N)}/${N} graduated, ${mm}/${N} mastered`;}const g2=((ST.gm||{})[s.id])||{};if(g2.n&&d){const N=g2.n,mm=Math.min(N,Math.max((g2.mast||[]).length,Math.round((mp||0)*N/100)));return `${N}/${N} graduated, ${mm}/${N} mastered`;}return mp!=null?`100% graduated, ${mp}% mastered`:'';})():'';
       const th=thOK(s)?`<button class="thbtn${refUnseen(s.id)?' thnew':''}" data-th="${s.id}" title="Review the theory cards. Nothing is graded, and your progress won't change.">📖</button>`:'';
       if(srIs(s.id))return `<span class="mwrap">${srBtn(s,unlocked(s),nu&&nu.id===s.id)}${th}</span>`;
       const red=!u||!(d||nw||lvStarted(s));const inner=`${gold?'★ ':d?'✓ ':u?'':'🔒 '}${lvIn(s)}${nw?' <span class="newtag">NEW</span>':''}${mp!=null&&!gold?`<span class="mpsub">${mp}% mastered</span>`:''}`;const fill=mp!=null&&mp>0&&!gold?`<span class="mfill" style="width:${mp}%"><span class="mfx" style="width:${(10000/mp).toFixed(3)}%">${inner}</span></span>`:'';
       const btn=`<button class="mstep ${gold?'gold':d?'done':u?'open':'locked'} ${nu&&nu.id===s.id?'next':''}${red?' lvred':''}" data-id="${s.id}" ${u?'':'disabled'} ${tip?`title="${tip}"`:''}>${fill}<span class="mtxt">${inner}</span></button>`;
-      return `<span class="mwrap">${btn}${th}</span>`;}).join('')+`</div></div>`;});
+      return `<span class="mwrap">${btn}${th}</span>`;}).join('')+`</div></div>`;});h+='</div></div>';});
   if(TEACHER)h+=`<div class="maprow"><div class="maptopic">Teacher</div><div class="mapsteps"><button class="mstep open" id="pquiz">🧪 Parallel lines quiz</button><button class="mstep open" id="ccheck">🎓 Class check</button></div></div>`;
   h+=`<div class="mapfoot"><button class="link" id="reset">Start over</button><span id="resetask" style="display:none">Erase all progress on this computer? <button class="btn small" id="resetyes">Yes, start over</button> <button class="btn small" id="resetno">No</button></span></div><div class="ftcredit">Created by Alina Ter-Saakov</div>`;
   return h;
@@ -3211,15 +3249,16 @@ function frontHTML(s,q){
 
   return h;
 }
-function cardCode(s){if(!s||!s.spec)return '';const st=s.home||step;/* a review card shows the code of its own level */const lv=st?((st.name.match(/Level (\d+)/)||[])[1]||''):'';const tp=st?{Basics:'B',Angles:'A',Triangles:'T',Congruence:'C','Statement | Reason format':'SR'}[st.topic]||'':'';
-  let h=5381;const id=String(s.spec.id);for(let k=0;k<id.length;k++)h=((h*33)^id.charCodeAt(k))>>>0;const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let t='';for(let k=0;k<3;k++){t+=A[h%A.length];h=Math.floor(h/A.length);}
-  return tp+lv+'-'+t;}
+function cardCode(s){if(!s||!s.spec)return '';const st=s.home||step;/* a review card shows the code of its own level */const lv=st?((st.name.match(/Level (\d+)/)||[])[1]||''):'';const tp=st?{Basics:'B',Angles:'A',Triangles:'T',Congruence:'C','Statement | Reason format':'SR'}[st.topic]||'':'';if(st&&(st.lv||st.id)==='conc1')return 'CP-'+cardHash(s);
+  return tp+lv+'-'+cardHash(s);}
+function cardHash(s){let h=5381;const id=String(s.spec.id);for(let k=0;k<id.length;k++)h=((h*33)^id.charCodeAt(k))>>>0;const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let t='';for(let k=0;k<3;k++){t+=A[h%A.length];h=Math.floor(h/A.length);}
+  return t;}
 /* teacher view: which groups and levels get a card (Alina, Dec 23). Every level is run through once per group, the way a student
    of that group gets it (once all right, once with each card missed first), so the line always follows the levels' own rules */
 let WHOM=null;const WHOSP={};/* card id: card */
 function whoMap(){if(WHOM)return WHOM;const M={},keep={GRP,TEACHER,ST,step,RUNMODE,JUSTDONE,save:saveStore,pause:LADPAUSE,rt:window.__realT};
   saveStore=()=>{};TEACHER=false;RUNMODE='';window.__realT=undefined;
-  try{STEPS.filter(st=>!/^sr\d*$/.test(st.id)).forEach(st=>['A','B','C','D'].forEach(g=>{WHOG=GRP=g;
+  try{STEPS.filter(st=>!/^sr\d*$/.test(st.id)&&(CONC_ON||st.id!=='conc1')).forEach(st=>['A','B','C','D'].forEach(g=>{WHOG=GRP=g;
     [0,1,0,1,0,1,0,1,0,1].forEach(miss=>{/* several rounds: some cards come up at random */ST={done:[],cards:{},sessions:0};step=st;const seen=new Set();
       const got=x=>{WHOSP[x.id]=WHOSP[x.id]||x;const m=M[x.id]=M[x.id]||{};(m[st.id]=m[st.id]||new Set()).add(g);};
       try{for(const c of st.groups()){let x,k=0;while(k++<600&&(x=c.next())){got(x);const bad=miss&&!seen.has(x.id);seen.add(x.id);try{c.result&&c.result(x,!bad,{});}catch(_){}
@@ -3246,9 +3285,18 @@ function cardHTML(s){
 }
 function formHref(question,msg){return REPORT_FORM_URL.replace('STUDENT',encodeURIComponent(PID)).replace('QUESTION',encodeURIComponent(question)).replace('MESSAGE',encodeURIComponent(msg));}
 /* on the screen a level is only its number, "Angles 4" (Alina, Dec 25). lvName and st.name stay as they are: the Tracker, the reports and the card codes read them */
-const lvNo=st=>(String(st.name).match(/^Level (\d+): /)||[])[1]||'';
-const lvShort=st=>lvNo(st)?`${st.topic} ${lvNo(st)}`:st.topic,lvSh=st=>`<span class="lvsn">${lvShort(st)}</span>`;
-const lvLong=st=>lvNo(st)?`${st.topic} ${lvNo(st)}: ${st.name.replace(/^Level \d+: /,'')}`:`${st.topic} · ${st.name}`,lvIn=st=>lvNo(st)?`${lvNo(st)}. ${st.name.replace(/^Level \d+: /,'')}`:st.name;
+/* the map: chapter > one row per subject > sections [id, title]. n = row name, say = the name in messages ("Angles 1"), else n, else the chapter */
+const CHAPS=[
+  {t:'Basics',rows:[{n:'',L:[['b1','Definitions'],['b2','Names'],['b3','Notation & More']]}]},
+  {t:'Angles',rows:[{n:'',L:[['a0','Definitions'],['a1','Names and notation'],['l1','Transversals: angle positions'],['l2','Transversals: angle pairs'],['l3','Parallel lines properties/criteria']]}]},
+  {t:'Triangle basics',rows:[{n:'',L:[['tri1','Definitions, angle sum, exterior angles'],['tri2','Classifying triangles'],['tri3','Special segments'],['tri6','Construct special segments'],['conc1','Concurrency points']]}]},
+  {t:'Congruence',rows:[{n:'',L:[['c0','Definitions and examples'],['cm','Find the missing measurements'],['c1','Congruence rules'],['c2','Which rule? (easy)'],['c3','Which rule? (medium)'],['c4','Which rule? (tricky)'],['cz','Z-angles'],['c5','Which rule? (hard)']]}]},
+  {t:'Special triangles',rows:[{n:'Isosceles',L:[['iso1','Definitions']]},/* next: 2 Base Angles Theorem, 3 Coincidence Theorem */{n:'Right',L:[]}]},
+  {t:'Circles',rows:[{n:'',L:[]}]},{t:'Quadrilaterals',rows:[{n:'',L:[]}]}];/* a row or chapter without sections doesn't show */
+const CHAT={};CHAPS.forEach(c=>c.rows.forEach(w=>w.L.forEach(([id,t],k)=>{CHAT[id]={row:w.say||w.n||c.t,no:k+1,t};})));
+const lvNo=st=>CHAT[st.id]?String(CHAT[st.id].no):(String(st.name).match(/^Level (\d+): /)||[])[1]||'',lvRow=st=>CHAT[st.id]?CHAT[st.id].row:st.topic,lvTtl=st=>CHAT[st.id]?CHAT[st.id].t:st.name.replace(/^Level \d+: /,'');
+const lvShort=st=>lvNo(st)?`${lvRow(st)} ${lvNo(st)}`:st.topic,lvSh=st=>`<span class="lvsn">${lvShort(st)}</span>`;
+const lvLong=st=>lvNo(st)?`${lvRow(st)} ${lvNo(st)}: ${lvTtl(st)}`:`${st.topic} · ${st.name}`,lvIn=st=>lvNo(st)?`${lvNo(st)}. ${lvTtl(st)}`:st.name;
 const lvShown=t=>String(t).replace(/ · Level (\d+): /,' $1: ');
 const lvName=st=>st.name.includes(':')?`${st.topic} ${st.name.split(':')[0]}`:st.topic;
 function lvRec(id){ST.lv=ST.lv||{};return ST.lv[id]=ST.lv[id]||{right:0,total:0,missed:{},secs:0};}
@@ -3272,7 +3320,8 @@ function paint0(){
   const s=slots[i];if(!s)return;
   if(!s.inst){const seen=slots.slice(0,i).some(x=>x.spec.id===s.spec.id);FIRST=step.topic==='Basics'&&!seen;try{s.inst=kGen(s.spec);}finally{FIRST=false;}}
   const card=$('card');card.innerHTML=symFix(cardHTML(s));card.classList.toggle('clickable',s.inst.kind==='flip'||s.answered);
-  if(face==='back')tAnimStart(card,.35);
+  if(face==='back')tAnimStart(card,.35);else if(!s.f0)s.f0=Date.now();
+  if(face==='front'&&s.inst.frontClick&&!s.answered)card.querySelectorAll('svg [id]').forEach(g=>{if(card.querySelector(`[begin^="${g.id}.click"]`))g.addEventListener('click',()=>{if(!s.fc)s.fc=Date.now();});});
   try{nbFix(card);mathFix(card);alignBack();}catch(_){}tagFix(card);
   card.querySelectorAll('[data-mount]').forEach(el=>{const fn=window[el.dataset.mount];if(typeof fn==='function')try{fn(el,s);}catch(e){console.error(e);}});
   const q=cur(s);
@@ -3286,7 +3335,7 @@ function paint0(){
     if(q.lenient){if(!bad&&miss.length===1)s.hint=`But you missed one: ${q.opts[miss[0]]}`;answered(!bad&&miss.length<=1);}else answered(s.msel.size===c.size&&[...s.msel].every(k=>c.has(k)));};
   if($('checktwo'))$('checktwo').onclick=e=>{e.stopPropagation();const a=q.partA.ok.includes(s.pa),b=q.partB.ok.includes(s.pb);q.aOk=a;s.hint=q.explainWrong?q.explainWrong(a,b):'';answered(a&&b);};
   if($('check'))$('check').onclick=e=>{e.stopPropagation();checkTyped();};
-  card.querySelectorAll('[data-anim-start]').forEach(el=>{el.addEventListener('click',e=>{e.stopPropagation();if(s.animStarted)return;s.animStarted=true;s.animT0=Date.now();
+  card.querySelectorAll('[data-anim-start]').forEach(el=>{el.addEventListener('click',e=>{e.stopPropagation();if(s.animStarted)return;s.animStarted=true;s.animT0=Date.now();animWaitMark();
     setTimeout(()=>{if(slots[i]===s)card.querySelectorAll('.afteranim').forEach(x=>x.classList.add('on'));},(q.anim||0)*1000);});});
   if($('rvshow'))$('rvshow').onclick=e=>{e.stopPropagation();s.revealed=true;paint();};
   if($('rvyes')){$('rvyes').onclick=e=>{e.stopPropagation();answered(true);};$('rvno').onclick=e=>{e.stopPropagation();s.hint='Remember: '+ccStripLite(cur(s).reason);answered(false);};}
@@ -3316,8 +3365,8 @@ function paint0(){
       upd();$('checkclick').onclick=e=>{e.stopPropagation();if(!ready())return;const r=q.grade3(s.sel,s.gsel);s.r3=r;answered(r.ok);};}
     else     $('checkclick').onclick=e=>{e.stopPropagation();const ok=q.validate?q.validate(s.sel):(s.sel.size===q.correct.length&&[...s.sel].every(x=>q.correct.includes(x)));answered(ok);};}
   const isFlip=s.inst.kind==='flip';const done=!!s.done;
-  const idkMode=!isFlip&&!s.answered;$('flip').textContent=idkMode?'🤷 I don\'t know':'Flip';$('flip').classList.toggle('idk',idkMode);$('flip').disabled=false;$('next').disabled=!done;animWaitMark();$('prev').disabled=i===0;
-  $('markrow').style.display=isFlip&&s.seen&&!s.done&&!s.asking&&!s.hi&&!s.noGrade?'flex':'none';$('askrow').style.display=s.asking?'flex':'none';
+  const idkMode=!isFlip&&!s.answered;$('flip').textContent=idkMode?'🤷 I don\'t know':'Flip';$('flip').classList.toggle('idk',idkMode);$('flip').disabled=false;$('next').disabled=!done&&!onlyNext(s);animWaitMark();$('prev').disabled=i===0;
+  $('markrow').style.display=isFlip&&s.seen&&!s.done&&!s.asking&&!s.hi&&!s.noGrade&&!s.inst.only?'flex':'none';$('askrow').style.display=s.asking?'flex':'none';
   $('skipt').style.display=TEACHER&&!s.done?'':'none';
   {const sw=$('stuckwrap');if(sw){const show=STUCK_ON&&!TEACHER&&!s.done&&!s.rev&&s.ctrl&&resOK()&&!(ST.stuck&&ST.stuck[step.id]);sw.style.display=show?'':'none';if(!show||$('stuckask').dataset.for!==String(i)+cardCode(s))$('stuckask').style.display='none';}}
   $('zagain').style.display=ZAGAIN_ON&&step&&['cz','c5'].includes(step.id)&&!document.querySelector('#card .zinline')?'':'none';
@@ -3334,9 +3383,13 @@ const cardRoom=()=>{const K=$('card'),c=getComputedStyle(K);return K.clientWidth
 const bigFigs=e=>(e.matches('svg')?[e]:[...e.querySelectorAll('svg')]).filter(v=>boxH(v)>(BESIDE()?90:50)&&!v.matches('.sy')&&!v.parentElement.closest('svg'));
 /* ---------- drawings: cut to what is really drawn, as big as the card allows, close to the text (Alina, Dec 25) ---------- */
 const GAP=16;
+/* front: a clear gap between the drawing and the answers beside it, a third of the free width, 30 to 70 px (Alina, Dec 25) */
+function ansGap(){const D=$('card').querySelector('.sbs:not(.bk)');if(!D||D.children.length<2)return;const free=D.clientWidth-[...D.children].reduce((n,e)=>n+e.getBoundingClientRect().width,0);D.style.gap=Math.round(Math.max(D._gap||30,Math.min(70,free/3)))+'px';}
 /* what a drawing really covers, in its own units: small boxes along every line, letters whole. A drawing that moves: the box around its whole movement.
    Drawings that are drawn again while the student drags keep their frame */
 function inkOf(e){if(e._ink)return e._ink;const v=vbOf(e);if(v.length!==4||e.matches('.tanim')||e.closest('#cst,[data-mount],.tanimbox'))return e._ink={frame:true};
+  /* an animation that starts with a click: measured on a hidden copy where it runs by itself */
+  let R0=[];if([...e.querySelectorAll('[begin*=".click"]')].length&&e.parentElement){const c=e.cloneNode(true);c.removeAttribute('id');c.querySelectorAll('[begin]').forEach(a=>a.setAttribute('begin',a.getAttribute('begin').replace(/[\w-]+\.click\s*\+?\s*/g,'')||'0s'));c.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));c.style.cssText+=';position:absolute;left:0;top:0;opacity:0;pointer-events:none';e.after(c);const q=inkOf(c);c.remove();if(!q.frame)R0=q.R;}
   const all=[...e.querySelectorAll('path,line,polyline,polygon,circle,ellipse,rect,text,image,foreignObject,use')].filter(x=>!x.closest('defs,marker,clipPath,mask,symbol,pattern')),an=[...e.querySelectorAll('animate,animateTransform,animateMotion,set')],click=an.some(a=>/click/.test(a.getAttribute('begin')||''));
   const seen=x=>{const c=getComputedStyle(x);if(c.display==='none'||c.visibility==='hidden')return false;if(x.matches('text,image,foreignObject,use'))return true;const no=(p,o)=>p==='none'||p==='transparent'||/^rgba\(.*, 0\)$/.test(p)||+o===0;return !(no(c.fill,c.fillOpacity)&&(no(c.stroke,c.strokeOpacity)||!parseFloat(c.strokeWidth)));};
   const vis=all.filter(x=>seen(x)||click),one=(x,M0,fine)=>{const S=x.getScreenCTM();if(!S)return [];const M=M0.multiply(S),P=(a,b)=>[M.a*a+M.c*b+M.e,M.b*a+M.d*b+M.f],out=[],c=getComputedStyle(x),sw=c.stroke==='none'?0:parseFloat(c.strokeWidth)*Math.hypot(M.a,M.b)/2||0,pad=sw+(x.getAttribute('marker-end')||x.getAttribute('marker-start')?7:0);
@@ -3353,7 +3406,7 @@ function inkOf(e){if(e._ink)return e._ink;const v=vbOf(e);if(v.length!==4||e.mat
     else{const num=s=>{const z=parseFloat(s);return isNaN(z)?0:/ms/.test(s)?z/1000:z;},T=Math.min(30,Math.max(0,...an.filter(a=>!/click/.test(a.getAttribute('begin')||'')).map(a=>num(a.getAttribute('begin')||'0')+num(a.getAttribute('dur')||'0')))),t0=e.getCurrentTime();e.pauseAnimations();
       for(let i=0;i<=40;i++){e.setCurrentTime(T*i/40);const m=M0();vis.forEach(x=>R.push(...one(x,m)));}e.setCurrentTime(t0);e.unpauseAnimations();R=[U(R)];}
   }catch(_){return e._ink={frame:true};}
-  if(!R.length)return e._ink={frame:true};
+  R.push(...R0);if(!R.length)return e._ink={frame:true};
   /* the Congruence drawings show nothing outside their frame */
   if(getComputedStyle(e).overflow==='hidden')R=R.map(r=>[Math.max(r[0],v[0]),Math.max(r[1],v[1]),Math.min(r[2],v[0]+v[2]),Math.min(r[3],v[1]+v[3])]).filter(r=>r[2]>=r[0]&&r[3]>=r[1]);
   const u=U(R);return e._ink={R,u:[u[0]-3,u[1]-3,u[2]+3,u[3]+3]};}
@@ -3368,7 +3421,7 @@ function seenIn(b){const R=[],push=r=>{if(r.width>1&&r.height>1)R.push([r.left,r
     if(n.matches('button,input,select,img,canvas')||c.borderTopWidth!=='0px'||c.borderLeftWidth!=='0px'||!/^rgba\(.*, 0\)$|^transparent$/.test(c.backgroundColor)){push(n.getBoundingClientRect());if(!n.querySelector('svg'))return;}
     [...n.childNodes].forEach(go);};go(b);return R;}
 /* the free space above and below a drawing, measured from its lines and letters. A point of the drawing may stand beside the last line of the text above it, also a bit to the side */
-function closeUp(){const K=$('card'),B=[...K.children].filter(e=>getComputedStyle(e).position!=='absolute'&&e.offsetHeight>0&&!e.matches('.whog')),has=e=>bigFigs(e).length>0;B.forEach(e=>{if(e._mt!==undefined){e.style.marginTop=e._mt;e.style.left=e._lf;e.style.position=e._ps;}});
+function closeUp(){ansGap();const K=$('card'),B=[...K.children].filter(e=>getComputedStyle(e).position!=='absolute'&&e.offsetHeight>0&&!e.matches('.whog')),has=e=>bigFigs(e).length>0;B.forEach(e=>{if(e._mt!==undefined){e.style.marginTop=e._mt;e.style.left=e._lf;e.style.position=e._ps;}});
   const kr=K.getBoundingClientRect();let A=[];
   B.forEach((e,i)=>{let S=seenIn(e);if(!S.length)return;if(i&&A.length&&(has(e)||has(B[i-1]))){const fig=has(e),last=A.length?Math.max(...A.map(r=>r[1])):0,top=Math.min(...S.map(r=>r[1])),low=Math.max(...A.map(r=>r[3]));
       const free=dx=>{let m=1e9;for(const b of S)for(const a of A)if(b[0]+dx<a[2]+12&&b[2]+dx>a[0]-12){const d=b[1]-a[3];if(d<m)m=d;}return m-(fig?10:12);},cap=fig?top-last-2:top-low+30;
@@ -3376,7 +3429,9 @@ function closeUp(){const K=$('card'),B=[...K.children].filter(e=>getComputedStyl
       if(Math.abs(best)>1||dx){if(e._mt===undefined){e._mt=e.style.marginTop;e._lf=e.style.left;e._ps=e.style.position;}const h=e.getBoundingClientRect().top;e.style.setProperty('margin-top',parseFloat(getComputedStyle(e).marginTop)-best+'px','important');if(dx){e.style.position='relative';e.style.left=dx+'px';}/* the card is centered: everything may have moved */A=B.slice(0,i).flatMap(seenIn);S=seenIn(e);}}
     A.push(...S);});}
 /* as big as the card fits into the window, letters at most 26 px high; a card that is too tall: smaller, at most to 80% */
-function sizeFigs(){const K=$('card'),F=bigFigs(K).filter(e=>e._ink&&!e._ink.frame).map(e=>{const w=boxW(e),h=boxH(e),k=w/vbOf(e)[2];let t=0;e.querySelectorAll('text').forEach(x=>{t=Math.max(t,parseFloat(getComputedStyle(x).fontSize)*k);});const b=e.closest('button,.sbf,.rcell');return {e,w,h,b:b&&b.matches('button')?b:null,cap:Math.max(1,t?Math.min(2,26/t):1.7),st:[...e.querySelectorAll('[stroke-width]')].map(x=>[x,x._sw=x._sw||+x.getAttribute('stroke-width')])};});
+/* these drawings were big enough before and don't grow (Alina, Dec 25, about T2-A4T) */
+const BIGFIG=new Set('T1-99N T2-25X T2-5GZ T2-A4T T2-D4S T2-H4K T3-6ZE T3-8UZ T5-7NF T5-PPP T5-SVA T5-UHZ T5-ZUH'.split(' '));
+function sizeFigs(){const K=$('card'),big=BIGFIG.has((K.querySelector('.code')||{}).textContent),F=bigFigs(K).filter(e=>e._ink&&!e._ink.frame).map(e=>{const w=boxW(e),h=boxH(e),k=w/vbOf(e)[2];let t=0;e.querySelectorAll('text').forEach(x=>{t=Math.max(t,parseFloat(getComputedStyle(x).fontSize)*k);});const b=e.closest('button,.sbf,.rcell');return {e,w,h,b:b&&b.matches('button')?b:null,cap:big?1:Math.max(1,t?Math.min(2,26/t):1.7),st:[...e.querySelectorAll('[stroke-width]')].map(x=>[x,x._sw=x._sw||+x.getAttribute('stroke-width')])};});
   closeUp();if(!F.length)return;const m=$('mainrow').getBoundingClientRect().bottom-K.getBoundingClientRect().bottom,lim=innerHeight-12-(WIDE.matches?0:Math.max(0,m)),cap=Math.min(...F.map(f=>f.cap)),D=K.querySelector('.sbs'),a=D&&D.lastChild,a0=a?Math.min(a.offsetWidth,D.matches('.bk')?250:0):0,h1=K.offsetHeight;
   const ok=q=>{F.forEach(f=>{f.e.style.width=f.w*q+'px';f.e.style.height=f.h*q+'px';/* bigger drawing, about the same lines */if(q>1.05)f.st.forEach(([x,w])=>{if(w<12)x.setAttribute('stroke-width',(w*Math.pow(q,-.75)).toFixed(2));});});closeUp();if(K.offsetHeight>lim||K.scrollWidth>K.clientWidth+1&&!D)return false;const R=cardRoom()+2;
     if(F.some(f=>f.b?f.w*q>f.b.clientWidth-8:f.w*q>R))return false;if(D){const E=D.getBoundingClientRect(),L=a.getBoundingClientRect(),C=D.firstChild.getBoundingClientRect(),out=e=>{const z=e.getBoundingClientRect();return z.right>E.right+1||z.left<L.left-1;};if(a.offsetWidth<a0||L.right>E.right+1||C.left<E.left-1||F.some(f=>{const z=f.e.getBoundingClientRect(),B=(a.contains(f.e)?L:C);return z.left<B.left-1||z.right>B.right+1;})||[...a.querySelectorAll('.opt-btn,.twolab,.selinfo,input,.btn,.def,.explain,.ifthen')].some(out))return false;}
@@ -3414,10 +3469,10 @@ function sideAns(){if(!BESIDE()||face!=='front')return;const K=$('card'),kids=[.
   if(O.length+A.filter(e=>e.matches('.symrow')).length>1)D.classList.add('low');
   const two=!WIDE.matches&&O.length>1;
   f.setAttribute('viewBox',[x0,v[1],x1-x0,v[3]].join(' '));const size=q=>{f.style.width=w*q+'px';f.style.height=h*q+'px';};size(1);
-  a.classList.add('nw');const N=[...a.querySelectorAll('.opt-btn,.twolab,.selinfo')],n0=N.map(e=>parseFloat(getComputedStyle(e).fontSize));let q=0;
-  for(const z of [1,.94,.88,.82]){if(z<1)N.forEach((e,i)=>e.style.fontSize=n0[i]*z+'px');a.style.width='max-content';const need=Math.max(150,Math.max(a.scrollWidth,a.offsetWidth)+2);a.style.width='';q=Math.min(1,(cardRoom()-GAP-need)/w);if(q>=.8)break;}
-  if(q<1)size(Math.max(.5,q));a.style.maxWidth=cardRoom()-GAP-w*q+'px';
-  if(two||q<.8||K.offsetHeight>Math.max(440,h0,(innerHeight-12-(WIDE.matches?0:90))*.85)||[...a.querySelectorAll('button')].some(btnOver)){D.before(f,...A);D.remove();O.forEach(o=>o.classList.remove('two'));f.setAttribute('viewBox',vb);f.setAttribute('style',st);N.forEach(e=>e.style.fontSize='');}
+  a.classList.add('nw');const N=[...a.querySelectorAll('.opt-btn,.twolab,.selinfo')],n0=N.map(e=>parseFloat(getComputedStyle(e).fontSize));let q=0,g=30;
+  for(g of [30,GAP]){for(const z of [1,.94,.88,.82]){if(z<1)N.forEach((e,i)=>e.style.fontSize=n0[i]*z+'px');else N.forEach(e=>e.style.fontSize='');a.style.width='max-content';const need=Math.max(150,Math.max(a.scrollWidth,a.offsetWidth)+2);a.style.width='';q=Math.min(1,(cardRoom()-g-need)/w);if(q>=.8)break;}if(q>=(g>GAP?.72:.8))break;}
+  D._gap=g;D.style.gap=g+'px';if(q<1)size(Math.max(.5,q));a.style.maxWidth=cardRoom()-g-w*q+'px';
+  if(two||q<(g>GAP?.72:.8)||K.offsetHeight>Math.max(440,h0,(innerHeight-12-(WIDE.matches?0:90))*.85)||[...a.querySelectorAll('button')].some(btnOver)){D.before(f,...A);D.remove();O.forEach(o=>o.classList.remove('two'));f.setAttribute('viewBox',vb);f.setAttribute('style',st);N.forEach(e=>e.style.fontSize='');}
   if(act&&act!==document.activeElement&&K.contains(act))act.focus({preventScroll:true});}
 /* back: the explanation beside the drawing (at least 250 px wide; what is too wide goes under both), or two drawings beside each other */
 function sideBack(){if(!BESIDE()||face!=='back')return;const K=$('card'),kids=[...K.children].filter(e=>!e.matches('.code,.tag,.whog')),fi=kids.findIndex(e=>e.matches('svg.fig,svg.k11,.tanimbox')&&bigFigs(e).length);if(fi<0)return;
@@ -3481,24 +3536,34 @@ function checkTyped(){const s=slots[i];if(!s||s.answered)return;const q=cur(s);c
   else if(q.kind==='text'){const t=$('ans').value.trim();if(!t)return;s.given=t;const r=q.check(t);const v=typeof r==='object'?r:RES(r?'yes':'no');if(v.v==='again'){let m=$('againmsg');if(!m){m=document.createElement('div');m.id='againmsg';m.className='missone';$('ans').closest('.numrow').after(m);}m.innerHTML=v.hint;$('ans').value='';$('ans').focus();return;}s.hint=v.hint;s.soft=v.v==='soft';answered(v.v==='yes'?true:v.v==='no'?false:null,v.v!=='yes'&&v.v!=='no');}
   else if(q.kind==='words'){const w=[...card.querySelectorAll('.wbox')].map(x=>x.value.trim());if(!w.some(Boolean))return;s.words=w;const r=q.check(w.map(norm).filter(Boolean));const v=typeof r==='object'?r:RES(r?'yes':'no');answered(v.v==='yes'?true:v.v==='no'?false:null,v.v!=='yes'&&v.v!=='no');}
 }
-function turn(to){const card=$('card');card.classList.add('turn');const i0=i,s0=slots[i];setTimeout(()=>{card.style.transition='none';card.classList.remove('turn');const swing=()=>{card.style.transform='rotateY(90deg)';card.offsetWidth;card.style.transition='';card.style.transform='';};/* the back is built and measured flat, then it swings in */if(i!==i0||slots[i]!==s0){swing();return;}face=to;try{paint();}finally{swing();}if(to==='back'){const s=slots[i];if(s){s.animT0=Date.now();setTimeout(animWaitMark,0);s.animStarted=false;}}},150);}
+function turn(to){const card=$('card');card.classList.add('turn');const i0=i,s0=slots[i];setTimeout(()=>{card.style.transition='none';card.classList.remove('turn');const swing=()=>{card.style.transform='rotateY(90deg)';card.offsetWidth;card.style.transition='';card.style.transform='';};/* the back is built and measured flat, then it swings in */if(i!==i0||slots[i]!==s0){swing();return;}face=to;try{paint();}finally{swing();}if(to==='back'){const s=slots[i];if(s){if(s.inst&&!s.inst.anim)s.inst.anim=animLen();s.animT0=Date.now();setTimeout(animWaitMark,0);s.animStarted=false;}}},150);}
 /* animations: on the first viewing (always, for strict ones) the student has to wait until the end */
-function animWaitMark(){const s=slots[i],nb=$('next');if(!nb)return;nb.classList.remove('animwait');clearTimeout(window.ANIMW);if(!TEACHER&&s&&face==='back'&&s.inst&&s.inst.anim&&s.animT0&&!(cardRec(s.spec.id).animOk&&!s.inst.animStrict)){const left=s.inst.anim*1000-(Date.now()-s.animT0);if(left>0){nb.classList.add('animwait');window.ANIMW=setTimeout(()=>nb.classList.remove('animwait'),left);}}}
-function animBlock(){const s=slots[i];if(s&&s.inst&&s.inst.anim&&s.inst.kind!=='flip'&&s.answered&&face==='front')return true;
-  if(!TEACHER&&s&&s.inst&&s.inst.animClick&&face==='back'){const rec=cardRec(s.spec.id);if(rec.animOk)return false;
+/* how long the drawings on this side move, in seconds. A loop: once through */
+function animLen(){let T=0;$('card').querySelectorAll('svg animate,svg animateTransform,svg animateMotion,svg set').forEach(a=>{const b=a.dataset.b||a.getAttribute('begin')||'0',d=parseFloat(a.getAttribute('dur'))||0;if(!/[a-z_]\w*\.|indefinite/i.test(b)||a.dataset.b)T=Math.max(T,(parseFloat(b)||0)+d+(a.dataset.b?.35:0));});
+  $('card').querySelectorAll('svg *').forEach(e=>{if(getComputedStyle(e).animationName!=='none')e.getAnimations().forEach(a=>{if(!/^SVGAnimation/.test(a.constructor.name)&&a.animationName){const t=a.effect.getComputedTiming();if(isFinite(t.endTime))T=Math.max(T,t.endTime/1000);}});});return T>.8?T+.2:0;}
+/* the teacher waits only on cards that have nothing but Next: there Skip is beside it */
+const animFree=s=>TEACHER&&!onlyNext(s);
+/* a drawing on the front that moves by itself (A5-WTH) or after a click (C3-WP3, C1-YWH): first watch, then answer */
+function frontWait(s){if(TEACHER||!s||!s.inst||face!=='front'||s.answered||s.seen||s.done)return false;const rec=cardRec(s.spec.id);if(rec.animOk)return false;const t=s.inst.frontAnim,c=s.inst.frontClick;if(!t&&!c)return false;
+  if(c&&!s.fc){buddyShow('tryfig');return true;}if(Date.now()-(c?s.fc:s.f0||0)>=(t||c)*1000){rec.animOk=1;return false;}buddyShow('wait');return true;}
+function animWaitMark(){const s=slots[i],nb=$('next');if(!nb)return;nb.classList.remove('animwait');clearTimeout(window.ANIMW);if(s&&s.inst&&s.inst.animClick&&!s.animStarted&&!animFree(s)&&face==='back'&&!cardRec(s.spec.id).animOk){nb.classList.add('animwait');return;}if(!animFree(s)&&s&&face==='back'&&s.inst&&s.inst.anim&&s.animT0&&!(cardRec(s.spec.id).animOk&&!s.inst.animStrict)){const left=s.inst.anim*1000-(Date.now()-s.animT0);if(left>0){nb.classList.add('animwait');window.ANIMW=setTimeout(()=>nb.classList.remove('animwait'),left);}}}
+function animBlock(){const s=slots[i];if(s&&s.inst&&s.inst.anim&&s.inst.kind!=='flip'&&s.answered&&face==='front'&&(s.inst.animStrict||!cardRec(s.spec.id).animOk))return true;
+  if(!animFree(s)&&s&&s.inst&&s.inst.animClick&&face==='back'){const rec=cardRec(s.spec.id);if(rec.animOk)return false;
     if(!s.animStarted){buddyShow('tryit');return true;}if(Date.now()-s.animT0>=s.inst.anim*1000){rec.animOk=1;return false;}buddyShow('wait');return true;}
-  if(TEACHER||!s||face!=='back'||!s.inst||!s.inst.anim||!s.animT0)return false;const rec=cardRec(s.spec.id);
+  if(animFree(s)||!s||face!=='back'||!s.inst||!s.inst.anim||!s.animT0)return false;const rec=cardRec(s.spec.id);
   if(Date.now()-s.animT0>=s.inst.anim*1000){rec.animOk=1;return false;}if(!s.inst.animStrict&&rec.animOk)return false;
   buddyShow('wait');return true;}
-function flip(){const s=slots[i];if(!s)return;if(s.inst.kind!=='flip'&&!s.answered)return;if(s.inst.noBack&&s.inst.then&&s.answered){go(1);return;}if(face==='back'&&animBlock())return;s.seen=true;turn(face==='front'?'back':'front');}
-function go(d){const s=slots[i];if(d>0&&s&&!s.done)return;if(d>0&&animBlock())return;
+function flip(){const s=slots[i];if(!s)return;if(frontWait(s))return;if(s.inst.kind!=='flip'&&!s.answered)return;if(s.inst.noBack&&s.inst.then&&s.answered){go(1);return;}if(face==='back'&&animBlock())return;s.seen=true;turn(face==='front'?'back':'front');}
+/* a card that only tells something (Alina, Dec 25): no "I knew this" buttons, Next is enough. It counts as known */
+const onlyNext=s=>!!(s&&s.inst&&s.inst.only&&s.seen&&!s.done);
+function go(d){const s=slots[i];if(d>0&&onlyNext(s)){mark(true);return;}if(d>0&&s&&!s.done)return;if(d>0&&animBlock())return;
   if(d>0&&i===slots.length-1){if(!pull()){stepDone();return;}}
   i=Math.max(0,Math.min(slots.length-1,i+d));face='front';paint();resCur();}
 function record(s,ok){if(s.hi)return;if(s.inst&&s.inst.kz&&!s.kzDone&&(ok===true||ok===false||s.idk)){s.kzDone=true;kLearn(s.spec.id,s.inst.kz,ok===true);saveStore();}if(!s.rev&&ok!==undefined&&ST.hi&&!ST.hi.shown){ST.hi.n++;saveStore();}if(!s.rev&&s.ctrl&&!s.resLogged&&ok!==undefined){s.resLogged=true;resLog(s.spec.id,ok);}if(typeof CC!=='undefined'&&CC&&CC.on)ccLog(s,ok);if(step&&!s.rev&&!s.counted&&(ok===true||ok===false)){s.counted=true;const r=lvRec(step.id);window.LVSEEN=window.LVSEEN||new Set();if(!LVSEEN.has(s.spec.id)){LVSEEN.add(s.spec.id);r.total++;if(ok)r.right++;}if(!ok){const c=cardCode(s);r.missed[c]=(r.missed[c]||0)+1;}saveStore();}if(s.ctrl&&s.ctrl.result)s.ctrl.result(s.spec,ok,s.inst);if(!s.rev&&window.MOBS)MOBS.forEach(m=>{try{m.see(s.spec,ok);}catch(_){}});}
 function mark(ok){const s=slots[i];if(!s||!s.seen||s.done)return;if(animBlock())return;
-  if(ok&&needAsk(s.spec)&&!s.asked){s.asking=true;paint();return;}
+  if(ok&&!s.inst.only&&needAsk(s.spec)&&!s.asked){s.asking=true;paint();return;}
   s.asking=false;s.done=true;noteView(s.spec,ok);record(s,ok);buddyEvent(ok?'good':'oops');go(1);}
-function idk(){const s=slots[i];if(!s||s.answered||s.inst.kind==='flip'||face!=='front')return;s.idk=true;s.choice=-1;answered(false,true);}
+function idk(){const s=slots[i];if(!s||s.answered||s.inst.kind==='flip'||face!=='front')return;if(frontWait(s))return;s.idk=true;s.choice=-1;answered(false,true);}
 function answered(ok,quiet){const s=slots[i];ANST=Date.now();
   if(s.inst.noBack&&s.inst.then){if(s.stage===2&&s.revealed){s.answered=true;s.done=true;s.correct=ok;record(s,ok);paint();setTimeout(()=>{if(slots[i]===s)go(1);},250);return;}
     if(!ok){s.stage=2;s.revealed=true;s.wrongShow=ok===false?'bad':'idk';s.answered=true;s.done=true;s.correct=ok;record(s,ok);paint();if(ok===false)buddyEvent('oops');return;}}
@@ -3516,7 +3581,7 @@ const ccStripLite=h=>String(h).replace(/<[^>]+>/g,'');
 function seqSubmit(k){const s=slots[i];if(!s||s.answered)return;const q=cur(s);const bx=[...$('card').querySelectorAll('.sbox')];const v=bx.map(x=>typedNum(x.value));const fe=bx.find((x,j)=>isNaN(v[j]));if(fe){fe.focus();return;}
   s.nv=v;s.choice=k;const bad=q.items.filter((it,j)=>Math.abs(v[j]-it.ans)>=0.51).length;const ynOk=k===q.ans;
   if(bad||!ynOk)s.hint=(bad?`Your sequence has ${bad} mistake${bad>1?'s':''}. `:'Your sequence is right. ')+(ynOk?'Your Yes/No answer is right.':'Your Yes/No answer is not right.');answered(!bad&&ynOk);}
-function answer(k){const s=slots[i];if(!s||s.answered)return;if(s.pxLock)return;const q=cur(s);if(!q.opts||k>=q.opts.length)return;s.choice=k;const ok=k===q.ans||(q.alt||[]).includes(k);if(q.onPick)try{q.onPick(k);}catch(_){}if(!ok&&q.wrongWhy&&q.wrongWhy[k])s.hint=q.wrongWhy[k];answered(ok);}
+function answer(k){const s=slots[i];if(!s||s.answered)return;if(s.pxLock||frontWait(s))return;const q=cur(s);if(!q.opts||k>=q.opts.length)return;s.choice=k;const ok=k===q.ans||(q.alt||[]).includes(k);if(q.onPick)try{q.onPick(k);}catch(_){}if(!ok&&q.wrongWhy&&q.wrongWhy[k])s.hint=q.wrongWhy[k];answered(ok);}
 
 $('card').onclick=()=>{poke();flip();};$('flip').onclick=e=>{e.stopPropagation();poke();const s=slots[i];if(s&&s.inst&&s.inst.kind!=='flip'&&!s.answered)idk();else flip();};
 $('prev').onclick=()=>{poke();go(-1);};$('skipt').onclick=e=>{e.stopPropagation();const s=slots[i];if(!s)return;s.done=true;s.answered=true;if(s.ctrl&&s.ctrl.result)s.ctrl.result(s.spec,true,s.inst);go(1);};$('zagain').onclick=e=>{e.stopPropagation();poke();zAgain();};$('next').onclick=e=>{poke();/* Next has just taken the place of Check: the second click of a double click doesn't count */if(e.detail&&WIDE.matches&&Date.now()-ANST<500)return;go(1);};
@@ -3529,7 +3594,7 @@ $('supportsend').onclick=e=>{if(!$('supportmsg').value.trim()){e.preventDefault(
 /* Enter = Check while the card waits for it, then Next. A held key counts once, and Next waits half a second after an answer */
 function enterKey(s){const b=document.querySelector('.btn.chk');
   if(b&&!s.answered&&face==='front'&&b.offsetParent){if(b.disabled||b.id==='checkmulti'&&!s.msel.size||b.id==='zcheck'&&!s.zp.length)return;b.click();return;}
-  if(s.done&&Date.now()-ANST>=500)go(1);}
+  if((s.done||onlyNext(s))&&Date.now()-ANST>=500)go(1);}
 document.addEventListener('keydown',e=>{
   poke();const s=slots[i];if(!s||!step)return;
   if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if(!e.repeat&&e.target.closest('#card'))checkTyped();}return;}
@@ -3879,11 +3944,11 @@ const SR_CARDS=[
      DEF('Neither!','5 heart stickers and 3 glitter star stickers are worth the same, because each of them is worth the same as 10 circle stickers.')+srStickers(),{cols:2}))],
   ['SR: segments',()=>srFixed(choice(`The <b style="color:${SRC.red}">red</b> segment is congruent to the <b style="color:${SRC.blue}">blue</b> segment. The <b style="color:${SRC.yel}">yellow</b> segment is also congruent to the <b style="color:${SRC.blue}">blue</b> segment.<br><b>Which segment is longer, red or yellow?</b>`,srSegs(false),['Red','Yellow','Blue','Neither, same length'],3,
      DEF('Neither!',`The <b style="color:${SRC.red}">red</b> and <b style="color:${SRC.yel}">yellow</b> segments are the same length, because each of them is congruent to the <b style="color:${SRC.blue}">blue</b> segment.`)+DEF('This is what we call <b>transitivity of segment congruence</b> in geometry.')+srSegs(true),{cols:2}))],
-  ['SR: what is transitivity',()=>({kind:'flip',front:TERMQ('<b>Transitivity</b> has to do with comparing 2 things through a third thing. Instead of comparing them directly, we compare each of them to the third thing.'),
+  ['SR: what is transitivity',()=>({kind:'flip',only:true,front:TERMQ('<b>Transitivity</b> has to do with comparing 2 things through a third thing. Instead of comparing them directly, we compare each of them to the third thing.'),
      back:DEF('Transitivity has to do with comparing 2 things through a third thing. Instead of comparing them directly, we compare each of them to the third thing.','The two solid sides are what we know. The orange dashed side <b>follows</b> from them.')+srCard7Back()})],
-  ['SR: height is transitive',()=>({kind:'flip',front:TERMQ('<b>Height is transitive</b> (has the transitive property): if each of 2 people is the same height as a third person, then the 2 people are also the same height.'),
+  ['SR: height is transitive',()=>({kind:'flip',only:true,front:TERMQ('<b>Height is transitive</b> (has the transitive property): if each of 2 people is the same height as a third person, then the 2 people are also the same height.'),
      back:DEF('Height is transitive.','If each of 2 people is the same height as a third person, then the 2 people are also the same height.')+srSvg(srKids(),900,300)})],
-  ['SR: segment congruence is transitive',()=>({kind:'flip',front:TERMQ('<b>Segment congruence is transitive</b> (has the transitive property): if each of 2 segments is congruent to a third segment, then the two segments are congruent.'),
+  ['SR: segment congruence is transitive',()=>({kind:'flip',only:true,front:TERMQ('<b>Segment congruence is transitive</b> (has the transitive property): if each of 2 segments is congruent to a third segment, then the two segments are congruent.'),
      back:DEF('Segment congruence is transitive.','If each of 2 segments is congruent to a third segment, then the 2 segments are congruent. This is <b>transitivity of segment congruence</b>.')+srSlideAnim('seg')})],
   ['SR: angle congruence transitive?',()=>srFixed(choice(`Do you think <b>angle congruence</b> is transitive (has the transitive property)?<br>If the <b style="color:${SRC.red}">red</b> angle ≅ the <b style="color:${SRC.blue}">blue</b> angle, and the <b style="color:${SRC.yel}">yellow</b> angle ≅ the <b style="color:${SRC.blue}">blue</b> angle, can we say that the <b style="color:${SRC.red}">red</b> and <b style="color:${SRC.yel}">yellow</b> angles are congruent?`,srAngles3(),['Yes','No','Sometimes'],0,
      DEF('Yes! Always!','If each of 2 angles is congruent to a third angle, then the 2 angles are congruent. This is <b>transitivity of angle congruence</b>.')+srSlideAnim('ang'),{cols:3}))],
@@ -4213,7 +4278,7 @@ function pxSlideMount(el){const d={x:PX.P1.x-PX.P2.x,y:PX.P1.y-PX.P2.y};el.inner
   const step=now=>{if(!el.isConnected)return;const t=Math.max(0,now-t0)%T;let k;
     if(t<1000)k=0;else if(t<3000)k=ease((t-1000)/2000);else if(t<4600)k=1;else if(t<6200)k=1-ease((t-4600)/1600);else k=0;
     g.setAttribute('transform',`translate(${f(d.x*k)},${f(d.y*k)})`);requestAnimationFrame(step);};requestAnimationFrame(step);}
-const PX_WATCH=S_('Watch: what happens when lines are parallel',()=>({kind:'flip',
+const PX_WATCH=S_('Watch: what happens when lines are parallel',()=>({kind:'flip',frontAnim:9,
   front:QF('What happens when our lines are ∥?')+`<div class="sm2" style="text-align:center;margin-top:-4px">Watch the 8 angles while the bottom line turns.</div><div data-mount="pxWatchMount" style="width:100%"></div>`,
   back:pxWrap(pxSvg(0,{hl:true}))+DEF('When the lines are parallel…','…the 4 angles at one crossing match the 4 angles at the other crossing.')}));
 const PX_TRY=S_('Try: make the lines parallel',()=>({...choice('Your turn to make the lines <b>parallel</b>. Drag the blue line.<br>Then answer: what happens when the lines are parallel to each other?',
@@ -4270,6 +4335,9 @@ const UPDATES=[
   {n:43,step:'c4',who:'teacher',specs:()=>[S_('Vertical angles',()=>bowtie(),{key:'Vertical angles'})]},
   {n:8,step:'a1',who:'teacher',specs:()=>[SPEC_BY_ID['Matching marks: angles']]},
   {n:14,step:'a1',who:'teacher',specs:()=>['Matching marks: angles','∠ vs m∠','Which angle? one leg outside','Which angle? whole','Which angle? both legs inside','Name: all correct names for an angle','Angle bisector'].map(k=>SPEC_BY_ID[k])},
+  {n:46,step:'c1',who:'teacher',specs:()=>[S_('Or are you?',exprCard),S_('Some parts are enough',somePartsCard),S_('One angle enough?',oneAngleCard),S_('How many parts?',howManyCard),S_('Match the rules',matchRulesCard,{self:true}),SPEC_BY_ID['Why do we have congruence rules?'],...['SSS','SAS','ASA'].flatMap(r=>[S_(r+': why does it work?',whyRuleCard(r),{self:true}),SPEC_BY_ID[r+': how does it work?']]),S_('AAS: a new rule',aasIntroCard),S_('AAS: how does it work?',howWorks('AAS'),{self:true})]},
+  {n:46,step:'c0',who:'teacher',specs:()=>[SPEC_BY_ID['Walk around the triangles']]},
+  {n:46,step:'sr3',who:'teacher',specs:()=>['SR: what is transitivity','SR: height is transitive','SR: segment congruence is transitive'].map(x=>SR_CARDS.find(c=>c[0]===x||'SR: '+c[0]===x)).filter(Boolean).map(SR_SPEC)},
 ];
 
 /* ================= Mastery: graduate → green, master → gold ================= */
@@ -4518,10 +4586,10 @@ const ruleAnim=r=>{const b=whyRuleCard(r)().back;const m=b.match(/<svg[\s\S]*<\/
 const REF_C1=[S_('Ref: c1-1',()=>({kind:'ref',html:`<div class="ref"><div class="rtitle">The 4 congruence rules</div>
   ${rNote('In each animation, the parts can only make <b>one</b> triangle, so two triangles with these parts matching must be congruent. Press ▶ Play to watch.')}
   <div class="rgrid r22">${[
-  rCellN('SSS',ruleAnim('SSS'),'(side, side, side): 3 pairs of congruent sides.'),
-  rCellN('SAS',ruleAnim('SAS'),'(side, angle, side): 2 sides and the angle <b>between</b> them.'),
-  rCellN('ASA',ruleAnim('ASA'),'(angle, side, angle): 2 angles and the side <b>between</b> them.'),
-  rCellN('AAS (SAA)',aasAnim(),'(angle, angle, side): 2 angles and a side that is <b>not between</b> them.')].join('')}</div></div>`}))];
+  rCellN('SSS',ruleAnim('SSS'),'('+TRIO('side, side, side')+'): 3 pairs of congruent sides.'),
+  rCellN('SAS',ruleAnim('SAS'),'('+TRIO('side, angle, side')+'): 2 sides and the angle <b>between</b> them.'),
+  rCellN('ASA',ruleAnim('ASA'),'('+TRIO('angle, side, angle')+'): 2 angles and the side <b>between</b> them.'),
+  rCellN('AAS (SAA)',aasAnim(),'('+TRIO('angle, angle, side')+'): 2 angles and a side that is <b>not between</b> them.')].join('')}</div></div>`}))];
 const REF_C23=[
   REFP('c2-1','How to pick a rule',rNote('1. Mark everything we know is congruent: the given marks, plus <b>vertical angles</b>, <b>shared sides</b> and <b>Z-angles</b>.<br>2. Find the 3 pairs of matching parts.<br>3. Check <b>what is between what</b>:<br>&nbsp;&nbsp;• 3 sides → <b>SSS</b><br>&nbsp;&nbsp;• an angle between 2 sides → <b>SAS</b><br>&nbsp;&nbsp;• a side between 2 angles → <b>ASA</b><br>&nbsp;&nbsp;• a side NOT between the 2 angles → <b>AAS</b><br>4. Only angles (AAA), or 2 sides and an angle NOT between them (SSA): <b>not enough info</b>.')),
   REFP('c2-2','CPCTC and the reflexive property',rGrid([rCell(RF([E.poly([P(-80,0),P(0,-50),P(80,0),P(0,50)],{col:'currentColor'}),E.seg(P(0,-50),P(0,50),{col:WARN,w:4}),...pt(P(0,-50),'B',P(0,-1)),...pt(P(0,50),'C',P(0,1)),...pt(P(-80,0),'A',P(-1,0)),...pt(P(80,0),'D',P(1,0))],260,150),`Shared side: ${SEG('BC')} ≅ ${SEG('BC')}`)],1)+
@@ -4555,7 +4623,7 @@ function aasAnim(){const id='aasp'+(++AASN);const A=[150,250],B=[560,250],C=[300
     `<text x="${A[0]+78}" y="${A[1]-18}" font-size="26" font-weight="800" fill="#ee8a1f">50°</text><text x="${B[0]-118}" y="${B[1]-16}" font-size="26" font-weight="800" fill="#ee8a1f">70°</text>`+
     show(.3,arc(C,A,B,40,G,3)+`<text x="${C[0]}" y="${C[1]-22}" text-anchor="middle" font-size="26" font-weight="800" fill="${G}">180° − 50° − 70° = 60°</text>`)+
     show(1.8,`<path d="M${B} L${C}" stroke="${G}" stroke-width="9" stroke-linecap="round" opacity=".55"/>`+arc(B,C,A,40,G,2,'stroke-opacity=".9"')+arc(C,A,B,40,G,3)+
-      `<text x="450" y="330" text-anchor="middle" font-size="30" font-weight="900" fill="${G}">Now it's ASA: angle, side, angle!</text>`)+
+      `<text x="450" y="330" text-anchor="middle" font-size="30" font-weight="900" fill="${G}">Now it's ASA: “angle, side, angle”!</text>`)+
     `<g id="${id}" style="display:none"></g>`;
   return `<div class="ranim"><svg viewBox="40 15 820 340" xmlns="http://www.w3.org/2000/svg" style="color:var(--ink)" font-family="inherit">${h}</svg><button class="btn primary small rplay" onclick="event.stopPropagation();const g=this.parentNode.querySelector('svg g[id]');if(g){g.dispatchEvent(new MouseEvent('click',{bubbles:true}));}this.style.visibility='hidden';">▶ Play</button></div>`;}
 
@@ -5041,6 +5109,232 @@ const ISO_STEP={id:'iso1',topic:'Triangles',name:'Level 5: Isosceles triangles',
 /* Triangles Level 1 and Congruence Level 1 open together, after Angles Level 2 and Basics Level 3 */
 {const _ti2=triInstall;triInstall=function(){_ti2();TRI1_STEP.req=['a1','b3'];const c0=STEPS.find(s=>s.id==='c0');if(c0)c0.req=TRI1_STEP.req.slice();};}
 
+/* ================= Triangle basics 5: concurrency points, the pink triangle (Alina, Dec 25) =================
+   Pick a segment for each vertex -> a list of things to do with the pink triangle (once with 2 heights, once with none) -> find the segments
+   that never make a pink triangle, all three kinds. Plan: Alina's messages of Dec 25. New card: students get it when CONC_ON is true. */
+const CONC_ON=false;
+const concGame=(()=>{
+const R=Math.PI/180,K=['median','bis','alt'],NAME={median:'median',bis:'angle bisector',alt:'height'},PLUR={median:'medians',bis:'angle bisectors',alt:'heights'},GONE=2.2;/* a pink triangle under this many pixels = gone */
+const sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),add=(a,b,t=1)=>({x:a.x+b.x*t,y:a.y+b.y*t}),dot=(a,b)=>a.x*b.x+a.y*b.y,crs=(a,b)=>a.x*b.y-a.y*b.x,len=a=>Math.hypot(a.x,a.y),uni=a=>{const l=len(a)||1;return {x:a.x/l,y:a.y/l};},oth=k=>[0,1,2].filter(j=>j!==k),rnd=(a,b)=>a+Math.random()*(b-a);
+const ang=(p,k)=>{const [i,j]=oth(k),a=sub(p[i],p[k]),b=sub(p[j],p[k]);return Math.abs(Math.atan2(crs(a,b),dot(a,b)))/R;};
+const footOf=(p,k,t)=>{const [i,j]=oth(k),A=p[i],B=p[j],V=p[k],d=sub(B,A);let u=.5;if(t==='bis'){const a=len(sub(V,A)),b=len(sub(V,B));u=a/(a+b);}if(t==='alt')u=dot(sub(V,A),d)/dot(d,d);return {...add(A,d,u),u};};
+const meet=(a,b)=>{const d=sub(a.f,a.v),e=sub(b.f,b.v),c=crs(d,e);return add(a.v,d,Math.abs(c)<1e-6*len(d)*len(e)?1e6:crs(sub(b.v,a.v),e)/c);};
+const pink=(p,s)=>{const c=[0,1,2].map(k=>({v:p[k],f:footOf(p,k,s[k])}));return [meet(c[1],c[2]),meet(c[0],c[2]),meet(c[0],c[1])];};
+const size=q=>Math.max(len(sub(q[0],q[1])),len(sub(q[1],q[2])),len(sub(q[0],q[2]))),area=q=>{let a=0;q.forEach((v,i)=>{a+=crs(v,q[(i+1)%q.length]);});return Math.abs(a)/2;};
+const okTri=p=>[0,1,2].every(k=>{const a=ang(p,k);return a>=20&&a<=125;})&&[0,1,2].every(k=>len(sub(p[k],p[(k+1)%3]))>70);
+/* the part of the pink triangle that is inside the triangle */
+function common(q,p){const s=Math.sign(crs(sub(p[1],p[0]),sub(p[2],p[0])));let o=q;for(let k=0;k<3&&o.length;k++){const a=p[k],d=sub(p[(k+1)%3],a),n=[];const h=v=>s*crs(d,sub(v,a));o.forEach((v,i)=>{const w=o[(i+1)%o.length],x=h(v),y=h(w);if(x>=0)n.push(v);if(x*y<0)n.push(add(v,sub(w,v),x/(x-y)));});o=n;}return o.length>2?area(o):0;}
+/* distance from the third segment to the point where the first two meet: 0 = all three meet at one point */
+const miss=(p,s)=>{const c=[0,1,2].map(k=>({v:p[k],f:footOf(p,k,s[k])}));return crs(uni(sub(c[0].f,c[0].v)),sub(meet(c[1],c[2]),c[0].v));};
+/* the nearest place of vertex k where the pink triangle is only a point */
+function toPoint(p,s,k){let q=p.slice();for(let n=0;n<14;n++){const d=miss(q,s);if(Math.abs(d)<1e-7)return q;const g=['x','y'].map(c=>{const a=q.slice(),b=q.slice();a[k]={...q[k],[c]:q[k][c]+.01};b[k]={...q[k],[c]:q[k][c]-.01};return (miss(a,s)-miss(b,s))/.02;}),m=g[0]*g[0]+g[1]*g[1];if(!(m>1e-9))return null;q=q.slice();q[k]={x:q[k].x-d*g[0]/m,y:q[k].y-d*g[1]/m};}return Math.abs(miss(q,s))<1e-4?q:null;}
+/* the list. can: possible with this many heights? */
+const LIST=[['small','really small','1% or less',()=>true],['big','really big','25% or more',h=>h>0],['over','bigger than the original triangle','',h=>h>0],['part','partly outside','',h=>h>0],['out','completely outside','',h=>h>1],['gone','disappear','',()=>true]];
+const H1='You need a <b>height</b> from at least one vertex.',H2='Put all three vertices on the <b>same side</b> of the height.',H3='You need <b>at least 2 heights</b>.',H4='Make the angle <b>obtuse</b> at the vertex that doesn\'t have a height.',H5='Make one angle <b>very obtuse</b>.';
+const hints=(id,h)=>id==='big'||id==='part'?[...(h?[]:[H1]),H2]:id==='over'?[...(h?[]:[H1]),H2,H5]:id==='out'?[...(h?[]:[H1]),...(h<2?[H2,H3]:[H2,H4])]:[];
+const TRY=[['Make it <b>really small</b>','1% or less',''],['Make it <b>really big</b>','25% or more','Pick a height for at least one vertex. Then put all three vertices on the same side of the height.'],['Make it <b>bigger than the original triangle</b>','','Pick a height for at least one vertex, put all three vertices on the same side of it, and make one angle very obtuse.'],
+ ['Make it go <b>partly outside</b>','','Pick a height for at least one vertex. Then put all three vertices on the same side of the height.'],['Make it go <b>completely outside</b>','','Pick at least 2 heights. Then make the angle obtuse at the vertex that doesn\'t have a height.'],['Make it <b>disappear for good</b>, even when you move the vertices','','Pick the same kind of segment for all three vertices.']];
+const HINT3=['Look at the <b>names</b> of your segments.','What if some of them were <b>the same</b>?'],SOON='Not so soon! Try first.';
+const PINK='<span class="hotw">pink triangle</span>';
+
+/* host: an empty element. st: a plain object that keeps everything, so the card can be drawn again at any time.
+   o.free: only play. o.done(): the end. o.keep(x): save the progress. o.replay: show "Replay" */
+return function(host,st,o={}){
+  const free=!!o.free;
+  host.innerHTML=`<div class="cnc${free?' free':''}"><div class="cbox"><svg role="img" aria-label="Triangle with vertices that you can move"></svg><div class="cpop" role="dialog" aria-live="assertive" hidden></div></div><div class="cside" hidden></div>${o.replay&&!free?'<button class="cb crep" type="button" title="Replay from the beginning">↺<span> Replay</span></button>':''}</div>`;
+  const root=host.firstChild,box=root.querySelector('.cbox'),svg=root.querySelector('svg'),pop=root.querySelector('.cpop'),side=root.querySelector('.cside');
+  let W=0,H=0,view,drag=null,shake=null,spot=null,labels=[],raf=0;
+  root.addEventListener('click',e=>e.stopPropagation());root.addEventListener('keydown',e=>e.stopPropagation());
+  const S=p=>({x:p.x*view.s+view.x,y:p.y*view.s+view.y}),U=p=>({x:(p.x-view.x)/view.s,y:(p.y-view.y)/view.s});
+  const alive=()=>host.isConnected&&host.firstChild===root,later=(f,ms)=>setTimeout(()=>{if(alive())f();},ms);
+  const full=()=>st.sel.every(Boolean),same=(s=st.sel)=>s.every(t=>t&&t===s[0]),foot=k=>footOf(st.P,k,st.sel[k]),little=()=>pink(st.P,st.sel),heights=(s=st.sel)=>s.filter(t=>t==='alt').length;
+  const gone=(p=st.P)=>full()&&(same()||size(pink(p,st.sel))*view.s<GONE);
+  /* the percent as it is written, and what is true right now */
+  const pct=(p=st.P)=>{if(gone(p))return 0;const v=100*area(pink(p,st.sel))/area(p);return v<9.95?Math.max(.1,Math.round(v*10)/10):Math.round(v);};
+  function now(p=st.P){const f={};if(!full())return f;const v=pct(p),g=gone(p);f.gone=g;f.small=v<=1;f.big=v>=25;f.over=v>100;if(!g){const q=pink(p,st.sel),a=area(q),i=common(q,p);f.part=a-i>.01*a&&(a-i)*view.s*view.s>4;f.out=i<.004*a;f.part=f.part||f.out;}return f;}
+  const phone=()=>W<430,keep=()=>{if(o.keep)o.keep({p:st.ph,l:st.lists,f:st.found});};
+
+  /* ---- drawing ---- */
+  const rect=()=>phone()?{l:36,r:36,t:70,b:70}:{l:62,r:62,t:44,b:44};
+  /* keep everything on the card: vertices, feet, and the pink triangle or the point */
+  function fit(anim,force){if(!W)return false;const P=st.P,pts=[...P],c=P.reduce((a,p)=>add(a,p,1/3),{x:0,y:0}),far=Math.max(...P.map(p=>len(sub(p,c))));
+    st.sel.forEach((t,k)=>{if(t)pts.push(foot(k));});if(full()){const q=little();(same()?[q[0]]:q).forEach(p=>{if(len(sub(p,c))<far*3.4)pts.push(p);});}
+    const x0=Math.min(...pts.map(p=>p.x)),x1=Math.max(...pts.map(p=>p.x)),y0=Math.min(...pts.map(p=>p.y)),y1=Math.max(...pts.map(p=>p.y)),m=rect(),w=W-m.l-m.r,h=H-m.t-m.b,s=Math.min(w/(x1-x0),h/(y1-y0)),to={s,x:m.l+(w-(x1-x0)*s)/2-x0*s,y:m.t+(h-(y1-y0)*s)/2-y0*s};
+    if(!view||force&&!anim){view=to;return false;}
+    const a=S({x:x0,y:y0}),b=S({x:x1,y:y1}),inside=a.x>=m.l-26&&a.y>=m.t-14&&b.x<=W-m.r+26&&b.y<=H-m.b+14;
+    if(!force&&inside&&Math.max((b.x-a.x)/w,(b.y-a.y)/h)>.62)return false;
+    return glide(t=>{view={s:from.s+(to.s-from.s)*t,x:from.x+(to.x-from.x)*t,y:from.y+(to.y-from.y)*t};},280,view);}
+  let from;function glide(f,ms,v){from=v;if(matchMedia('(prefers-reduced-motion:reduce)').matches){f(1);return false;}
+    const t0=performance.now(),me=++raf;root.classList.add('moving');const go=t=>{if(!alive()||me!==raf)return;const z=Math.min(1,Math.max(0,(t-t0)/ms));f(z*(2-z));draw(z<1);if(z<1)requestAnimationFrame(go);else settled();};requestAnimationFrame(go);return true;}
+  const ln=(a,b,c,w,x='')=>`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${x}/>`,clip=v=>Math.max(-9999,Math.min(9999,v));
+  function draw(busy){if(!W||!view)return;const P=st.P,sel=st.sel,all=full(),p=P.map(S),F=[0,1,2].map(k=>S(foot(k))),q=all?little().map(S):null,non=gone();let h=`<polygon points="${p.map(a=>a.x+','+a.y).join(' ')}" fill="var(--tri)"/>`;
+    const pad=[],segs=[];/* pad: points that the choice buttons must not cover: [x, y, weight] */
+    if(q&&!non){h+=`<polygon class="cpink" points="${q.map(a=>clip(a.x)+','+clip(a.y)).join(' ')}" fill="var(--hot)" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/>`;for(let a=0;a<3;a++){segs.push([q[a],q[(a+1)%3]]);for(let t=0;t<1;t+=.1)pad.push([...Object.values(add(q[a],sub(q[(a+1)%3],q[a]),t)),12]);}}
+    for(let k=0;k<3;k++){if(!sel[k])continue;const [i,j]=oth(k),col=`var(--${sel[k]})`,u=foot(k).u,d=sub(F[k],p[k]),dd=dot(d,d);
+      if(u<0||u>1){h+=ln(u<0?p[i]:p[j],F[k],'var(--muted)',1.5,'stroke-dasharray="5 5"');segs.push([u<0?p[i]:p[j],F[k]]);}
+      const T=[0,1,...(q?oth(k).map(a=>dot(sub(q[a],p[k]),d)/dd):[])].map(t=>Math.max(-12,Math.min(12,t))),t0=Math.min(...T),t1=Math.max(...T);
+      if(t0<-.01)h+=ln(p[k],add(p[k],d,t0),col,2,'stroke-dasharray="6 5" opacity=".8"');if(t1>1.01)h+=ln(F[k],add(p[k],d,t1),col,2,'stroke-dasharray="6 5" opacity=".8"');segs.push([add(p[k],d,t0),add(p[k],d,t1)]);
+      for(let t=t0;t<=t1;t+=.1)pad.push([...Object.values(add(p[k],d,t)),3]);h+=ln(p[k],F[k],col,3.2);}
+    for(let k=0;k<3;k++){const a=p[k],b=p[(k+1)%3];segs.push([a,b]);h+=ln(a,b,'var(--ink)',3);for(let t=0;t<1;t+=.08)pad.push([...Object.values(add(a,sub(b,a),t)),4]);}
+    if(non){const c=q[0];h+=`<circle class="ring" cx="${c.x}" cy="${c.y}" r="6" fill="none" stroke="var(--hot)" stroke-width="3"/><circle class="cpt" cx="${c.x}" cy="${c.y}" r="6.5" fill="var(--hot)" stroke="var(--card)" stroke-width="1.5"/>`;pad.push([c.x,c.y,60]);[-18,18].forEach(z=>pad.push([c.x+z,c.y,30],[c.x,c.y+z,30]));}
+    let M=null;if(!busy){M=measure(p,F,q,non);h+=M.marks;M.place([]);F.forEach((f,k)=>{if(sel[k]==='alt')[[0,0],[10,0],[-10,0],[0,10],[0,-10]].forEach(z=>pad.push([f.x+z[0],f.y+z[1],25]));});M.L.forEach(l=>[-.5,0,.5].forEach(z=>pad.push([l.x+l.w*z,l.y,25])));}
+    for(let k=0;k<3;k++){h+=`<g class="cv" data-k="${k}"><circle cx="${p[k].x}" cy="${p[k].y}" r="26" fill="transparent"/><circle cx="${p[k].x}" cy="${p[k].y}" r="10" fill="#2f6fde" stroke="var(--card)" stroke-width="2.5"/></g>`;pad.push([p[k].x,p[k].y,40]);[[-12,0],[12,0],[0,-12],[0,12]].forEach(z=>pad.push([p[k].x+z[0],p[k].y+z[1],25]));}
+    svg.setAttribute('viewBox',`0 0 ${W} ${H}`);let B=[];if(!busy){svg.innerHTML=h;B=chips(p,pad);M.place(B);labels=M.L;h+='<g>'+M.L.map(l=>`<text class="${l.c}" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" style="${l.col?`fill:${l.col};`:''}${l.fs?`font-size:${l.fs}px`:''}">${l.t}</text>`).join('')+'</g>';}
+    if(all){const v=pct(),t=v+'%';spot=blank(t,segs,p,B,busy?[]:M.L);h+=`<text class="cpct" x="${spot.x}" y="${spot.y}">${t}</text>`;}
+    svg.innerHTML=h;live();if(!busy&&!moved)putPop();}
+  /* length of a line inside a box */
+  const inBox=(a,b,x,y,w,h)=>{let t0=0,t1=1;const dx=b.x-a.x,dy=b.y-a.y;for(const [p,q] of [[-dx,a.x-x+w/2],[dx,x+w/2-a.x],[-dy,a.y-y+h/2],[dy,y+h/2-a.y]]){if(Math.abs(p)<1e-9){if(q<0)return 0;}else{const t=q/p;if(p<0)t0=Math.max(t0,t);else t1=Math.min(t1,t);}}return t1>t0?(t1-t0)*Math.hypot(dx,dy)+.01:0;};
+  /* the percent stands in the blank space nearest to where it was */
+  function blank(t,segs,p,B,L){const fs=phone()?27:32,w=t.length*fs*.6+14,h=fs+8,inT=c=>{const s=[0,1,2].map(k=>Math.sign(crs(sub(p[(k+1)%3],p[k]),sub(c,p[k]))));return s[0]===s[1]&&s[1]===s[2];};let best=1e9,r;const cen=add(add(add({x:0,y:0},p[0],1/3),p[1],1/3),p[2],1/3);
+    const C=spot?[spot]:[];for(let x=w/2+2;x<=W-w/2-2;x+=16)for(let y=h/2+2;y<=H-h/2-2;y+=16)C.push({x,y});
+    C.forEach(c=>{let z=c===spot?-60:0;if(c.x<w/2||c.x>W-w/2||c.y<h/2||c.y>H-h/2)z+=500;z+=len(sub(c,cen))*.25+(inT(c)?25:0);segs.forEach(([a,b])=>{const m=inBox(a,b,c.x,c.y,w,h);if(m)z+=90+m;});B.forEach(b=>{if(Math.abs(c.x-b.x-b.w/2)<(w+b.w)/2&&Math.abs(c.y-b.y-b.h/2)<(h+b.h)/2)z+=260;});L.forEach(l=>{if(Math.abs(c.x-l.x)<(w+l.w)/2&&Math.abs(c.y-l.y)<(h+l.h)/2)z+=160;});p.forEach(v=>{if(Math.abs(c.x-v.x)<w/2+12&&Math.abs(c.y-v.y)<h/2+12)z+=160;});if(z<best){best=z;r=c;}});return r?{x:r.x,y:r.y,z:best}:{x:W/2,y:h/2,z:0};}
+  /* all measurements: both angles at each vertex, both angles (or a square) where a segment meets a side, both parts of each side.
+     The angles come from the rounded angles of the triangle, so they add up: 180 in every triangle and along every side. */
+  function measure(p,F,q,non){const P=st.P,sel=st.sel,A=[0,1,2].map(k=>ang(P,k)),r=A.map(Math.floor);let left=180-r[0]-r[1]-r[2],marks='';[0,1,2].sort((a,b)=>(A[b]-r[b])-(A[a]-r[a])).forEach(k=>{if(left>0){r[k]++;left--;}});
+    const L=[],parts=[],pairs=[],deg=v=>(Math.abs(v-Math.round(v))<.04?Math.round(v):v.toFixed(1))+'°',fs=phone()?13:14.5,lines=[];
+    for(let k=0;k<3;k++){lines.push([p[k],p[(k+1)%3]]);if(sel[k])lines.push([p[k],F[k]]);}
+    const corner=(O,a,b,t,col)=>{const e=uni(sub(a,O)),f=uni(sub(b,O)),g=Math.acos(Math.max(-1,Math.min(1,dot(e,f)))),m=Math.atan2(e.y+f.y,e.x+f.x),c=[];for(let d=20;d<=132;d+=5)for(const z of [0,-.18,.18]){const x=O.x+d*Math.cos(m+z*g),y=O.y+d*Math.sin(m+z*g);c.push({x,y,z:d*.16+Math.abs(z)*3,O});}L.push({t,col,c:'an',cand:c,g});};
+    for(let k=0;k<3;k++){const [i,j]=oth(k),col=`var(--${sel[k]})`,u=foot(k).u,ls=len(sub(P[j],P[i]))/28,split=sel[k]&&u>.004&&u<.996,e=uni(sub(p[j],p[i]));let n={x:-e.y,y:e.x};if(dot(n,sub(p[k],p[i]))>0)n={x:-n.x,y:-n.y};
+      const side=(a,b,v)=>{const c=[];for(const t of [.5,.42,.58,.34,.66,.26,.74])for(const o of [16,20,25]){const m=add(add(a,sub(b,a),t),n,o);c.push({...m,z:Math.abs(t-.5)*14+(o-16)*.5});}L.push({t:v.toFixed(1),c:'sd',cand:c});parts.push({v,a,b,n,col});};
+      if(split){side(p[i],F[k],ls*u);side(F[k],p[j],ls*(1-u));}else side(p[i],p[j],ls);
+      const sq=d=>{const g=uni(sub(p[k],F[k])),a=add(F[k],g,11),b=add(F[k],d,11);marks+=`<path d="M${a.x} ${a.y}L${a.x+d.x*11} ${a.y+d.y*11}L${b.x} ${b.y}" fill="none" stroke="${col}" stroke-width="2"/>`;};
+      if(!split){corner(p[k],p[i],p[j],deg(r[k]),'');if(sel[k]==='alt')sq(u<.5?e:{x:-e.x,y:-e.y});continue;}
+      /* how the segment splits the angle at its vertex */
+      const c=uni(sub(P[k],foot(k))),ex=Math.acos(Math.max(-1,Math.min(1,dot(uni(sub(P[i],P[k])),{x:-c.x,y:-c.y}))))/R,iso=Math.abs(A[i]-A[j])<.02;
+      let a=sel[k]==='alt'?90-r[i]:sel[k]==='bis'||iso?r[k]/2:Math.round(ex);if(sel[k]==='median'&&!iso&&(a===r[k]/2||180-r[i]-a===90))a=Math.round(ex*10)/10;
+      a=Math.max(1,Math.min(r[k]-1,a));const b=r[k]-a,fa=180-r[i]-a;
+      corner(p[k],p[i],F[k],deg(a),col);corner(p[k],p[j],F[k],deg(b),col);
+      if(sel[k]==='alt'||iso)sq(u<=.5?e:{x:-e.x,y:-e.y});else{corner(F[k],p[k],p[i],deg(fa),col);corner(F[k],p[k],p[j],deg(180-fa),col);}
+      if(sel[k]==='bis'||iso||Math.abs(a-b)<.04)pairs.push({k,v:r[k]/2,col});}
+    /* ticks: the same number of ticks = congruent */
+    const G=[];parts.forEach(x=>{const g=G.find(g=>Math.abs(g[0].v-x.v)<.03);g?g.push(x):G.push([x]);});let c=0;G.filter(g=>g.length>1).forEach(g=>{c++;g.forEach(x=>{const m=add(x.a,sub(x.b,x.a),.5),e=uni(sub(x.b,x.a));for(let i=0;i<c;i++){const z=add(m,e,(i-(c-1)/2)*5);marks+=ln(add(z,x.n,6),add(z,x.n,-6),x.col==='var(--null)'?'var(--ink)':x.col,2.2);}});});
+    const V=[];pairs.forEach(x=>{let g=V.findIndex(v=>Math.abs(v-x.v)<.1);if(g<0)g=V.push(x.v)-1;const O=p[x.k],d=uni(sub(F[x.k],O)),base=Math.atan2(d.y,d.x),half=x.v*R,rr=22;[-1,1].forEach(z=>{const at=(w,q)=>({x:O.x+q*Math.cos(w),y:O.y+q*Math.sin(w)}),a=at(base,rr),b=at(base+z*half,rr);marks+=`<path d="M${a.x} ${a.y}A${rr} ${rr} 0 0 ${z>0?1:0} ${b.x} ${b.y}" fill="none" stroke="${x.col}" stroke-width="2"/>`;for(let i=0;i<=g;i++){const w=base+z*half/2+(i-g/2)*.16;marks+=ln(at(w,rr-4),at(w,rr+4),x.col,1.8);}});});
+    L.forEach(l=>{l.w=l.t.length*fs*.56-(l.t.includes('°')?fs*.16:0)-(l.t.includes('.')?fs*.3:0);l.h=fs*.86;});
+    const cross=(a,b,c,d)=>{const s=(u,v,w)=>crs(sub(v,u),sub(w,u));return s(a,b,c)*s(a,b,d)<0&&s(c,d,a)*s(c,d,b)<0;};
+    const hit=(a,b,g=2)=>{const x=Math.min(a.x+a.w/2,b.x+b.w/2)-Math.max(a.x-a.w/2,b.x-b.w/2)+g,y=Math.min(a.y+a.h/2,b.y+b.h/2)-Math.max(a.y-a.h/2,b.y-b.h/2)+g;return x>0&&y>0?x*y:0;};
+    const pt=non?q[0]:null;
+    const rate=()=>L.forEach(l=>l.cand.forEach(c=>{let z=c.z;lines.forEach(([a,b])=>{const m=inBox(a,b,c.x,c.y,l.w+2,l.h+3);if(m)z+=14+m*1.8;if(c.O){const o=add(c.O,sub(c,c.O),.12);if(cross(o,c,a,b))z+=90;}});p.forEach(v=>{const m=hit({...c,w:l.w,h:l.h},{x:v.x,y:v.y,w:21,h:21},0);if(m)z+=30+m;});if(pt){const m=hit({...c,w:l.w,h:l.h},{x:pt.x,y:pt.y,w:14,h:14});if(m)z+=40+m;}
+      if(c.x-l.w/2<1||c.x+l.w/2>W-1||c.y-l.h/2<1||c.y+l.h/2>H-1)z+=300;c.u=z;}));rate();let small=false;
+    const place=B=>{L.forEach(l=>l.cand.forEach(c=>{c.v=c.u;B.forEach(b=>{const m=hit({...c,w:l.w,h:l.h},{x:b.x+b.w/2,y:b.y+b.h/2,w:b.w,h:b.h},3);if(m)c.v+=150+m;});}));
+      let best=1e9,kp;for(let n=0;n<5;n++){const at=L.map(l=>n<1?l.cand.reduce((a,c)=>c.v<a.v?c:a):l.cand[Math.floor(Math.random()*l.cand.length)]);let tot=0;
+        for(let it=0;it<7;it++){tot=0;let ch=false;L.forEach((l,i)=>{let bz=1e9,bc;l.cand.forEach(c=>{let z=c.v;if(z>=bz)return;for(let m=0;m<L.length;m++)if(m!==i){const o=hit({x:c.x,y:c.y,w:l.w,h:l.h},{x:at[m].x,y:at[m].y,w:L[m].w,h:L[m].h});if(o)z+=60+o;}if(z<bz){bz=z;bc=c;}});if(at[i]!==bc){at[i]=bc;ch=true;}tot+=bz;});if(!ch)break;}
+        if(tot<best){best=tot;kp=at;}}
+      L.forEach((l,i)=>{l.x=kp[i].x;l.y=kp[i].y;l.z=kp[i].v;});
+      /* no good place for every number: once more with smaller ones */
+      if(!small&&L.some(l=>l.z>60)){small=true;L.forEach(l=>{l.w*=.84;l.h*=.84;l.fs=fs*.84;});rate();place(B);}};
+    return {marks,L,place};}
+  /* the three choices stand next to their vertex, where they cover the least */
+  function chips(p,pad){const el=[...box.querySelectorAll('.ch')],w=el[0].offsetWidth,h=el[0].offsetHeight,C=p.map(v=>{const o=[];for(let a=0;a<360;a+=15){const c=Math.cos(a*R),s=Math.sin(a*R);for(const g of [15,30]){let x=v.x+c*g+(c*.5-.5)*w,y=v.y+s*g+(s*.5-.5)*h;x=Math.max(1,Math.min(W-w-1,x));y=Math.max(1,Math.min(H-h-1,y));let z=(g-15)/3+len({x:x+w/2-v.x,y:y+h/2-v.y})/12;pad.forEach(([X,Y,m])=>{if(X>x-4&&X<x+w+4&&Y>y-4&&Y<y+h+4)z+=m;});o.push({x,y,z});}}return o.sort((a,b)=>a.z-b.z).slice(0,18);});
+    let best=1e9,B;for(const a of C[0])for(const b of C[1])for(const c of C[2]){let z=a.z+b.z+c.z;[[a,b],[a,c],[b,c]].forEach(([m,n])=>{const ox=Math.min(m.x,n.x)+w+5-Math.max(m.x,n.x),oy=Math.min(m.y,n.y)+h+5-Math.max(m.y,n.y);if(ox>0&&oy>0)z+=200+ox*oy/10;});if(z<best){best=z;B=[a,b,c];}}
+    el.forEach((e,k)=>{e.style.left=B[k].x+'px';e.style.top=B[k].y+'px';});return B.map(b=>({x:b.x,y:b.y,w,h}));}
+  /* three of the same kind can be picked only when the search for "never appears" is on, and in the free version */
+  const all3=()=>free||st.ph==='never'||st.ph==='end';
+  function press(){root.classList.toggle('pick',st.ph==='pick');box.querySelectorAll('.ch').forEach((e,k)=>{const [i,j]=oth(k);[...e.children].forEach(b=>{const t=b.dataset.t;b.setAttribute('aria-pressed',t===st.sel[k]);b.disabled=!all3()&&t!==st.sel[k]&&st.sel[i]===t&&st.sel[j]===t;});});}
+
+  /* ---- messages: over the drawing, never over the pink triangle or the point; everything waits for a click ---- */
+  const again=()=>{const h=st.h;if(h<2){const more=st.lists.includes(2)&&!st.lists.includes(0);return `Can you pick a combination that makes ${more?'<b>more</b> of these impossible':'the <b>impossible</b> ones <b>possible</b>'}?${st.rep?`<p>${more?'What if there were no heights at all?':H3}</p>`:''}`;}return `Can you pick a combination that makes any of these <b>impossible</b>?${st.rep?'<p>What if there were no heights at all?</p>':''}`;};
+  const MSG={
+    pick:()=>['<h2>Pick a special segment</h2>for each vertex to go from.',[['OK']]],
+    big:()=>[`<h2>Look, a pink triangle!</h2>Your three segments make it. Move the vertices around. Can you make it really small? Really big? Bigger than the original triangle? Go outside? Disappear?<p>Watch the <span class="hotw">percent</span>. It shows how big the pink triangle is compared to the original one.</p>`,[['Let\'s go',()=>{st.ph='list';side0();}]]],
+    change:a=>['<h2>Change this segment?</h2>You can change it, but you\'ll get a new list, because the right answers can be different for other segments.',[['Change it',()=>pick(a.k,a.t,true)],['Keep it']]],
+    wrong:a=>[`<h2>Not yet!</h2>${a.map(id=>`<b>${LIST.find(l=>l[0]===id)[1]}</b>`).join('<br>')}<p>It is possible! Keep trying.</p>`,[['OK']]],
+    right:()=>[`<h2>All correct!</h2>${again()}`,[['OK']]],
+    hint:t=>[t,[['OK']]],
+    ask:()=>[`<h2>All correct!</h2>So you know how to make the pink triangle disappear by finding a certain position. Is there a combination of special segments such that the pink triangle<div class="cq"><span>never disappears?</span>${yn('a')}</div><div class="cq"><span>never appears?</span>${yn('b')}</div>`,[['Check',()=>say('told',{ok:st.a==='no'&&st.b==='yes'}),()=>!!(st.a&&st.b)]]],
+    told:a=>[`<h2>${a.ok?'That\'s right!':'Not quite.'}</h2>Never disappears: <b>no</b>. You can always find a position where it disappears.<br>Never appears: <b>yes</b>!<p>Try to find it. Let me know if you need a hint.</p>`,[['OK',()=>{st.ph='never';st.act=0;st.hn=0;keep();side0();}]]],
+    good:n=>[`<h2>Good job!</h2>Do you think ${n>1?'these are the only solutions':'this is the only solution'}?`,[['Yes',()=>say('more',false)],['No',()=>say('more',true)]]],
+    more:ok=>[`<h2>${ok?'Right, there is another one!':'There is another one!'}</h2>Try to find it.`,[['OK',()=>side0()]]],
+    end:()=>['<h2>You found all three!</h2>In any triangle, the special segments of the same kind meet at <b>one point</b>.<br>We say they <mark>concur</mark>, and the point is called the <mark>concurrency point</mark>',[['Got it',()=>{st.ph='end';side0();if(o.done)o.done();}]]]};
+  const yn=q=>['yes','no'].map(v=>`<button class="cb${st[q]===v?' on':''}" type="button" data-q="${q}" data-v="${v}">${v}</button>`).join('');
+  function say(k,a){st.msg={k,a};showMsg(true);}
+  function showMsg(fresh){const m=st.msg;pop.hidden=!m;root.classList.toggle('frozen',!!m);if(!m)return;const [t,B]=MSG[m.k](m.a);
+    pop.innerHTML=`<div>${t}</div><div class="cbs"></div>`;pop.classList.toggle('new',!!fresh);
+    B.forEach(([n,f,ok])=>{const b=document.createElement('button');b.type='button';b.className='cb'+(B.length<2?' pri':'');b.textContent=n;b.disabled=!!ok&&!ok();b.onclick=()=>{st.msg=null;showMsg();if(moved){moved=false;fit(true,true);}if(f)f();};pop.lastChild.append(b);});
+    pop.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{st[b.dataset.q]=b.dataset.v;showMsg();});
+    if(fresh&&B.length===1&&m.k!=='ask')try{pop.lastChild.firstChild.focus({preventScroll:true});}catch(_){}if(moved)pop.style.top='2px';else{putPop();seePoint();}}
+  /* a big message and a small screen: the drawing moves so that the point can still be seen */
+  let moved=false;function seePoint(){if(pop.hidden||!view||!full()||!gone())return;const q=S(little()[0]),x=pop.offsetLeft,y=pop.offsetTop,w=pop.offsetWidth,h=pop.offsetHeight;if(q.x<x-12||q.x>x+w+12||q.y<y-12||q.y>y+h+12)return;
+    moved=true;view={...view,y:view.y+(H-h>44?H-(H-h-4)/2:H-14)-q.y};pop.style.top='2px';draw();pop.style.top='2px';}
+  function putPop(){if(pop.hidden||!view)return;const w=pop.offsetWidth,h=pop.offsetHeight,pts=[];if(full()){const q=little().map(S);if(gone())pts.push([q[0].x,q[0].y,900,20]);else for(let a=0;a<3;a++)for(let t=0;t<1;t+=.1){const z=add(q[a],sub(q[(a+1)%3],q[a]),t);pts.push([z.x,z.y,60,6]);}if(spot)pts.push([spot.x,spot.y,40,20]);}
+    st.P.map(S).forEach(v=>pts.push([v.x,v.y,12,14]));let best=1e9,B;for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){const x=4+(W-w-8)*i/8,y=2+(H-h-4)*j/8;let z=Math.abs(i-4)*.3+(j<8?j*.4+(j?1:0):1);pts.forEach(([X,Y,c,g])=>{if(X>x-g&&X<x+w+g&&Y>y-g&&Y<y+h+g)z+=c;});if(z<best){best=z;B=[x,y];}}pop.style.left=B[0]+'px';pop.style.top=Math.max(2,B[1])+'px';}
+
+  /* ---- the list at the side ---- */
+  const newList=()=>{st.ans={};st.bad=[];st.over=false;st.hs={};};
+  function side0(){const was=side.hidden;side.hidden=!free&&st.ph==='pick';if(!side.hidden)sideDraw();press();if(was!==side.hidden||phone())measureBox(true);}
+  const ck=(id,no)=>`<button type="button" class="ck${no?' no':''}${st.ans[id]===(no?'no':'did')?' on':''}" data-id="${id}" data-no="${no?1:''}" aria-label="${no?'not possible':'I did it'}">✓</button>`;
+  function sideDraw(){
+    if(free){side.innerHTML='<h3>Try:</h3>'+TRY.map(([t,s,h],k)=>`<div class="crow" style="font-weight:600"><span>${t}${s?` <small>${s}</small>`:''}</span>${h?`<button type="button" class="bulb" data-k="${k}" title="Hint" aria-label="Hint">💡</button>`:'<span></span>'}${st.open===k?`<div class="chint">${h}</div>`:''}</div>`).join('');
+      side.querySelectorAll('.bulb').forEach(b=>b.onclick=()=>{st.open=st.open===+b.dataset.k?-1:+b.dataset.k;sideDraw();if(innerWidth<=600)measureBox(true);});return;}
+    if(st.ph==='list'){const h=heights();side.innerHTML=`<h3>${st.over?'All correct! Now pick other segments.':'Can you make it:'}</h3><div class="crow hd"><span></span><span>I did it</span><span>not possible</span></div>`+LIST.map(([id,t,s])=>`<div class="crow" data-r="${id}"><span>${t.replace(/\S+$/,'')}<span class="cnb">${t.match(/\S+$/)[0]}${hints(id,h).length?` <button type="button" class="bulb" data-id="${id}" title="Need a hint?" aria-label="Hint">💡</button>`:''}</span>${s?` <small>${s}</small>`:''}</span>${ck(id)}${ck(id,1)}${st.bad.includes(id)?'<div class="cmsg">It is possible! Keep trying.</div>':''}</div>`).join('')+(st.over?'':`<button type="button" class="cb pri cdone" ${LIST.every(l=>st.ans[l[0]])?'':'disabled'}>Done</button>`);
+      side.querySelectorAll('.ck').forEach(b=>b.onclick=()=>tick(b.dataset.id,!!b.dataset.no));
+      side.querySelectorAll('.bulb').forEach(b=>b.onclick=()=>{const L=hints(b.dataset.id,heights()),n=Math.min(st.hs[b.dataset.id]||0,L.length-1);st.hs[b.dataset.id]=n+1;say('hint',L[n]);});
+      const d=side.querySelector('.cdone');if(d)d.onclick=check;}
+    else if(st.ph==='never'){const kinds=st.found.map(t=>`<div class="cfound">✓ 3 ${PLUR[t]}</div>`).join('');side.innerHTML=`<h3>Find segments that <span class="hotw">never</span> make a ${PINK}.</h3>${kinds}<button type="button" class="cb chelp">Need a hint</button><button type="button" class="cfind"><span class="ck">✓</span>I found it!</button><div class="cmsg" style="color:var(--bad);font-weight:700;min-height:20px"></div>`;
+      side.querySelector('.chelp').onclick=()=>{if(st.act<3e4&&!st.hn)return say('hint',`<h2>${SOON}</h2>`);say('hint',HINT3[Math.min(st.hn,1)]);st.hn++;};side.querySelector('.cfind').onclick=found;}
+    else side.innerHTML=`<h3>Special segments of the same kind always meet at one point.</h3><div>They <mark>concur</mark></div><div>at the <mark>concurrency point</mark></div>`;
+    live();}
+  /* "I did it" can be checked only while it is true */
+  function live(){if(free||side.hidden||!full()||!view)return;const f=now();if(st.ph==='list')side.querySelectorAll('.ck:not(.no)').forEach(b=>{const y=!st.over&&!!f[b.dataset.id];b.classList.toggle('can',y&&!drag);b.classList.toggle('off',!y);});
+    if(st.ph==='never'){const b=side.querySelector('.cfind .ck'),y=ready();if(b){b.classList.toggle('can',y&&!drag);b.classList.toggle('off',!y);}}}
+  function note(el,t){if(!el)return;el.textContent=t;clearTimeout(shake);shake=setTimeout(()=>{if(el.isConnected)el.textContent='';},3500);}
+  function tick(id,no){if(st.msg||drag||st.over)return;const v=no?'no':'did';if(st.ans[id]===v)delete st.ans[id];else{if(!no&&!now()[id]){const r=side.querySelector(`[data-r="${id}"]`);let m=r.querySelector('.cmsg');if(!m){m=document.createElement('div');m.className='cmsg';r.append(m);}return note(m,'Do it first, then check it.');}st.ans[id]=v;st.bad=st.bad.filter(x=>x!==id);}sideDraw();}
+  function check(){const h=heights(),bad=LIST.filter(([id,,,can])=>st.ans[id]==='no'&&can(h)).map(l=>l[0]);if(bad.length){st.bad=bad;bad.forEach(id=>delete st.ans[id]);sideDraw();return say('wrong',bad);}
+    st.over=true;st.h=h;st.rep=st.lists.includes(h);if(!st.rep)st.lists.push(h);st.bad=[];if(st.lists.includes(0)&&st.lists.includes(2)){st.a=st.b='';st.ph='ask';keep();st.ph='list';sideDraw();return say('ask');}keep();sideDraw();say('right');}
+  const ready=()=>same()&&st.mv&&!st.found.includes(st.sel[0]);
+  function found(){if(st.msg||drag)return;const m=side.querySelector('.cmsg');if(!ready())return note(m,!gone()?'The pink triangle is still here.':st.found.includes(st.sel[0])&&same()?'You already have this one. Find another one.':'Is it gone for good? Move the vertices and see.');
+    st.found.push(st.sel[0]);keep();sideDraw();side.querySelector('.cfind .ck').classList.add('on');if(st.found.length>2)say('end');else say('good',st.found.length);}
+
+  /* ---- playing ---- */
+  function busyTime(){const t=Date.now();if(st.ph==='never'&&st.last&&t-st.last<6000)st.act+=t-st.last;st.last=t;}
+  function pick(k,t,sure){if(st.msg||drag||st.sel[k]===t)return;busyTime();
+    if(st.ph==='list'&&!st.over&&!sure&&Object.keys(st.ans).length)return say('change',{k,t});
+    st.sel=st.sel.slice();st.sel[k]=t;st.mv=0;press();if(st.ph==='list'){newList();sideDraw();if(innerWidth<=600)measureBox(false);}if(!fit(true))settled();}
+  /* the start: nothing on the list may be true already, so the triangle moves a little if it has to */
+  function picked(){if(st.ph!=='pick'||!full()||st.msg)return;const none=p=>!Object.values(now(p)).some(Boolean);if(none(st.P))return later(()=>{if(st.ph==='pick'&&!st.msg)say('big');},700);
+    const k0=st.P;let to=null,bz=1e9;for(let n=0;n<4000;n++){const k=n%3,q=k0.slice();q[k]=add(q[k],{x:rnd(-170,170),y:rnd(-170,170)});if(!okTri(q)||[0,1,2].some(i=>ang(q,i)>86||ang(q,i)<27)||!none(q)||pct(q)<1.2)continue;const z=len(sub(q[k],k0[k]));if(z<bz){bz=z;to=q;}}
+    if(!to)return later(()=>say('big'),700);if(!glide(t=>{st.P=k0.map((a,i)=>add(a,sub(to[i],a),t));},500,view))settled();}
+  function settled(){root.classList.remove('moving');draw();if(!moved)seePoint();if(st.ph==='pick')picked();}
+  /* after a move: a tiny pink triangle becomes the point; else the nearest place where the angles are whole degrees, if what was true stays true */
+  function snap(k){if(full()&&!same()){const z=size(little())*view.s;if(z<GONE)return;if(z<13){const q=toPoint(st.P,st.sel,k);if(q&&okTri(q)&&len(sub(q[k],st.P[k]))*view.s<30){st.P=q;return;}}}
+    const P=st.P,[i,j]=oth(k);let a=Math.round(ang(P,i)),b=Math.round(ang(P,j));while(a+b>160)a>b?a--:b--;while(a+b<55)a<b?a++:b++;const A=P[i],d=sub(P[j],A),sg=Math.sign(crs(d,sub(P[k],A)))||1,l=len(d)*Math.sin(b*R)/Math.sin((a+b)*R),w=Math.atan2(d.y,d.x)+sg*a*R,q=P.slice();q[k]={x:A.x+l*Math.cos(w),y:A.y+l*Math.sin(w)};
+    const f=now(P),g=now(q);if(Object.keys(f).every(x=>!f[x]||g[x]))st.P=q;}
+  svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.cv');if(!g||st.msg||drag)return;e.preventDefault();raf++;const k=+g.dataset.k,b=svg.getBoundingClientRect();drag={k,id:e.pointerId,off:sub(S(st.P[k]),{x:e.clientX-b.left,y:e.clientY-b.top}),from:st.P[k]};busyTime();try{svg.setPointerCapture(e.pointerId);}catch(_){}});
+  svg.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;busyTime();const k=drag.k,b=svg.getBoundingClientRect(),goal=U({x:Math.max(14,Math.min(W-14,e.clientX-b.left+drag.off.x)),y:Math.max(14,Math.min(H-14,e.clientY-b.top+drag.off.y))}),a=st.P[k];
+    /* go as far toward the finger as the triangle stays a normal one; at the limit it slides along */
+    let bz=len(sub(goal,a))-.01,bp=null;const v=sub(goal,a);for(const w of [0,35,-35,70,-70])for(const t of [1,.6,.3,.1]){const m=t*Math.cos(w*R),x=Math.cos(w*R)*m,y=Math.sin(w*R)*m,p=st.P.slice();p[k]={x:a.x+v.x*x-v.y*y,y:a.y+v.x*y+v.y*x};if(okTri(p)){const z=len(sub(goal,p[k]));if(z<bz){bz=z;bp=p;}if(!w&&t===1)break;}}if(bp)st.P=bp;
+    if(full()&&!same()&&size(little())*view.s<7){const q=toPoint(st.P,st.sel,k);if(q&&okTri(q)&&len(sub(q[k],st.P[k]))*view.s<16)st.P=q;}
+    root.classList.add('moving');draw(true);});
+  const up=e=>{if(!drag||e.pointerId!==drag.id)return;const k=drag.k,far=len(sub(st.P[k],drag.from))*view.s;if(far>1)snap(k);drag=null;if(far>12)st.mv=(st.mv||0)+1;busyTime();if(!fit(true))settled();};
+  ['pointerup','pointercancel','lostpointercapture'].forEach(n=>svg.addEventListener(n,up));
+  /* the drawing takes all the height that the screen has */
+  function measureBox(anim){const c=host.closest('.card'),nar=innerWidth<=600,wide=matchMedia('(min-width:1020px)').matches;
+    const rest=(c?c.offsetHeight-box.offsetHeight:0)-(nar?0:Math.max(0,side.offsetHeight-box.offsetHeight))+(c&&c.id==='card'?(wide?14:nar?78:74):150);
+    box.style.height=Math.max(nar?340:380,Math.min(nar?560:760,innerHeight-rest,box.clientWidth*1.3))+'px';const w=box.clientWidth,h=box.clientHeight;if(!w||w===W&&h===H)return;const first=!W;W=w;H=h;spot=null;moved=false;if(!fit(!first&&anim,true))settled();}
+  function start(){Object.assign(st,{ph:free?'free':'pick',lists:[],found:[],sel:free?['median','bis','alt']:[null,null,null],msg:null,mv:0,act:0,hn:0,open:-1,rep:false,h:0});newList();
+    let P;for(let n=0;n<9999;n++){P=[0,1,2].map(()=>({x:rnd(0,380),y:rnd(0,340)}));const A=[0,1,2].map(k=>ang(P,k));if(okTri(P)&&A.every(a=>a>40&&a<82)&&Math.abs(A[0]-A[1])>6&&Math.abs(A[1]-A[2])>6&&Math.abs(A[0]-A[2])>6&&Math.max(...[0,1,2].map(k=>len(sub(P[k],P[(k+1)%3]))))>260)break;}
+    if(crs(sub(P[1],P[0]),sub(P[2],P[0]))<0)P=[P[1],P[0],P[2]];st.P=P;
+    if(!free){const s=o.saved;if(s){st.lists=s.l||[];st.found=s.f||[];if(s.p==='never'){st.ph='never';st.sel=['median','bis','alt'];}else if(s.p==='ask'){st.ph='list';st.sel=['median','bis','alt'];st.a=st.b='';st.msg={k:'ask'};}}if(!st.msg&&st.ph==='pick')st.msg={k:'pick'};}}
+  if(!st.P)start();
+  for(let k=0;k<3;k++){const d=document.createElement('div');d.className='ch';d.innerHTML=K.map(t=>`<button type="button" data-t="${t}" style="--k:var(--${t})">${NAME[t]}</button>`).join('');d.onclick=e=>{const t=e.target.dataset.t;if(t)pick(k,t);};box.insertBefore(d,pop);}
+  const rb=root.querySelector('.crep');if(rb)rb.onclick=()=>{if(o.replay)o.replay();};
+  side.hidden=!free&&st.ph==='pick';press();if(!side.hidden)sideDraw();showMsg(true);measureBox(false);
+  if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(()=>{if(!alive())return ro.disconnect();if(!drag)measureBox(false);});ro.observe(root);}
+  root.__c={st,S,U,now,pct,gone,labels:()=>labels,little,set(p,s){st.P=p;if(s)st.sel=s;press();if(!side.hidden)sideDraw();fit(false,true);settled();},view:()=>view,spot:()=>spot};
+  };
+})();
+const CONC_SPEC=S_('pinktri',()=>({kind:'custom',q:'',ansText:'',back:'<div class="def">In any triangle, the special segments of the same kind meet at <b>one point</b>. They <b>concur</b>, and the point is called the <b>concurrency point</b>.</div>',
+  html:()=>'<div data-conc data-mount="-" style="width:100%"></div>',
+  mount(card,s){const el=card.querySelector('[data-conc]');if(!el)return;s.cg=s.cg||{};
+    concGame(el,s.cg,{saved:ST.conc,keep(x){ST.conc=x;saveStore();},
+      done(){if(s.done)return;ST.conc={};s.answered=true;s.done=true;s.correct=true;ANST=Date.now();record(s,true);paint();},
+      replay:TEACHER?()=>{ST.conc={};saveStore();s.cg={};paint();}:null});}}));
+const CONC_STEP={id:'conc1',topic:'Triangles',name:'Concurrency points: Pink triangle',teacherOnly:true,req:['tri6'],groups:()=>[orderedCtrl([CONC_SPEC])]};
+/* to play with: in the reference pages, and from any card with concPlay() */
+window.concFree=el=>concGame(el,{},{free:true});
+function concPlay(){thOpen('conc1');}
+REF_PAGES.conc1=[REFP('pinkfree','Play with the pink triangle','<div data-mount="concFree" style="width:100%"></div>')];
+{const _tc=triInstall;triInstall=function(){_tc();const at=STEPS.findIndex(s=>s.id==='conc1');if(!(TEACHER||CONC_ON)){if(at>=0)STEPS.splice(at,1);return;}if(at<0){const j=STEPS.findIndex(s=>s.id==='tri6');if(j>=0)STEPS.splice(j+1,0,CONC_STEP);}};}
+
 /* ---- progress saved under the student's code (Google Apps Script web app); off while SAVE_URL is empty ---- */
 /* on only when the app runs on its own website (GitHub Pages / tersaakov.com); the claude.ai page may not contact other sites */
 const SAVE_URL=/(^|\.)github\.io$|(^|\.)tersaakov\.com$/.test(location.hostname)?'https://script.google.com/macros/s/AKfycbwsKDN_bPclueFdAjqtvN8yBbGbL-5R4ZL-npb_qKgEn3UIkoiC5gjXVF5EE4xZpBU/exec':'';
@@ -5167,8 +5461,8 @@ function cloudLoad(){if(!cloudOn()){CLOUD_READY=true;return;}const ctl=typeof Ab
 /* ---------- Teacher: open any card by its code (e.g. B3-EG3) ---------- */
 function findCardByCode(code){return dryRun(()=>findCardByCode0(code));}
 function findCardByCode0(code){
-  code=String(code||'').trim().toUpperCase().replace(/\s+/g,'');const m=code.match(/^([A-Z]+)(\d+)-([A-Z0-9]{3})$/);if(!m)return null;
-  const TP={B:'Basics',A:'Angles',T:'Triangles',C:'Congruence',SR:'Statement | Reason format'}[m[1]];if(!TP)return null;
+  code=String(code||'').trim().toUpperCase().replace(/\s+/g,'');const m=code.match(/^([A-Z]+)(\d*)-([A-Z0-9]{3})$/);if(!m)return null;
+  const TP={B:'Basics',A:'Angles',T:'Triangles',C:'Congruence',CP:'Triangles',SR:'Statement | Reason format'}[m[1]];if(!TP)return null;
   const cands=STEPS.filter(s=>s.topic===TP&&((s.name.match(/Level (\d+)/)||[])[1]||'')===m[2]);
   const oldStep=step,oldT=TEACHER;TEACHER=true;
   try{for(const st of cands){step=st;const seen=new Set();
@@ -5498,12 +5792,13 @@ const SAY={
   idle:['ARE YOU STILL THERE???','HELLO??? THE TRIANGLES MISS YOU.','ARE YOU STILL THERE??? SHOULD I TELL MS. ALINA???',
     'MS. ALINA PUT SO MUCH WORK INTO CREATING THIS. YOU CAN DO SOME WORK TOO, JUST TO BE NICE.','I\'M BORED. DO A CARD. PLEASE.','*TAPS ON THE SCREEN* HELLOOOO?'],
   interrupt:['HEY!!! I WAS IN THE MIDDLE OF SOMETHING!!! FROM THE TOP...','NOT SO FAST!!! 🐢 THE BEST PART IS COMING. AGAIN!','SKIPPING ALREADY? THE TRIANGLES ARE OFFENDED. 😢 WATCH IT AGAIN.','PATIENCE, YOUNG GEOMETER!!! 🧙 ONE MORE TIME, ALL THE WAY TO THE END.','RUDE!!! I PRACTICED THIS ANIMATION ALL NIGHT. REWIND!!!'],
+  tryfig:['CLICK THE PURPLE PART FIRST!!! WATCH WHAT HAPPENS!!!','YOU DIDN\'T EVEN TRY IT!!! CLICK THE PURPLE PART!!!'],
   tryit:['CLICK "CLICK TO TRY" FIRST!!! IT\'S THE FUN PART!!!','YOU DIDN\'T EVEN TRY IT!!! CLICK THE PURPLE BUTTON!!!','WAIT!!! PRESS "CLICK TO TRY"!!! I PROMISE IT\'S COOL!!!'],
   wait:['WAIT FOR IT!!! IT\'S NOT OVER YET!!! 🍿','ALMOST!!! LET IT FINISH!!!','PATIENCE!!! THE BEST PART IS AT THE END!!!'],
   levelup:['YOU DID IT!!! I\'M TELLING EVERYONE!!!','ALL DONE HERE!!! I WILL TELL MS. ALINA!!!','YOU DID IT!!! YOU ARE UNSTOPPABLE!!!'],
   champ:['YOU PASSED EVERYTHING!!! CHAMPION!!! 🏆','EVERYTHING DONE!!! I\'M TELLING MS. ALINA RIGHT NOW!!!'],
 };
-const FACE={tryit:'worried',wait:pick=>pick(['eyeroll','angry']),interrupt:pick=>pick(['angry','eyeroll']),good:'happy',spy:'happy',levelup:'happy',champ:'happy',oops:pick=>pick(['eyeroll','side','worried']),idle:pick=>pick(['angry','sleepy','eyeroll'])};
+const FACE={tryit:'worried',tryfig:'worried',wait:pick=>pick(['eyeroll','angry']),interrupt:pick=>pick(['angry','eyeroll']),good:'happy',spy:'happy',levelup:'happy',champ:'happy',oops:pick=>pick(['eyeroll','side','worried']),idle:pick=>pick(['angry','sleepy','eyeroll'])};
 let lastShow=0,budget=ri(6,14),lastLine='',idleT=null,hideT=null;
 function buddySVG(gold,face){
   const body=gold?'#f6c443':pick(['#b58cf5','#6fc3f2','#f58cb8','#7fd98a','#f5a35c']);const dark='#1f2433';
