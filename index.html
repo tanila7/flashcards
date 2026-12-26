@@ -1837,7 +1837,7 @@ function genPWP(kind){
     const mk=rev=>[E.seg(A,C),pt(A,a,P(0,1)),pt(B,b,P(0,1)),pt(C,c,P(0,1)),
       E.lab(lerp(A,B,.5),rev||ask!=='AB'?String(x):'?',{dir:P(0,-1),col:ask==='AB'?ACC:undefined,size:17,fixed:true}),E.lab(lerp(B,C,.5),rev||ask!=='BC'?String(y):'?',{dir:P(0,-1),col:ask==='BC'?ACC:undefined,size:17,fixed:true})];
     const nm={AB:a+b,BC:b+c}[ask],ans={AB:x,BC:y}[ask],other={AB:b+c,BC:a+b}[ask];
-    const inst={kind:'num',q:`The whole segment ${LEN(a+c)} is ${z}. How long is ${LEN(nm)}?`,fig:fig(mk(false),tf),ans,unit:'',
+    const inst={kind:'num',q:`The whole segment ${SEG(a+c)} is ${z}. How long is ${SEG(nm)}?`,fig:fig(mk(false),tf),ans,unit:'',
       back:fig(mk(true),tf)+DEF('The whole equals the sum of its parts (PWP).',`${x} + ${y} = ${z}`)};
     inst.then=why();return inst;}
   const [a,b,c,d]=letters(4),x=ri(20,75),y=ri(20,75),z=x+y,ask=kpick('ask',['x','y']);
@@ -4430,6 +4430,8 @@ const UPDATES=[
   {n:47,step:'a1',who:'teacher',specs:()=>['Which angle? whole','Which angle? one leg outside','Which angle? both legs inside'].map(k=>SPEC_BY_ID[k])},
   {n:47,step:'a0',who:'teacher',specs:()=>['Click complementary','Click supplementary','Angle bisector'].map(k=>SPEC_BY_ID[k])},
   {n:47,step:'c0',who:'teacher',specs:()=>[SPEC_BY_ID['Walk around the triangles']]},
+  /* the segments in the question have their bar (Alina, Dec 26) */
+  {n:51,step:'b3',who:'teacher',specs:()=>[SPEC_BY_ID['PWP: segments']].filter(Boolean)}
 ];
 
 /* ================= Mastery: graduate → green, master → gold ================= */
