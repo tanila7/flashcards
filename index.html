@@ -383,7 +383,7 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 .crows.tc{gap:14px}.crows.tc .cro{margin-top:4px}.tcr{display:flex;align-items:center;justify-content:center;gap:12px}.tcr svg{width:180px!important;height:auto!important;margin:0!important;flex:0 1 auto;min-width:0}.tcr i{font:700 34px/1 Nunito,sans-serif;color:var(--muted)}
 .tcb{display:flex;gap:24px;justify-content:center}.tcb>div{flex:1 1 0;min-width:0}.tcb p{margin:4px 0 0;font-size:18px;line-height:1.35;text-align:left}.tcb .tcr svg{width:44%!important}.tcb .tcr{gap:4px}
 .wrk{display:table;margin:4px auto;text-align:left;font-size:21px;line-height:1.5;font-weight:500}.cvx{border:1.5px solid var(--line);border-radius:12px;padding:8px 14px;margin:8px auto;width:fit-content;max-width:100%;font-size:19px;line-height:1.5;text-align:left}.cvx small{display:block;font-size:16px;color:var(--muted)}.corr{color:#c96a00}@media(prefers-color-scheme:dark){.corr{color:#ffab52}}
-.eqw{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 26px;width:100%}.eqp{width:330px;height:auto;max-width:100%;overflow:visible}.eqp+.eqp{width:290px}.eqp text{font-family:Nunito,sans-serif;fill:currentColor}.eqp .eqx{font:italic 700 21px Georgia,serif;text-anchor:middle;dominant-baseline:central}.eqp .eqn{font-size:17px;font-weight:800;fill:#1f9d6b;text-anchor:middle}.eqp .eqs{font-size:17.5px;font-weight:600}.eqp .eqb text{font-size:23px;font-weight:800}
+.eqw{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 26px;width:100%}.eqp{width:330px;height:auto;max-width:100%;overflow:visible}.eqp+.eqp{width:290px}.eqp text{font-family:Nunito,sans-serif;fill:currentColor}.eqp .eqx{font-size:21px;font-weight:800;text-anchor:middle;dominant-baseline:central}.eqp .eqn{font-size:17px;font-weight:800;fill:#1f9d6b;text-anchor:middle}.eqp .eqs{font-size:17.5px;font-weight:600}.eqp .eqb text{font-size:23px;font-weight:800}
 @media(max-width:600px){.crows.tab .crw{grid-template-columns:104px auto;gap:6px;font-size:16px}.crows .gopt{font-size:16px;min-width:38px;padding:8px 7px}.crows .cro{gap:5px}.tcr svg{width:38vw!important}.tcb{flex-direction:column;gap:10px}.tcb .tcr svg{width:38vw!important}.ccap{font-size:13.5px}.ctrio{gap:4px}.ctrio>div{font-size:13.5px}.wrk{font-size:18px}.cvx{font-size:17px;padding:6px 9px}}
 @media(prefers-reduced-motion:reduce){.cnc *{animation:none!important}}
 .lvst{display:flex;flex-wrap:wrap;gap:4px}.lvst em{font:800 12px/1.25 Nunito,system-ui,sans-serif;white-space:nowrap;padding:2px 7px 3px;border-radius:7px;border:1px solid rgba(0,0,0,.4);color:#1d1408;text-shadow:0 0 2px #fff,0 0 3px #fff}.lvst .kcr{color:#fff;text-shadow:0 0 2px #3a0a00,0 0 2px #3a0a00}
@@ -462,6 +462,8 @@ body{padding:10px 10px 40px}body.tabs .top{margin:0 -8px}body.tabs #tabpanel{mar
 .cvt{font-style:normal;font-weight:800;color:var(--good);margin-left:6px}.cvt.cvf{color:var(--bad)}
 #card .numsgrid.nar{flex-wrap:nowrap;gap:8px 26px}#card .numsgrid.nar .nl{font:600 20px Nunito,sans-serif;color:var(--ink);white-space:nowrap}#card .numsgrid.nar .nbox{width:64px;padding-left:4px;padding-right:4px}
 @media(max-width:520px){#card .numsgrid.nar{gap:8px 12px}#card .numsgrid.nar .nl{font-size:18px}#card .numsgrid.nar:has(>:nth-child(3)){flex-direction:column;align-items:center}}
+#card.shortb .inlsent .wbox{width:128px;padding-left:6px;padding-right:6px;text-align:center}#card.shortb .kbl .kin{width:144px}#card.shortb input#ans.box.wide{width:330px!important;max-width:100%!important;flex:none!important}#card.shortb .numrow.wrap{justify-content:center}#card.shortb .numrow>.box:not(.wide){width:76px}
+@media(max-width:600px){#card.shortb .inlsent .wbox{width:112px;font-size:18px}#card.shortb .kbl .kin{width:128px}}
 </style></head>
 <body>
 <div class="wrap">
@@ -727,7 +729,7 @@ function draw(els,o={}){
     else if(e.k==='dot'){const p=F(e.p);h=`<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${e.r||4.2}" fill="${col}" stroke="none"/>`;}
     else if(e.k==='tlab'){const a=F(e.a),b=F(e.b);let ang=Math.atan2(b.y-a.y,b.x-a.x);const n0=P(-Math.sin(ang),Math.cos(ang));let sd=e.side||1;if(e.aw){const w=F(e.aw),mm=lerp(a,b,.5);sd=(n0.x*(w.x-mm.x)+n0.y*(w.y-mm.y))>0?-1:1;}
       /* keep the words readable (never upside down) */let deg=ang*180/Math.PI;if(deg>90||deg<-90){deg+=180;}const m=lerp(a,b,.5),q=add(m,mul(n0,(e.off||14)*sd));
-      labs+=`<text x="${f(q.x)}" y="${f(q.y)}" transform="rotate(${f(deg)} ${f(q.x)} ${f(q.y)})" text-anchor="middle" dominant-baseline="central" font-size="${e.size||14}" font-style="italic" ${e.fw?`font-weight="${e.fw}"`:""} fill="${e.col||"var(--muted)"}" paint-order="stroke" stroke="var(--card,#fff)" stroke-width="3">${e.t}</text>`;return;}
+      labs+=`<text x="${f(q.x)}" y="${f(q.y)}" transform="rotate(${f(deg)} ${f(q.x)} ${f(q.y)})" text-anchor="middle" dominant-baseline="central" font-size="${e.size||14}" ${e.up?"":`font-style="italic"`} ${e.fw?`font-weight="${e.fw}"`:""} fill="${e.col||"var(--muted)"}" paint-order="stroke" stroke="var(--card,#fff)" stroke-width="3">${e.t}</text>`;return;}
     else if(e.k==='nlab'){const p=F(e.p),z=21,hw=z*.28*e.t.length+3,hh=z*.55;let best=null,bs=1e18;for(let n=0;n<48;n++){const t=n*Math.PI/24,d=P(Math.cos(t),Math.sin(t));for(const g of [8,16,26,38]){const m=Math.min(hw/Math.max(1e-6,Math.abs(d.x)),hh/Math.max(1e-6,Math.abs(d.y))),c=add(p,mul(d,m+g));let pen=g;const inb=q=>Math.abs(q.x-c.x)<hw&&Math.abs(q.y-c.y)<hh+3;
       obs.forEach(([a,b])=>{for(let j=0;j<=20;j++)if(inb(lerp(a,b,j/20)))pen+=25;});placed.forEach(q=>{const x=Math.max(0,Math.abs(q.c.x-c.x)-(q.hw||q.rad)-hw),y=Math.max(0,Math.abs(q.c.y-c.y)-(q.hh||q.rad)-hh);if(!x&&!y)pen+=300;});if(c.x-hw<4||c.x+hw>W-4||c.y-hh<4||c.y+hh>H-4)pen+=2000;if(pen<bs){bs=pen;best=c;}}}
       placed.push({c:best,rad:hh,hw,hh});labs+=textEl(best,{col:GOOD},e.t,z);return;}
@@ -2938,6 +2940,7 @@ function ccList(){const a=ccReports();
 /* =====================================================================
    STRUCTURE
    ===================================================================== */
+const SHORTB=new Set();
 const S_=(id,gen,o={})=>({id,gen,...o});
 const notation=notationSpecs().map(s=>S_(s.id,notationGen(s),{min:()=>({A:3,B:3,C:2,D:1})[GRP]||2,max:5}));
 const PART={'Alternate interior':['alternate','interior'],'Alternate exterior':['alternate','exterior'],'Same-side interior':['same side','interior'],'Same-side exterior':['same side','exterior'],'Corresponding':['corresponding']};
@@ -3366,7 +3369,7 @@ function paint0(){
   $('openmap').onclick=()=>{const open=$('map').classList.contains('closed');if(open)TOPK='-';showMap(open);if(!open)toTop();};
   const s=slots[i];if(!s)return;
   if(!s.inst){const seen=slots.slice(0,i).some(x=>x.spec.id===s.spec.id);FIRST=step.topic==='Basics'&&!seen;try{s.inst=kGen(s.spec);}finally{FIRST=false;}}
-  const card=$('card');card.innerHTML=symFix(cardHTML(s));card.classList.toggle('clickable',s.inst.kind==='flip'||s.answered);
+  const card=$('card');card.innerHTML=symFix(cardHTML(s));card.classList.toggle('clickable',s.inst.kind==='flip'||s.answered);card.classList.toggle('shortb',SHORTB.has(s.spec.id));
   if(face==='back')tAnimStart(card,.35);else if(!s.f0)s.f0=Date.now();
   if(face==='front'&&s.inst.frontClick&&!s.answered)card.querySelectorAll('svg [id]').forEach(g=>{if(card.querySelector(`[begin^="${g.id}.click"]`))g.addEventListener('click',()=>{if(!s.fc)s.fc=Date.now();});});
   try{nbFix(card);mathFix(card);alignBack();}catch(_){}tagFix(card);
@@ -4393,6 +4396,7 @@ const UPDATES=[
   {n:47,step:'conc1',who:'teacher',specs:()=>Object.values(CONC_CARDS)},
   {n:48,step:'conc1',who:'teacher',specs:()=>['xhow','xmed','xbis','xalt'].map(k=>SRS[k])},
   {n:48,step:'iso1',who:'teacher',specs:()=>[SRS.ibase,SRS.ipera,SRS.iperb]},
+  {n:49,step:'iso2',who:'teacher',specs:()=>[SRS.jwhy,SRS.jbac,SRS.jtc,SRS.jtce]},
   {n:48,step:'iso2',who:'teacher',specs:()=>[SRS.jcnv,SRS.jang,SRS.jrot,SRS.j45,SRS.j60]},
   {n:48,step:'iso3',who:'teacher',specs:()=>Object.values(ISO3_CARDS)},
   {n:47,step:'iso1',who:'teacher',specs:()=>Object.values(ISO_MORE)},
@@ -5576,7 +5580,7 @@ function eqProof(){const C=P(170,128),R=100,V=[90,210,330].map(a=>P(C.x+R*Math.c
 const J_WHY=S_('Equilateral triangle: why congruent angles',()=>({kind:'flip',front:TERMQ('How can we prove that all angles are congruent in an equilateral triangle?'),back:eqProof(),anim:EQ_T,animStrict:true,markLate:true}),{self:true});
 const J_BAC=S_('Base Angles Converse',()=>fillQ('',['The <b>Base Angles Converse</b> states that if 2 angles in a triangle are',null,', then the triangle is',null,'.'],(a,b)=>saysCong(a)&&near(b,'isosceles'),'congruent, isosceles',isoMark()+DEF('Important: the sides <b>opposite</b> the angles are congruent.')+EXP('The same works for all three angles: if all three angles of a triangle are congruent, then the triangle is equilateral. This is the converse of <b>Angles of an Equilateral Triangle</b>.')));
 /* two rows: given -> follows. Which one is the theorem, which one the converse? */
-function thmOrConv(eq){const p=eq?eqTri(75):isoAt(50),o={W:200,H:150,pad:12},dr=L=>fig([E.poly(p),...L],null,o).replace('class="fig','class="tcf'),s=dr(eq?eqTicks(p):legTicks(p)),a=dr(eq?eqArcs(p):baseArcs(p)),row=(x,y)=>`<div class="tcr">${x}<i>→</i>${y}</div>`,A=[[row(s,a),['Theorem','Converse'],'Theorem'],[row(a,s),['Theorem','Converse'],'Converse']];
+function thmOrConv(eq){const p=eq?eqTri(75):isoAt(50),o={W:200,H:150,pad:12},dr=L=>fig([E.poly(p),...L],null,o).replace('class="fig','class="tcf'),s=dr(eq?eqTicks(p):legTicks(p)),a=dr(eq?eqArcs(p):baseArcs(p)),row=(x,y)=>`<div class="tcr">${x}<i>→</i>${y}</div>`,A=[[row(s,a),['Direct','Converse'],'Direct'],[row(a,s),['Direct','Converse'],'Converse']];
   const T=eq?['If all three sides are congruent, then all three angles are congruent.','If all three angles are congruent, then all three sides are congruent.']:['If a triangle is isosceles, then its base angles are congruent.','If two angles in a triangle are congruent, then the triangle is isosceles.'],n=kflip('o',.5);
   return rowsCard('Which one is the theorem and which one is the converse?',n?A:[A[1],A[0]],`<div class="tcb"><div>${row(s,a)}<p><b>Theorem:</b> ${T[0]}</p></div><div>${row(a,s)}<p><b>Converse:</b> ${T[1]}</p></div></div>`+(eq?DEF('An equilateral triangle is also isosceles, so the Base Angles Theorem and its converse work here too.'):''),{cls:'tc'});}
 const J_TC=S_('Theorem or converse: isosceles',()=>thmOrConv(false)),J_TCE=S_('Theorem or converse: equilateral',()=>thmOrConv(true));
@@ -5600,7 +5604,7 @@ const kTurn=(k,L)=>pick(L.filter(x=>x!==((ST&&ST.kt)||{})[k])),kUsed=(k,x)=>{if(
 /* isosceles triangle, base at the bottom, with segments from the apex: each in its color with its own marks */
 function cohFig(L,o={}){const p=isoAt(o.a||52),M=lerp(p[1],p[2],.5),col=k=>`var(--k-${k})`;
   const mk={median:[E.tick(p[1],M,2,{col:col('median')}),E.tick(M,p[2],2,{col:col('median')})],bis:[E.arc(p[0],p[1],M,{r:30,col:col('bis')}),E.arc(p[0],M,p[2],{r:30,col:col('bis')})],alt:[E.right(M,p[0],p[2],{s:13,col:col('alt')})]};
-  return fig([E.poly(p),...legTicks(p),...(o.base?[E.seg(p[1],p[2],{col:GOOD,w:5}),E.tlab(p[1],p[2],'base',{aw:p[0],size:20,off:18,col:GOOD,fw:800})]:[]),E.seg(p[0],M,{col:col(L[0]),w:4}),...(o.marks||L).flatMap(k=>mk[k])],null,{W:o.W||300,H:o.H||230,pad:o.pad||(o.base?28:14)});}
+  return fig([E.poly(p),...legTicks(p),...(o.base?[E.seg(p[1],p[2],{col:GOOD,w:5}),E.tlab(p[1],p[2],'base',{aw:p[0],size:20,off:18,col:GOOD,fw:800,up:true})]:[]),E.seg(p[0],M,{col:col(L[0]),w:4}),...(o.marks||L).flatMap(k=>mk[k])],null,{W:o.W||300,H:o.H||230,pad:o.pad||(o.base?28:14)});}
 const kRest=k=>KS.filter(x=>x!==k),kSay=k=>{const [a,b]=kRest(k);return `In an isosceles triangle, the ${kc(k)} from the apex to the base is also the ${kc(a)} and the ${kc(b)} to the base.`;};
 const cohAll=()=>`<div class="k3">${KS.map(k=>`<div>${cohFig([k,...kRest(k)])}<div><b>${kThm(k)}</b><br>${kSay(k)}</div></div>`).join('')}</div>`;
 /* fill in the blanks, up to 3 rounds. rounds: [segment that the card chose] or [null, null, null] (they choose) */
@@ -5672,11 +5676,13 @@ const K_SIDES=S_('Criteria Theorems: which sides',()=>{const N=threeL(),v=pick(N
   const p=isoAt(48),M=lerp(p[1],p[2],.5),O=[v,...shuffle([a,b])],col=k=>`var(--k-${k})`,mk={median:[E.tick(p[1],M,2,{col:col('median')}),E.tick(M,p[2],2,{col:col('median')})],bis:[E.arc(p[0],p[1],M,{r:30,col:col('bis')}),E.arc(p[0],M,p[2],{r:30,col:col('bis')})],alt:[E.right(M,p[0],p[2],{s:13,col:col('alt')})]};
   return choice(`In ${TRI(N.join(''))}, ${SEG(v+d)} is ${kA(k1)} ${kc(k1)} and ${kA(k2)} ${kc(k2)}. Which two sides are congruent?`,'',[A([v,a],[v,b]),A([a,b],[v,a]),A([a,b],[v,b]),'Can\'t tell'],0,
     fig([...triEls(p,O),E.seg(p[0],p[1],{col:GOOD,w:4.5}),E.seg(p[0],p[2],{col:GOOD,w:4.5}),...legTicks(p),E.seg(p[0],M,{col:col(k1),w:3.8}),...mk[k1],...mk[k2],E.lab(M,d,{dir:P(0,1),dist:22})],null,ISOB)+DEF(`${SEG(v+a)} ≅ ${SEG(v+b)}`,`${SEG(v+d)} goes to ${SEG(a+b)}, so ${SEG(a+b)} is the base.`),{cols:2});});
-const K_TC=S_('Theorem or converse: special segments',()=>{const iso='The triangle is <b>isosceles</b>',row=(x,y)=>`<div class="tcr ktc"><span>${x}</span><i>→</i><span>${y}</span></div>`,t=row(iso,'<b>All</b> special segments to the base coincide'),c=row('<b>Any two</b> special segments from one vertex coincide',iso),O=['Theorem','Converse'],A=[[t,O,'Theorem'],[c,O,'Converse']],n=kflip('o',.5);
+const K_TC=S_('Theorem or converse: special segments',()=>{const iso='The triangle is <b>isosceles</b>',row=(x,y)=>`<div class="tcr ktc"><span>${x}</span><i>→</i><span>${y}</span></div>`,t=row(iso,'<b>All</b> special segments to the base coincide'),c=row('<b>Any two</b> special segments from one vertex coincide',iso),O=['Direct','Converse'],A=[[t,O,'Direct'],[c,O,'Converse']],n=kflip('o',.5);
   return rowsCard('Which one is the theorem and which one is the converse?',n?A:[A[1],A[0]],`<div class="tcb"><div>${t}<p><b>Theorem:</b> the Coincidence Theorems.</p></div><div>${c}<p><b>Converse:</b> the Criteria Theorems.</p></div></div>`,{cls:'tc'});});
 const ISO3_CARDS={kbld:K_BUILD,kdep:K_DEP,knum:K_NUM,knam:K_NAME,kgrp:K_GROUP,kex1:K_EX,kcri:K_CRI,ksix:K_SIX,kex2:K_EX2,ksid:K_SIDES,ktc:K_TC};
 const ISO3_STEP={id:'iso3',topic:'Triangles',name:'Level 7: Coincidence Theorems and Converse',teacherOnly:true,req:['iso2'],groups:()=>[orderedCtrl(srLv('iso3').map(k=>SRS[k]))]};
 {const _t=triInstall;triInstall=function(){_t();const at=STEPS.findIndex(s=>s.id==='iso3');if(!(TEACHER||ISO3_ON)){if(at>=0)STEPS.splice(at,1);return;}if(at<0){const j=Math.max(STEPS.findIndex(s=>s.id==='iso2'),STEPS.findIndex(s=>s.id==='iso1'));if(j>=0)STEPS.splice(j+1,0,ISO3_STEP);}};}
+/* answer boxes just long enough for the answer, one length on a card (Alina, Dec 26) */
+Object.values({...ISO_MORE,...ISO2_CARDS,...ISO3_CARDS}).forEach(s=>SHORTB.add(s.id));
 REF_PAGES.iso3=[REFP('iso3-1','Coincidence Theorems',cohAll()+rNote('We can write <b>Coincidence Theorem</b> as the reason, or the full name.')),REFP('iso3-2','Criteria Theorems for Isosceles Triangles',cohFig(['median','alt'],{base:true,W:420,H:240})+rNote('If two special segments from the same vertex of <b>any</b> triangle coincide, then the triangle is isosceles. The base is the side that the segment goes to.<br>We can write <b>Criteria Theorem</b> or <b>Coincidence Theorem Converse</b>. To say which segments: <b>Criteria Theorem (median ≡ height)</b>. ≡ means coincides with.'))];
 
 
