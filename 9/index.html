@@ -456,7 +456,7 @@ ol li,.msg li{text-wrap:pretty}#support{white-space:nowrap;font-size:min(16px,3.
 @media (min-width:700px){.card.bk-ok,.card.bk-no,.card.bk-nt{padding-top:7px}}
 /* the buttons under a card in one row, "mission impossible" between the other two (Alina, Dec 26) */
 .xkeys{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}@media(hover:hover){.xkeys.eqonly{display:none}}
-.ftr{position:relative}.ftr:has([data-xw]) .btn{flex:1 1 0;padding-left:4px;padding-right:4px;min-width:0;white-space:nowrap}
+.ftr{position:relative}.t2keys:empty{display:none}.ftr.ans3 .btn{flex:1 1 0!important;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}.ftr.ans3 .btn.primary{border-width:1.5px 1.5px 4px;border-color:#2f6fde #2f6fde #1d4aa0}.ftr.ans3 .btn.primary:active{transform:translateY(3px);border-bottom-width:1.5px;margin-bottom:2.5px}@media(max-width:345px){.ftr.ans3 .btn{font-size:14px;padding-left:2px;padding-right:2px}}.ftr:has([data-xw]) .btn{flex:1 1 0;padding-left:4px;padding-right:4px;min-width:0;white-space:nowrap}
 .ftr .key[data-xw]{flex:1 1 0;box-sizing:border-box;min-width:0;margin:0;padding:4px;font-size:16px;line-height:1.15;white-space:nowrap}.ftr .key[data-xw]:active{margin-bottom:2.5px}
 @media(max-width:619px){.ftr .key[data-xw]{flex:1 1 0;line-height:1.1}.ftr .mib{display:block}.ftr .mi2{display:none}}
 @media(max-width:345px){.ftr .key[data-xw]{font-size:14px}.ftr:has([data-xw]) .btn{font-size:14px;padding-left:2px;padding-right:2px}}
@@ -482,7 +482,7 @@ ol li,.msg li{text-wrap:pretty}#support{white-space:nowrap;font-size:min(16px,3.
 @media(prefers-color-scheme:dark){#mkb{background:#23262e;border-color:#3a3e49}#mkb button{background:#4a4f5c;color:#f3f5f9;box-shadow:0 1px 0 #111}#mkb .kl{background:#3f4a63}#mkb .kg{background:#343843}#mkb .x button{background:#6a5524}#mkb button.dn{background:#3b72e0}}
 @media(max-height:520px){#mkb{gap:4px}#mkb button{height:30px}#mkb .s button{height:28px}}
 /* where it is used, the card's own typing buttons are away, also before the first tap (Alina, Dec 26): the same keys are on it */
-body.kb{padding-bottom:calc(var(--kbh,256px) + 12px)!important}body:is(.kb,.kbt) #card :is([data-xk],.rcol:has([data-xk]),.fgrid,.ptip,.xkeys,.mlkeys,.t2keys:not(:has([data-iop],[data-tbnone]))){display:none!important}
+body.kb{padding-bottom:calc(var(--kbh,256px) + 12px)!important}body:is(.kb,.kbt) #card :is([data-xk],.rcol:has([data-xk]),.fgrid,.ptip,.xkeys,.mlkeys,.t2keys:not(:has([data-iop],[data-tbnone],.btn))){display:none!important}
 </style>
 </head>
 <body>
@@ -3619,7 +3619,10 @@ document.addEventListener('keydown',e=>{if(e.isTrusted&&$('mkb')&&!/^(Unidentifi
 /* ===== teacher view: Back and Skip (nothing is saved) ===== */
 /* wide screens: the card's buttons move to the column beside it (it is inside #card, so code that looks for them there still finds them) */
 const WIDE=matchMedia('(min-width:1020px)');
-function sideMove(){const K=$('card');let c=K.querySelector(':scope>.sidecol');if(!WIDE.matches){if(c){[...c.firstChild.children].forEach(e=>K.insertBefore(e,c));c.remove();}return;}
+/* True/False and Positive/Negative: on one line with "I don't know" when the buttons are inside the card (Alina, Dec 27) */
+function ansRow(K){const k=K.querySelector('.t2keys:has([data-tf],[data-sg]),.t2keys.ansk'),f=K.querySelector('.ftr');if(!k||!f)return;const w=WIDE.matches,L=[...K.querySelectorAll('[data-tf],[data-sg]')];
+  if(L.every(b=>(w?k:f).contains(b)))return;k.classList.add('ansk');f.classList.toggle('ans3',!w);L.forEach(b=>(w?k:f).appendChild(b));}
+function sideMove(){const K=$('card');ansRow(K);let c=K.querySelector(':scope>.sidecol');if(!WIDE.matches){if(c){[...c.firstChild.children].forEach(e=>K.insertBefore(e,c));c.remove();}return;}
   if(!CUR||!CUR.card)return;const L=[...K.querySelectorAll('.ftr,.tnav')].filter(e=>!e.closest('.sidecol')&&!e.querySelector('.tf,#upd,#mok'));if(!L.length)return;
   if(!c){c=document.createElement('div');c.className='sidecol';c.innerHTML='<div class="sidein"></div>';K.appendChild(c);}L.forEach(e=>c.firstChild.appendChild(e));rstPlace();}
 new MutationObserver(sideMove).observe($('card'),{childList:true,subtree:true});WIDE.addEventListener('change',sideMove);
@@ -4679,7 +4682,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 27, 3:14 AM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 27, 10:28 AM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <button class="chip" id="wswb" title="Which cards a class or group gets">Who sees what</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
