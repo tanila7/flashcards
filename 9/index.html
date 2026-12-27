@@ -861,7 +861,7 @@ const SEEN1=new Set(); /* cards shown this session, for cards a group sees at mo
    s = strict: they wait from the first time on, also when nothing else is left */
 const SIBS=[{m:1,s:1,c:['RF-2','RF-4']},{m:1,s:1,c:['RF-1','RF-3']},{m:2,c:['TS-1','TS-2','TS-3','TS-4']},
   ...['PER-','PER2-','SEG-'].map(p=>({m:2,c:['SIN','COS','TAN','COT'].map(f=>p+f)})),{m:2,c:['SIN','COS','TAN','COT'].flatMap(f=>[1,2,3,4].map(q=>'SG-'+f+q))},
-  ...[['ANG-I','ANG-T'],['R-TAP-RAD','R-TAP-IDX'],['L-TAP-B','L-TAP-E','L-TAP-A'],['L-WB-LOG','L-WB-LN'],['L-DOM-X','L-DOM-B','L-LIM'],['T-HYP0','T-HYP'],['E-TAN','E-COT'],['ID-SIN2','ID-COS2'],['ID-TAN','ID-COT'],['SQD-1','SQD-2'],['DP-RT','SQ-SMALL'],
+  ...[['ANG-I','ANG-T'],['R-TAP-RAD','R-TAP-IDX'],['L-TAP-B','L-TAP-E','L-TAP-A'],['L-WB-LOG','L-WB-LN'],['L-DOM-X','L-DOM-B','L-LIM'],['T-HYP0','T-HYP'],['E-TAN','E-COT'],['ID-SIN2','ID-COS2'],['ID-TAN','ID-COT'],['SQD-1','SQD-2'],['DP-RT','DP-OD','SQ-SMALL'],
     ['L-UND-B0','L-UND-B1','L-UND-A0','L-UND-AN','L-UND-NB','L-UND-AA']].map(c=>({m:1,c}))];
 const SIBOF={};SIBS.forEach(g=>g.c.forEach(id=>{SIBOF[id]=g;}));
 const sibs=id=>SIBOF[id]?SIBOF[id].c:[];
@@ -2618,6 +2618,8 @@ function xShow(card){if(card.spec.gen&&!(card.R&&CUR.inst))CUR.inst=RU('inst',()
        checked once more with the bars still there (Alina, Dec 24) */
     if(S.cond&&S.absE&&!CUR.absBl){const a=xStr(lastSeg());if(a.includes('|')&&xEqv(a,'|'+S.absE+'|')){CUR.absBl=true;blinkCond();$('xin').focus({preventScroll:true});return;}}
     const emptyAns=S.tmpl?xStr(XE.root)===XE.init:!XE.root.length;if(emptyAns){$('xin').focus();return;}
+    /* the right value, only not in good form yet: say it and go on, it doesn't count as wrong */
+    const nd=S.nudge?S.nudge(xStr(lastSeg())):'';let ne=$('ndg');if(ne)ne.remove();if(nd){ne=document.createElement('div');ne.id='ndg';ne.className='t2remind';ne.setAttribute('role','status');ne.style.margin='8px 0 4px';ne.innerHTML=`<div>${nd}</div>`;const K=$('card'),b=$('xed').closest('.eqrow')||$('xed');let q=b;while(q.parentElement!==K)q=q.parentElement;q.after(ne);$('xin').focus({preventScroll:true});return;}
     const r=xCheck(card);CUR.dot=r.dot;CUR.lastS=r.s;CUR.flag=r.ok&&(r.idx2||r.one||r.par1)?(r.idx2?'idx2':r.one?'one':'par1'):'';finish(r.ok,r.s);};
   document.querySelectorAll('[data-xw]').forEach(b=>{b.onpointerdown=e=>e.preventDefault();b.onclick=()=>{const w=b.dataset.xw;CUR.word='mission impossible';CUR.lastS=w;finish((S.A||[]).includes(w),CUR.word);};});
   $('idk').onclick=()=>finish(false,"(I don't know)");}
@@ -4105,12 +4107,12 @@ add7({id:'T7-CAN',set:27,g7:G72,spec:{rad:true,gen:()=>{const v=VL(1)[0],t=kDim(
 /* the back of T7-SGN (Alina, Dec 24): "Multiple ways to calculate". Positives and negatives apart: positives always on the left, their total always
    first. Never the smaller from the bigger. Then the number line. Numbers of one sign: the number line only */
 const sgT=(x,k)=>k?` ${x>0?'+':'−'} ${Math.abs(x)}`:nH(x),sgC=(x,h)=>`<span class="${x>0?'sgp':'sgn'}">${h}</span>`;
-function sgWays(X){const P=X.t.filter(x=>x>0),N=X.t.filter(x=>x<0),S=L=>L.reduce((a,b)=>a+b,0),
+function sgWays(X){const P=X.t.filter(x=>x>0),N=X.t.filter(x=>x<0),S=L=>+dn(L.reduce((a,b)=>a+b,0)),
     box=(L,w)=>`<div class="sgb ${w==='positives'?'sgp':'sgn'}">${w}<div>${M(L.map(sgT).join('')+(L.length>1?' = '+nH(S(L)):''))}</div></div>`,
     line=`<div class="t7col"><div class="t7h">Number line</div><div class="sgl" id="nleq">${X.parts.map((p,k)=>`<span>${M(sgC(X.t[k],(k?' ':'')+p))}</span>`).join('')}<span class="sgr">${M(' = '+nH(X.v))}</span></div><div class="nlw"><svg id="nl" viewBox="0 0 340 152" role="img" aria-label="Number line: ${X.t.map(sgT).join('')} = ${nH(X.v)}"></svg><button class="btn again" id="nlagain">Play again</button></div></div>`;
   if(!P.length||!N.length)return `<div class="t7c sg one">${line}</div>`;
-  return `<div class="t7t">Multiple ways to calculate</div><div class="t7c sg"><div class="t7col"><div class="t7h">Positives and negatives</div><div class="sgl">${M(X.t.map((x,k)=>sgC(x,sgT(x,k))).join(''))}</div>
-    <div class="sgbs">${box(P,'positives')}${box(N,'negatives')}</div><div class="sgl">${M(`${sgC(1,S(P))}${sgC(-1,' − '+(-S(N)))}<span class="sgr"> = ${nH(X.v)}</span>`)}</div></div>${line}</div>`;}
+  return `${X.dec?'':'<div class="t7t">Multiple ways to calculate</div>'}<div class="t7c sg${X.dec?' one':''}"><div class="t7col"><div class="t7h">Positives and negatives</div><div class="sgl">${M(X.t.map((x,k)=>sgC(x,sgT(x,k))).join(''))}</div>
+    <div class="sgbs">${box(P,'positives')}${box(N,'negatives')}</div><div class="sgl">${M(`${sgC(1,S(P))}${sgC(-1,' − '+(-S(N)))}<span class="sgr"> = ${nH(X.v)}</span>`)}</div></div>${X.dec?'':line}</div>`;}
 /* the number line: 0, a dot that starts at the first number and jumps right for plus, left for minus. Plays once, "Play again" */
 let NLRUN=0;
 function nlInit(){const svg=$('nl'),X=CUR&&CUR.inst&&CUR.inst.nl;if(!svg||!X)return;const NS='http://www.w3.org/2000/svg',mk=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;svg.appendChild(e);return e;};
@@ -4159,6 +4161,34 @@ function sgnDiv(dc){const f=kDim('order',[1,1,1,1]);for(;;){const T=10*rnd(1,4),
     return {L:H(D),Lb:H(OPB(D)),v,traps:[(A+B)/C],work:[H(D),`${nH(A)} ${q<0?'−':'+'} ${Math.abs(q)}`,nH(v)],yel:'Divide first.'};}}
 add7({id:'T7-SGN',set:27,g7:G71,spec:{gen:()=>{const f=kDim('kind',[1,1]),neg=Math.random()<.5,dc=DCM([3,1]),X=f?(kDim('op',[1,1])?sgnDiv(dc):sgnMul(dc)):sgnAdd(neg,Math.random()<.6,dc);
   const I={q:'Calculate.',L:X.L,R:nH(X.v),A:[],want:dn(X.v),form:/^-?\d*\.?\d+$/,traps:X.traps.filter(t=>t!==X.v),yel:X.yel,...(f?{Lb:X.Lb}:{nl:X}),note:WK(EQS(X.work))+(f?'':sgWays(X))};I.check=vcheck(I);return I;}}});
+/* 7_1: decimals, simple numbers: where the point goes, the rules, the order of operations, with numbers that tempt them (Alina, Dec 27). One card for each kind.
+   o: L, v, work (without L and the answer), traps, yel, Lb, q, note */
+const add71=(id,gen)=>add7({id,set:27,g7:G71,spec:{gen:()=>{const o=gen(),R=nH(+dn(o.v)),I={q:o.q||'Calculate.',L:o.L,R,A:[],want:dn(o.v),form:/^-?(\d*\.?\d+|\(\d+\)\/\(\d+\))$/,note:WK(EQS([o.L,...o.work,R]))+(o.note||'')};
+  if(o.traps){I.traps=o.traps.map(t=>+dn(t)).filter(t=>t!==+dn(o.v));I.yel=o.yel;}if(o.Lb)I.Lb=o.Lb;I.check=vcheck(I);return I;}}});
+const d10=(n,p)=>dn(n/10**p),f10=(n,p)=>p?fr(String(n),String(10**p)):String(n);
+/* 0.6 + 0.04 = 0.60 + 0.04; 5 − 0.05 = 5.00 − 0.05: the digits make 10, or are the same */
+add71('D7-ADD',()=>{const f=kDim('form',[1,1,1]),a=rnd(2,9);
+  if(f===0){let x=[a,1],y=[Math.random()<.6?10-a:rnd(2,9),2];if(Math.random()<.5)[x,y]=[y,x];return {L:d10(...x)+' + '+d10(...y),v:x[0]/10**x[1]+y[0]/10**y[1],work:[(x[0]/10**x[1]).toFixed(2)+' + '+(y[0]/10**y[1]).toFixed(2)]};}
+  const x=f===1?a:a/10,p=f===1?rnd(1,2):2,b=Math.random()<.5?a:rnd(2,9);return {L:dn(x)+' − '+d10(b,p),v:x-b/10**p,work:[x.toFixed(p)+' − '+d10(b,p)]};});
+/* −0.6 + 0.5 + 1.4: T7-SGN in tenths */
+add71('D7-SGN',()=>{const X=sgnAdd(Math.random()<.5,Math.random()<.6,false),D=h=>h.replace(/\d+/g,n=>d10(+n,1)),t=X.t.map(x=>x/10),v=X.v/10;
+  return {L:D(X.L),v,work:X.work.slice(1,-1).map(D),traps:X.traps.map(x=>x/10),yel:X.yel,note:sgWays({t,v,parts:X.parts.map(D),dec:true})};});
+/* 0.2 · 0.3 = 0.06 */
+add71('D7-MUL',()=>{const f=kDim('form',[1,1]);let a=rnd(2,9),b=rnd(2,9),p=1,q=f+1;if(Math.random()<.5)[p,q]=[q,p];return {L:d10(a,p)+' · '+d10(b,q),v:a*b/10**(p+q),work:[f10(a,p)+' · '+f10(b,q),f10(a*b,p+q)]};});
+/* 24 · 13 = 312, so 2.4 · 0.13 = 0.312 */
+add71('D7-PT',()=>{const f=kDim('form',[1,1,1]);let a,b;do{a=rnd(12,45);b=rnd(12,25);}while(a%10===0||b%10===0||a===b);let [p,q]=[[1,1],[1,2],[2,2]][f];if(Math.random()<.5)[p,q]=[q,p];
+  return {q:'Use '+M(`${a} · ${b} = ${a*b}`)+'.',L:d10(a,p)+' · '+d10(b,q),v:a*b/10**(p+q),work:[f10(a,p)+' · '+f10(b,q),f10(a*b,p+q)]};});
+/* 0.6 ÷ 0.02 = 60 ÷ 2 */
+add71('D7-DIV',()=>{const f=kDim('form',[1,1,1]),b=rnd(2,6),q=rnd(2,9),a=b*q,[p,k]=[[1,2],[2,1],[0,1]][f];return {L:d10(a,p)+' ÷ '+d10(b,k),v:q*10**(k-p),work:[dn(a*10**(k-p))+' ÷ '+b]};});
+/* 3.5 ÷ 100, 4 ÷ 0.1 = 4 · 10 */
+add71('D7-TEN',()=>{const f=kDim('form',[1,1,1,1]),e=rnd(1,2),T=10**e,n=Math.random()<.5?rnd(2,9):10*rnd(1,9)+rnd(1,9),s=f===0?rnd(1,3):rnd(0,f===3?2:1),x=dn(n/10**s);
+  return f===0?{L:x+' · '+T,v:n/10**s*T,work:[f10(n,s)+' · '+T]}:f===1?{L:x+' ÷ '+T,v:n/10**(s+e),work:[f10(n,s+e)]}:f===2?{L:x+' · '+d10(1,e),v:n/10**(s+e),work:[x+' ÷ '+T]}:{L:x+' ÷ '+d10(1,e),v:n/10**s*T,work:[x+' · '+T]};});
+/* the pair that is easy to add, subtract or multiply is the wrong one to begin with */
+add71('D7-ORD',()=>{const f=kDim('form',[1,1,1,1]),b=rnd(2,9);
+  if(f===0){let c;do c=rnd(2,9);while(c===b);const a=10-b,p=b*c,A=d10(a,1),X=`${d10(b,1)} · (−${d10(c,1)})`;return {L:A+' + '+X,Lb:A+' + '+OPB(X),v:a/10-p/100,traps:[-c/10],yel:'Multiply first.',work:[A+' − '+d10(p,2)]};}
+  if(f===1){let c;do c=rnd(2,5);while(b*c===10+b);const a=10+b,A=d10(a,1),X=d10(b,1)+' · '+c;return {L:A+' − '+X,Lb:A+' − '+OPB(X),v:(a-b*c)/10,traps:[c],yel:'Multiply first.',work:[A+' − '+d10(b*c,1)]};}
+  if(f===2){const [m,c]=R7([[2,.5],[4,.5],[6,.5],[8,.5],[2,5],[4,5],[5,2],[5,4],[5,.2],[5,.4]]),k=rnd(2,6),X=d10(m*k,1)+' ÷ '+d10(m,1),C=' · '+dn(c);return {L:X+C,Lb:OPB(X)+C,v:k*c,traps:[m*k/10/(m/10*c)],yel:'Go from left to right.',work:[k+C]};}
+  const mi=Math.random()<.5,A=d10(mi?10+b:10-b,1),X=d10(b,1)+SUP('2'),S=mi?' − ':' + ';return {L:A+S+X,Lb:A+S+OPB(X),v:+A+(mi?-1:1)*b*b/100,traps:[1],yel:'Do the power first.',work:[A+S+d10(b*b,2)]};});
 /* k/x = m ↔ k/m = x: the bottom and the result trade places, back and forth (Alina, Dec 24) */
 const swapHTML=(k,m)=>`<div class="swp" aria-label="${k}/x = ${m}, ${k}/${m} = x"><span class="sk">${k}</span><span class="sl"></span><span class="se">=</span><span class="sx">x</span><span class="s3"${String(m).length>4?' style="font-size:32px"':''}>${m}</span></div><div class="swpr">${M(fr(String(k),X_)+' = '+m)}${M(fr(String(k),String(m))+' = '+X_)}</div>`;
 /* the work under the picture: both sides times x (Alina, Dec 24) */
@@ -4590,6 +4620,12 @@ addP({id:'EQ-AX1',set:20,alg1:true,pgroups:'A',g7:G72.concat(G73),gate1:6,R:R_LI
 {const say=t=>`<div class="wke">${t}</div>`,gen=rt=>()=>{const pl=kDim('pl',[1,1,.7],true),d=R7([1,2,3,4,5,6,7,8,9,11,12,...(pl?[]:[15,25])]),x=d/10**(pl+1),N=10**(pl+1),L=dn(x)+SUP('2');
     const I=rt?{q:'Simplify.',L:RT('',dn(x*x)),R:dn(x),want:dn(x),note:WK(EQS(decRt(x)))+say(`A square root cuts the number of decimal places in half: ${2*pl+2} becomes ${pl+1}.`)}:{q:'Calculate.',L,R:dn(x*x),want:dn(x*x),note:WK(EQS([L,XPAR(fr(String(d),String(N)),'2'),fr(String(d*d),String(N*N)),dn(x*x)]))+say(`Squaring doubles the number of decimal places: ${pl+1} becomes ${2*pl+2}.`)};
     Object.assign(I,{A:[],form:/^(\d*\.\d+|\(\d+\)\/\(\d+\))$/});I.check=vcheck(I);return I;};
+  /* a trap: √0.9 isn't 0.3, √0.009 = 0.03√10 (Alina, Dec 27). 0.3√0.1 has the right value: the card says so and lets them go on */
+  const odd=()=>{const pl=kDim('pl',[1,1.3,.6],true),d=rnd(1,9),e=2*pl+1,x=d*d/10**e,o=dn(d/10**(pl+1)),r10=RT('','10'),z=x.toFixed(e);
+    const I={q:'Simplify.',L:RT('',dn(x)),R:o+r10,rad1:true,flat:true,A:[],want:`${o}r{}[10]`,form:/./,
+      nudge:s=>{try{const t=GX.parse(s);return GX.eq(t,GX.parse(`r{}[${dn(x)}]`))&&t.t!=='r'&&GX.has(t,y=>{if(y.t!=='r')return false;const v=GX.ex(y.b);return !v||v[1]!==1n;})?'Correct value, but try to make the radicand a natural number. You know how much Ms. Alina likes good manners in math.':'';}catch(e){return '';}},
+      note:WK(EQS([RT('',dn(x)),RT('',fr(String(d*d*10),String(100**(pl+1)))),fr((d===1?'':String(d))+r10,String(10**(pl+1))),o+r10]))};I.check=vcheck(I);return I;};
+  addP({id:'DP-OD',set:21,easy:{pl:()=>[0,1,2]},spec:{steps:true,rad:true,gen:odd}});
   [['DP-SQ',20,false],['DP-RT',21,true]].forEach(([id,set,rt])=>addP({id,set,alg1:true,pgroups:'A',g7:[...G71,...G72,...G73],easy:{pl:()=>[0,1,2]},spec:{gen:gen(rt)}}));}
 
 /* who gets these cards (Alina, Dec 24). pc = Pre-Calc groups ('' = none, 'all'), g7 = Algebra I classes and groups */
@@ -4791,7 +4827,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 27, 1:16 PM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 27, 1:20 PM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <button class="chip" id="wswb" title="Which cards a class or group gets">Who sees what</button> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
