@@ -441,6 +441,14 @@ body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.
 .sba .twolab{width:auto;align-self:flex-start;margin:6px 0 0!important}.sba .box.wide{width:220px;font-size:19px}.sba .numsgrid{flex-direction:column;align-items:flex-end;gap:10px}
 .sbs.bk>.sba{flex:1 1 0;align-items:stretch;gap:10px}.sbs.bk .tj,.sbs.bk .def,.sbs.bk .explain{width:auto!important;max-width:100%!important;margin-left:0;margin-right:0}
 .sbs.pair>*{flex:1 1 0!important;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}.sbs.pair .tanimbox{width:100%}
+/* Right triangles (Dec 27) */
+.rto{color:#d97706}.rtp{color:#7c3aed}.rtg{color:var(--good)}@media(prefers-color-scheme:dark){.rto{color:#ffab52}.rtp{color:#b79bff}}
+.rtto{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 12px;margin:6px 0 8px;font-weight:800;font-size:31px;line-height:1.2}.rtto i{font-style:normal;padding:0 1px}.rtto em{font-style:normal;color:var(--muted);font-size:26px}.rtto small{font-size:19px;font-weight:600}.rtx{opacity:.55;text-decoration:line-through;text-decoration-thickness:2px}
+.rtk{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:560px;margin:4px auto;font-size:19px;font-weight:600;text-align:center}.rtk .rtto{font-size:26px;margin:0 0 6px}.rtk .rtto small{flex-basis:100%;font-size:17px;text-align:center}.rtc{font-size:22px;font-weight:600;margin:20px 0 24px}
+.rtck{display:grid;gap:22px;width:fit-content;margin:20px auto 12px}.rtcr{display:grid;grid-template-columns:34px 150px 84px 14px;align-items:center;gap:10px;font-size:21px;font-weight:600;text-align:left}.rtct{cursor:pointer}#card .rtck .box{width:84px;margin:0}
+.rtb{width:32px;height:32px;border-radius:9px;border:2px solid var(--muted);background:none;color:transparent;font:900 19px/1 Nunito,sans-serif;padding:0;cursor:pointer}.rtb.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#card:has(.rt2b) .inlsent .wbox{width:64px;margin:0 5px}
+@media(max-width:600px){.rtk{font-size:15px}.rtto{font-size:27px}.rtto small{font-size:17px}.rtk .rtto{font-size:21px;gap:0 6px}.rtk .rtto em{font-size:19px}.rtk .rtto small{font-size:14px}.rtc{font-size:16px}.rtcr{grid-template-columns:34px 134px 74px 12px;font-size:19px;gap:8px}#card .rtck .box{width:74px}}
 </style>
 <style>
 /* Check: big enough to hit without aiming */
@@ -3398,7 +3406,7 @@ const CHAPS=[
   {t:'Angles',rows:[{n:'',L:[['a0','Definitions'],['a1','Names and notation'],['l1','Transversals: angle positions'],['l2','Transversals: angle pairs'],['l3','Parallel lines properties/criteria']]}]},
   {t:'Triangle basics',rows:[{n:'',L:[['tri1','Definitions, angle sum, exterior angles'],['tri2','Classifying triangles'],['tri3','Special segments'],['tri6','Construct special segments'],['conc1','Concurrency points']]}]},
   {t:'Congruence',rows:[{n:'',L:[['c0','Definitions and examples'],['cm','Find the missing measurements'],['c1','Congruence rules'],['c2','Which rule? (easy)'],['c3','Which rule? (medium)'],['c4','Which rule? (tricky)'],['cz','Z-angles'],['c5','Which rule? (hard)']]}]},
-  {t:'Special triangles',rows:[{n:'Isosceles',L:[['iso1','Definitions'],['iso2','Base Angles Theorem and Converse'],['iso3','Coincidence Theorems and Converse']]},{n:'Right',L:[]}]},
+  {t:'Special triangles',rows:[{n:'Isosceles',L:[['iso1','Definitions'],['iso2','Base Angles Theorem and Converse'],['iso3','Coincidence Theorems and Converse']]},{n:'Right',say:'Right triangles',L:[['rt1','Review'],['rt2','Congruence in right triangles']]}]},
   {t:'Circles',rows:[{n:'',L:[]}]},{t:'Quadrilaterals',rows:[{n:'',L:[]}]}];/* a row or chapter without sections doesn't show */
 const CHAT={};CHAPS.forEach(c=>c.rows.forEach(w=>w.L.forEach(([id,t],k)=>{CHAT[id]={row:w.say||w.n||c.t,no:k+1,t};})));
 const lvNo=st=>CHAT[st.id]?String(CHAT[st.id].no):(String(st.name).match(/^Level (\d+): /)||[])[1]||'',lvRow=st=>CHAT[st.id]?CHAT[st.id].row:st.topic,lvTtl=st=>CHAT[st.id]?CHAT[st.id].t:st.name.replace(/^Level \d+: /,'');
@@ -4487,6 +4495,8 @@ const DIFFX=S_('Pairs come from different crossings',()=>{const b=transBase({par
     back:fig([...els,...[b.T,b.B].map(p=>({k:'xword',p}))],tf,o)+DEF('Because we want to know how the 2 lines are related to each other, and comparing the angles at the two crossings tells us!')};},{self:true});
 /* ---- what changed in each level, newest last. who:'all' = new cards students get; 'teacher' = changes only the teacher reviews ---- */
 const UPDATES=[
+  {n:55,step:'rt1',who:'teacher',specs:()=>Object.values(RT1_CARDS)},
+  {n:55,step:'rt2',who:'teacher',specs:()=>Object.values(RT2_CARDS)},
   {n:1,step:'l3',who:'all',specs:()=>[PX_WATCH,PX_TRY]},
   {n:2,step:'l3',who:'teacher',specs:()=>[SPEC_BY_ID['How many different measures?'],SPEC_BY_ID['Parallel lines: click two angles']]},
   {n:3,step:'l3',who:'teacher',specs:()=>[PX_WATCH,SPEC_BY_ID['How many different measures?']]},
@@ -5873,6 +5883,71 @@ Object.entries({...CONC_CARDS,...ISO_MORE,...ISO2_CARDS,...ISO3_CARDS}).forEach(
 REF_PAGES.iso3=[REFP('iso3-1','Coincidence Theorems',cohAll()+rNote('We can write <b>Coincidence Theorem</b> as the reason, or the full name.')),REFP('iso3-2','Criteria Theorems for Isosceles Triangles',cohFig(['median','alt'],{base:true,W:420,H:240})+rNote('If two special segments from the same vertex of <b>any</b> triangle coincide, then the triangle is isosceles. The base is the side that the segment goes to.<br>We can write <b>Criteria Theorem</b> or <b>Coincidence Theorem Converse</b>. To say which segments: <b>Criteria Theorem (median ≡ height)</b>. ≡ means coincides with.'))];
 
 
+/* ================= Right triangles 1: Review, 2: Congruence in right triangles (Alina, Dec 27) =================
+   New cards: students get them when RT_ON is true. */
+const RT_ON=false;
+/* groups in which a card stays in review; '' = it rests once it is mastered. Alina decides later (question 1119) */
+const RT_MK={rclk:'ABCD',rleg:'ABCD',rhyp:'ABCD',rmny:'ABCD',racu:'ABCD',rgiv:'ABCD',rpar:'ABCD',rtwo:'',rsas:'ABCD',rasa:'ABCD',raas:'ABCD',rsam:'ABCD',rssa:'ABCD',rsss:'ABCD'};
+/* right triangle: the right angle, the acute angle a, the other acute angle. Its longer leg is 150 */
+const rtAt=a=>{const k=150/Math.max(1,Math.tan(a*D2R)),T=[P(0,0),P(k,0),P(0,-k*Math.tan(a*D2R))],c=cen(T);return T.map(q=>sub(q,c));};
+const rtA=()=>pick([ri(30,39),ri(51,60)]),RTO={W:420,H:270,pad:34,cls:'wide'},RTDO={W:500,H:215,pad:34,cls:'wide'};
+const RT_SD={l1:[0,1],l2:[0,2],h:[1,2]},rtHot=p=>Object.entries(RT_SD).map(([k,[a,b]])=>E.hots(p[a],p[b],k)),rtSeg=(p,k,col=GOOD)=>E.seg(p[RT_SD[k][0]],p[RT_SD[k][1]],{col,w:4});
+const rtNm=(p,k,col=GOOD)=>{const [a,b]=RT_SD[k];return E.tlab(p[a],p[b],k==='h'?'hypotenuse':'leg',{aw:p[3-a-b],size:20,off:18,col,fw:800});};
+const rtSq=(p,col)=>E.right(p[0],p[1],p[2],{s:15,...(col?{col}:{})}),rtAc=p=>E.arc(p[1],p[0],p[2],{r:32,col:PURP,fill:PURP,op:.2,w:3});
+const rtO=t=>`<b class="rto">${t}</b>`,rtP=t=>`<b class="rtp">${t}</b>`,rtG=t=>`<b class="rtg">${t}</b>`;
+/* SAS -> LL: letters with their colors (o right angle, p acute angle, g side); the right angle is crossed out */
+const rtTo=(from,to,say)=>`<div class="rtto"><span>${from.map(([c,k])=>`<i class="rt${k}${k==='o'?' rtx':''}">${c}</i>`).join('')}</span><em>→</em><span>${to.map(([c,k])=>`<i class="rt${k}">${c}</i>`).join('')}</span><small>${say}</small></div>`;
+/* tap sides: ok = the right ones, why(sel) = a word about a mistake */
+function rtTap(q,p,extra,ok,why,back){const tf=TF();return {kind:'click',q,fig:fig([E.poly(p),...extra,...rtHot(p)],tf,RTO),correct:ok,wrongWhy:sel=>{const w=why([...sel]),m=ok.filter(k=>!sel.has(k)).length;return [w,m&&sel.size&&ok.length>1&&[...sel].some(k=>ok.includes(k))?'You missed one.':''].filter(Boolean).join(' ');},
+  backFn:sel=>back(tf,[...(sel||[])].filter(k=>!ok.includes(k)).map(k=>rtSeg(p,k,RED)))};}
+const R_CLICK=S_('Right triangles: click all',()=>{const T=shuffle([['right','sq'],['right','num'],['right','both'],['acute'],['obtuse'],[pick(['acute','obtuse'])]]).map(([t,m])=>({t,els:triByAngles(t,m),tf:{angle:rf(-.3,.3)+(Math.random()<.5?Math.PI:0),fl:Math.random()<.5?-1:1}})),d=x=>draw(x.els,{...x.tf,W:200,H:145,pad:12});
+  return multi('Click <b>all</b> the <b>right</b> triangles.','',T.map(d),T.map((x,k)=>x.t==='right'?k:-1).filter(k=>k>=0),
+    `<div class="grid g3">${T.map(x=>`<div class="${x.t==='right'?'yes':''}">${d(x)}<span>${tCap(x.t)}</span></div>`).join('')}</div>`+DEF('A right triangle has a right angle (90°).','We can tell by the square mark or by the measurement.'),{figOpts:true,cols:innerWidth<600?2:3,ansText:'the ones marked in green'});});
+const R_LEG=S_('Right triangle: tap the legs',()=>{const p=rtAt(rtA());return rtTap('In this right triangle, tap each side that is also called a <b>leg</b>.',p,[rtSq(p)],['l1','l2'],w=>w.includes('h')?'The red side is the hypotenuse.':'',(tf,bad)=>fig([E.poly(p),rtSeg(p,'l1'),rtSeg(p,'l2'),...bad,rtSq(p),rtNm(p,'l1'),rtNm(p,'l2')],tf,RTO)+DEF('The legs touch the right angle.'));});
+const R_HYP=S_('Right triangle: tap the hypotenuse',()=>{const p=rtAt(rtA());return rtTap('In this right triangle, tap each side that is also called a <b>hypotenuse</b>.',p,[rtSq(p)],['h'],w=>w.some(k=>k!=='h')?(w.includes('h')?'There is only one hypotenuse.':'You picked a leg.'):'',(tf,bad)=>fig([E.poly(p),rtSeg(p,'h'),...bad,rtSq(p),rtNm(p,'h')],tf,RTO)+DEF('The hypotenuse is opposite the right angle.',"It doesn't touch it."));});
+const R_MANY=S_('Right triangle: how many right angles',()=>{const p=rtAt(35);return {kind:'num',q:'How many right angles can a right triangle have?',fig:'',ans:1,unit:'',ph:'',back:fig([E.poly(p),rtSq(p,WARN)],null,RTO)+DEF('Only 1.','Two right angles are already 180°, so nothing is left for the third angle.')};});
+const R_ACUTE=S_('Right triangle: the other angles',()=>{const a=rtA(),p=rtAt(a);return choice('Besides the right angle, what kind of angles can a right triangle have?','',['acute','obtuse','reflex','straight','full'],0,
+  fig([E.poly(p),rtSq(p),E.arc(p[1],p[0],p[2],{r:28}),E.arc(p[2],p[0],p[1],{r:28}),E.alab(p[1],p[0],p[2],a+'°',{r:52,size:17}),E.alab(p[2],p[0],p[1],90-a+'°',{r:52,size:17})],null,RTO)+DEF('Only acute.','The other two angles add up to 90°, so each one is less than 90°.'),{cols:5});});
+/* ---------- Congruence in right triangles ---------- */
+const R_GIVEN=S_('Right triangle: what is already given',()=>{const p=rtAt(35);return choice('When a problem says "right triangle", it already gives us one measurement without writing it. What is it a measurement of?','',['an angle','a side','a vertex','a diagonal'],0,fig([E.poly(p),rtSq(p,WARN),E.alab(p[0],p[1],p[2],'90°',{r:44,size:18,col:WARN})],null,RTO)+DEF('An angle. Every right triangle has a 90° angle.'),{cols:2});});
+/* the same triangle twice in one drawing, so both have one size: els(corners, 0 or 1) */
+const rtDuo=(a,els)=>{const lo=(q,dx)=>{const x=Math.min(...q.map(v=>v.x)),y=Math.max(...q.map(v=>v.y));return q.map(v=>P(v.x-x+dx,v.y-y));},A=lo(rtAt(a),0),B=lo(rtAt(a),Math.max(...A.map(v=>v.x))+95);return fig([A,B].flatMap((q,k)=>[E.poly(q),...els(q,k)]),null,RTDO);};
+const R_PAIR=S_('Two right triangles: what we already know',()=>({kind:'custom',q:'A problem gives us two right triangles. Which pair of congruent parts do we already know?',ansText:'2 angles, each 90°',
+  back:rtDuo(35,q=>[rtSq(q,WARN),E.alab(q[0],q[1],q[2],'90°',{r:44,size:18,col:WARN})])+DEF('Both have a 90° angle.','This makes it easier to prove that the two triangles are congruent!'),
+  html(s){const v=s.rp=s.rp||{on:[],m:['','']},d=s.answered;return `<div class="rtck">${[['2 angles, each','°'],['2 sides, each','']].map(([t,u],k)=>`<div class="rtcr"><button type="button" class="rtb ${v.on[k]?'on':''}" role="checkbox" aria-checked="${!!v.on[k]}" aria-label="${t.split(',')[0]}" data-r="${k}" ${d?'disabled':''}>✓</button><span class="rtct" data-r="${k}">${t}</span><input class="box nbox" data-r="${k}" aria-label="${t}" type="text" inputmode="decimal" autocomplete="off" value="${String(v.m[k]||'').replace(/"/g,'&quot;')}" ${d?'disabled':''}><span class="rtu">${u}</span></div>`).join('')}</div>${d?'':`<div class="numrow"><button class="btn primary chk" id="cstcheck" ${v.on.some(Boolean)?'':'disabled'}>Done</button></div>`}`;},
+  mount(card,s){if(s.answered)return;const v=s.rp,B=[...card.querySelectorAll('.rtb')],I=[...card.querySelectorAll('.rtck .box')],set=(k,on)=>{v.on[k]=on;B[k].classList.toggle('on',on);B[k].setAttribute('aria-checked',on);$('cstcheck').disabled=!v.on.some(Boolean);};
+    const tg=k=>{set(k,!v.on[k]);if(v.on[k]&&!I[k].value)I[k].focus({preventScroll:true});};B.forEach((b,k)=>b.onclick=e=>{e.stopPropagation();tg(k);});card.querySelectorAll('.rtct').forEach((b,k)=>b.onclick=e=>{e.stopPropagation();tg(k);});
+    I.forEach((x,k)=>{x.onclick=e=>e.stopPropagation();x.oninput=()=>{v.m[k]=x.value;if(x.value.trim()&&!v.on[k])set(k,true);};});$('cstcheck').onclick=e=>{e.stopPropagation();s.inst.onEnter(s);};},
+  onEnter(s){const v=s.rp;if(s.answered||!v||!v.on.some(Boolean))return;if(v.on[0]&&!v.on[1]&&!v.m[0].trim()){$('card').querySelector('.rtck .box').focus();return;}
+    const n=typedNum(v.m[0]||''),ok=!!v.on[0]&&!v.on[1]&&Math.abs(n-90)<.01;if(!ok)s.hint=v.on[1]?"We don't know anything about the sides yet.":'Right angles are 90° each.';answered(ok);}}));
+const R_TWO=S_('Right triangles: two more parts',()=>{const n=(w,k)=>w===String(k)||w===['zero','one','two','three'][k];return fillQ('',['<span class="rt2b"></span>To use a congruence rule, we need',null,'pairs of matching parts. In two right triangles, we already know one pair (the 90° angles), so we only have to find',null,'more.'],(a,b)=>n(a,3)&&n(b,2),'3, 2',
+  `<div class="rtc">1 pair of right angles + ${rtG('2 more pairs')} = 3 pairs</div>`+DEF("That's why right triangle rules have 2 letters, not 3.","Let's see how they work."));});
+const rtBk=(tf,els,to,t,sm)=>to+fig(els,tf,{...RTO,H:230,pad:26})+DEF(t,sm);
+const R_SAS=S_('Right triangle: SAS',()=>{const p=rtAt(rtA());return rtTap(`The ${rtO('right angle')} is the ${rtO('A')} in <b>S${rtO('A')}S</b>.<br>Tap two sides that can be the S's.`,p,[rtSq(p,WARN)],['l1','l2'],w=>w.includes('h')?"The red side doesn't touch the right angle.":'',(tf,bad)=>rtBk(tf,[E.poly(p),rtSeg(p,'l1'),rtSeg(p,'l2'),...bad,rtSq(p,WARN),rtNm(p,'l1'),rtNm(p,'l2')],rtTo([['S','g'],['A','o'],['S','g']],[['L','g'],['L','g']],'Leg, Leg'),'The right angle is between the legs, so the two sides are the legs.'));});
+const R_ASA=S_('Right triangle: ASA',()=>{const p=rtAt(rtA());return rtTap(`The ${rtO('right angle')} is one A in <b>${rtO('A')}S${rtP('A')}</b>.<br>The ${rtP('acute angle')} is the other A.<br>Tap the side that can be the S.`,p,[rtAc(p),rtSq(p,WARN)],['l1'],w=>w.some(k=>k!=='l1')?'In ASA, the side is between the two angles.':'',(tf,bad)=>rtBk(tf,[E.poly(p),rtSeg(p,'l1'),...bad,rtAc(p),rtSq(p,WARN),rtNm(p,'l1')],rtTo([['A','o'],['S','g'],['A','p']],[['L','g'],['A','p']],'Leg, Angle'),'The side between the two angles is always a leg.'));});
+const R_AAS=S_('Right triangle: AAS',()=>{const p=rtAt(rtA()),A=[['A','o'],['A','p'],['S','g']];
+  return rtTap(`The ${rtO('right angle')} is one A in <b>${rtO('A')}${rtP('A')}S</b>.<br>The ${rtP('acute angle')} is the other A.<br>Tap each side that can be the S.`,p,[rtAc(p),rtSq(p,WARN)],['h','l2'],w=>w.includes('l1')?'The side between the two angles is ASA, not AAS.':'',()=>DEF('In AAS, the side is NOT between the two angles.')+`<div class="rtk">${rtTo(A,[['H','g'],['A','p']],'Hypotenuse, Angle')}${rtTo(A,[['L','g'],['A','p']],'Leg, Angle')}</div>`+rtDuo(36,(q,k)=>{const s=k?'l2':'h';return [rtSeg(q,s),rtAc(q),rtSq(q,WARN),rtNm(q,s)];}));});
+/* a leg and an acute angle, but not in the same place: next to each other in one triangle, opposite in the other. Drawn to scale */
+const R_SAME=S_('Right triangles: LA in different places',()=>{const n=ri(4,9),a=ri(29,36),t=Math.tan(a*D2R),z=90,sw=kflip('o',.5),A=[P(0,0),P(z,0),P(0,-z*t)],B=[P(0,0),P(z/t,0),P(0,-z)],W=q=>Math.max(...q.map(v=>v.x)),L=sw?[B,A]:[A,B],T=[L[0],L[1].map(v=>P(v.x+W(L[0])+55,v.y))];
+  const els=hl=>T.flatMap((q,k)=>{const nx=L[k]===A,[i,j]=nx?[0,1]:[0,2];return [E.poly(q),...(hl?[E.seg(q[i],q[j],{col:GOOD,w:4})]:[]),rtSq(q),E.arc(q[1],q[0],q[2],{r:30}),E.alab(q[1],q[0],q[2],a+'°',{r:54,size:17}),E.lab(lerp(q[i],q[j],.5),String(n),{dir:nx?P(0,1):P(-1,0),dist:14,size:23,col:hl?GOOD:undefined})];}),o={W:370,H:180,pad:30,maxS:1.12,cls:'wide'};
+  return choice('Are these triangles congruent?',fig(els(),null,o),['Yes','No'],1,fig(els(true),null,o)+DEF(`Both have a leg of ${n} and a ${a}° angle, but not in the same place.`,'For LA, both angles must be next to the leg, or both opposite the leg.'),{cols:2});});
+/* the hypotenuse swings like a door: two places, mirror images */
+const RT_SW=5.4;
+function rtSwing(){const X=230,Y=164,h=150,c=188,d=Math.sqrt(c*c-h*h),A=P(X,Y-h),ang=2*Math.asin(d/c)/D2R,C1='#e04fa0',C2='#2f6fde',on=t=>`<set attributeName="opacity" to="1" begin="${t}s" fill="freeze"/>`;
+  const tri=(s,col,t)=>`<g opacity="0">${on(t)}<polygon points="${X},${Y} ${X},${f(A.y)} ${f(X+s*d)},${Y}" fill="${col}" fill-opacity=".2" stroke="${col}" stroke-width="3" stroke-linejoin="round"/><path d="M${X+s*15},${Y}v-15h${-s*15}" fill="none" stroke="${WARN}" stroke-width="2.6"/></g>`;
+  const e=(r)=>{const b=Math.asin(d/c)-r*D2R;return P(A.x+c*Math.sin(b),A.y+c*Math.cos(b));},s0=e(-32),s1=e(ang+14);
+  return tSvg(`<path d="M${f(s0.x)},${f(s0.y)}A${c},${c} 0 0 1 ${f(s1.x)},${f(s1.y)}" fill="none" stroke="${GRAY}" stroke-width="1.6" stroke-dasharray="4 6"/><line x1="24" y1="${Y}" x2="436" y2="${Y}" stroke="currentColor" stroke-width="2.4"/>${tri(1,C1,1.9)}${tri(-1,C2,4.6)}<line x1="${X}" y1="${Y}" x2="${X}" y2="${f(A.y)}" stroke="${GOOD}" stroke-width="4.4" stroke-linecap="round"/>
+    <g><line x1="${X}" y1="${f(A.y)}" x2="${f(X+d)}" y2="${Y}" stroke="${GOOD}" stroke-width="4.4" stroke-linecap="round" transform="rotate(-32 ${X} ${f(A.y)})"><animateTransform attributeName="transform" type="rotate" from="-32 ${X} ${f(A.y)}" to="0 ${X} ${f(A.y)}" begin=".5s" dur="1.3" fill="freeze"/><animateTransform attributeName="transform" type="rotate" from="0 ${X} ${f(A.y)}" to="${ang.toFixed(2)} ${X} ${f(A.y)}" begin="2.9s" dur="1.6" fill="freeze"/></line></g>
+    <circle cx="${X}" cy="${f(A.y)}" r="2.6" fill="currentColor"/>`,460,204);}
+const R_SSA=S_('Right triangle: SSA',()=>{const p=rtAt(ri(30,39)),tf=TFs();return {...choice(`SSA is not a rule for all triangles. Will it work if the ${rtO('A')} is a ${rtO('right angle')}?`,fig([E.poly(p),rtSeg(p,'h'),rtSeg(p,'l2'),rtSq(p,WARN)],tf,RTO),['Yes','No'],0,
+  rtTo([['S','g'],['S','g'],['A','o']],[['H','g'],['L','g']],'Hypotenuse, Leg')+rtSwing()+DEF('The hypotenuse swings and touches the line in 2 places.','The two triangles are mirror images, so they are congruent.<br>HL works only in right triangles.'),{cols:2}),anim:RT_SW};});
+const R_SSS=S_('Right triangle: SSS',()=>{const p=rtAt(ri(30,39)),tf=TFs();
+  return choice(`Can the ${rtO('right angle')} replace a letter in <b>SSS</b>?`,fig([E.poly(p),rtSq(p,WARN)],tf,RTO),['Yes','No'],1,DEF("SSS has no A, so it doesn't get shorter.","But in right triangles, 2 sides are enough:")+rtDuo(36,(q,k)=>{const S=k?['h','l2']:['l1','l2'];return [...S.map(s=>rtSeg(q,s)),rtSq(q,WARN),...S.map(s=>rtNm(q,s))];})+`<div class="rtk"><div>2 legs: ${rtG('LL')}</div><div>hypotenuse and leg: ${rtG('HL')}</div></div>`,{cols:2});});
+const RT1_CARDS={rclk:R_CLICK,rleg:R_LEG,rhyp:R_HYP,rmny:R_MANY,racu:R_ACUTE},RT2_CARDS={rgiv:R_GIVEN,rpar:R_PAIR,rtwo:R_TWO,rsas:R_SAS,rasa:R_ASA,raas:R_AAS,rsam:R_SAME,rssa:R_SSA,rsss:R_SSS};
+const RT_STEPS=[{id:'rt1',topic:'Triangles',name:'Level 8: Right triangles: review',teacherOnly:true,req:['iso1'],groups:()=>[orderedCtrl(srLv('rt1').map(k=>SRS[k]))]},{id:'rt2',topic:'Triangles',name:'Level 9: Congruence in right triangles',teacherOnly:true,req:['rt1','c1'],groups:()=>[orderedCtrl(srLv('rt2').map(k=>SRS[k]))]}];
+{const _t=triInstall;triInstall=function(){_t();RT_STEPS.forEach((S,n)=>{const at=STEPS.findIndex(s=>s.id===S.id);if(!(TEACHER||RT_ON)){if(at>=0)STEPS.splice(at,1);return;}if(at<0){const j=Math.max(...['iso1','iso2','iso3','rt1'].slice(0,3+n).map(id=>STEPS.findIndex(s=>s.id===id)));if(j>=0)STEPS.splice(j+1,0,S);}});};}
+Object.values({...RT1_CARDS,...RT2_CARDS}).forEach(s=>{SHORTB.add(s.id);ROOMY.add(s.id);});
+
 /* ---- progress saved under the student's code (Google Apps Script web app); off while SAVE_URL is empty ---- */
 /* on only when the app runs on its own website (GitHub Pages / tersaakov.com); the claude.ai page may not contact other sites */
 const SAVE_URL=/(^|\.)github\.io$|(^|\.)tersaakov\.com$/.test(location.hostname)?'https://script.google.com/macros/s/AKfycbwsKDN_bPclueFdAjqtvN8yBbGbL-5R4ZL-npb_qKgEn3UIkoiC5gjXVF5EE4xZpBU/exec':'';
@@ -6475,12 +6550,12 @@ Object.entries({c5SF:'c6SF',c4SF:'c5SF',cBTF:'c5SF',cXHP:'c6SF c5SF',c7D7:'cXHP'
   cZSN:'cWHA',c2SN:'cWHA',cEAS:'cWHA',cBAS:'cWHA',cNJG:'cWHA',cPJG:'cWHA',c924:'cZSN cEAS cNJG',cH2J:'c924',cCXY:'cH2J',
   cCWT:'cGJR',cCKK:'cCWT',cH9G:'cCKK',cMCK:'cH9G',cC59:'cMCK',cDZR:'cC59',c6M9:'cC59',cSHK:'cC59',cGUY:'cDZR',cSE8:'c6M9',cVFT:'cSHK',cJB3:'cDZR',cHW7:'c6M9',cT3W:'cSHK',cWB2:'cJB3',cSS2:'cHW7',cKJJ:'cT3W',cWP3:'!cWB2 !cSS2 !cKJJ',c9R6:'cWP3',cT86:'cWP3',cVTH:'c9R6',
   eZJX:'eWWS',c53M:'c23M',cJK6:'c53M',c2HA:'c53M',c43M:'!cJK6 !c2HA',cMK5:'c43M'}).forEach(([k,v])=>SR_AFTER[k]=v.split(' '));
-SR_ALL.tri6=['median','bis','alt','altout'];SR_ALL.iso1=[...ISO_KEYS,...Object.keys(ISO_MORE)];SR_ALL.conc1=Object.keys(CONC_CARDS);SR_ALL.iso2=Object.keys(ISO2_CARDS);SR_ALL.iso3=Object.keys(ISO3_CARDS);
-Object.assign(SRS,CONC_CARDS,ISO_MORE,ISO2_CARDS,ISO3_CARDS);
+SR_ALL.tri6=['median','bis','alt','altout'];SR_ALL.iso1=[...ISO_KEYS,...Object.keys(ISO_MORE)];SR_ALL.conc1=Object.keys(CONC_CARDS);SR_ALL.iso2=Object.keys(ISO2_CARDS);SR_ALL.iso3=Object.keys(ISO3_CARDS);SR_ALL.rt1=Object.keys(RT1_CARDS);SR_ALL.rt2=Object.keys(RT2_CARDS);
+Object.assign(SRS,CONC_CARDS,ISO_MORE,ISO2_CARDS,ISO3_CARDS,RT1_CARDS,RT2_CARDS);
 /* these come one after another, in this order (Isosceles 1: after the five tap cards) */
-SR_AFTER.ileg=ISO_KEYS.slice();[SR_ALL.conc1,Object.keys(ISO_MORE),SR_ALL.iso2,SR_ALL.iso3].forEach(L=>L.slice(1).forEach((k,j)=>SR_AFTER[k]=[L[j]]));SR_AFTER.xmed=['!xplay'];
+SR_AFTER.ileg=ISO_KEYS.slice();[SR_ALL.conc1,Object.keys(ISO_MORE),SR_ALL.iso2,SR_ALL.iso3,SR_ALL.rt1,SR_ALL.rt2].forEach(L=>L.slice(1).forEach((k,j)=>SR_AFTER[k]=[L[j]]));SR_AFTER.xmed=['!xplay'];
 /* new cards that only the teacher sees until they are released */
-const SR_TNEW=new Set([...(CONC_ON?[]:SR_ALL.conc1),...(ISO_MORE_ON?[]:Object.keys(ISO_MORE)),...(ISO2_ON?[]:SR_ALL.iso2),...(ISO3_ON?[]:SR_ALL.iso3)]),SR_TLV=['conc1','iso1','iso2','iso3'];
+const SR_TNEW=new Set([...(CONC_ON?[]:SR_ALL.conc1),...(ISO_MORE_ON?[]:Object.keys(ISO_MORE)),...(ISO2_ON?[]:SR_ALL.iso2),...(ISO3_ON?[]:SR_ALL.iso3),...(RT_ON?[]:[...SR_ALL.rt1,...SR_ALL.rt2])]),SR_TLV=['conc1','iso1','iso2','iso3','rt1','rt2'];
 /* a topic that starts, or goes on, with a card of Triangle basics 1: [card, when]. It keeps its own record there: shown also when it isn't due, and a right answer never makes its wait shorter (Alina, Dec 25) */
 const SR_FIRST={iso1:['tCWJ',()=>!ISO_KEYS.some(k=>srRec(k))],iso2:['tVX5',()=>!!srRec('j45')&&!srRec('jeq')]};let SRFRUN='';
 /* the group whose cards and marks count: the list being made for "who gets it", the student's own; the teacher view goes by group B */
@@ -6493,7 +6568,7 @@ const SR_GONE={cA34:'c824',c724:'c824'};
 function srFold(){const o=srStore();Object.keys(SR_GONE).filter(k=>o.c[k]).sort((a,b)=>(o.c[b].last||0)-(o.c[a].last||0)).forEach(k=>{const t=SR_GONE[k],c=o.c[k],l=SR_IDS.find(x=>SR_ALL[x].includes(t));
   if(!o.c[t]&&(c.last||0)>(o.rst[l]||-1))o.c[t]=c;delete o.c[k];});}
 const srIs=id=>Object.prototype.hasOwnProperty.call(SR_ALL,id);
-const SR_NEW=Object.keys(SR_SRC).filter(l=>!SR_CON.includes(l)),SR_IDS=[...SR_NEW,'tri6','conc1','iso1','iso2','iso3',...SR_CON];
+const SR_NEW=Object.keys(SR_SRC).filter(l=>!SR_CON.includes(l)),SR_IDS=[...SR_NEW,'tri6','conc1','iso1','iso2','iso3','rt1','rt2',...SR_CON];
 /* cards that become one card with random versions: name, groups, kinds, when (g: each kind when it is green, y: gold, Y: all together at gold), the card that takes their place */
 const SR_MG=[['mRBC','','X9Z 355 NXE B5H NRN E73','g','RBC'],['mWGH','','DXD PR7 3R3 TZD HKK 6ZR','g','WGH'],['mGES','BCD','GES VQK K48','g'],['mWRD','B','5Q3 73C Y4P XN5 EKP','g'],['mCOR','ABCD','RRP B2V 498','g'],
   ['mALT','BCD','9TG 2FS UKN GEB','g'],['mSSD','BCD','NAH J3A 7BY YA6','g'],['m9TG','A','9TG 2FS','g'],['mUKN','A','UKN GEB','g'],['mNAH','A','NAH J3A','g'],['m7BY','A','7BY YA6','g'],['mMTJ','BCD','MTJ DDZ 479 HSE XRR','g'],
@@ -6506,7 +6581,7 @@ const srMg=k=>SR_MG.find(m=>m.g.includes(srG())&&m.K.includes(k));
 /* marks: the groups in which a card stays on the schedule; the kinds of a merged card stay with it. Everything else rests at gold */
 const SR_MK={};Object.entries({a:'P8Z KX6 85G 5SJ XDD VZP KKQ HWA KEW T73 YFJ X3M 6NP 77J HRY 96S FP3 DN6 6FS JGU RGM WTB 6VJ 593 4A2 YC3 QA9 Q7U XRD GES VQK K48 ZJU CZG 35V 5Q3 73C Y4P XN5 PED EXW W45 7K4 EKP WTH MTJ DDZ 479 HSE XRR tDBM tFVV tBS7 tG63 cB9Z',
   ab:'X9Z 355 NXE B5H NRN E73 DXD PR7 3R3 TZD HKK 6ZR K6G Q8U MA8 X7J QS2 428 6EX QV8 CY3 J6F TSN TZT tCWJ tVX5 tB5X tWPC t99N t86D tP7V t8TP tQ9K t3GR tGMN t98V tV4H t9BY t8TB t8AZ tJ86 tQ72 tR8Z',cd:'RBC WGH',
-  abcd:'42C XHB KGZ V3P M2E N9P G7T PKH YQH HSK EG3 2WD 8BN AZT WXH T8E E6R V37 ESZ 88Y 4EX Q7T SEB CG3 ZF9 N8X SZV SNE TYJ BJN XY8 BUZ 69X GNU MN9 944 tBTY c2XU cDZR c6M9 cSHK e4UR eWWS eZJX median bis alt altout '+[...SR_ALL.iso1,...SR_ALL.iso2,...SR_ALL.iso3,...SR_ALL.conc1.slice(2)].join(' ')}).forEach(([g,L])=>L.split(' ').forEach(k=>SR_MK[k]=g.toUpperCase()));
+  abcd:'42C XHB KGZ V3P M2E N9P G7T PKH YQH HSK EG3 2WD 8BN AZT WXH T8E E6R V37 ESZ 88Y 4EX Q7T SEB CG3 ZF9 N8X SZV SNE TYJ BJN XY8 BUZ 69X GNU MN9 944 tBTY c2XU cDZR c6M9 cSHK e4UR eWWS eZJX median bis alt altout '+[...SR_ALL.iso1,...SR_ALL.iso2,...SR_ALL.iso3,...SR_ALL.conc1.slice(2)].join(' ')}).forEach(([g,L])=>L.split(' ').forEach(k=>SR_MK[k]=g.toUpperCase()));Object.entries(RT_MK).forEach(([k,g])=>{if(g)SR_MK[k]=g;});
 /* cards that students grade themselves (Alina, Dec 24 and 25): with a mark they stay on the schedule like any other card. Without a mark, groups B, C and D learn them once
    in the level (right on the first try, or 2 right in a row after a mistake), then they rest for good and count as gold; group A keeps them in review until they are really gold.
    SR_EXP: cards that only explain something are never in review, in any group */
@@ -6518,12 +6593,12 @@ const SR_TOP={};Object.entries({objects:'P8Z KX6 85G 7G4 C6B 42C K6G VZP KKQ HWA
   congruent:'6EX QV8 6NP 77J J6F TSN HRY Q7U',pwp:'V37 ESZ DN6 XRD GES VQK K48 mGES',angletypes:'6FS JGU RGM X9Z 355 NXE B5H NRN E73 DXD PR7 3R3 TZD HKK 6ZR RBC WGH mRBC mWGH WTB 6VJ SNE QA9 S7D XY8',anglepairs:'88Y BSK 4EX Q7T SEB ZF9 N8X DZ2 YC3 SZV',bisector:'593 CG3',
   transversal:'ZJU CZG 35V BUZ',words:'5Q3 73C Y4P XN5 PED EXW W45 7K4 EKP 3BS mWRD',pairs:'RRP B2V 498 9TG 2FS UKN GEB NAH J3A 7BY YA6 mCOR mALT mSSD m9TG mUKN mNAH m7BY',parallel:'WTH 69X MTJ DDZ 479 HSE XRR mMTJ GNU MN9 944',
   trisides:'tCWJ tVX5 tB5X t3GR tGMN t98V tM23 tCSX tD4S mM23',triangles:'tDBM tFVV tBS7 tH4K tA4T t5GZ t8TP tQ9K tG63 t25X tZS4 tMYA m25X',trisum:'tWPC t99N t86D tP7V mP7V',
-  segments:'tURP tA4P t429 tP4U tV4H t9BY t8TB t8AZ tFUS t6ZE t8UZ tBTY tFH4 tJ86 tQ72 tR8Z mV4H mFUS mJ86',construct:'median bis alt altout ALT',isosceles:'ISO mLEG '+SR_ALL.iso1.join(' '),baseangles:'mANG mPAI mTOC '+SR_ALL.iso2.join(' '),coincide:'mAPX '+SR_ALL.iso3.join(' '),concurrency:SR_ALL.conc1.join(' '),
+  segments:'tURP tA4P t429 tP4U tV4H t9BY t8TB t8AZ tFUS t6ZE t8UZ tBTY tFH4 tJ86 tQ72 tR8Z mV4H mFUS mJ86',construct:'median bis alt altout ALT',isosceles:'ISO mLEG '+SR_ALL.iso1.join(' '),baseangles:'mANG mPAI mTOC '+SR_ALL.iso2.join(' '),coincide:'mAPX '+SR_ALL.iso3.join(' '),righttri:SR_ALL.rt1.join(' '),rightcong:SR_ALL.rt2.join(' '),concurrency:SR_ALL.conc1.join(' '),
   iscong:'cB9Z c6SF c5SF c4SF cBTF cXHP c7D7 c6D7 c5D7 cCE7 cYWH c2XU',corr:'cPHB cMVK c824 cD34 eWWS eZJX',missing:'cWHA cZSN c2SN cEAS cBAS cNJG cPJG c924 cH2J cCXY cmMIS cmSOM',rules:'cGJR cCWT cCKK cH9G cMCK cC59 cDZR c6M9 cSHK cGUY cSE8 cVFT cJB3 cHW7 cT3W cWP3 cT86 c9R6 cmABB cmHOW',
   whichrule:'cWB2 cSS2 cKJJ cVTH cmPIC cZFQ c56Q cPP8 c877 cNAQ cmEAS eZFQ e56Q ePP8 e877 eNAQ e4UR cmMED cQA7 cH5V cTAE cEKG cmTRI cEUP c4QB cSDB cmFAN cH5Y cNTY cQNB cA9B cmOVR cDAH cPRW cAYQ c627 cmPAR',zangles:'c23M c53M c43M cJK6 c2HA cMK5'}).forEach(([t,L])=>L.split(' ').forEach(k=>SR_TOP[k]=t));
 /* siblings: cards that ask the same question (Alina, Dec 24). Being learned: 3 other cards between two of them. In review: after one of a set the others wait 30 minutes,
    unless nothing else is left. A merged card is one card and belongs to the sets of its kinds */
-const SR_SIB={};Object.entries({typ:'X9Z 355 NXE B5H NRN E73 RBC',whi:'DXD PR7 3R3 TZD HKK 6ZR WGH',build:'XHB KGZ',lines:'M2E KEW T73 YFJ PKH',abba:'WXH T8E E6R',angs:'X7J YQH CY3 TZT 4KY 4A2 BJN',cong:'6EX QV8 6NP 77J J6F TSN HRY Q7U',par:'QS2 2WD 96S 8BN',perp:'428 FP3 AZT',
+const SR_SIB={};Object.entries({rtside:'rleg rhyp',rtrule:'rsas rasa raas',typ:'X9Z 355 NXE B5H NRN E73 RBC',whi:'DXD PR7 3R3 TZD HKK 6ZR WGH',build:'XHB KGZ',lines:'M2E KEW T73 YFJ PKH',abba:'WXH T8E E6R',angs:'X7J YQH CY3 TZT 4KY 4A2 BJN',cong:'6EX QV8 6NP 77J J6F TSN HRY Q7U',par:'QS2 2WD 96S 8BN',perp:'428 FP3 AZT',
   meet:'HSK EG3',like:'VZP KKQ HWA N9P G7T',pwp:'V37 ESZ',defs:'6FS JGU RGM',degs:'WTB 6VJ',pairn:'88Y ZF9 N8X DZ2',two:'Q7T SEB',any:'YC3 SZV',meas:'GES VQK K48',words:'5Q3 73C Y4P XN5 EKP',side:'PED EXW',intext:'W45 7K4',any2:'9TG UKN NAH 7BY',whp:'B2V 2FS GEB J3A YA6',cor:'RRP 498',
   shad:'MTJ DDZ 479 HSE XRR',dside:'tCWJ tVX5 tB5X',dang:'tDBM tFVV tBS7',byang:'tH4K tA4T t5GZ',byANG:'t25X tZS4 tMYA',bySIDE:'tM23 tCSX tD4S',can2:'t8TP tQ9K',all:'tG63 t3GR tGMN t98V',dseg:'tURP tA4P t429 tP4U',blue:'tV4H t9BY t8TB t8AZ tJ86 tQ72 tR8Z',many:'tFUS t6ZE t8UZ',
   con:'median bis alt altout',iso:ISO_KEYS.join(' '),cpics:'xmed xbis xalt',ktoc:'jtc jtce ktc',ksides:'jas ksid',kname:'kbld knam',per:'ipera iperx',cnames:'xcen xinc xort',
@@ -6712,7 +6787,7 @@ function srResult(s,ok,ctl,inst){const k=s.srk&&srKey(s.srk),z=s.srz||(k!==s.srk
     if(ok&&y===n&&(ST.mp||{})[id]!==100){ST.mp=ST.mp||{};ST.mp[id]=100;o.k[id]=2;ST.mrep=ST.mrep||{};if(!ST.mrep[id]){ST.mrep[id]=1;say('MASTERED');}}});
   saveStore();}
 /* topics without reviews while they are new for the student: not all of the topic's cards were learned yet when it was opened (Alina, Dec 26) */
-const SR_NOREV=['conc1','iso1','iso2','iso3',...SR_CON],srLearned=k=>!!(srRec(k)||{}).gr||/[yg]/.test(srColK(k));
+const SR_NOREV=['conc1','iso1','iso2','iso3','rt1','rt2',...SR_CON],srLearned=k=>!!(srRec(k)||{}).gr||/[yg]/.test(srColK(k));
 const srFresh=id=>SR_NOREV.includes(id)&&(!isDone(id)||!srLv(id).every(srLearned));
 function srCtrl(id){const c0=k=>srStore().c[k];let last=null;const spec=k=>{last=k;return srCard(k);},live=()=>srCards(id).filter(k=>!SRSKIP.has(k)&&!srRest(k));
   const other=L0=>{const L=srSep(L0);return L.find(k=>k!==last&&SR_TOP[k]!==SRTOP)||L.find(k=>k!==last)||L[0];},far=L=>L.some(k=>srFar(k)>=3);
