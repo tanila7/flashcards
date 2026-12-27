@@ -127,7 +127,8 @@ ol.steps{text-align:left;margin:6px 0 0;padding-left:22px;line-height:1.5}ol.ste
 #flip.idk{background:#dbe4f3;border:1px solid #a9bbdb;color:#1e3a6e;box-shadow:0 4px 0 #a9bbdb;margin-bottom:4px}#card .btn.primary{box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 65%,#000);margin-bottom:4px}
 #flip.idk:active,#card .btn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 @media (prefers-color-scheme:dark){#flip.idk{background:#2b3a57;border-color:#4a6192;color:#dbe6ff;box-shadow:0 4px 0 #16213a}}
-.code{position:absolute;right:12px;bottom:8px;font-size:11px;color:var(--muted);opacity:.7;letter-spacing:.3px;pointer-events:none}
+.code{position:absolute;right:12px;bottom:8px;font-size:11px;color:var(--muted);opacity:.7;letter-spacing:.3px}
+/* the code in the corner: a tap copies it (Alina, Dec 27) */:is(.code,.thcode){cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}:is(.code,.thcode)::before{content:"";position:absolute;inset:-2px -12px -8px -7px}#card:has(.cnc) .code{z-index:3}/* no bigger at the top: Check and the choice buttons can be right above */:is(.code,.thcode).cpd,:is(.code,.thcode).cpn{color:transparent;opacity:1}:is(.code,.thcode).cpd::after,:is(.code,.thcode).cpn::after{content:"Copied";position:absolute;top:0;right:0;color:#1b7f4b;font-weight:700;letter-spacing:0;white-space:nowrap}:is(.code,.thcode).cpn::after{content:"Not copied";color:var(--muted)}@media (prefers-color-scheme:dark){:is(.code,.thcode).cpd::after{color:#5fd08f}}
 .ruleline{font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.45}
 .hintbox{margin-top:10px;font-size:15px;color:var(--accent);text-align:left;line-height:1.5}
 #hintb:disabled{opacity:.4}
@@ -3384,7 +3385,7 @@ function whoGets(id){const m=whoMap()[id];if(!m)return step&&step.topic===SR_STE
   return Object.entries(by).map(([g,L])=>`${L.map(lvShort).join(', ')}: ${g.length>1?'groups':'group'} ${g}`).join(' · ');}
 const whoLine=id=>{if(!TEACHER||(typeof CC!=='undefined'&&CC&&CC.on))return '';try{return `<div class="whog">${whoGets(id)}${srLines(id)}</div>`;}catch(e){return '';}};
 function cardHTML(s){
-  const inst=s.inst;const tag=`<span class="tag">${s.hi?'💙 From Ms. Alina':s.rev&&!s.plain?'Review':step?lvLong(step):''}</span><span class="code">${cardCode(s)}</span>${whoLine(s.spec.id)}`;
+  const inst=s.inst;const tag=`<span class="tag">${s.hi?'💙 From Ms. Alina':s.rev&&!s.plain?'Review':step?lvLong(step):''}</span><span class="code" role="button" title="Copy">${cardCode(s)}</span>${whoLine(s.spec.id)}`;
   if(inst.kind==='flip')return tag+(face==='front'?inst.front+'<div class="hint">click the card to flip it</div>':inst.back);
   if(face==='front')return tag+(s.look&&s.inst.look?s.inst.look(s):frontHTML(s,cur(s)));
   const q=cur(s).kind==='reveal'?s.inst:cur(s);let ansTxt='';
@@ -3849,6 +3850,12 @@ function resCur(){if(!resOK())return;const c=slots[i];if(!c||c.done||!c.ctrl)ret
 
 /* counted working time: the time between two clicks/keys counts at most 30 s, so a page left open doesn't add time */
 function actTick(){const now=Date.now();if(step&&step.cc===undefined&&step.id!=='pin'&&window.ACTLAST){const d=Math.min(30000,Math.max(0,now-window.ACTLAST));const r=lvRec(step.id);r.secs=(r.secs||0)+d/1000;}window.ACTLAST=now;}
+/* a tap on the card's code copies it and does nothing else (no flip); "Copied" is drawn by CSS, so the card itself doesn't change and the cursor stays */
+{let T=0;const at=e=>e.target.closest&&e.target.closest('#card .code,#thcard .thcode');document.addEventListener('mousedown',e=>{if(at(e))e.preventDefault();},true);
+  document.addEventListener('click',e=>{const d=at(e);if(!d)return;e.stopPropagation();const t=d.textContent.trim(),
+    say=ok=>{clearTimeout(T);d.classList.remove('cpd','cpn');d.classList.add(ok?'cpd':'cpn');T=setTimeout(()=>d.classList.remove('cpd','cpn'),1200);},
+    old=()=>{const a=document.activeElement,x=document.createElement('textarea');x.value=t;x.readOnly=true;x.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.appendChild(x);x.select();x.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy');}catch(_){}x.remove();if(a&&a!==document.body)a.focus({preventScroll:true});say(ok);};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>say(true),old);else old();},true);}
 document.addEventListener('pointerdown',()=>{actTick();},true);document.addEventListener('keydown',()=>{actTick();},true);
 
 /* one-time thank-you card */
