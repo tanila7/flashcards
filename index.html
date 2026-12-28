@@ -446,7 +446,7 @@ body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.
 .sbs.bk>.sba{flex:1 1 0;align-items:stretch;gap:10px}.sbs.bk .tj,.sbs.bk .def,.sbs.bk .explain{width:auto!important;max-width:100%!important;margin-left:0;margin-right:0}
 .sbs.pair>*{flex:1 1 0!important;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}.sbs.pair .tanimbox{width:100%}
 /* Right triangles (Dec 27) */
-.rtw{white-space:nowrap}#card .rtwhy{margin-top:10px}.wwhy .tj+br,.def:has(+.rtwhy) .tj+br{display:none}.rto{color:#d97706}.rtp{color:#7c3aed}.rtg{color:var(--good)}@media(prefers-color-scheme:dark){.rto{color:#ffab52}.rtp{color:#b79bff}}
+.rwbs{display:flex;justify-content:center;gap:14px;margin:10px 0 14px}.rwb{position:relative;flex:0 1 130px;border:2px solid var(--accent);background:var(--card);color:var(--accent);border-radius:14px;padding:11px 8px;font:800 21px/1.2 Nunito,system-ui,sans-serif;cursor:pointer}.rwb.on{background:var(--accent);color:#fff}.rwb i{display:none;position:absolute;right:-8px;top:-9px;width:23px;height:23px;border-radius:50%;background:var(--good);color:#fff;font:800 14px/23px Nunito,system-ui,sans-serif}.rwb.seen i{display:block}.rwsay{max-width:600px;margin:0 auto;font-size:20px;font-weight:600;line-height:1.4;text-align:left;min-height:4.2em}.rwfig svg{max-width:590px;overflow:visible}.rww{width:100%}.rwfig{width:100%;min-height:min(400px,84vw)}@media(max-width:600px){.rwsay{font-size:18px;min-height:5.6em}.rwfig svg{overflow:hidden}.rwb{font-size:19px;padding:10px 4px}}.rtw{white-space:nowrap}#card .rtwhy{margin-top:10px}.wwhy .tj+br,.def:has(+.rtwhy) .tj+br{display:none}.rto{color:#d97706}.rtp{color:#7c3aed}.rtg{color:var(--good)}@media(prefers-color-scheme:dark){.rto{color:#ffab52}.rtp{color:#b79bff}}
 .rtto{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 12px;margin:6px 0 8px;font-weight:800;font-size:31px;line-height:1.2}.rtto i{font-style:normal;padding:0 1px}.rtto em{font-style:normal;color:var(--muted);font-size:26px}.rtto small{font-size:19px;font-weight:600}.rtx{opacity:.55;text-decoration:line-through;text-decoration-thickness:2px}
 .rtk{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:560px;margin:4px auto;font-size:19px;font-weight:600;text-align:center}.rtk .rtto{font-size:26px;margin:0 0 6px}.rtk .rtto small{flex-basis:100%;font-size:17px;text-align:center}.rtc{font-size:22px;font-weight:600;margin:20px 0 24px}
 .rtck{display:grid;gap:22px;width:fit-content;margin:20px auto 12px}.rtcr{display:grid;grid-template-columns:34px 150px 84px 14px;align-items:center;gap:10px;font-size:21px;font-weight:600;text-align:left}.rtct{cursor:pointer}#card .rtck .box{width:84px;margin:0}
@@ -2792,7 +2792,8 @@ function matchRulesCard(){const R=104;const sets=[{k:'ASA',hi:[0,1,2],arc:[0,2],
 const WHYTXT={SSS:'If we have 3 segments of fixed length, there is only ONE way to build a triangle from them. There\'s no room to make a different one.',
   SAS:'If we have 2 sides of fixed length and the angle between them is fixed, there is only ONE way to close the triangle: connect the two free ends.',
   ASA:'If we have a side of fixed length and the angles at both of its ends are fixed, the other two sides can only meet at ONE point.'};
-function whyRuleCard(rule){return ()=>{const T=realTri();const W=900,H=400;const id='go'+(++K11ID)+ri(100,999);const B0=`${id}.click`;
+/* near: how far from the triangle the pieces start, 1 = as in Congruence 3 */
+function whyRuleCard(rule,near=1){return ()=>{const T=realTri();const W=900,H=400,nx=x=>470+(x-470)*near;const id='go'+(++K11ID)+ri(100,999);const B0=`${id}.click`;
   const pts=placeTri(T.pts,0,false,P(470,235),1.5);const [A,B,Cp]=pts;const cols=['#d6409f','#1f9d6b','#2f6fd6'];// side0=BC, side1=CA, side2=AB
   const deg=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x)/D2R;const dist=(p,q)=>len(sub(q,p));const at=t=>`${B0}+${t.toFixed(2)}s`;
   const lab=(t,k,b,col)=>`<g opacity="0">${txt(partPos(pts,t,k,T),t==='a'?T.ang[k]+'°':String(T.side[k]),col,{size:21,attr:t==='a'?angAt(pts,k):''})}<set attributeName="opacity" to="1" begin="${at(b)}" fill="freeze"/></g>`;
@@ -2808,7 +2809,7 @@ function whyRuleCard(rule){return ()=>{const T=realTri();const W=900,H=400;const
       ${withSides?`<line x1="0" y1="0" x2="${K2(u1.x*70)}" y2="${K2(u1.y*70)}" stroke="${KC.dim}" stroke-width="2.5" stroke-dasharray="6 6"/><line x1="0" y1="0" x2="${K2(u2.x*70)}" y2="${K2(u2.y*70)}" stroke="${KC.dim}" stroke-width="2.5" stroke-dasharray="6 6"/>`:''}</g>`;};
   let h='',done=0;
   if(rule==='SSS'){/* three segments in a pile slide to their places, then the two loose ones swing until they meet */
-    const x0=60,ys=[60,100,140];const LAB=dist(A,B),LCA=dist(A,Cp),LBC=dist(B,Cp);const fA=deg(A,Cp),fB=deg(B,Cp);
+    const x0=nx(60),ys=[60,100,140];const LAB=dist(A,B),LCA=dist(A,Cp),LBC=dist(B,Cp);const fA=deg(A,Cp),fB=deg(B,Cp);
     h+=seg(LAB,P(x0,ys[0]),A,0.3,0,null,0,cols[2]);
     h+=seg(LCA,P(x0,ys[1]),A,1.1,0,[0,fA-55,fA+25,fA-12,fA+5,fA],2.3,cols[1]);
     h+=seg(LBC,P(x0,ys[2]),B,1.7,0,[0,-60,fB+30,fB-15,fB+6,fB],2.9,cols[0]);
@@ -2816,16 +2817,16 @@ function whyRuleCard(rule){return ()=>{const T=realTri();const W=900,H=400;const
   if(rule==='SAS'){/* side AB in place; the angle slides to A; the second side slides to A and swings until it matches the angle; the 3rd side draws itself */
     const base=deg(A,B),fin=deg(A,Cp);
     h+=seg(dist(A,B),A,A,null,base,null,0,cols[2]);
-    h+=sector(base,fin,P(130,95),A,0.3,true);
+    h+=sector(base,fin,P(nx(130),95),A,0.3,true);
     h+=seg(dist(A,Cp),P(560,70),A,1.4,0,[0,base+8,fin-50,fin+22,fin-10,fin+4,fin],2.5,cols[1]);
     h+=`<line x1="${K2(B.x)}" y1="${K2(B.y)}" x2="${K2(B.x)}" y2="${K2(B.y)}" stroke="${KC.dim}" stroke-width="3" stroke-dasharray="8 7"><animate attributeName="x2" to="${K2(Cp.x)}" dur="1.6s" begin="${at(5.1)}" fill="freeze"/><animate attributeName="y2" to="${K2(Cp.y)}" dur="1.6s" begin="${at(5.1)}" fill="freeze"/></line>`;
     done=6.8;h+=lab('s',2,done,cols[2])+lab('s',1,done,cols[1])+lab('a',0,done,KC.ang);}
   if(rule==='ASA'){/* side slides in; first angle slides to A and its dashed ray swings into place; then the second angle at B */
     const base=deg(A,B),fA=deg(A,Cp),fB=deg(B,Cp),back=deg(B,A);
     h+=seg(dist(A,B),P(A.x,A.y-150),A,0.3,base,null,0,cols[2]);
-    h+=sector(base,fA,P(110,90),A,1.4,false);
+    h+=sector(base,fA,P(nx(110),90),A,1.4,false);
     h+=`<g opacity="0"><set attributeName="opacity" to="1" begin="${at(2.4)}" fill="freeze"/>${seg(dist(A,Cp),A,A,null,base,[base,fA-50,fA+20,fA-9,fA+3,fA],2.4,KC.dim,true,4)}</g>`;
-    h+=sector(back,fB,P(800,90),B,4.9,false);
+    h+=sector(back,fB,P(nx(800),90),B,4.9,false);
     h+=`<g opacity="0"><set attributeName="opacity" to="1" begin="${at(5.9)}" fill="freeze"/>${seg(dist(B,Cp),B,B,null,back,[back,fB+50,fB-20,fB+9,fB-3,fB],5.9,KC.dim,true,4)}</g>`;
     done=8.4;h+=lab('s',2,done,cols[2])+lab('a',0,done,KC.ang)+lab('a',1,done,KC.ang);}
   const btn=`<g id="${id}" data-anim-start="1" style="cursor:pointer"><rect x="350" y="352" width="200" height="40" rx="13" fill="${KC.start}"/>${txt(P(450,372),'▶ Click to try','#fff',{size:18,noHalo:true})}<set attributeName="opacity" to="0" begin="${B0}" fill="freeze"/></g>`;
@@ -3373,7 +3374,7 @@ function frontHTML(s,q){
 
   return h;
 }
-function cardCode(s){if(!s||!s.spec)return '';const st=s.home||step;/* a review card shows the code of its own level */const lv=st?((st.name.match(/Level (\d+)/)||[])[1]||''):'';const tp=st?{Basics:'B',Angles:'A',Triangles:'T',Congruence:'C','Statement | Reason format':'SR'}[st.topic]||'':'';if(st&&(st.lv||st.id)==='conc1')return 'CP-'+cardHash(s);
+function cardCode(s){if(!s||!s.spec)return '';const st=s.home||(s.spec.fst&&STEPS.find(x=>x.id===srHome(s.spec.srk)))||step;/* a review card shows the code of its own level */const lv=st?((st.name.match(/Level (\d+)/)||[])[1]||''):'';const tp=st?{Basics:'B',Angles:'A',Triangles:'T',Congruence:'C','Statement | Reason format':'SR'}[st.topic]||'':'';if(st&&(st.lv||st.id)==='conc1')return 'CP-'+cardHash(s);
   return tp+lv+'-'+cardHash(s);}
 function cardHash(s){let h=5381;const id=String(s.spec.id);for(let k=0;k<id.length;k++)h=((h*33)^id.charCodeAt(k))>>>0;const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let t='';for(let k=0;k<3;k++){t+=A[h%A.length];h=Math.floor(h/A.length);}
   return t;}
@@ -3762,7 +3763,7 @@ function frontWait(s){if(TEACHER||!s||!s.inst||face!=='front'||s.answered||s.see
 function animWaitMark(){const s=slots[i],nb=$('next');if(!nb)return;nb.classList.remove('animwait');clearTimeout(window.ANIMW);if(s&&s.inst&&s.inst.animClick&&!s.animStarted&&!animFree(s)&&face==='back'&&!cardRec(s.spec.id).animOk){nb.classList.add('animwait');return;}if(!animFree(s)&&s&&face==='back'&&s.inst&&s.inst.anim&&s.animT0&&!(cardRec(s.spec.id).animOk&&!s.inst.animStrict)){const left=s.inst.anim*1000-(Date.now()-s.animT0);if(left>0){nb.classList.add('animwait');window.ANIMW=setTimeout(()=>nb.classList.remove('animwait'),left);}}}
 function animBlock(){const s=slots[i];if(s&&s.skipd)return false;if(s&&s.inst&&s.inst.anim&&s.inst.kind!=='flip'&&s.answered&&face==='front'&&(s.inst.animStrict||!cardRec(s.spec.id).animOk))return true;
   if(!animFree(s)&&s&&s.inst&&s.inst.animClick&&face==='back'){const rec=cardRec(s.spec.id);if(rec.animOk)return false;
-    if(!s.animStarted){buddyShow('tryit');return true;}if(Date.now()-s.animT0>=s.inst.anim*1000){rec.animOk=1;return false;}buddyShow('wait');return true;}
+    if(!s.animStarted){buddyShow(s.inst.tryit||'tryit');return true;}if(Date.now()-s.animT0>=s.inst.anim*1000){rec.animOk=1;return false;}buddyShow('wait');return true;}
   if(animFree(s)||!s||face!=='back'||!s.inst||!s.inst.anim||!s.animT0)return false;const rec=cardRec(s.spec.id);
   if(Date.now()-s.animT0>=s.inst.anim*1000){rec.animOk=1;return false;}if(!s.inst.animStrict&&rec.animOk)return false;
   buddyShow('wait');return true;}
@@ -4630,7 +4631,9 @@ const UPDATES=[
   {n:56,step:'c4',who:'teacher',why:{"cH5V": "Front: the question mark is twice as big"},specs:()=>['cH5V'].map(srSpec)},
   {n:56,step:'cm',who:'teacher',why:{"cWHA": "Both sides: the question marks are twice as big"},specs:()=>['cWHA'].map(srSpec)},
   {n:57,step:'conc1',who:'teacher',why:{"xplay": "Front: “Done” says if it’s right, a tiny pink point when the triangle is gone, hints stay (up to 3). At the end: key words in pink", "xmed": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xbis": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xalt": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xpt": "Back: a new sentence, key words in pink"},specs:()=>['xplay','xmed','xbis','xalt','xpt'].map(srSpec)},
-  {n:58,step:'rt2',who:'teacher',why:{"rsas":"Back: a new last line, “That's why SAS becomes LL.”","rasa":"Back: a new last line, “That's why ASA becomes LA.”","raas":"Front: a message when they find only one answer. Back: a new last line, “That's why AAS becomes HA or LA.”","rssa":"Back: a new last line, “That's why SSA becomes HL.”"},specs:()=>['rsas','rasa','raas','rssa'].map(srSpec)}
+  {n:58,step:'rt2',who:'teacher',why:{"rsas":"Back: a new last line, “That's why SAS becomes LL.”","rasa":"Back: a new last line, “That's why ASA becomes LA.”","raas":"Front: a message when they find only one answer. Back: a new last line, “That's why AAS becomes HA or LA.”","rssa":"Back: a new last line, “That's why SSA becomes HL.”"},specs:()=>['rsas','rasa','raas','rssa'].map(srSpec)},
+  {n:59,step:'rt2',who:'teacher',why:{"cC59":"Now also comes in Right triangles 2, after T9-NCR"},specs:()=>[srSpec('cC59')]},
+  {n:59,step:'rt2',fresh:1,who:'teacher',specs:()=>['rwhy','rhow'].map(srSpec)}
 ];
 
 /* ================= Mastery: graduate → green, master → gold ================= */
@@ -5942,7 +5945,7 @@ REF_PAGES.iso3=[REFP('iso3-1','Coincidence Theorems',cohAll()+rNote('We can writ
 const RT_ON=true;/* Review, released Dec 28, 2026 */
 const RT2_ON=false;
 /* groups in which a card stays in review; '' = it rests once it is mastered. Alina decides later (question 1119) */
-const RT_MK={rclk:'ABCD',rleg:'ABCD',rhyp:'ABCD',rmny:'ABCD',racu:'ABCD',rgiv:'ABCD',rpar:'ABCD',rtwo:'',rsas:'ABCD',rasa:'ABCD',raas:'ABCD',rsam:'ABCD',rssa:'ABCD',rsss:'ABCD'};
+const RT_MK={rclk:'ABCD',rleg:'ABCD',rhyp:'ABCD',rmny:'ABCD',racu:'ABCD',rgiv:'ABCD',rpar:'ABCD',rwhy:'',rhow:'',rtwo:'',rsas:'ABCD',rasa:'ABCD',raas:'ABCD',rsam:'ABCD',rssa:'ABCD',rsss:'ABCD'};
 /* right triangle: the right angle, the acute angle a, the other acute angle. Its longer leg is 150 */
 const rtAt=a=>{const k=150/Math.max(1,Math.tan(a*D2R)),T=[P(0,0),P(k,0),P(0,-k*Math.tan(a*D2R))],c=cen(T);return T.map(q=>sub(q,c));};
 const rtA=()=>pick([ri(30,39),ri(51,60)]),RTO={W:420,H:270,pad:34,cls:'wide'},RTDO={W:500,H:215,pad:34,cls:'wide'};
@@ -5977,6 +5980,29 @@ const R_PAIR=S_('Two right triangles: what we already know',()=>({kind:'custom',
     const n=typedNum(v.m[0]||''),ok=!!v.on[0]&&!v.on[1]&&Math.abs(n-90)<.01;if(!ok)s.hint=v.on[1]?"We don't know anything about the sides yet.":'Right angles are 90° each.';answered(ok);}}));
 const R_TWO=S_('Right triangles: two more parts',()=>{const n=(w,k)=>w===String(k)||w===['zero','one','two','three'][k];return fillQ('',['<span class="rt2b"></span>To use a congruence rule, we need',null,'pairs of matching parts. In two right triangles, we already know one pair (the 90° angles), so we only have to find',null,'more.'],(a,b)=>n(a,3)&&n(b,2),'3, 2',
   `<div class="rtc">1 pair of right angles + ${rtG('2 more pairs')} = 3 pairs</div>`+DEF("That's why right triangle rules have 2 letters, not 3.","Let's see how they work."));});
+/* before the rules with 2 letters: why the congruence rules work (Alina, Dec 28). C3-C59 comes right before R_WHY, see SR_FIRST.
+   The text on the back is Alina's. The drawing: 3 numbers, and the one triangle that they make */
+const R_WHY=S_('Right triangles: why congruence rules work',()=>{const [b,c]=shuffle([6,7,8,9]),a=ri(44,64),k=19,B='var(--accent)',O=P(245,0),u=P(Math.cos(a*D2R),-Math.sin(a*D2R)),X=P(O.x+c*k,0),Y=add(O,mul(u,b*k)),m=Y.y/2,
+    y1=m-72,y2=m+30,y3=m+88,V=P(38,y2),W=add(V,mul(u,62)),Z=P(V.x+66,y2),n=(p,t,col)=>E.lab(p,String(t),{dir:P(0,-1),dist:16,fixed:true,size:26,fw:800,col});
+  const els=[E.seg(P(0,y1),P(b*k,y1),{col:GOOD,w:4}),n(P(b*k/2,y1),b,GOOD),
+    E.seg(V,W,{col:GRAY,w:2}),E.seg(V,Z,{col:GRAY,w:2}),E.arc(V,Z,W,{r:24,col:WARN,fill:WARN,op:.2,w:3}),E.alab(V,Z,W,a+'°',{r:52,size:22,fw:800,col:WARN}),
+    E.seg(P(0,y3),P(c*k,y3),{col:B,w:4}),n(P(c*k/2,y3),c,B),
+    E.poly([O,X,Y]),E.seg(O,Y,{col:GOOD,w:4}),E.seg(O,X,{col:B,w:4}),E.arc(O,X,Y,{r:28,col:WARN,fill:WARN,op:.2,w:3}),E.alab(O,X,Y,a+'°',{r:52,size:22,fw:800,col:WARN}),
+    E.lab(lerp(O,Y,.5),String(b),{dir:P(-Math.sin(a*D2R),-Math.cos(a*D2R)),dist:17,size:26,fw:800,col:GOOD}),E.lab(lerp(O,X,.5),String(c),{dir:P(0,1),dist:16,size:26,fw:800,col:B})];
+  return {kind:'flip',only:true,front:TERMQ("Let's recall: why do congruence rules work?"),
+    back:DEF('A rule tells us which 3 measurements are fixed. For example, SAS: two sides and the angle between them. Only <b>one</b> triangle can be built with these 3 measurements fixed. So if two triangles have these measurements matching, they are two copies of the same triangle. That means they are <b>congruent</b>.')+fig(els,null,{W:460,H:230,pad:26,cls:'wide'})};},{self:true});
+/* they pick a rule and watch its animation from Congruence 3. Next opens when one animation has run to its end */
+const R_HOW=S_('Right triangles: watch the rules work',()=>({kind:'flip',only:true,anim:8.7,animClick:true,tryit:'tryrule',front:TERMQ("Let's see how exactly the rules work."),back:DEF('Pick a rule to watch:')+'<div class="rww" data-mount="rtWatch"></div>'}),{self:true});
+window.rtWatch=(el,s)=>{const v=s.rw=s.rw||{seen:[],cur:''};
+  el.innerHTML=`<div class="rwbs">${['SSS','SAS','ASA'].map(k=>`<button type="button" class="rwb" data-r="${k}"><i>✓</i>${k}</button>`).join('')}</div><div class="rwfig"></div>`;
+  const B=[...el.querySelectorAll('.rwb')],mark=()=>B.forEach(b=>{const k=b.dataset.r,on=v.seen.includes(k);b.classList.toggle('on',v.cur===k);b.classList.toggle('seen',on);b.setAttribute('aria-pressed',v.cur===k);b.setAttribute('aria-label',k+(on?', watched':''));});
+  const play=k=>{const c=whyRuleCard(k,.6)(),m=c.back.match(/<svg[\s\S]*<\/svg>/)[0].replace('viewBox="0 0 900 400"','viewBox="190 40 600 310"').replace(/font-size="([\d.]+)"/g,(_,z)=>`font-size="${innerWidth<600?z*1.4:z}"`);clearTimeout(v.t);v.cur=k;mark();
+    el.querySelector('.rwfig').innerHTML=`<div class="rwsay">${WHYTXT[k]}</div>${m}`;const g=el.querySelector('svg g[data-anim-start]');g.setAttribute('visibility','hidden');g.dispatchEvent(new MouseEvent('click'));
+    s.inst.anim=c.anim;s.animT0=Date.now();s.animStarted=true;animWaitMark();
+    v.t=setTimeout(()=>{if(!el.isConnected||slots[i]!==s)return;if(!v.seen.includes(k))v.seen.push(k);cardRec(s.spec.id).animOk=1;saveStore();mark();animWaitMark();},c.anim*1000);};
+  B.forEach(b=>b.onclick=e=>{e.stopPropagation();b.blur();play(b.dataset.r);});mark();
+  /* the card was drawn again (a new window size): the same animation from its start, after turn() has set its own marks */
+  if(v.cur)setTimeout(()=>{if(el.isConnected)play(v.cur);},0);};
 /* the last line of a back: "That's why SAS becomes LL." (Alina, Dec 28), letters in the colors of the row on top */
 const rtLt=L=>`<b class="rtw">${L.map(([c,k])=>`<span class="rt${k}">${c}</span>`).join('')}</b>`,rtWhy=(from,...to)=>`<div class="def rtwhy">That's why ${rtLt(from)} becomes ${to.map(rtLt).join(' or ')}.</div>`;
 const rtBk=(tf,els,from,to,say,t)=>rtTo(from,to,say)+fig(els,tf,{...RTO,H:230,pad:26})+DEF(t)+rtWhy(from,to);
@@ -6000,7 +6026,7 @@ const R_SSA=S_('Right triangle: SSA',()=>{const p=rtAt(ri(30,39)),tf=TFs();retur
   rtTo([['S','g'],['S','g'],['A','o']],[['H','g'],['L','g']],'Hypotenuse, Leg')+rtSwing()+DEF('The hypotenuse swings and touches the line in 2 places.','The two triangles are mirror images, so they are congruent.<br>HL works only in right triangles.')+rtWhy([['S','g'],['S','g'],['A','o']],[['H','g'],['L','g']]),{cols:2}),anim:RT_SW};});
 const R_SSS=S_('Right triangle: SSS',()=>{const p=rtAt(ri(30,39)),tf=TFs();
   return choice(`Can the ${rtO('right angle')} replace a letter in <b>SSS</b>?`,fig([E.poly(p),rtSq(p,WARN)],tf,RTO),['Yes','No'],1,DEF("SSS has no A, so it doesn't get shorter.","But in right triangles, 2 sides are enough:")+rtDuo(36,(q,k)=>{const S=k?['h','l2']:['l1','l2'];return [...S.map(s=>rtSeg(q,s)),rtSq(q,WARN),...S.map(s=>rtNm(q,s))];})+`<div class="rtk"><div>2 legs: ${rtG('LL')}</div><div>hypotenuse and leg: ${rtG('HL')}</div></div>`,{cols:2});});
-const RT1_CARDS={rclk:R_CLICK,rleg:R_LEG,rhyp:R_HYP,rmny:R_MANY,racu:R_ACUTE},RT2_CARDS={rgiv:R_GIVEN,rpar:R_PAIR,rtwo:R_TWO,rsas:R_SAS,rasa:R_ASA,raas:R_AAS,rsam:R_SAME,rssa:R_SSA,rsss:R_SSS};
+const RT1_CARDS={rclk:R_CLICK,rleg:R_LEG,rhyp:R_HYP,rmny:R_MANY,racu:R_ACUTE},RT2_CARDS={rgiv:R_GIVEN,rpar:R_PAIR,rwhy:R_WHY,rhow:R_HOW,rtwo:R_TWO,rsas:R_SAS,rasa:R_ASA,raas:R_AAS,rsam:R_SAME,rssa:R_SSA,rsss:R_SSS};
 const RT_STEPS=[{id:'rt1',topic:'Triangles',name:'Level 8: Right triangles: review',teacherOnly:true,req:['iso1'],groups:()=>[orderedCtrl(srLv('rt1').map(k=>SRS[k]))]},{id:'rt2',topic:'Triangles',name:'Level 9: Congruence in right triangles',teacherOnly:true,req:['rt1','c1'],groups:()=>[orderedCtrl(srLv('rt2').map(k=>SRS[k]))]}];
 {const _t=triInstall;triInstall=function(){_t();RT_STEPS.forEach((S,n)=>{const at=STEPS.findIndex(s=>s.id===S.id);if(!(TEACHER||(n?RT2_ON:RT_ON))){if(at>=0)STEPS.splice(at,1);return;}if(at<0){const j=Math.max(...['iso1','iso2','iso3','rt1'].slice(0,3+n).map(id=>STEPS.findIndex(s=>s.id===id)));if(j>=0)STEPS.splice(j+1,0,S);}});};}
 Object.values({...RT1_CARDS,...RT2_CARDS}).forEach(s=>{SHORTB.add(s.id);ROOMY.add(s.id);});
@@ -6517,11 +6543,12 @@ const SAY={
   interrupt:['HEY!!! I WAS IN THE MIDDLE OF SOMETHING!!! FROM THE TOP...','NOT SO FAST!!! 🐢 THE BEST PART IS COMING. AGAIN!','SKIPPING ALREADY? THE TRIANGLES ARE OFFENDED. 😢 WATCH IT AGAIN.','PATIENCE, YOUNG GEOMETER!!! 🧙 ONE MORE TIME, ALL THE WAY TO THE END.','RUDE!!! I PRACTICED THIS ANIMATION ALL NIGHT. REWIND!!!'],
   tryfig:['CLICK THE PURPLE PART FIRST!!! WATCH WHAT HAPPENS!!!','YOU DIDN\'T EVEN TRY IT!!! CLICK THE PURPLE PART!!!'],
   tryit:['CLICK "CLICK TO TRY" FIRST!!! IT\'S THE FUN PART!!!','YOU DIDN\'T EVEN TRY IT!!! CLICK THE PURPLE BUTTON!!!','WAIT!!! PRESS "CLICK TO TRY"!!! I PROMISE IT\'S COOL!!!'],
+  tryrule:['PICK A RULE FIRST!!! IT\'S THE FUN PART!!!','YOU DIDN\'T EVEN WATCH ONE!!! PICK A RULE!!!'],
   wait:['WAIT FOR IT!!! IT\'S NOT OVER YET!!! 🍿','ALMOST!!! LET IT FINISH!!!','PATIENCE!!! THE BEST PART IS AT THE END!!!'],
   levelup:['YOU DID IT!!! I\'M TELLING EVERYONE!!!','ALL DONE HERE!!! I WILL TELL MS. ALINA!!!','YOU DID IT!!! YOU ARE UNSTOPPABLE!!!'],
   champ:['YOU PASSED EVERYTHING!!! CHAMPION!!! 🏆','EVERYTHING DONE!!! I\'M TELLING MS. ALINA RIGHT NOW!!!'],
 };
-const FACE={tryit:'worried',tryfig:'worried',wait:pick=>pick(['eyeroll','angry']),interrupt:pick=>pick(['angry','eyeroll']),good:'happy',spy:'happy',levelup:'happy',champ:'happy',oops:pick=>pick(['eyeroll','side','worried']),idle:pick=>pick(['angry','sleepy','eyeroll'])};
+const FACE={tryit:'worried',tryrule:'worried',tryfig:'worried',wait:pick=>pick(['eyeroll','angry']),interrupt:pick=>pick(['angry','eyeroll']),good:'happy',spy:'happy',levelup:'happy',champ:'happy',oops:pick=>pick(['eyeroll','side','worried']),idle:pick=>pick(['angry','sleepy','eyeroll'])};
 let lastShow=0,budget=ri(6,14),lastLine='',idleT=null,hideT=null;
 function buddySVG(gold,face){
   const body=gold?'#f6c443':pick(['#b58cf5','#6fc3f2','#f58cb8','#7fd98a','#f5a35c']);const dark='#1f2433';
@@ -6623,7 +6650,7 @@ const CONC_IN=new Set(SR_ALL.conc1),srAft=k=>{if(!CONC_IN.has(k))return SR_AFTER
 /* new cards that only the teacher sees until they are released */
 const SR_TNEW=new Set([...(CONC_ON?[]:SR_ALL.conc1),...(ISO_MORE_ON?[]:Object.keys(ISO_MORE)),...(ISO2_ON?[]:SR_ALL.iso2),...(ISO3_ON?[]:SR_ALL.iso3),...(RT_ON?[]:SR_ALL.rt1),...(RT2_ON?[]:SR_ALL.rt2)]),SR_TLV=['conc1','iso1','iso2','iso3','rt1','rt2'];
 /* a topic that starts, or goes on, with a card of Triangle basics 1: [card, when]. It keeps its own record there: shown also when it isn't due, and a right answer never makes its wait shorter (Alina, Dec 25) */
-const SR_FIRST={iso1:['tCWJ',()=>!ISO_KEYS.some(k=>srRec(k))],iso2:['tVX5',()=>!!srRec('j45')&&!srRec('jeq')]};let SRFRUN='';
+const SR_FIRST={iso1:['tCWJ',()=>!ISO_KEYS.some(k=>srRec(k))],iso2:['tVX5',()=>!!srRec('j45')&&!srRec('jeq')],rt2:['cC59',()=>!!srRec('rpar')&&!srRec('rwhy')]};let SRFRUN='';
 /* the group whose cards and marks count: the list being made for "who gets it", the student's own; the teacher view goes by group B */
 const srG=()=>WHOG||(TEACHER?'B':GRP);
 const srLv=id=>{const g=srG();return id==='a0'?SR_ALL.a0.filter(k=>/[AB]/.test(g)?!SRS[k].one:!SRS[k].six):id==='tri3'&&g==='A'?SR_ALL.tri3.filter(k=>k!=='tFH4'):id==='c1'&&g!=='A'?SR_ALL.c1.filter(k=>!SRS[k].def):SR_TLV.includes(id)&&!(TEACHER&&!WHOG)?SR_ALL[id].filter(k=>!SR_TNEW.has(k)):SR_ALL[id];};
@@ -6651,7 +6678,7 @@ const SR_MK={};Object.entries({a:'P8Z KX6 85G 5SJ XDD VZP KKQ HWA KEW T73 YFJ X3
 /* cards that students grade themselves (Alina, Dec 24 and 25): with a mark they stay on the schedule like any other card. Without a mark, groups B, C and D learn them once
    in the level (right on the first try, or 2 right in a row after a mistake), then they rest for good and count as gold; group A keeps them in review until they are really gold.
    SR_EXP: cards that only explain something are never in review, in any group */
-const SR_EXP=new Set(['cGJR','cCWT','cPHB','cWP3','xplay','xhow']);
+const SR_EXP=new Set(['cGJR','cCWT','cPHB','cWP3','xplay','xhow','rwhy','rhow']);
 const srMarked=k=>!!SR_MGN[k]||!!srMg(k)||(SR_MK[k]||'').includes(srG());
 const srSelf=k=>!!(SRS[k]&&SRS[k].self),srOnce=k=>SR_EXP.has(k)||(srSelf(k)&&srG()!=='A'&&!srMarked(k));
 /* what a card is about: two cards on the same topic don't come one after another, and review topics come up in proportion to what is due */
@@ -6845,7 +6872,10 @@ function srHelp(s,c,inst){if((c.run||0)%2===1&&s.remedial&&!(inst&&inst.aOk===tr
 /* one answer, in the card's own level or as a review card */
 function srResult(s,ok,ctl,inst){const k=s.srk&&srKey(s.srk),z=s.srz||(k!==s.srk?s.srk:0);if(!k||(ok!==true&&ok!==false))return;const sl=slots[i];if(sl&&sl.spec===s&&sl.correct===null){SRSKIP.add(k);return;}/* skipped: comes back next time */
   const o=srStore(),c=o.c[k]=o.c[k]||{},M=SR_MGN[k],home=M?SR_IDS.filter(l=>srLv(l).some(x=>M.K.includes(x))):SR_IDS.filter(l=>srLv(l).includes(k));
-  const w0=ok&&c.mode==='grow'&&!c.again?{iv:c.iv,due:c.due}:null;const nik=!ok&&!!(inst&&inst.nik);srAnswer(c,ok,NOW(),k,nik);
+  const w0=ok&&c.mode==='grow'&&!c.again?{iv:c.iv,due:c.due}:null;const nik=!ok&&!!(inst&&inst.nik);
+  /* C3-C59 in Right triangles 2 only reminds: its own record in Congruence 3 stays as it is */
+  if(s.fst==='rt2'){if(!c.mode)delete o.c[k];o.fst=o.fst||{};o.fst.rt2=NOW();updDone(s);saveStore();return;}
+  srAnswer(c,ok,NOW(),k,nik);
   if(s.fst){o.fst=o.fst||{};o.fst[s.fst]=NOW();SRFRUN=s.fst;if(w0&&c.mode==='grow'){c.iv=Math.max(c.iv,w0.iv);c.due=Math.max(c.due,w0.due);}}
   if(ok)srSpread(k,c,w0&&w0.due);if(z){kLearn('SR-'+k,{k:z},ok);if(!ok)c.mk=z;}
   if(/[gy]/.test(srCol(c)))c.gr=1;if(ok)SRHELP=[];else if(!nik)srHelp(s,c,inst);
@@ -6904,7 +6934,7 @@ const updKey=s=>srKey(srKind(s.id)||s.id),updRec=id=>{const m=Math.max(0,...pend
 const updLeft=id=>{const r=updRec(id);return updSpecs(pendUpd(id)).filter(s=>!r.k.includes(updKey(s)));};
 function updNow(id){if(!TEACHER)return [];const pu=pendUpd(id);if(!pu.length)return [];const r=updRec(id);if(!srBegun(id)){if(!r.st&&id==='conc1')delete ST.conc;r.st=1;}if(r.st){ST.updn=ST.updn||{};ST.updn[updAt(id)]=r;}if(r.st&&srLeft(id))return [];return pu;}
 function updDone(s){if(!TEACHER)return;const k=srKey(s.srz||s.srk);SR_IDS.forEach(id=>{const pu=pendUpd(id);if(!pu.length||!updSpecs(pu).some(x=>updKey(x)===k))return;const r=updRec(id);if(!r.k.includes(k))r.k.push(k);ST.updn=ST.updn||{};const at=updAt(id);ST.updn[at]=r;if(!updLeft(id).length){updSeen(id);delete ST.updn[at];}});}
-const updSort=(id,S)=>{const L=id==='conc1'?concOrd():srLv(id),F=SR_FIRST[id],at=s=>{const k=srKind(s.id);if(F&&F[0]===k)return id==='iso2'?L.indexOf('jeq')-.5:-1;const n=L.indexOf(k);return n<0?999:n;};return S.map((s,n)=>[s,at(s),n]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);};
+const updSort=(id,S)=>{const L=id==='conc1'?concOrd():srLv(id),F=SR_FIRST[id],at=s=>{const k=srKind(s.id);if(F&&F[0]===k)return id==='iso2'?L.indexOf('jeq')-.5:id==='rt2'?L.indexOf('rwhy')-.5:-1;const n=L.indexOf(k);return n<0?999:n;};return S.map((s,n)=>[s,at(s),n]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);};
 function updCtrl(id,pu){const L=srLv(id),o=srStore(),c=blockCtrl(updSort(id,updLeft(id)).map(s=>{const k=srKind(s.id),one=SR_MG.find(m=>m.one===k&&m.g.includes(srG()));
     if(one&&o.c[one.n])return {...s,srk:one.n};if(k&&SR_FIRST[id]&&SR_FIRST[id][0]===k)return {...s,srk:k,fst:id};if(!k||!L.includes(k))return s;const key=srKey(k);return key===k?{...s,srk:k}:{...s,srk:key,srz:k};}));
   c.result=(s,ok,inst)=>srResult(s,ok,null,inst);return c;}
@@ -6939,6 +6969,7 @@ ISO_STEP.groups=()=>[orderedCtrl(srLv('iso1').map(srSpec))];
   if(pu.length){RUNMODE='upd';UPDRUN={id,n:Math.max(...pu.map(u=>u.n))};ST.lvBak=ST.lvBak||{};ST.lvBak[id]=JSON.parse(JSON.stringify(lvRec(id)));}
   step=STEPS.find(s=>s.id===id);ctrls=pu.length?[updCtrl(id,pu)]:[srCtrl(id)];window.MOBS=[];ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();};
  const _pl=pull;pull=function(){tabSync();const c=ctrls[0],fresh=!RVBTN&&!!(c&&c.fresh);let ag=false;
+  if(fresh&&step.id==='rt2'&&srRvOn()&&!SRHELP.length){const k=srFirst();if(k)return srRvPush(k,'rt2');}
   if(srRvOn()){if(SRHELP.length){slots.push({spec:{...SRHELP.shift()},ctrl:null,rev:true,plain:true});return true;}
     if(!fresh){const o=srStore().c,rk=Object.keys(o).find(k=>o[k].again&&o[k].gr&&SR_TOP[k]&&!SRSKIP.has(k)&&!srRest(k)&&!(step&&srIs(step.id)&&srCards(step.id).includes(k)));const fk=srFirst();if(fk)return srRvPush(fk,step.id);if(rk)return srRvPush(rk);
     ag=!!(c&&c.sr&&(c.again()||c.pair()||(RVONLY&&c.jump&&c.jump())));
