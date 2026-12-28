@@ -533,7 +533,7 @@ body{padding:10px 10px 40px}body.tabs .top{margin:0 -8px}body.tabs #tabpanel{mar
 #card:not(.shortb) input#ans.box.wide[placeholder="Type the name"]{width:210px!important;flex:none}#card .sba input#ans.box.wide[placeholder="Type the name"]{width:180px!important}
 #card input#ans.box.wide[placeholder="Type what it is"]{width:360px!important;max-width:100%!important;flex:none}#card .numrow.wrap{justify-content:center}
 /* it starts when the words are on the screen (a phone may have to scroll). Also with "Reduce Motion" on: nothing moves, and Alina wants it to be noticed (Dec 28) */
-.chant{animation:chant 1.1s ease-in-out .5s 8;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}#card .chant:not(.on){animation-play-state:paused}@keyframes chant{0%,100%{opacity:1}8%,50%{opacity:1;background:#ffe88a;color:#222;box-shadow:0 0 0 3px #ffe88a}66%,88%{opacity:.08}}
+.chant{animation:chant 1.1s ease-in-out .5s 8}#card .chant:not(.on){animation-play-state:paused}@keyframes chant{0%,50%,100%{opacity:1}66%,88%{opacity:.08}}
 @media(max-width:600px){#card:has(input[placeholder="Type what it is"]) .term{font-size:24px}}
 /* release info */
 #card .whog{font-size:10.5px;line-height:1.25;font-weight:600;color:var(--muted);background:none;border-radius:0;padding:0;margin:0;text-align:left;order:0}
@@ -1622,10 +1622,10 @@ function genNameKnow(name,par){
 }
 /* typed triangle names */
 function triTyped(kind){
-  if(kind==='iso'){const w=ri(50,80),h=ri(80,130);const T=[P(-w,h/2),P(w,h/2),P(0,-h/2)];const tf=TF();const els=[E.poly(T),E.tick(T[0],T[2],1),E.tick(T[1],T[2],1)];
+  if(kind==='iso'){const w=ri(50,80),h=ri(80,130);const T=[P(-w,h/2),P(w,h/2),P(0,-h/2)];const tf=null;/* the apex on top (Alina, Dec 28) */const els=[E.poly(T),E.tick(T[0],T[2],1),E.tick(T[1],T[2],1)];
     return typedQ(TERMQ('What is an isosceles triangle?'),s=>{const two=hasIdea(s,['2','two','pair','both']),eq=/=|≅/.test(s)||hasIdea(s,['congruent','equal','same']),side=hasIdea(s,['side','sides','sids','leg','legs','angle','angles']);
       return angNote('Isosceles','at least 2 congruent sides',s,two&&eq&&side?eqYes(s):(two||eq||side)&&wc(s)>=2?RES('unsure'):RES('no'));},'at least 2 congruent sides',fig(els,tf)+DEF('At least 2 congruent sides'),'Type what it is');}
-  const T=[pol(80,90),pol(80,210),pol(80,330)];const tf=TF();const els=[E.poly(T),E.tick(T[0],T[1],1),E.tick(T[1],T[2],1),E.tick(T[2],T[0],1)];
+  const T=[pol(80,90),pol(80,210),pol(80,330)];const tf=null;const els=[E.poly(T),E.tick(T[0],T[1],1),E.tick(T[1],T[2],1),E.tick(T[2],T[0],1)];
   return typedQ(TERMQ('What is an equilateral triangle?'),s=>{const three=hasIdea(s,['3','three','all','every','each']),eq=/=|≅/.test(s)||hasIdea(s,['congruent','equal','same']),side=hasIdea(s,['side','sides','sids','angle','angles']),d60=/\b60\b/.test(s)&&three&&hasIdea(s,['angle','angles']);
     return angNote('Equilateral','3 congruent sides',s,d60?RES('yes'):three&&eq&&side?eqYes(s):(three||eq||side)&&wc(s)>=2?RES('unsure'):RES('no'));},'3 congruent sides',fig(els,tf)+DEF('3 congruent sides'),'Type what it is');
 }
@@ -3437,7 +3437,7 @@ function formHref(question,msg){return REPORT_FORM_URL.replace('STUDENT',encodeU
 const CHAPS=[
   {t:'Basics',rows:[{n:'',L:[['b1','Definitions'],['b2','Names'],['b3','Notation & More']]}]},
   {t:'Angles',rows:[{n:'',L:[['a0','Definitions'],['a1','Names and notation'],['l1','Transversals: angle positions'],['l2','Transversals: angle pairs'],['l3','Parallel lines properties/criteria']]}]},
-  {t:'Triangle basics',rows:[{n:'',L:[['tri1','Definitions, angle sum, exterior angles'],['tri2','Classifying triangles'],['tri3','Special segments'],['tri6','Construct special segments'],['conc1','Concurrency points']]}]},
+  {t:'Triangles',rows:[{n:'',L:[['tri1','Definitions, angle sum, exterior angles'],['tri2','Classifying triangles'],['tri3','Special segments'],['tri6','Construct special segments'],['conc1','Concurrency points']]}]},
   {t:'Congruence',rows:[{n:'',L:[['c0','Definitions and examples'],['cm','Find the missing measurements'],['c1','Congruence rules'],['c2','Which rule? (easy)'],['c3','Which rule? (medium)'],['c4','Which rule? (tricky)'],['cz','Z-angles'],['c5','Which rule? (hard)']]}]},
   {t:'Special triangles',rows:[{n:'Isosceles',L:[['iso1','Basics'],['iso2','Base Angles Theorem and Converse'],['iso3','Coincidence Theorems and Converse']]},{n:'Right',say:'Right triangles',L:[['rt1','Review'],['rt2','Congruence in right triangles']]}]},
   {t:'Circles',rows:[{n:'',L:[]}]},{t:'Quadrilaterals',rows:[{n:'',L:[]}]}];/* a row or chapter without sections doesn't show */
@@ -3446,7 +3446,8 @@ const lvNo=st=>CHAT[st.id]?String(CHAT[st.id].no):(String(st.name).match(/^Level
 const lvShort=st=>lvNo(st)?`${lvRow(st)} ${lvNo(st)}`:st.topic,lvSh=st=>`<span class="lvsn">${lvShort(st)}</span>`;
 const lvLong=st=>lvNo(st)?`${lvRow(st)} ${lvNo(st)}: ${lvTtl(st)}`:`${st.topic} · ${st.name}`,lvIn=st=>lvNo(st)?`${lvNo(st)}. ${lvTtl(st)}`:st.name;
 const lvShown=t=>String(t).replace(/ · Level (\d+): /,' $1: ');
-const lvName=st=>st.name.includes(':')?`${st.topic} ${st.name.split(':')[0]}`:st.topic;
+/* Concurrency points has no number in st.name, and plain "Triangles" is the old topic's name in the reports and the Tracker */
+const lvName=st=>st.id==='conc1'?'Triangles Level 10':st.name.includes(':')?`${st.topic} ${st.name.split(':')[0]}`:st.topic;
 function lvRec(id){ST.lv=ST.lv||{};return ST.lv[id]=ST.lv[id]||{right:0,total:0,missed:{},secs:0};}
 function lvLine(id){const st=STEPS.find(x=>x.id===id);const r=(ST.lvBak&&ST.lvBak[id])||(ST.lv||{})[id];const nm=lvName(st);if(!r||!r.total)return nm;
   const top=Object.entries(r.missed).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>k+(v>1?' ×'+v:'')).join(', ');
@@ -4679,9 +4680,16 @@ const UPDATES=[
   {n:63,step:'rt2',who:'teacher',why:{"rpar":"Front: a new question","rhow":"Back: the animations play on iPhones","rsas":"Back: the A is crossed out diagonally","rasa":"Back: the A is crossed out diagonally","raas":"Back: the A is crossed out diagonally","rssa":"Front: a new question. Back: Play starts the animation, Next waits for its end, two colors, one triangle folds onto the other in 3D","rsss":"Front: the rules are listed","rcnt":"Back: new words in the last two sentences","rabc":"Front: the cursor jumps to the next box, the hints are numbered. Back: what they typed, missed rules circled","rtyp":"Front: comma or space. Back: what they typed, missed rules circled"},specs:()=>['rpar','rhow','rsas','rasa','raas','rssa','rsss','rcnt','rabc','rtyp'].map(srSpec)},
   {n:63,step:'iso1',who:'teacher',why:{"apex":"Back: only the definition","legs":"Back: only the definition","base":"Back: only the definition","apexang":"Front: more to tap in small angles. Back: only the definition","baseang":"Front: more to tap in small angles. Back: only the definition","ileg":"Front: the choices are the real lengths, rounded","ibase":"Front: the choices are the real lengths, rounded. Back: two examples that look the same, 0.1 apart"},specs:()=>['apex','legs','base','apexang','baseang','ileg','ibase'].map(srSpec)},
   {n:63,step:'iso2',who:'teacher',why:{"jbat":"Front: the name of the theorem stays on one line","jang":"Base angles end in 0 or 5","jrot":"Base angles end in 0 or 5","j45":"Front: “What are the measures of…”","jwhy":"Back: x flashes together with its angle","jbac":"Front: the name of the theorem stays on one line. Back: a star before the last sentence"},specs:()=>['jbat','jang','jrot','j45','jwhy','jbac'].map(srSpec)},
-  {n:63,step:'iso3',who:'teacher',why:{"kbld":"Front: the name of the theorem stays on one line. Back: the bisector is purple","kdep":"Back: “base only” flashes on yellow. The bisector is purple","knum":"Back: “base only” flashes on yellow. The bisector is purple","knam":"Back: the bisector is purple","kgrp":"Back: the bisector is purple","kcri":"Back: the bisector is purple","ksid":"Back: the segment inside is never green","ktc":"Back: the names of the theorems are on yellow"},specs:()=>['kbld','kdep','knum','knam','kgrp','kcri','ksid','ktc'].map(srSpec)},
+  {n:63,step:'iso3',who:'teacher',why:{"kbld":"Front: the name of the theorem stays on one line. Back: the bisector is purple","kdep":"Back: “base only” flashes. The bisector is purple","knum":"Back: “base only” flashes. The bisector is purple","knam":"Back: the bisector is purple","kgrp":"Back: the bisector is purple","kcri":"Back: the bisector is purple","ksid":"Back: the segment inside is never green","ktc":"Back: the names of the theorems are on yellow"},specs:()=>['kbld','kdep','knum','knam','kgrp','kcri','ksid','ktc'].map(srSpec)},
   {n:63,step:'tri6',who:'teacher',why:{"median":"A bigger triangle. The end stops at the right place when it is moved very slowly","bis":"A bigger triangle. The end stops at the right place when it is moved very slowly","alt":"A bigger triangle. The end stops at the right place when it is moved very slowly","altout":"A bigger triangle. The end stops at the right place when it is moved very slowly"},specs:()=>['median','bis','alt','altout'].map(srSpec)},
-  {n:63,step:'c4',who:'teacher',why:{"cTAE":"The two arcs at one vertex have different sizes"},specs:()=>['cTAE'].map(srSpec)}
+  {n:63,step:'c4',who:'teacher',why:{"cTAE":"The two arcs at one vertex have different sizes"},specs:()=>['cTAE'].map(srSpec)},
+  {n:64,step:'tri1',who:'teacher',why:{"tCWJ": "Back: the triangle stands with its base at the bottom", "tVX5": "Back: the triangle stands with its base at the bottom"},specs:()=>['tCWJ', 'tVX5'].map(srSpec)},
+  {n:64,step:'iso1',who:'teacher',why:{"iperx": "Back: the apex is on top"},specs:()=>['iperx'].map(srSpec)},
+  {n:64,step:'iso2',who:'teacher',why:{"j45": "Back: the apex is on top"},specs:()=>['j45'].map(srSpec)},
+  {n:64,step:'iso3',who:'teacher',why:{"kdep": "Back: “base only” just flashes, no yellow", "knum": "Back: the apex is on top. “Base only” just flashes, no yellow"},specs:()=>['kdep', 'knum'].map(srSpec)},
+  {n:64,step:'rt2',who:'teacher',why:{"rssa": "Back: “How many triangles can we build with this segment as the hypotenuse?”, then it swings"},specs:()=>['rssa'].map(srSpec)},
+  {n:64,step:'a0',who:'teacher',why:{"88Y": "Back: “side by side on a straight line” just flashes, no yellow", "BSK": "Back: “side by side on a straight line” just flashes, no yellow", "N8X": "Back: “side by side on a straight line” just flashes, no yellow"},specs:()=>['88Y', 'BSK', 'N8X'].map(srSpec)},
+  {n:64,step:'l2',who:'teacher',why:{"B2V": "Back: “These lines are NOT parallel” just flashes, no yellow", "2FS": "Back: “These lines are NOT parallel” just flashes, no yellow", "GEB": "Back: “These lines are NOT parallel” just flashes, no yellow", "J3A": "Back: “These lines are NOT parallel” just flashes, no yellow", "YA6": "Back: “These lines are NOT parallel” just flashes, no yellow"},specs:()=>['B2V', '2FS', 'GEB', 'J3A', 'YA6'].map(srSpec)}
 ];
 
 /* ================= Mastery: graduate → green, master → gold ================= */
@@ -5827,7 +5835,7 @@ const perPic=(leg,base,lb,tf,o,L,one)=>{const p=isoAt(2*Math.asin(base/2/leg)/D2
 const perOK=(l,b)=>b>=3&&b<=15&&b!==l&&b>=l/2&&b<=1.6*l&&2*l+b<=40;
 const WRK=L=>`<div class="wrk">${L.map(x=>`<div>${x}</div>`).join('')}</div>`;
 /* pic: a drawing to scale without marks, base and leg clearly different. No pic: only words, no names of sides (Alina, Dec 28) */
-const genPera=pic=>()=>{let l,b;do{l=ri(4,12);b=ri(3,15);}while(!perOK(l,b)||pic&&Math.max(l,b)<1.25*Math.min(l,b));const S=2*l+b,tf=TF(),L=shuffle(letters(3)),k=ri(1,2),ab=shuffle([L[0],L[k]]).join(''),bc=shuffle([L[1],L[2]]).join(''),p=isoAt(2*Math.asin(b/2/l)/D2R),F=pic?fig(triEls(p,L),tf,ISOF):'',N=pic?L:null;
+const genPera=pic=>()=>{let l,b;do{l=ri(4,12);b=ri(3,15);}while(!perOK(l,b)||pic&&Math.max(l,b)<1.25*Math.min(l,b));const S=2*l+b,tf=pic?TF():null,/* no drawing on the front: the apex on top (Alina, Dec 28) */L=shuffle(letters(3)),k=ri(1,2),ab=shuffle([L[0],L[k]]).join(''),bc=shuffle([L[1],L[2]]).join(''),p=isoAt(2*Math.asin(b/2/l)/D2R),F=pic?fig(triEls(p,L),tf,ISOF):'',N=pic?L:null;
   if(kpick('v',['base','leg'])==='leg')return {kind:'num',q:pic?`${SCALE} The length of the legs is ${l}. The perimeter is ${S}. ${howLong(bc)}`:`In an isosceles triangle, the leg's length is ${l}. The perimeter is ${S}. <span style="white-space:nowrap">How long is the base?</span>`,fig:F,ans:b,unit:'',wrongHint:v=>v===S-l?`${S-l} is the other leg and the base together.`:v===l?`${l} is a leg. The question asks for the base.`:v===2*l?`${2*l} is both legs together.`:'',
     back:perPic(l,b,[String(b),String(l),GOOD,ACC],tf,ISOB,N)+WRK([`Both legs together: 2 · ${l} = ${2*l}`,pic?`Base: ${S} − ${2*l} = ${b}, so ${LEN(bc)} = <b>${b}</b>`:`Base: ${S} − ${2*l} = <b>${b}</b>`])};
   return {kind:'num',q:pic?`${SCALE} The length of the base is ${b}. The perimeter is ${S}. ${howLong(ab)}`:`In an isosceles triangle, the base's length is ${b}. The perimeter is ${S}. <span style="white-space:nowrap">How long is the leg?</span>`,fig:F,ans:l,unit:'',wrongHint:v=>v===2*l?`${2*l} is both legs together.`:v===S-2*b?`${b} is the base, not a leg.`:'',
@@ -5861,7 +5869,7 @@ const J_SA=S_('Isosceles: sides given, which angles',()=>{const N=threeL(),v=pic
   return choice(`In ${TRI(N.join(''))}, <span class="ntq">${segR(v,a)} ≅ ${segR(v,b)}</span>. Which angles are congruent?`,'',[A(a,b),A(v,a),A(v,b),'Can\'t tell'],0,isoBack(N,v)+DEF(`${ANG(a)} ≅ ${ANG(b)}`,'The base angles are congruent. They are opposite the congruent sides.'),{cols:2});});
 const J_AS=S_('Isosceles: angles given, which sides',()=>{const N=threeL(),v=pick(N),[a,b]=N.filter(x=>x!==v),A=(x,y)=>{const[m,n]=shuffle([x,y]);return `${segR(...m)} and ${segR(...n)}`;};
   return choice(`In ${TRI(N.join(''))}, ${ANG(a)} ≅ ${ANG(b)}. Which sides are congruent?`,'',[A([v,a],[v,b]),A([a,b],[v,a]),A([a,b],[v,b]),'Can\'t tell'],0,isoBack(N,v)+DEF(`${SEG(v+a)} ≅ ${SEG(v+b)}`,'The sides opposite the congruent angles are congruent.'),{cols:2});});
-const J_45=S_('Isosceles right triangle: angles',()=>{const p=[P(-55,55),P(-55,-55),P(55,55)];
+const J_45=S_('Isosceles right triangle: angles',()=>{const p=[P(0,-39),P(-78,39),P(78,39)];/* the apex on top (Alina, Dec 28) */
   return {kind:'nums',q:'What are the measures of the acute angles in an isosceles right triangle?',fig:'',items:[{n:'angle 1',ans:45,unit:'°'},{n:'angle 2',ans:45,unit:'°'}],ansText:'45° and 45°',nar:true,nx:new Set(['45']),
     back:fig([E.poly(p),...legTicks(p),E.right(p[0],p[1],p[2],{s:15}),...baseArcs(p),E.alab(p[1],p[0],p[2],'45°',{r:58,size:19}),E.alab(p[2],p[0],p[1],'45°',{r:58,size:19})],null,ISOB)+WRK(['Both acute angles together: 180 − 90 = 90','Each acute angle: 90 ÷ 2 = <b>45°</b>'])};});
 const eqTri=(r=80)=>[pol(r,90),pol(r,210),pol(r,330)],eqTicks=p=>[0,1,2].map(k=>E.tick(p[k],p[(k+1)%3],1)),eqArcs=(p,o={})=>[0,1,2].map(k=>E.arc(p[k],p[(k+1)%3],p[(k+2)%3],{r:24,...o}));
@@ -5941,7 +5949,7 @@ const K_DEP=S_('Coincidence: which vertex is the apex',()=>{const [k1,k2]=twoSeg
     `<div class="kps">${kPair(p,0,[k1,k2],[v,a,b],null,`<b>Yes</b> if ${v} is the apex`)}${kPair(q,0,[k1,k2],[v,a,b],null,`<b>No</b> if ${v} is not the apex`)}</div>`+DEF(`We don't know which vertex is the apex.`,COH_ALL),{cols:3});});
 const K_NUM=S_('Coincidence: three side lengths',()=>{const [k1,k2]=twoSeg(),N=threeL(),[v,a,b]=shuffle(N),yes=kpick('v',['yes','no'])==='yes';let l,c;do{l=ri(4,12);c=ri(3,15);}while(c===l||c>1.6*l||c<.45*l);
   /* yes: the two sides from the vertex are equal; no: the base starts at the vertex */
-  const S=yes?{va:l,vb:l,ab:c}:Math.random()<.5?{va:l,vb:c,ab:l}:{va:c,vb:l,ab:l},x=(S.va*S.va-S.vb*S.vb+S.ab*S.ab)/(2*S.ab),h=Math.sqrt(Math.max(0,S.va*S.va-x*x)),z=150/Math.max(l,c),raw=[P(x*z,-h*z),P(0,0),P(S.ab*z,0)],m=cen(raw),p=raw.map(q=>sub(q,m));
+  const S=yes?{va:l,vb:l,ab:c}:Math.random()<.5?{va:l,vb:c,ab:l}:{va:c,vb:l,ab:l},x=(S.va*S.va-S.vb*S.vb+S.ab*S.ab)/(2*S.ab),h=Math.sqrt(Math.max(0,S.va*S.va-x*x)),z=150/Math.max(l,c),raw=[P(x*z,-h*z),P(0,0),P(S.ab*z,0)],T=yes?0:S.va===S.ab?1:2,/* the apex on top (Alina, Dec 28) */[I,J]=[0,1,2].filter(k=>k!==T),up=sub(raw[T],lerp(raw[I],raw[J],.5)),tn=raw.map(q=>rot(q,-Math.PI/2-Math.atan2(up.y,up.x))),m=cen(tn),p=tn.map(q=>sub(q,m));
   const nm=(q,w)=>shuffle([q,w]).join(''),sides=shuffle([[nm(v,a),S.va],[nm(v,b),S.vb],[nm(a,b),S.ab]]),eq=yes?[v,a,v,b]:S.va===S.ab?[a,v,a,b]:[b,v,b,a],ap=yes?v:S.va===S.ab?a:b;
   return choice(`In ${TRI(N.join(''))}, ${sides.map(([n,t])=>`${LEN(n)} = ${t}`).join(', ')}. ${kAsk(k1,k2,v,a,b)}`,'',['Yes','No','Depends'],yes?0:1,
     kPair(p,0,[k1,k2],[v,a,b],[[0,1,String(S.va)],[0,2,String(S.vb)],[1,2,String(S.ab)]])+DEF(`${LEN(eq[0]+eq[1])} = ${LEN(eq[2]+eq[3])}, so ${ap} is the apex.`,yes?COH_ALL:`The segment from ${v} doesn't start at the apex, so it isn't both.`),{cols:3});});
@@ -6079,7 +6087,7 @@ function rtSwing(){const X=230,Y=236,h=146,c=184,d=Math.sqrt(c*c-h*h),T=Y-h,b0=M
     page=L=>[[21.6,q=>q],[24.6,q=>1-q]].map(([t,w])=>`<animate attributeName="points" values="${Array.from({length:N+1},(_,n)=>pr(L,w(n/N))).join(';')}" begin="${at(t)}s" dur="2.3" fill="freeze"/>`).join(''),
     shp=(tag,L,a)=>`<${tag} points="${pr(L,0)}" ${a}>${page(L)}</${tag}>`,
     leaf=shp('polygon',[[0,0],[0,-h],[-d,0]],`fill="${PINK}" fill-opacity=".26"`)+shp('polyline',[[-15,0],[-15,-15],[0,-15]],`fill="none" stroke="${WARN}" stroke-width="2.6"`)+shp('polyline',[[0,-h],[-d,0]],`fill="none" stroke="${H}" stroke-width="4" stroke-linecap="round"`);
-  return tSvg(say(0,2.8,'The 90° angle is fixed.')+say(2.8,5.8,'The length of one leg is fixed.')+say(5.8,8.8,'The length of the hypotenuse is fixed.')+say(8.8,12.8,'How many triangles can we build','if we swing the hypotenuse down?')+say(12.8,17.2,'Here is one triangle!')+say(17.2,19.4,'Another triangle!')+say(19.4,0,'Oh wait, these two are just copies','of the same triangle!')+
+  return tSvg(say(0,2.8,'The 90° angle is fixed.')+say(2.8,5.8,'The length of one leg is fixed.')+say(5.8,8.8,'The length of the hypotenuse is fixed.')+say(8.8,12.8,'How many triangles can we build','with this segment as the hypotenuse?')+say(12.8,17.2,'Here is one triangle!')+say(17.2,19.4,'Another triangle!')+say(19.4,0,'Oh wait, these two are just copies','of the same triangle!')+
     `<line x1="34" y1="${Y}" x2="426" y2="${Y}" stroke="${GRAY}" stroke-width="2.6" stroke-linecap="round"/><line x1="${X}" y1="${Y}" x2="${X}" y2="${T}" stroke="${GRAY}" stroke-width="2.6" stroke-linecap="round"/>
     <path d="M${X+15},${Y}v-15h-15" fill="none" stroke="${WARN}" stroke-width="2.6"/>
     <path opacity="0" d="M${X+c},${T}A${c},${c} 0 0 1 ${f(X+d)},${Y}" fill="none" stroke="${GRAY}" stroke-width="1.6" stroke-dasharray="4 6">${on(8.8)}${fade(1,0,19.4,'.5')}</path>
@@ -6142,7 +6150,7 @@ const R_TYPE=S_('Right triangles: type the rules, no hints',()=>({kind:'custom',
 const RT1_CARDS={rclk:R_CLICK,rleg:R_LEG,rhyp:R_HYP,rmny:R_MANY,racu:R_ACUTE},RT2_CARDS={rgiv:R_GIVEN,rpar:R_PAIR,rwhy:R_WHY,rhow:R_HOW,rtwo:R_TWO,rsas:R_SAS,rasa:R_ASA,raas:R_AAS,rssa:R_SSA,rsss:R_SSS,rcnt:R_COUNT,rsam:R_SAME,rabc:R_ABC,rtyp:R_TYPE};
 /* these two only teach: right or wrong is said, but nothing counts as a miss */
 [R_COUNT,R_ABC].forEach(s=>CONC_NAMES.add(s.id));
-const RT_STEPS=[{id:'rt1',topic:'Triangles',name:'Level 8: Right triangles: review',teacherOnly:true,req:['iso1'],groups:()=>[orderedCtrl(srLv('rt1').map(k=>SRS[k]))]},{id:'rt2',topic:'Triangles',name:'Level 9: Congruence in right triangles',teacherOnly:true,req:['rt1','c1'],groups:()=>[orderedCtrl(srLv('rt2').map(k=>SRS[k]))]}];
+const RT_STEPS=[{id:'rt1',topic:'Triangles',name:'Level 8: Right triangles: review',teacherOnly:true,req:['iso1'],groups:()=>[orderedCtrl(srLv('rt1').map(k=>SRS[k]))]},{id:'rt2',topic:'Triangles',name:'Level 9: Congruence in right triangles',teacherOnly:true,req:['rt1','c3'],/* after Congruence 5 (Alina, Dec 28) */groups:()=>[orderedCtrl(srLv('rt2').map(k=>SRS[k]))]}];
 {const _t=triInstall;triInstall=function(){_t();RT_STEPS.forEach((S,n)=>{const at=STEPS.findIndex(s=>s.id===S.id);if(!(TEACHER||(n?RT2_ON:RT_ON))){if(at>=0)STEPS.splice(at,1);return;}if(at<0){const j=Math.max(...['iso1','iso2','iso3','rt1'].slice(0,3+n).map(id=>STEPS.findIndex(s=>s.id===id)));if(j>=0)STEPS.splice(j+1,0,S);}});};}
 Object.values({...RT1_CARDS,...RT2_CARDS}).forEach(s=>{SHORTB.add(s.id);ROOMY.add(s.id);});
 
@@ -6275,7 +6283,7 @@ function cloudLoad(){PULLT=Date.now();PULLP=null;if(!cloudOn()){CLOUD_READY=true
       q&&q.kind==='click'&&s.sel&&s.sel.size&&q.validate?`clicked ${s.sel.size}: ${q.validate(s.sel)?'a correct choice':'not a correct choice'}`:
       q&&q.kind==='click'&&s.sel&&s.sel.size&&q.correct?(()=>{const sel=[...s.sel],ok=sel.filter(x=>q.correct.includes(x)).length;return `clicked ${sel.length}: ${ok} right, ${sel.length-ok} wrong (needed ${q.correct.length})`;})():
       q&&q.kind==='custom'&&!s.given?'(drawing task)':'')).slice(0,160);
-    clogAdd({q:(st0===2&&s.inst&&s.inst.q&&s.inst.q!==(q&&q.q)?String(s.inst.q).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,150)+' → ':'')+String(q&&q.q||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,200),t:Date.now(),level:lvName(STEPS.find(x=>x.id===(step.id==='pin'?'':step.id))||step),card:(s.krev&&typeof krevCode==='function'&&krevCode(s.krev)?krevCode(s.krev)+' (review)':cardCode(s)+(s.home?' (review)':''))+(st0===2?' (follow-up)':''),res:ok===true||ok===false&&okAny(s)?'right':ok===false?'wrong':String(ok),typed});}catch(_){}};
+    clogAdd({q:(st0===2&&s.inst&&s.inst.q&&s.inst.q!==(q&&q.q)?String(s.inst.q).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,150)+' → ':'')+String(q&&q.q||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,200),t:Date.now(),level:(st=>CHAT[st.id]?lvLong(st):lvName(st))(STEPS.find(x=>x.id===(step.id==='pin'?'':step.id))||step),card:(s.krev&&typeof krevCode==='function'&&krevCode(s.krev)?krevCode(s.krev)+' (review)':cardCode(s)+(s.home?' (review)':''))+(st0===2?' (follow-up)':''),res:ok===true||ok===false&&okAny(s)?'right':ok===false?'wrong':String(ok),typed});}catch(_){}};
   window.addEventListener('online',()=>{CQ_NEXT=0;CLOG_NEXT=0;cqFlush();cloudSave(true);clogFlush();});
   setInterval(()=>{cqFlush();clogFlush();},30000);
  }
