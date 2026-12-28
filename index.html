@@ -446,7 +446,17 @@ body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.
 .sbs.bk>.sba{flex:1 1 0;align-items:stretch;gap:10px}.sbs.bk .tj,.sbs.bk .def,.sbs.bk .explain{width:auto!important;max-width:100%!important;margin-left:0;margin-right:0}
 .sbs.pair>*{flex:1 1 0!important;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}.sbs.pair .tanimbox{width:100%}
 /* Right triangles (Dec 27) */
-.rwbs{display:flex;justify-content:center;gap:14px;margin:10px 0 14px}.rwb{position:relative;flex:0 1 130px;border:2px solid var(--accent);background:var(--card);color:var(--accent);border-radius:14px;padding:11px 8px;font:800 21px/1.2 Nunito,system-ui,sans-serif;cursor:pointer}.rwb.on{background:var(--accent);color:#fff}.rwb i{display:none;position:absolute;right:-8px;top:-9px;width:23px;height:23px;border-radius:50%;background:var(--good);color:#fff;font:800 14px/23px Nunito,system-ui,sans-serif}.rwb.seen i{display:block}.rwsay{max-width:600px;margin:0 auto;font-size:20px;font-weight:600;line-height:1.4;text-align:left;min-height:4.2em}.rwfig svg{max-width:590px;overflow:visible}.rww{width:100%}.rwfig{width:100%;min-height:min(400px,84vw)}@media(max-width:600px){.rwsay{font-size:18px;min-height:5.6em}.rwfig svg{overflow:hidden}.rwb{font-size:19px;padding:10px 4px}}.rtw{white-space:nowrap}#card .rtwhy{margin-top:10px}.wwhy .tj+br,.def:has(+.rtwhy) .tj+br{display:none}.rto{color:#d97706}.rtp{color:#7c3aed}.rtg{color:var(--good)}@media(prefers-color-scheme:dark){.rto{color:#ffab52}.rtp{color:#b79bff}}
+.rwbs{display:flex;justify-content:center;gap:14px;margin:10px 0 14px}.rwb{position:relative;flex:0 1 130px;border:2px solid var(--accent);background:var(--card);color:var(--accent);border-radius:14px;padding:11px 8px;font:800 21px/1.2 Nunito,system-ui,sans-serif;cursor:pointer}.rwb.on{background:var(--accent);color:#fff}.rwb i{display:none;position:absolute;right:-8px;top:-9px;width:23px;height:23px;border-radius:50%;background:var(--good);color:#fff;font:800 14px/23px Nunito,system-ui,sans-serif}.rwb.seen i{display:block}.rwsay{max-width:600px;margin:0 auto;font-size:20px;font-weight:600;line-height:1.4;text-align:left;min-height:4.2em}.rwfig svg{max-width:590px;overflow:visible}.rww{width:100%}.rwfig{width:100%;min-height:min(400px,84vw)}@media(max-width:600px){.rwsay{font-size:18px;min-height:5.6em}.rwfig svg{overflow:hidden}.rwb{font-size:19px;padding:10px 4px}}.rtw{white-space:nowrap}#card .rtwhy{margin-top:10px}.wwhy .tj+br,.def:has(+.rtwhy) .tj+br{display:none}:root{--rto:#d97706;--rtp:#7c3aed}@media(prefers-color-scheme:dark){:root{--rto:#ffab52;--rtp:#b79bff}}.rto{color:var(--rto)}.rtp{color:var(--rtp)}.rtg{color:var(--good)}.rth{color:var(--accent)}
+.rtw1{animation:rtw1 6s infinite}.rtw2{animation:rtw2 6s infinite}@keyframes rtw1{0%,49.99%{color:var(--rto)}50%,100%{color:var(--rtp)}}@keyframes rtw2{0%,49.99%{color:var(--rtp)}50%,100%{color:var(--rto)}}
+.rtnm{font-size:46px;font-weight:800;line-height:1.1;letter-spacing:2px;text-align:center;text-align-last:center;margin:0 0 8px}.rtnm b{font-weight:800}
+.rtend{width:100%;opacity:0;animation:rtend .5s forwards}@keyframes rtend{to{opacity:1}}
+#card .rtend .def{font-size:20px;margin-top:4px;margin-bottom:4px}.rcw{width:100%}.rc5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:100%;max-width:680px;margin:10px auto}.rc5.four{grid-template-columns:repeat(4,1fr);max-width:600px}
+.rcc{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:8px 4px;font:600 16px/1.25 Nunito,system-ui,sans-serif;transition:transform .7s,opacity .35s}button.rcc:not(:disabled){cursor:pointer}.four .rcc{border-color:transparent;padding:2px}.rcc svg{width:100%;max-width:130px;height:auto}.rcn{font-size:27px;line-height:1.15}.rcc small{font-size:16px;color:var(--muted)}.rcc.on{border-color:var(--accent);background:var(--accent-soft)}.rcc.ok{border-color:var(--good);background:var(--good-soft)}.rcm{min-height:1.4em;text-align:center;text-align-last:center}
+#card .rcw .def{font-size:20px;margin-top:8px;margin-bottom:8px}.rcaa{display:flex;align-items:center;justify-content:center;gap:14px;max-width:600px;margin:0 auto}.rcaa>.def{flex:1 1 0}.rcaa>div:last-child{flex:0 0 230px}.rcaa svg{width:100%;height:auto}
+.rtul{width:fit-content;max-width:100%;margin:12px auto;padding-left:26px;text-align:left;font-size:21px;font-weight:500;line-height:1.5}
+.rtq2{margin-top:12px;font-weight:700}.rtin{display:flex;justify-content:center;gap:12px;width:100%;margin:18px 0 12px}#card .rtin .rtbx{width:84px;flex:none;text-transform:uppercase;font-weight:700}#card .rtin .rtty{width:min(380px,100%);text-transform:uppercase}.rtbx.right{border-color:var(--good);color:var(--good)}.rtbx.wrong{border-color:var(--bad);color:var(--bad)}
+.rthb{display:flex;justify-content:center;margin:4px 0}.rthl{width:fit-content;max-width:100%;margin:6px auto 0;text-align:left;font-size:19px;line-height:1.5}
+@media(max-width:600px){.rtnm{font-size:38px}.rc5{grid-template-columns:repeat(3,1fr);gap:6px}.rc5.four{grid-template-columns:1fr 1fr;max-width:320px}.rcc svg{max-width:104px}.rcn{font-size:23px}#card .rcw .def,.rtul{font-size:18px}.rcaa{flex-direction:column;gap:4px}.rcaa>div:last-child{flex:none;width:210px}.rtin{gap:8px}#card .rtin .rtbx{width:66px;padding-left:4px;padding-right:4px}.rthl{font-size:17px}}
 .rtto{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 12px;margin:6px 0 8px;font-weight:800;font-size:31px;line-height:1.2}.rtto i{font-style:normal;padding:0 1px}.rtto em{font-style:normal;color:var(--muted);font-size:26px}.rtto small{font-size:19px;font-weight:600}.rtx{opacity:.55;text-decoration:line-through;text-decoration-thickness:2px}
 .rtk{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:560px;margin:4px auto;font-size:19px;font-weight:600;text-align:center}.rtk .rtto{font-size:26px;margin:0 0 6px}.rtk .rtto small{flex-basis:100%;font-size:17px;text-align:center}.rtc{font-size:22px;font-weight:600;margin:20px 0 24px}
 .rtck{display:grid;gap:22px;width:fit-content;margin:20px auto 12px}.rtcr{display:grid;grid-template-columns:34px 150px 84px 14px;align-items:center;gap:10px;font-size:21px;font-weight:600;text-align:left}.rtct{cursor:pointer}#card .rtck .box{width:84px;margin:0}
@@ -4631,11 +4641,13 @@ const UPDATES=[
   {n:56,step:'c4',who:'teacher',why:{"cH5V": "Front: the question mark is twice as big"},specs:()=>['cH5V'].map(srSpec)},
   {n:56,step:'cm',who:'teacher',why:{"cWHA": "Both sides: the question marks are twice as big"},specs:()=>['cWHA'].map(srSpec)},
   {n:57,step:'conc1',who:'teacher',why:{"xplay": "Front: “Done” says if it’s right, a tiny pink point when the triangle is gone, hints stay (up to 3). At the end: key words in pink", "xmed": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xbis": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xalt": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xpt": "Back: a new sentence, key words in pink"},specs:()=>['xplay','xmed','xbis','xalt','xpt'].map(srSpec)},
-  {n:58,step:'rt2',who:'teacher',why:{"rsas":"Back: a new last line, “That's why SAS becomes LL.”","rasa":"Back: a new last line, “That's why ASA becomes LA.”","raas":"Front: a message when they find only one answer. Back: a new last line, “That's why AAS becomes HA or LA.”","rssa":"Back: a new last line, “That's why SSA becomes HL.”"},specs:()=>['rsas','rasa','raas','rssa'].map(srSpec)},
+  {n:58,step:'rt2',who:'teacher',why:{"rsas":"Back: a new last line, “That's why SAS becomes LL.”","rasa":"Back: a new last line, “That's why ASA becomes LA.”","raas":"Front: a message when they find only one answer. Back: a new last line, “That's why AAS becomes HA or LA.”","rssa":"Back: a new last line, “That's why SSA becomes LH.”"},specs:()=>['rsas','rasa','raas','rssa'].map(srSpec)},
   {n:59,step:'rt2',who:'teacher',why:{"cC59":"Now also comes in Right triangles 2, after T9-NCR"},specs:()=>[srSpec('cC59')]},
   {n:59,step:'rt2',fresh:1,who:'teacher',specs:()=>['rwhy','rhow'].map(srSpec)},
   {n:60,step:'iso1',who:'teacher',why:{"tCWJ":"Now always opens Isosceles 1, due or not"},specs:()=>[srSpec('tCWJ')]},
-  {n:60,step:'iso2',who:'teacher',why:{"tVX5":"Now always comes in Isosceles 2, before the equilateral card, due or not"},specs:()=>[srSpec('tVX5')]}
+  {n:60,step:'iso2',who:'teacher',why:{"tVX5":"Now always comes in Isosceles 2, before the equilateral card, due or not"},specs:()=>[srSpec('tVX5')]},
+  {n:61,step:'rt2',who:'teacher',why:{"rsas":"Front: the big SAS on top. Back: a new sentence about the legs","rasa":"Front: the big ASA on top","raas":"Front: the big AAS on top, its two A's swap colors every 3 seconds. Back: each row in its own order of colors, the hypotenuse is blue","rssa":"Back: a new animation, step by step. LH, not HL","rsss":"Front: a new question. It comes right after T9-PE8 now. Back: LH, not HL","rsam":"Front: a new first sentence. Back: a new second sentence. It comes after the card that counts the rules"},specs:()=>['rsas','rasa','raas','rssa','rsss','rsam'].map(srSpec)},
+  {n:61,step:'rt2',fresh:1,who:'teacher',specs:()=>['rcnt','rabc','rtyp'].map(srSpec)}
 ];
 
 /* ================= Mastery: graduate → green, master → gold ================= */
@@ -5947,14 +5959,16 @@ REF_PAGES.iso3=[REFP('iso3-1','Coincidence Theorems',cohAll()+rNote('We can writ
 const RT_ON=true;/* Review, released Dec 28, 2026 */
 const RT2_ON=false;
 /* groups in which a card stays in review; '' = it rests once it is mastered. Alina decides later (question 1119) */
-const RT_MK={rclk:'ABCD',rleg:'ABCD',rhyp:'ABCD',rmny:'ABCD',racu:'ABCD',rgiv:'ABCD',rpar:'ABCD',rwhy:'',rhow:'',rtwo:'',rsas:'ABCD',rasa:'ABCD',raas:'ABCD',rsam:'ABCD',rssa:'ABCD',rsss:'ABCD'};
+const RT_MK={rclk:'ABCD',rleg:'ABCD',rhyp:'ABCD',rmny:'ABCD',racu:'ABCD',rgiv:'ABCD',rpar:'ABCD',rwhy:'',rhow:'',rtwo:'',rsas:'ABCD',rasa:'ABCD',raas:'ABCD',rsam:'ABCD',rssa:'ABCD',rsss:'ABCD',rcnt:'',rabc:'',rtyp:'ABCD'};
 /* right triangle: the right angle, the acute angle a, the other acute angle. Its longer leg is 150 */
 const rtAt=a=>{const k=150/Math.max(1,Math.tan(a*D2R)),T=[P(0,0),P(k,0),P(0,-k*Math.tan(a*D2R))],c=cen(T);return T.map(q=>sub(q,c));};
 const rtA=()=>pick([ri(30,39),ri(51,60)]),RTO={W:420,H:270,pad:34,cls:'wide'},RTDO={W:500,H:215,pad:34,cls:'wide'};
 const RT_SD={l1:[0,1],l2:[0,2],h:[1,2]},rtHot=p=>Object.entries(RT_SD).map(([k,[a,b]])=>E.hots(p[a],p[b],k)),rtSeg=(p,k,col=GOOD)=>E.seg(p[RT_SD[k][0]],p[RT_SD[k][1]],{col,w:4});
 const rtNm=(p,k,col=GOOD)=>{const [a,b]=RT_SD[k];return E.tlab(p[a],p[b],k==='h'?'hypotenuse':'leg',{aw:p[3-a-b],size:20,off:18,col,fw:800});};
 const rtSq=(p,col)=>E.right(p[0],p[1],p[2],{s:15,...(col?{col}:{})}),rtAc=p=>E.arc(p[1],p[0],p[2],{r:32,col:PURP,fill:PURP,op:.2,w:3});
-const rtO=t=>`<b class="rto">${t}</b>`,rtP=t=>`<b class="rtp">${t}</b>`,rtG=t=>`<b class="rtg">${t}</b>`;
+const rtO=t=>`<b class="rto">${t}</b>`,rtP=t=>`<b class="rtp">${t}</b>`,rtG=t=>`<b class="rtg">${t}</b>`,rtH=t=>`<b class="rth">${t}</b>`;
+/* the hypotenuse has its own color on the backs (Alina's LH animation, Dec 28); the big rule name on top of a question; two A's that swap their colors every 3 seconds, so that the colors don't point to one answer */
+const RTHC='var(--accent)',rtC=k=>k==='h'?RTHC:GOOD,rtNam=t=>`<div class="rtnm">${t}</div>`,rtS1=t=>`<b class="rtw1">${t}</b>`,rtS2=t=>`<b class="rtw2">${t}</b>`;
 /* SAS -> LL: letters with their colors (o right angle, p acute angle, g side); the right angle is crossed out */
 const rtTo=(from,to,say)=>`<div class="rtto"><span>${from.map(([c,k])=>`<i class="rt${k}${k==='o'?' rtx':''}">${c}</i>`).join('')}</span><em>→</em><span>${to.map(([c,k])=>`<i class="rt${k}">${c}</i>`).join('')}</span><small>${say}</small></div>`;
 /* tap sides: ok = the right ones, why(sel) = a word about a mistake */
@@ -6008,27 +6022,77 @@ window.rtWatch=(el,s)=>{const v=s.rw=s.rw||{seen:[],cur:''};
 /* the last line of a back: "That's why SAS becomes LL." (Alina, Dec 28), letters in the colors of the row on top */
 const rtLt=L=>`<b class="rtw">${L.map(([c,k])=>`<span class="rt${k}">${c}</span>`).join('')}</b>`,rtWhy=(from,...to)=>`<div class="def rtwhy">That's why ${rtLt(from)} becomes ${to.map(rtLt).join(' or ')}.</div>`;
 const rtBk=(tf,els,from,to,say,t)=>rtTo(from,to,say)+fig(els,tf,{...RTO,H:230,pad:26})+DEF(t)+rtWhy(from,to);
-const R_SAS=S_('Right triangle: SAS',()=>{const p=rtAt(rtA());return rtTap(`The ${rtO('right angle')} is the ${rtO('A')} in <b>S${rtO('A')}S</b>.<br>Tap two sides that can be the S's.`,p,[rtSq(p,WARN)],['l1','l2'],w=>w.includes('h')?"The red side doesn't touch the right angle.":'',(tf,bad)=>rtBk(tf,[E.poly(p),rtSeg(p,'l1'),rtSeg(p,'l2'),...bad,rtSq(p,WARN),rtNm(p,'l1'),rtNm(p,'l2')],[['S','g'],['A','o'],['S','g']],[['L','g'],['L','g']],'Leg, Leg','The right angle is between the legs, so the two sides are the legs.'));});
-const R_ASA=S_('Right triangle: ASA',()=>{const p=rtAt(rtA());return rtTap(`The ${rtO('right angle')} is one A in <b>${rtO('A')}S${rtP('A')}</b>.<br>The ${rtP('acute angle')} is the other A.<br>Tap the side that can be the S.`,p,[rtAc(p),rtSq(p,WARN)],['l1'],w=>w.some(k=>k!=='l1')?'In ASA, the side is between the two angles.':'',(tf,bad)=>rtBk(tf,[E.poly(p),rtSeg(p,'l1'),...bad,rtAc(p),rtSq(p,WARN),rtNm(p,'l1')],[['A','o'],['S','g'],['A','p']],[['L','g'],['A','p']],'Leg, Angle','The side between the two angles is always a leg.'));});
-const R_AAS=S_('Right triangle: AAS',()=>{const p=rtAt(rtA()),A=[['A','o'],['A','p'],['S','g']];
-  return {...rtTap(`The ${rtO('right angle')} is one A in <b>${rtO('A')}${rtP('A')}S</b>.<br>The ${rtP('acute angle')} is the other A.<br>Tap each side that can be the S.`,p,[rtAc(p),rtSq(p,WARN)],['h','l2'],w=>w.includes('l1')?'The side between the two angles is ASA, not AAS.':'',()=>DEF('In AAS, the side is NOT between the two angles.')+`<div class="rtk">${rtTo(A,[['H','g'],['A','p']],'Hypotenuse, Angle')}${rtTo(A,[['L','g'],['A','p']],'Leg, Angle')}</div>`+rtDuo(36,(q,k)=>{const s=k?'l2':'h';return [rtSeg(q,s),rtAc(q),rtSq(q,WARN),rtNm(q,s)];})+rtWhy(A,[['H','g'],['A','p']],[['L','g'],['A','p']])),more:sel=>sel.size===1&&!sel.has('l1')};});
+const R_SAS=S_('Right triangle: SAS',()=>{const p=rtAt(rtA());return rtTap(rtNam(`S${rtO('A')}S`)+`The ${rtO('right angle')} is the ${rtO('A')} in <b>S${rtO('A')}S</b>.<br>Tap two sides that can be the S's.`,p,[rtSq(p,WARN)],['l1','l2'],w=>w.includes('h')?"The red side doesn't touch the right angle.":'',(tf,bad)=>rtBk(tf,[E.poly(p),rtSeg(p,'l1'),rtSeg(p,'l2'),...bad,rtSq(p,WARN),rtNm(p,'l1'),rtNm(p,'l2')],[['S','g'],['A','o'],['S','g']],[['L','g'],['L','g']],'Leg, Leg',"In SAS, the angle is between the two sides. Here it's the right angle, so the two sides are the legs."));});
+const R_ASA=S_('Right triangle: ASA',()=>{const p=rtAt(rtA());return rtTap(rtNam(`${rtO('A')}S${rtP('A')}`)+`The ${rtO('right angle')} is one A in <b>${rtO('A')}S${rtP('A')}</b>.<br>The ${rtP('acute angle')} is the other A.<br>Tap the side that can be the S.`,p,[rtAc(p),rtSq(p,WARN)],['l1'],w=>w.some(k=>k!=='l1')?'In ASA, the side is between the two angles.':'',(tf,bad)=>rtBk(tf,[E.poly(p),rtSeg(p,'l1'),...bad,rtAc(p),rtSq(p,WARN),rtNm(p,'l1')],[['A','o'],['S','g'],['A','p']],[['L','g'],['A','p']],'Leg, Angle','The side between the two angles is always a leg.'));});
+const R_AAS=S_('Right triangle: AAS',()=>{const p=rtAt(rtA()),AH=[['A','o'],['A','p'],['S','h']],AL=[['A','p'],['A','o'],['S','g']],A=[['A','w1'],['A','w2'],['S','']];
+  return {...rtTap(rtNam(`${rtS1('A')}${rtS2('A')}S`)+`The ${rtO('right angle')} is one A in <b>${rtS1('A')}${rtS2('A')}S</b>.<br>The ${rtP('acute angle')} is the other A.<br>Tap each side that can be the S.`,p,[rtAc(p),rtSq(p,WARN)],['h','l2'],w=>w.includes('l1')?'The side between the two angles is ASA, not AAS.':'',()=>DEF('In AAS, the side is NOT between the two angles.')+`<div class="rtk">${rtTo(AH,[['H','h'],['A','p']],'Hypotenuse, Angle')}${rtTo(AL,[['L','g'],['A','p']],'Leg, Angle')}</div>`+rtDuo(36,(q,k)=>{const s=k?'l2':'h';return [rtSeg(q,s,rtC(s)),rtAc(q),rtSq(q,WARN),rtNm(q,s,rtC(s))];})+rtWhy(A,[['H','h'],['A','p']],[['L','g'],['A','p']])),more:sel=>sel.size===1&&!sel.has('l1')};});
 /* a leg and an acute angle, but not in the same place: next to each other in one triangle, opposite in the other. Drawn to scale */
 const R_SAME=S_('Right triangles: LA in different places',()=>{const n=ri(4,9),a=ri(29,36),t=Math.tan(a*D2R),z=90,sw=kflip('o',.5),A=[P(0,0),P(z,0),P(0,-z*t)],B=[P(0,0),P(z/t,0),P(0,-z)],W=q=>Math.max(...q.map(v=>v.x)),L=sw?[B,A]:[A,B],T=[L[0],L[1].map(v=>P(v.x+W(L[0])+55,v.y))];
   const els=hl=>T.flatMap((q,k)=>{const nx=L[k]===A,[i,j]=nx?[0,1]:[0,2];return [E.poly(q),...(hl?[E.seg(q[i],q[j],{col:GOOD,w:4})]:[]),rtSq(q),E.arc(q[1],q[0],q[2],{r:30}),E.alab(q[1],q[0],q[2],a+'°',{r:54,size:17}),E.lab(lerp(q[i],q[j],.5),String(n),{dir:nx?P(0,1):P(-1,0),dist:14,size:23,col:hl?GOOD:undefined})];}),o={W:370,H:180,pad:30,maxS:1.12,cls:'wide'};
-  return choice('Are these triangles congruent?',fig(els(),null,o),['Yes','No'],1,fig(els(true),null,o)+DEF(`Both have a leg of ${n} and a ${a}° angle, but not in the same place.`,'For LA, both angles must be next to the leg, or both opposite the leg.'),{cols:2});});
+  return choice('There is something we have to watch for with the LA rule. Are these triangles congruent?',fig(els(),null,o),['Yes','No'],1,fig(els(true),null,o)+DEF(`Both have a leg of ${n} and a ${a}° angle, but not in the same place.`)+DEF('For LA, the angle should be either next to the leg or opposite the leg: the same position in both triangles.'),{cols:2});});
 /* the hypotenuse swings like a door: two places, mirror images */
-const RT_SW=5.4;
-function rtSwing(){const X=230,Y=164,h=150,c=188,d=Math.sqrt(c*c-h*h),A=P(X,Y-h),ang=2*Math.asin(d/c)/D2R,C1='#e04fa0',C2='#2f6fde',on=t=>`<set attributeName="opacity" to="1" begin="${t}s" fill="freeze"/>`;
-  const tri=(s,col,t)=>`<g opacity="0">${on(t)}<polygon points="${X},${Y} ${X},${f(A.y)} ${f(X+s*d)},${Y}" fill="${col}" fill-opacity=".2" stroke="${col}" stroke-width="3" stroke-linejoin="round"/><path d="M${X+s*15},${Y}v-15h${-s*15}" fill="none" stroke="${WARN}" stroke-width="2.6"/></g>`;
-  const e=(r)=>{const b=Math.asin(d/c)-r*D2R;return P(A.x+c*Math.sin(b),A.y+c*Math.cos(b));},s0=e(-32),s1=e(ang+14);
-  return tSvg(`<path d="M${f(s0.x)},${f(s0.y)}A${c},${c} 0 0 1 ${f(s1.x)},${f(s1.y)}" fill="none" stroke="${GRAY}" stroke-width="1.6" stroke-dasharray="4 6"/><line x1="24" y1="${Y}" x2="436" y2="${Y}" stroke="currentColor" stroke-width="2.4"/>${tri(1,C1,1.9)}${tri(-1,C2,4.6)}<line x1="${X}" y1="${Y}" x2="${X}" y2="${f(A.y)}" stroke="${GOOD}" stroke-width="4.4" stroke-linecap="round"/>
-    <g><line x1="${X}" y1="${f(A.y)}" x2="${f(X+d)}" y2="${Y}" stroke="${GOOD}" stroke-width="4.4" stroke-linecap="round" transform="rotate(-32 ${X} ${f(A.y)})"><animateTransform attributeName="transform" type="rotate" from="-32 ${X} ${f(A.y)}" to="0 ${X} ${f(A.y)}" begin=".5s" dur="1.3" fill="freeze"/><animateTransform attributeName="transform" type="rotate" from="0 ${X} ${f(A.y)}" to="${ang.toFixed(2)} ${X} ${f(A.y)}" begin="2.9s" dur="1.6" fill="freeze"/></line></g>
-    <circle cx="${X}" cy="${f(A.y)}" r="2.6" fill="currentColor"/>`,460,204);}
+const RT_SW=25.4;
+/* step by step, one sentence at a time above the drawing (Alina, Dec 28): the right angle, the leg, the hypotenuse, two triangles, and one folds onto the other */
+function rtSwing(){const X=230,Y=236,h=146,c=184,d=Math.sqrt(c*c-h*h),T=Y-h,b0=Math.asin(d/c)/D2R,up=-(90-b0),H=RTHC,at=t=>t.toFixed(1);
+  const on=(t,x)=>`<set attributeName="opacity" to="${x===undefined?1:x}" begin="${at(t)}s" fill="freeze"/>`,fade=(a,b,t,w)=>`<animate attributeName="opacity" from="${a}" to="${b}" begin="${at(t)}s" dur="${w}" fill="freeze"/>`;
+  const say=(t0,t1,...L)=>`<g opacity="0">${on(t0)}${t1?on(t1,0):''}${L.map((x,n)=>`<text x="${X}" y="${L.length>1?24+n*29:38}" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor">${x}</text>`).join('')}</g>`;
+  /* a finished triangle, drawn from the foot of the leg: s = 1 right, -1 left */
+  const tri=s=>`<polygon points="0,0 0,${-h} ${f(s*d)},0" fill="${H}" fill-opacity=".13"/><path d="M${s*15},0v-15h${-s*15}" fill="none" stroke="${WARN}" stroke-width="2.6"/><line x1="0" y1="${-h}" x2="${f(s*d)}" y2="0" stroke="${H}" stroke-width="4" stroke-linecap="round"/>`;
+  const rot=(p,q,t,w)=>`<animateTransform attributeName="transform" type="rotate" from="${f(p)} ${X} ${T}" to="${f(q)} ${X} ${T}" begin="${at(t)}s" dur="${w}" fill="freeze"/>`,scl=(p,q,t)=>`<animateTransform attributeName="transform" type="scale" from="${p} 1" to="${q} 1" begin="${at(t)}s" dur="1.5" fill="freeze"/>`;
+  return tSvg(say(0,2.8,'The 90° angle is fixed.')+say(2.8,5.8,'The length of one leg is fixed.')+say(5.8,8.8,'The length of the hypotenuse is fixed.')+say(8.8,12.8,'How many triangles can we build','if we swing the hypotenuse down?')+say(12.8,17.2,'Here is one triangle!')+say(17.2,19.4,'Another triangle!')+say(19.4,0,'Oh wait, these two are just copies','of the same triangle!')+
+    `<line x1="34" y1="${Y}" x2="426" y2="${Y}" stroke="${GRAY}" stroke-width="2.6" stroke-linecap="round"/><line x1="${X}" y1="${Y}" x2="${X}" y2="${T}" stroke="${GRAY}" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M${X+15},${Y}v-15h-15" fill="none" stroke="${WARN}" stroke-width="2.6"/>
+    <path opacity="0" d="M${X+c},${T}A${c},${c} 0 0 1 ${f(X+d)},${Y}" fill="none" stroke="${GRAY}" stroke-width="1.6" stroke-dasharray="4 6">${on(8.8)}${fade(1,0,19.4,'.5')}</path>
+    <g transform="translate(${X} ${Y})"><g opacity="0">${on(12.8)}${tri(1)}</g><g opacity="0">${on(17.2)}<g>${scl(1,-1,21.4)}${scl(-1,1,23.6)}${tri(-1)}</g></g></g>
+    <line opacity="0" x1="${X}" y1="${Y}" x2="${X}" y2="${T}" stroke="${GOOD}" stroke-width="4.6" stroke-linecap="round">${fade(0,1,2.8,'.5')}</line>
+    <g opacity="0">${fade(0,1,5.8,'.5')}${on(17.3,0)}<line x1="${X}" y1="${T}" x2="${f(X+d)}" y2="${Y}" stroke="${H}" stroke-width="4.6" stroke-linecap="round" transform="rotate(${f(up)} ${X} ${T})">${rot(up,0,10.8,'1.9')}${rot(0,2*b0,15,'2.1')}</line></g>
+    <circle cx="${X}" cy="${T}" r="2.6" fill="currentColor"/>`,460,250);}
 const R_SSA=S_('Right triangle: SSA',()=>{const p=rtAt(ri(30,39)),tf=TFs();return {...choice(`SSA is not a rule for all triangles. Will it work if the ${rtO('A')} is a ${rtO('right angle')}?`,fig([E.poly(p),rtSeg(p,'h'),rtSeg(p,'l2'),rtSq(p,WARN)],tf,RTO),['Yes','No'],0,
-  rtTo([['S','g'],['S','g'],['A','o']],[['H','g'],['L','g']],'Hypotenuse, Leg')+rtSwing()+DEF('The hypotenuse swings and touches the line in 2 places.','The two triangles are mirror images, so they are congruent.<br>HL works only in right triangles.')+rtWhy([['S','g'],['S','g'],['A','o']],[['H','g'],['L','g']]),{cols:2}),anim:RT_SW};});
+  rtTo([['S','h'],['S','g'],['A','o']],[['L','g'],['H','h']],'Leg, Hypotenuse')+rtSwing()+`<div class="rtend" style="animation-delay:${cardRec('Right triangle: SSA').animOk?0:RT_SW-.6}s">`+DEF("They are <b>congruent</b>. So we can build only <b>one</b> unique triangle with a given leg and hypotenuse. That's why LH works, even though SSA, the rule it comes from, doesn't always work. In a right triangle, it does!")+rtWhy([['S','h'],['S','g'],['A','o']],[['L','g'],['H','h']])+'</div>',{cols:2}),anim:RT_SW};});
 const R_SSS=S_('Right triangle: SSS',()=>{const p=rtAt(ri(30,39)),tf=TFs();
-  return choice(`Can the ${rtO('right angle')} replace a letter in <b>SSS</b>?`,fig([E.poly(p),rtSq(p,WARN)],tf,RTO),['Yes','No'],1,DEF("SSS has no A, so it doesn't get shorter.","But in right triangles, 2 sides are enough:")+rtDuo(36,(q,k)=>{const S=k?['h','l2']:['l1','l2'];return [...S.map(s=>rtSeg(q,s)),rtSq(q,WARN),...S.map(s=>rtNm(q,s))];})+`<div class="rtk"><div>2 legs: ${rtG('LL')}</div><div>hypotenuse and leg: ${rtG('HL')}</div></div>`,{cols:2});});
-const RT1_CARDS={rclk:R_CLICK,rleg:R_LEG,rhyp:R_HYP,rmny:R_MANY,racu:R_ACUTE},RT2_CARDS={rgiv:R_GIVEN,rpar:R_PAIR,rwhy:R_WHY,rhow:R_HOW,rtwo:R_TWO,rsas:R_SAS,rasa:R_ASA,raas:R_AAS,rsam:R_SAME,rssa:R_SSA,rsss:R_SSS};
+  return choice(`The other rules got shorter because the ${rtO('right angle')} is one of their A's. Can <b>SSS</b> get shorter the same way?`,fig([E.poly(p),rtSq(p,WARN)],tf,RTO),['Yes','No'],1,DEF("SSS has no A, so it doesn't get shorter.","But in right triangles, 2 sides are enough:")+rtDuo(36,(q,k)=>{const S=k?['h','l2']:['l1','l2'];return [...S.map(s=>rtSeg(q,s,rtC(s))),rtSq(q,WARN),...S.map(s=>rtNm(q,s,rtC(s)))];})+`<div class="rtk"><div>2 legs: ${rtG('LL')}</div><div>leg and hypotenuse: <b class="rtw">${rtG('L')}${rtH('H')}</b></div></div>`,{cols:2});});
+/* ---------- the four rules together (Alina, Dec 28) ---------- */
+const rtPic=(S,a)=>{const p=rtAt(36);return draw([E.poly(p),...S.map(k=>rtSeg(p,k,rtC(k))),...(a?[rtAc(p)]:[]),rtSq(p,WARN)],{W:176,H:134,pad:11});},rtLL=L=>`<b class="rtw">${[...L].map(c=>c==='A'?rtP(c):c==='H'?rtH(c):rtG(c)).join('')}</b>`;
+/* [from, name, sides, with the acute angle] */
+const RT_5=[['SAS','LL',['l1','l2']],['ASA','LA',['l1'],1],['AAS','HA',['h'],1],['AAS','LA',['l2'],1],['SSA','LH',['l2','h']]];
+const R_COUNT=S_('Right triangles: how many rules',()=>({...choice('So, how many two-letter rules did you count for right triangles?','',['2','3','4','5'],2,'<div class="rcw" data-mount="rtCount"></div>',{cols:4}),anim:.1,animClick:true,tryit:'tryla'}));
+window.rtCount=(el,s)=>{const v=s.rc=s.rc||{sel:[],f:0},cell=(k,from)=>{const [a,n,S,ac]=RT_5[k];return `<button type="button" class="rcc" data-n="${k}" aria-label="${a}, ${n}" ${v.f?'disabled':''}>${rtPic(S,ac)}<span class="rcn">${rtLL(n)}</span><small>from ${from||a}</small></button>`;};
+  const say=()=>{const B=[E.poly([P(0,0),P(70,0),P(0,-51)]),E.poly([P(135,0),P(275,0),P(135,-102)])],p=[[P(0,0),P(70,0),P(0,-51)],[P(135,0),P(275,0),P(135,-102)]];
+    return DEF('So there are <b>4</b> rules: '+['LL','LA','HA','LH'].map(rtLL).join(', ')+'.')+DEF(`Notice: a leg can go with anything: another leg, an angle, or the hypotenuse. Only one rule has no leg: ${rtLL('HA')}.`)+
+      `<div class="rcaa">${DEF("AA doesn't work for the same reason AAA doesn't: triangles with the same angles can be bigger or smaller.")}<div>${draw([...B,...p.flatMap(q=>[rtSq(q,WARN),E.arc(q[1],q[0],q[2],{r:22,col:PURP,fill:PURP,op:.2,w:2.6})])],{W:300,H:120,pad:8})}</div></div>`;};
+  const done=()=>{el.innerHTML=`<div class="rc5 four">${[0,1,2,4].map(k=>cell(k,k===1?'ASA and AAS':'')).join('')}</div>${say()}`;};
+  if(v.f){done();return;}
+  el.innerHTML=`${DEF('Two of these rules have the same name. Tap them.')}<div class="rc5">${[0,1,2,3,4].map(k=>cell(k)).join('')}</div><div class="missone rcm"></div>`;
+  const B=[...el.querySelectorAll('.rcc')],m=el.querySelector('.rcm');let busy=false;
+  B.forEach(b=>b.onclick=e=>{e.stopPropagation();b.blur();if(busy||v.f)return;const n=+b.dataset.n;m.textContent='';if(v.sel.includes(n))v.sel=v.sel.filter(x=>x!==n);else v.sel.push(n);B.forEach(x=>x.classList.toggle('on',v.sel.includes(+x.dataset.n)));
+    if(v.sel.length<2)return;busy=true;const ok=v.sel.includes(1)&&v.sel.includes(3);
+    if(!ok){m.textContent='These two have different names.';setTimeout(()=>{v.sel=[];B.forEach(x=>x.classList.remove('on'));busy=false;},700);return;}
+    /* the second one moves onto the first one, and they are one rule */
+    const a=B[1].getBoundingClientRect(),c=B[3].getBoundingClientRect();B[1].classList.add('ok');B[3].classList.add('ok');v.f=1;cardRec(s.spec.id).animOk=1;s.animStarted=true;s.animT0=1;saveStore();
+    setTimeout(()=>{B[3].style.transform=`translate(${a.left-c.left}px,${a.top-c.top}px)`;},500);setTimeout(()=>{B[3].style.opacity=0;},1200);setTimeout(()=>{if(!el.isConnected)return;done();animWaitMark();},1600);});};
+/* what they type: any order of the rules, capital or small letters, the letters of a rule in either order (HL = LH). A rule = its letters in ABC order */
+const RT_4=['LL','AL','AH','HL'],rtRule=x=>String(x||'').toLowerCase().replace(/hypotenuse|\bhyp\b/g,'h').replace(/\blegs?\b/g,'l').replace(/\bacute\b/g,'').replace(/\bangles?\b/g,'a').replace(/[^a-z]/g,'').toUpperCase().split('').sort().join('');
+const rtAll=L=>{const S=new Set(L.map(rtRule).filter(Boolean));return S.size===4&&RT_4.every(x=>S.has(x));},rtEsc=x=>String(x||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const RT_INP='type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false"';
+const rtBack4=()=>`<div class="rc5 four" data-mount="-">${[0,1,2,4].map(k=>`<div class="rcc">${rtPic(RT_5[k][2],RT_5[k][3])}<span class="rcn">${rtLL(RT_5[k][1])}</span></div>`).join('')}</div><ul class="rtul"><li>A leg goes with everything: ${['LL','LA','LH'].map(rtLL).join(', ')}.</li><li>One rule has no leg: ${rtLL('HA')}.</li><li>Angles only (AA) doesn't work.</li></ul>`;
+const RT_HINTS=['Use <b>L</b> for leg, <b>H</b> for hypotenuse, <b>A</b> for acute angle.','A leg goes with everything.','There is one rule without a leg.'];
+/* 4 boxes and up to 3 hints that stay. After the first hint, each next one needs one more typed rule. All right without hints: the next card (rtyp) counts as answered right, see inst.skip in srResult */
+const R_ABC=S_('Right triangles: type the 4 rules',()=>({kind:'custom',q:'Now you know your ABC\'s, your congruence rules, and your right triangle congruence rules! ... Or do you?<div class="rtq2">Type the 4 rules that you have just learned.</div>',ansText:'LL, LA, HA, LH',back:rtBack4(),
+  html(s){const v=s.ra=s.ra||{w:['','','',''],h:0,at:0},d=s.answered;return `<div class="rtin">${v.w.map((x,k)=>`<input class="box rtbx${d?RT_4.includes(rtRule(x))&&v.w.findIndex(y=>rtRule(y)===rtRule(x))===k?' right':' wrong':''}" aria-label="Rule ${k+1}" ${RT_INP} value="${rtEsc(x)}" ${d?'disabled':''}>`).join('')}</div>${d?'':`<div class="rthb"><button type="button" class="btn" id="rthint">💡 Hint</button></div>`}<div class="rthl">${RT_HINTS.slice(0,v.h).map(t=>`<div>${t}</div>`).join('')}</div><div class="missone" id="rthm"></div>${d?'':'<div class="numrow"><button class="btn primary chk" id="cstcheck">Check</button></div>'}`;},
+  mount(card,s){if(s.answered)return;const v=s.ra,I=[...card.querySelectorAll('.rtbx')],hb=$('rthint'),m=$('rthm'),n=()=>v.w.filter(x=>rtRule(x).length>1).length,sh=()=>{hb.parentElement.style.display=v.h>=3?'none':'';hb.textContent=v.h?'💡 Another hint':'💡 Hint';};sh();
+    I.forEach((x,k)=>{x.onclick=e=>e.stopPropagation();x.oninput=()=>{v.w[k]=x.value;m.textContent='';};});$('cstcheck').onclick=e=>{e.stopPropagation();s.inst.onEnter(s);};
+    hb.onclick=e=>{e.stopPropagation();hb.blur();const c=n(),to=I.find(x=>!x.value.trim())||I[3];if(v.h&&c<=v.at&&c<4){m.textContent=v.at?'Type one more rule first.':'Type at least one rule first.';to.focus({preventScroll:true});return;}
+      v.at=c;v.h++;m.textContent='';card.querySelector('.rthl').innerHTML=RT_HINTS.slice(0,v.h).map(t=>`<div>${t}</div>`).join('');sh();to.focus({preventScroll:true});};},
+  onEnter(s){const v=s.ra;if(s.answered||!v)return;const e=[...$('card').querySelectorAll('.rtbx')].find(x=>!x.value.trim());if(e){e.focus();return;}
+    const ok=rtAll(v.w);s.given=v.w.map(x=>x.trim()).join(', ')+(v.h?` (hints: ${v.h})`:'');s.inst.skip=ok&&!v.h?'rtyp':'';answered(ok);}}));
+/* no hints; it comes again until it is right (srAnswer), then it is on the usual schedule */
+const R_TYPE=S_('Right triangles: type the rules, no hints',()=>({kind:'custom',q:'Type the congruence rules for right triangles, separated by commas.',ansText:'LL, LA, HA, LH',back:rtBack4(),
+  html(s){const d=s.answered;return `<div class="rtin"><input class="box rtty" aria-label="The rules" ${RT_INP} value="${rtEsc(s.given||s.rt||'')}" ${d?'disabled':''}></div>${d?'':'<div class="numrow"><button class="btn primary chk" id="cstcheck">Check</button></div>'}`;},
+  mount(card,s){if(s.answered)return;const x=card.querySelector('.rtty');x.onclick=e=>e.stopPropagation();x.oninput=()=>{s.rt=x.value;};$('cstcheck').onclick=e=>{e.stopPropagation();s.inst.onEnter(s);};},
+  onEnter(s){const x=$('card').querySelector('.rtty');if(s.answered||!x)return;const t=x.value.trim();if(!t){x.focus();return;}s.given=t;answered(rtAll(/[,;.\/]/.test(t)?t.replace(/\band\b/gi,',').split(/[,;.\/]+/):t.replace(/\band\b/gi,' ').split(/\s+/)));}}));
+const RT1_CARDS={rclk:R_CLICK,rleg:R_LEG,rhyp:R_HYP,rmny:R_MANY,racu:R_ACUTE},RT2_CARDS={rgiv:R_GIVEN,rpar:R_PAIR,rwhy:R_WHY,rhow:R_HOW,rtwo:R_TWO,rsas:R_SAS,rasa:R_ASA,raas:R_AAS,rssa:R_SSA,rsss:R_SSS,rcnt:R_COUNT,rsam:R_SAME,rabc:R_ABC,rtyp:R_TYPE};
+/* these two only teach: right or wrong is said, but nothing counts as a miss */
+[R_COUNT,R_ABC].forEach(s=>CONC_NAMES.add(s.id));
 const RT_STEPS=[{id:'rt1',topic:'Triangles',name:'Level 8: Right triangles: review',teacherOnly:true,req:['iso1'],groups:()=>[orderedCtrl(srLv('rt1').map(k=>SRS[k]))]},{id:'rt2',topic:'Triangles',name:'Level 9: Congruence in right triangles',teacherOnly:true,req:['rt1','c1'],groups:()=>[orderedCtrl(srLv('rt2').map(k=>SRS[k]))]}];
 {const _t=triInstall;triInstall=function(){_t();RT_STEPS.forEach((S,n)=>{const at=STEPS.findIndex(s=>s.id===S.id);if(!(TEACHER||(n?RT2_ON:RT_ON))){if(at>=0)STEPS.splice(at,1);return;}if(at<0){const j=Math.max(...['iso1','iso2','iso3','rt1'].slice(0,3+n).map(id=>STEPS.findIndex(s=>s.id===id)));if(j>=0)STEPS.splice(j+1,0,S);}});};}
 Object.values({...RT1_CARDS,...RT2_CARDS}).forEach(s=>{SHORTB.add(s.id);ROOMY.add(s.id);});
@@ -6545,12 +6609,13 @@ const SAY={
   interrupt:['HEY!!! I WAS IN THE MIDDLE OF SOMETHING!!! FROM THE TOP...','NOT SO FAST!!! 🐢 THE BEST PART IS COMING. AGAIN!','SKIPPING ALREADY? THE TRIANGLES ARE OFFENDED. 😢 WATCH IT AGAIN.','PATIENCE, YOUNG GEOMETER!!! 🧙 ONE MORE TIME, ALL THE WAY TO THE END.','RUDE!!! I PRACTICED THIS ANIMATION ALL NIGHT. REWIND!!!'],
   tryfig:['CLICK THE PURPLE PART FIRST!!! WATCH WHAT HAPPENS!!!','YOU DIDN\'T EVEN TRY IT!!! CLICK THE PURPLE PART!!!'],
   tryit:['CLICK "CLICK TO TRY" FIRST!!! IT\'S THE FUN PART!!!','YOU DIDN\'T EVEN TRY IT!!! CLICK THE PURPLE BUTTON!!!','WAIT!!! PRESS "CLICK TO TRY"!!! I PROMISE IT\'S COOL!!!'],
+  tryla:['TAP THE TWO RULES WITH THE SAME NAME FIRST!!!','NOT YET!!! FIND THE TWO RULES WITH THE SAME NAME!!!'],
   tryrule:['PICK A RULE FIRST!!! IT\'S THE FUN PART!!!','YOU DIDN\'T EVEN WATCH ONE!!! PICK A RULE!!!'],
   wait:['WAIT FOR IT!!! IT\'S NOT OVER YET!!! 🍿','ALMOST!!! LET IT FINISH!!!','PATIENCE!!! THE BEST PART IS AT THE END!!!'],
   levelup:['YOU DID IT!!! I\'M TELLING EVERYONE!!!','ALL DONE HERE!!! I WILL TELL MS. ALINA!!!','YOU DID IT!!! YOU ARE UNSTOPPABLE!!!'],
   champ:['YOU PASSED EVERYTHING!!! CHAMPION!!! 🏆','EVERYTHING DONE!!! I\'M TELLING MS. ALINA RIGHT NOW!!!'],
 };
-const FACE={tryit:'worried',tryrule:'worried',tryfig:'worried',wait:pick=>pick(['eyeroll','angry']),interrupt:pick=>pick(['angry','eyeroll']),good:'happy',spy:'happy',levelup:'happy',champ:'happy',oops:pick=>pick(['eyeroll','side','worried']),idle:pick=>pick(['angry','sleepy','eyeroll'])};
+const FACE={tryit:'worried',tryrule:'worried',tryla:'worried',tryfig:'worried',wait:pick=>pick(['eyeroll','angry']),interrupt:pick=>pick(['angry','eyeroll']),good:'happy',spy:'happy',levelup:'happy',champ:'happy',oops:pick=>pick(['eyeroll','side','worried']),idle:pick=>pick(['angry','sleepy','eyeroll'])};
 let lastShow=0,budget=ri(6,14),lastLine='',idleT=null,hideT=null;
 function buddySVG(gold,face){
   const body=gold?'#f6c443':pick(['#b58cf5','#6fc3f2','#f58cb8','#7fd98a','#f5a35c']);const dark='#1f2433';
@@ -6658,7 +6723,7 @@ const SR_FIRST={iso1:['tCWJ',()=>true],iso2:['tVX5',()=>!!srRec('j45')],rt2:['cC
 const srG=()=>WHOG||(TEACHER?'B':GRP);
 const srLv=id=>{const g=srG();return id==='a0'?SR_ALL.a0.filter(k=>/[AB]/.test(g)?!SRS[k].one:!SRS[k].six):id==='tri3'&&g==='A'?SR_ALL.tri3.filter(k=>k!=='tFH4'):id==='c1'&&g!=='A'?SR_ALL.c1.filter(k=>!SRS[k].def):SR_TLV.includes(id)&&!(TEACHER&&!WHOG)?SR_ALL[id].filter(k=>!SR_TNEW.has(k)):SR_ALL[id];};
 /* the first time, this card comes right after the other one, with nothing in between: the same question with the answer Yes, then No (Alina, Dec 25) */
-const SR_NEXT={cD34:'c824'};
+const SR_NEXT={cD34:'c824',rtyp:'rabc'};
 /* cards that are gone (they were the same as c824): their record goes to the card that stays, if that one has none; otherwise it is dropped */
 const SR_GONE={cA34:'c824',c724:'c824'};
 function srFold(){const o=srStore();Object.keys(SR_GONE).filter(k=>o.c[k]).sort((a,b)=>(o.c[b].last||0)-(o.c[a].last||0)).forEach(k=>{const t=SR_GONE[k],c=o.c[k],l=SR_IDS.find(x=>SR_ALL[x].includes(t));
@@ -6681,7 +6746,7 @@ const SR_MK={};Object.entries({a:'P8Z KX6 85G 5SJ XDD VZP KKQ HWA KEW T73 YFJ X3
 /* cards that students grade themselves (Alina, Dec 24 and 25): with a mark they stay on the schedule like any other card. Without a mark, groups B, C and D learn them once
    in the level (right on the first try, or 2 right in a row after a mistake), then they rest for good and count as gold; group A keeps them in review until they are really gold.
    SR_EXP: cards that only explain something are never in review, in any group */
-const SR_EXP=new Set(['cGJR','cCWT','cPHB','cWP3','xplay','xhow','rwhy','rhow']);
+const SR_EXP=new Set(['cGJR','cCWT','cPHB','cWP3','xplay','xhow','rwhy','rhow','rcnt','rabc']);
 const srMarked=k=>!!SR_MGN[k]||!!srMg(k)||(SR_MK[k]||'').includes(srG());
 const srSelf=k=>!!(SRS[k]&&SRS[k].self),srOnce=k=>SR_EXP.has(k)||(srSelf(k)&&srG()!=='A'&&!srMarked(k));
 /* what a card is about: two cards on the same topic don't come one after another, and review topics come up in proportion to what is due */
@@ -6726,7 +6791,7 @@ function srAnswer(c,ok,now,key,nik){const fresh=!c.mode,gap=c.last?srGap(c.last,
   c.n=(c.n||0)+1;c.last=now;
   if(!ok){c.w=(c.w||0)+1;if(c.n===1)c.fw=1;c.r=0;c.x=1;delete c.keep;if(nik){c.run=0;delete c.again;c.ni=1;srGrow(c,1,now);return;}
     if(!c.run){if(c.mode==='grow'&&c.iv>=2){c.mode='lapse';c.base=c.iv;c.k=2;}else if(c.mode==='lapse')c.k=Math.min((c.k||2)+1,SR_STEPS.length);else c.mode='lad';}
-    c.cur=0;c.run=(c.run||0)+1;if(c.run<(never?5:3)){c.again=1;c.due=now;}else{c.run=0;delete c.again;c.due=now+5*MIN;}return;}
+    c.cur=0;c.run=(c.run||0)+1;if(c.run<(never?5:3)||never&&key==='rtyp'){c.again=1;c.due=now;}else{c.run=0;delete c.again;c.due=now+5*MIN;}return;}
   c.run=0;delete c.again;c.r=(c.r||0)+1;if(!c.w||c.r>=2)c.o=1;
   if(early){const g=1.5*gap;if(c.mode==='grow')srGrow(c,srCap(c,Math.max(c.iv,Math.round(g/DAY*100)/100),key),now);else c.due=now+Math.round(Math.max(c.cur||SR_STEPS[0],g));return;}
   const step=c.mode==='lad'||c.mode==='lapse'?SR_STEPS.slice(0,c.mode==='lapse'?c.k||2:SR_STEPS.length).find(x=>x>(c.cur||0)):0;
@@ -6878,11 +6943,13 @@ function srResult(s,ok,ctl,inst){const k=s.srk&&srKey(s.srk),z=s.srz||(k!==s.srk
   const w0=ok&&c.mode==='grow'&&!c.again?{iv:c.iv,due:c.due}:null;const nik=!ok&&!!(inst&&inst.nik);
   /* C3-C59 in Right triangles 2 only reminds: its own record in Congruence 3 stays as it is */
   if(s.fst==='rt2'){if(!c.mode)delete o.c[k];o.fst=o.fst||{};o.fst.rt2=NOW();updDone(s);saveStore();return;}
-  srAnswer(c,ok,NOW(),k,nik);
+  delete c.sk;srAnswer(c,ok,NOW(),k,nik);
+  /* all 4 rules typed without hints: the card after it is skipped and counts as right on the first try (sk: not really answered yet) */
+  const sk=inst&&inst.skip;if(sk&&!o.c[sk]){const y=o.c[sk]={};srAnswer(y,true,NOW(),sk);srSpread(sk,y);y.sk=1;}
   if(s.fst){o.fst=o.fst||{};o.fst[s.fst]=NOW();SRFRUN=s.fst;if(w0&&c.mode==='grow'){c.iv=Math.max(c.iv,w0.iv);c.due=Math.max(c.due,w0.due);}}
   if(ok)srSpread(k,c,w0&&w0.due);if(z){kLearn('SR-'+k,{k:z},ok);if(!ok)c.mk=z;}
   if(/[gy]/.test(srCol(c)))c.gr=1;if(ok)SRHELP=[];else if(!nik)srHelp(s,c,inst);
-  updDone(s);srMerge1();
+  updDone(s);if(sk&&o.c[sk].sk)updDone({srk:sk});srMerge1();
   home.forEach(id=>{if((ok||nik)&&!o.open['>'+id]&&earlyOK(id)){o.open['>'+id]=1;const N=srOpens(id);if(N.length&&ctl){const P=o.pop=o.pop||{};P[ctl.sr]=[...new Set([...(P[ctl.sr]||[]),...N])];}}
     const G=srLv(id).map(srColK),n=G.length,g=G.filter(x=>/[yg]/.test(x)).length,y=G.filter(x=>x==='y').length;if((ST.lv||{})[id]||(ctl&&ctl.sr===id))lvRec(id).extra=`Graduated: ${g} of ${n} · Mastered: ${y} of ${n}`;
     const st=STEPS.find(x=>x.id===id),say=w=>{if(!TEACHER)try{fetch(formHref(`${w}: ${lvName(st)}`,lvLine(id)),{mode:'no-cors',keepalive:true});}catch(_){}};if(!st)return;
@@ -6940,7 +7007,7 @@ function updDone(s){if(!TEACHER)return;const k=srKey(s.srz||s.srk);SR_IDS.forEac
 const updSort=(id,S)=>{const L=id==='conc1'?concOrd():srLv(id),F=SR_FIRST[id],at=s=>{const k=srKind(s.id);if(F&&F[0]===k)return id==='iso2'?L.indexOf('jeq')-.5:id==='rt2'?L.indexOf('rwhy')-.5:-1;const n=L.indexOf(k);return n<0?999:n;};return S.map((s,n)=>[s,at(s),n]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);};
 function updCtrl(id,pu){const L=srLv(id),o=srStore(),c=blockCtrl(updSort(id,updLeft(id)).map(s=>{const k=srKind(s.id),one=SR_MG.find(m=>m.one===k&&m.g.includes(srG()));
     if(one&&o.c[one.n])return {...s,srk:one.n};if(k&&SR_FIRST[id]&&SR_FIRST[id][0]===k)return {...s,srk:k,fst:id};if(!k||!L.includes(k))return s;const key=srKey(k);return key===k?{...s,srk:k}:{...s,srk:key,srz:k};}));
-  c.result=(s,ok,inst)=>srResult(s,ok,null,inst);return c;}
+  const nx=c.next;c.next=()=>{let s;do s=nx();while(s&&s.srk&&(srStore().c[s.srk]||{}).sk);return s;};c.result=(s,ok,inst)=>srResult(s,ok,null,inst);return c;}
 /* what opens the next levels: every card right on the first try, or 2 right in a row after a mistake */
 const earlyOld=earlyOK;
 earlyOK=r=>srIs(r)?!!(ST.sr&&ST.sr.open&&(ST.sr.open['>'+r]||(r==='tri6'&&ST.sr.open.iso1)))||srLv(r).every(k=>srPass(srRec(k))):earlyOld(r);
