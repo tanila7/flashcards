@@ -5936,8 +5936,9 @@ REF_PAGES.iso3=[REFP('iso3-1','Coincidence Theorems',cohAll()+rNote('We can writ
 
 
 /* ================= Right triangles 1: Review, 2: Congruence in right triangles (Alina, Dec 27) =================
-   New cards: students get them when RT_ON is true. */
-const RT_ON=false;
+   New cards: students get topic 1 when RT_ON is true, topic 2 when RT2_ON is true. */
+const RT_ON=true;/* Review, released Dec 28, 2026 */
+const RT2_ON=false;
 /* groups in which a card stays in review; '' = it rests once it is mastered. Alina decides later (question 1119) */
 const RT_MK={rclk:'ABCD',rleg:'ABCD',rhyp:'ABCD',rmny:'ABCD',racu:'ABCD',rgiv:'ABCD',rpar:'ABCD',rtwo:'',rsas:'ABCD',rasa:'ABCD',raas:'ABCD',rsam:'ABCD',rssa:'ABCD',rsss:'ABCD'};
 /* right triangle: the right angle, the acute angle a, the other acute angle. Its longer leg is 150 */
@@ -5997,7 +5998,7 @@ const R_SSS=S_('Right triangle: SSS',()=>{const p=rtAt(ri(30,39)),tf=TFs();
   return choice(`Can the ${rtO('right angle')} replace a letter in <b>SSS</b>?`,fig([E.poly(p),rtSq(p,WARN)],tf,RTO),['Yes','No'],1,DEF("SSS has no A, so it doesn't get shorter.","But in right triangles, 2 sides are enough:")+rtDuo(36,(q,k)=>{const S=k?['h','l2']:['l1','l2'];return [...S.map(s=>rtSeg(q,s)),rtSq(q,WARN),...S.map(s=>rtNm(q,s))];})+`<div class="rtk"><div>2 legs: ${rtG('LL')}</div><div>hypotenuse and leg: ${rtG('HL')}</div></div>`,{cols:2});});
 const RT1_CARDS={rclk:R_CLICK,rleg:R_LEG,rhyp:R_HYP,rmny:R_MANY,racu:R_ACUTE},RT2_CARDS={rgiv:R_GIVEN,rpar:R_PAIR,rtwo:R_TWO,rsas:R_SAS,rasa:R_ASA,raas:R_AAS,rsam:R_SAME,rssa:R_SSA,rsss:R_SSS};
 const RT_STEPS=[{id:'rt1',topic:'Triangles',name:'Level 8: Right triangles: review',teacherOnly:true,req:['iso1'],groups:()=>[orderedCtrl(srLv('rt1').map(k=>SRS[k]))]},{id:'rt2',topic:'Triangles',name:'Level 9: Congruence in right triangles',teacherOnly:true,req:['rt1','c1'],groups:()=>[orderedCtrl(srLv('rt2').map(k=>SRS[k]))]}];
-{const _t=triInstall;triInstall=function(){_t();RT_STEPS.forEach((S,n)=>{const at=STEPS.findIndex(s=>s.id===S.id);if(!(TEACHER||RT_ON)){if(at>=0)STEPS.splice(at,1);return;}if(at<0){const j=Math.max(...['iso1','iso2','iso3','rt1'].slice(0,3+n).map(id=>STEPS.findIndex(s=>s.id===id)));if(j>=0)STEPS.splice(j+1,0,S);}});};}
+{const _t=triInstall;triInstall=function(){_t();RT_STEPS.forEach((S,n)=>{const at=STEPS.findIndex(s=>s.id===S.id);if(!(TEACHER||(n?RT2_ON:RT_ON))){if(at>=0)STEPS.splice(at,1);return;}if(at<0){const j=Math.max(...['iso1','iso2','iso3','rt1'].slice(0,3+n).map(id=>STEPS.findIndex(s=>s.id===id)));if(j>=0)STEPS.splice(j+1,0,S);}});};}
 Object.values({...RT1_CARDS,...RT2_CARDS}).forEach(s=>{SHORTB.add(s.id);ROOMY.add(s.id);});
 
 /* ---- progress saved under the student's code (Google Apps Script web app); off while SAVE_URL is empty ---- */
@@ -6616,7 +6617,7 @@ function concOrd(){const sd=hc(PID||'')+'|'+(srStore().rst.conc1||0);let h=21661
 /* outside of all the other steps of record() */{const _r=record;record=function(s,ok){return _r.call(this,s,ok===false&&okAny(s)?true:ok);};}
 const CONC_IN=new Set(SR_ALL.conc1),srAft=k=>{if(!CONC_IN.has(k))return SR_AFTER[k]||[];const L=concOrd(),j=L.indexOf(k);return j<1?[]:[(L[j-1]==='xplay'?'!':'')+L[j-1]];};
 /* new cards that only the teacher sees until they are released */
-const SR_TNEW=new Set([...(CONC_ON?[]:SR_ALL.conc1),...(ISO_MORE_ON?[]:Object.keys(ISO_MORE)),...(ISO2_ON?[]:SR_ALL.iso2),...(ISO3_ON?[]:SR_ALL.iso3),...(RT_ON?[]:[...SR_ALL.rt1,...SR_ALL.rt2])]),SR_TLV=['conc1','iso1','iso2','iso3','rt1','rt2'];
+const SR_TNEW=new Set([...(CONC_ON?[]:SR_ALL.conc1),...(ISO_MORE_ON?[]:Object.keys(ISO_MORE)),...(ISO2_ON?[]:SR_ALL.iso2),...(ISO3_ON?[]:SR_ALL.iso3),...(RT_ON?[]:SR_ALL.rt1),...(RT2_ON?[]:SR_ALL.rt2)]),SR_TLV=['conc1','iso1','iso2','iso3','rt1','rt2'];
 /* a topic that starts, or goes on, with a card of Triangle basics 1: [card, when]. It keeps its own record there: shown also when it isn't due, and a right answer never makes its wait shorter (Alina, Dec 25) */
 const SR_FIRST={iso1:['tCWJ',()=>!ISO_KEYS.some(k=>srRec(k))],iso2:['tVX5',()=>!!srRec('j45')&&!srRec('jeq')]};let SRFRUN='';
 /* the group whose cards and marks count: the list being made for "who gets it", the student's own; the teacher view goes by group B */
