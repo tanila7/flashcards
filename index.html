@@ -46,7 +46,7 @@ h1{font-size:28px;font-weight:700;margin:0 0 12px;letter-spacing:-.3px}
 .card.clickable{cursor:pointer}
 /* teacher view: who gets this card */
 .whog{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft,#e8eefc);border-radius:14px;padding:3px 12px;text-align:center;line-height:1.35;max-width:100%;order:99;margin:10px auto 12px}
-.tag{position:absolute;top:15px;left:18px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);text-align:left;line-height:1.35}
+.tag.upd{text-transform:none;letter-spacing:0;text-align:center;color:var(--muted)}.tag.upd .newl{display:inline-block;font:800 13px Nunito,sans-serif;color:#7a5a00;background:#fff1c2;border-radius:999px;padding:2px 10px}.tag.upd .whyl{display:block;font:600 13px/1.3 Nunito,sans-serif}.tag{position:absolute;top:15px;left:18px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);text-align:left;line-height:1.35}
 .opt{position:absolute;top:13px;right:16px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;
   background:var(--warn-soft);color:var(--warn);padding:3px 9px;border-radius:999px}
 .hint{position:absolute;bottom:12px;font-size:12px;color:var(--muted)}
@@ -3385,7 +3385,7 @@ function whoGets(id){const m=whoMap()[id];if(!m)return step&&step.topic===SR_STE
   return Object.entries(by).map(([g,L])=>`${L.map(lvShort).join(', ')}: ${g.length>1?'groups':'group'} ${g}`).join(' · ');}
 const whoLine=id=>{if(!TEACHER||(typeof CC!=='undefined'&&CC&&CC.on))return '';try{return `<div class="whog">${whoGets(id)}${srLines(id)}</div>`;}catch(e){return '';}};
 function cardHTML(s){
-  const inst=s.inst;const tag=`<span class="tag">${s.hi?'💙 From Ms. Alina':s.rev&&!s.plain?'Review':step?lvLong(step):''}</span><span class="code" role="button" title="Copy">${cardCode(s)}</span>${whoLine(s.spec.id)}`;
+  if(s.upw===undefined)s.upw=updWhy(s.spec);const inst=s.inst;const tag=`<span class="tag${s.upw?' upd':''}">${s.upw?`<b class="newl">Updated card</b>${s.upw.map(t=>`<span class="whyl">${t}</span>`).join('')}`:s.hi?'💙 From Ms. Alina':s.rev&&!s.plain?'Review':step?lvLong(step):''}</span><span class="code" role="button" title="Copy">${cardCode(s)}</span>${whoLine(s.spec.id)}`;
   if(inst.kind==='flip')return tag+(face==='front'?inst.front+'<div class="hint">click the card to flip it</div>':inst.back);
   if(face==='front')return tag+(s.look&&s.inst.look?s.inst.look(s):frontHTML(s,cur(s)));
   const q=cur(s).kind==='reveal'?s.inst:cur(s);let ansTxt='';
@@ -3820,10 +3820,19 @@ function quietSend(url,btn,ok){
 let RUNMODE='',UPDRUN=null;
 function lvRestore(){if(!ST||!ST.lvBak)return;ST.lv=ST.lv||{};Object.keys(ST.lvBak).forEach(id=>{ST.lv[id]=ST.lvBak[id];});delete ST.lvBak;}
 /* new or changed cards in a level: students get new cards, the teacher gets every change */
-function pendUpd(id){const seen=(ST.upd||{})[id]||0;return UPDATES.filter(u=>u.step===id&&u.n>seen&&(TEACHER||u.who==='all')&&!(u.skip&&!TEACHER&&u.skip()));}
+/* u.dev = 'phone' (and tablets) or 'computer': the change counts, and is cleared, only on that kind of device: ST.updd = {phone:{level:n}, computer:{...}} (Alina, Dec 28) */
+const DEVK=()=>matchMedia('(hover:none) and (pointer:coarse)').matches?'phone':'computer';
+/* where the answered cards of a round are kept: apart while a change for this device waits */
+const updAt=id=>pendUpd(id).some(u=>u.dev)?id+'@'+DEVK():id;
+function pendUpd(id){const seen=(ST.upd||{})[id]||0,dv=DEVK(),sd=((ST.updd||{})[dv]||{})[id]||0;return UPDATES.filter(u=>u.step===id&&(u.dev?u.dev===dv&&u.n>sd:u.n>seen)&&(TEACHER||u.who==='all')&&!(u.skip&&!TEACHER&&u.skip()));}
 /* a card that is in two updates comes once (Alina, Dec 24) */
 function updSpecs(pu){const m=new Map();pu.forEach(u=>u.specs().forEach(s=>{if(s&&!m.has(s.id))m.set(s.id,s);}));return [...m.values()];}
-function updSeen(id){const m=Math.max(0,...UPDATES.filter(u=>u.step===id).map(u=>u.n));ST.upd=ST.upd||{};ST.upd[id]=Math.max(ST.upd[id]||0,m);}
+function updSeen(id){const dv=DEVK(),U=UPDATES.filter(u=>u.step===id),m=Math.max(0,...U.filter(u=>!u.dev).map(u=>u.n)),d=Math.max(0,...U.filter(u=>u.dev===dv).map(u=>u.n));ST.upd=ST.upd||{};ST.upd[id]=Math.max(ST.upd[id]||0,m);
+  if(d){ST.updd=ST.updd||{};const D=ST.updd[dv]=ST.updd[dv]||{};D[id]=Math.max(D[id]||0,d);}}
+/* teacher view: what changed on a card whose change wasn't answered yet, newest first (Alina, Dec 28: "it will be nice to know why the card was updated"). null = not an updated card */
+function updWhy(sp){if(!TEACHER||!sp||(typeof CC!=='undefined'&&CC&&CC.on)||typeof updRec!=='function')return null;const kd=x=>srKind(x.id)||x.id,me=kd(sp),O=[];let hit=false;
+  try{STEPS.forEach(st=>{const pu=pendUpd(st.id);if(!pu.length)return;const done=updRec(st.id).k;pu.forEach(u=>{if(u.fresh)return;const x=u.specs().find(x=>x&&kd(x)===me);if(!x||done.includes(updKey(x)))return;hit=true;const t=typeof u.why==='object'?u.why[me]:u.why;if(t)O.push([u.n,t]);});});}catch(e){return null;}
+  return hit?[...new Set(O.sort((a,b)=>b[0]-a[0]).map(x=>x[1]))].slice(0,3):null;}
 function resOK(){return !RUNMODE&&step&&step.cc===undefined&&step.id!=='pin'&&(typeof QUIZSTEP==='undefined'||step!==QUIZSTEP)&&!(typeof CC!=='undefined'&&CC&&CC.on);}
 function resLog(sid,ok){if(!resOK())return;ST.res=ST.res||{};const r=ST.res[step.id]=ST.res[step.id]||{log:[],at:null,n:0};r.log.push([sid,ok===undefined?null:ok]);if(r.at===sid){r.at=null;r.n=0;}saveStore();}
 function resReplay(id){const R=ST.res&&ST.res[id];if(!R||!R.log||!R.log.length)return false;
@@ -4500,10 +4509,11 @@ const DIFFX=S_('Pairs come from different crossings',()=>{const b=transBase({par
   const els=[...b.els,regionArc(b.reg.top.TR,{col:WARN,fill:WARN,op:.45,r:26}),regionArc(b.reg.bot.TR,{col:WARN,fill:WARN,op:.45,r:26})];
   return {kind:'flip',front:QF('2 lines crossed by a transversal: from now on, when we talk about a <b>pair of angles</b>, the two angles always belong to <b>different crossings</b>.<br><b>Why?</b>')+fig(els,tf,o),
     back:fig([...els,...[b.T,b.B].map(p=>({k:'xword',p}))],tf,o)+DEF('Because we want to know how the 2 lines are related to each other, and comparing the angles at the two crossings tells us!')};},{self:true});
+/* why = what changed, shown to the teacher on the card: one text, or one for each card; fresh = new cards; dev = only for phones or only for computers */
 /* ---- what changed in each level, newest last. who:'all' = new cards students get; 'teacher' = changes only the teacher reviews ---- */
 const UPDATES=[
-  {n:55,step:'rt1',who:'teacher',specs:()=>Object.values(RT1_CARDS)},
-  {n:55,step:'rt2',who:'teacher',specs:()=>Object.values(RT2_CARDS)},
+  {n:55,step:'rt1',fresh:1,who:'teacher',specs:()=>Object.values(RT1_CARDS)},
+  {n:55,step:'rt2',fresh:1,who:'teacher',specs:()=>Object.values(RT2_CARDS)},
   {n:1,step:'l3',who:'all',specs:()=>[PX_WATCH,PX_TRY]},
   {n:2,step:'l3',who:'teacher',specs:()=>[SPEC_BY_ID['How many different measures?'],SPEC_BY_ID['Parallel lines: click two angles']]},
   {n:3,step:'l3',who:'teacher',specs:()=>[PX_WATCH,SPEC_BY_ID['How many different measures?']]},
@@ -4579,25 +4589,25 @@ const UPDATES=[
   /* yellow box about angles (Alina, Dec 26) */
   {n:53,step:'tri1',who:'teacher',specs:()=>['tVX5','tCWJ'].map(srSpec)},
   /* build of Dec 27: angle numbers near the vertices, the word "crossing", smaller triangles, comments from the card list, concurrency points, and 15 random cards where only arcs and dots changed */
-  {n:54,step:'a0',who:'teacher',specs:()=>['4EX','BSK','N8X','88Y'].map(srSpec)},
-  {n:54,step:'a1',who:'teacher',specs:()=>['BJN','XY8','VQK','XRD'].map(srSpec)},
-  {n:54,step:'l1',who:'teacher',specs:()=>['7K4','EXW','PED','W45'].map(srSpec)},
-  {n:54,step:'l2',who:'teacher',specs:()=>['2FS','3BS','498','7BY','9TG','B2V','EKP','GEB','J3A','NAH','RRP','UKN','YA6'].map(srSpec)},
-  {n:54,step:'b3',who:'teacher',specs:()=>['X7J','YQH','77J','ESZ','HRY','V37'].map(srSpec)},
-  {n:54,step:'c4',who:'teacher',specs:()=>['cH5V','cTAE'].map(srSpec)},
-  {n:54,step:'conc1',who:'teacher',specs:()=>['xalt','xort','xinc','xcen','xbis','xhow','xmed','xpt','xplay'].map(srSpec)},
-  {n:54,step:'tri1',who:'teacher',specs:()=>['t99N','tB5X','tBS7','tCWJ','tDBM','tFVV','tP7V','tVX5','tWPC'].map(srSpec)},
-  {n:54,step:'tri2',who:'teacher',specs:()=>['t25X','t5GZ','tA4T','tCSX','tD4S','tH4K','tM23','tMYA','tZS4'].map(srSpec)},
-  {n:54,step:'tri3',who:'teacher',specs:()=>['t8TB','t8AZ','tURP'].map(srSpec)},
-  {n:54,step:'tri6',who:'teacher',specs:()=>['altout','alt','bis','median'].map(srSpec)},
-  {n:54,step:'iso1',who:'teacher',specs:()=>['baseang','ipera','ileg','apex','base','ibase','apexang','legs','iperx'].map(srSpec)},
-  {n:54,step:'iso2',who:'teacher',specs:()=>['jbac','j60','j45','jbat','jas','jrot','jang','jeq','jsa'].map(srSpec)},
-  {n:54,step:'iso3',who:'teacher',specs:()=>['ksid','kbld','knam','kdep','kgrp','knum'].map(srSpec)},
-  {n:54,step:'cm',who:'teacher',specs:()=>['cCXY'].map(srSpec)},
-  {n:54,step:'c1',who:'teacher',specs:()=>['cSS2'].map(srSpec)},
-  {n:54,step:'c3',who:'teacher',specs:()=>['eZJX'].map(srSpec)},
-  {n:54,step:'cz',who:'teacher',specs:()=>['c53M'].map(srSpec)},
-  {n:54,step:'c5',who:'teacher',specs:()=>['cSDB'].map(srSpec)}
+  {n:54,step:'a0',who:'teacher',why:{"4EX": "Back: “Adjacent: share a vertex…” on top, blinking", "BSK": "Back: the short rule flashes", "N8X": "Back: the short rule flashes", "88Y": "Both sides: arcs touch the sides, smaller dots at points"},specs:()=>['4EX','BSK','N8X','88Y'].map(srSpec)},
+  {n:54,step:'a1',who:'teacher',why:{"BJN": "Back: explains ∠ and m∠", "XY8": "Both sides: smaller triangle", "VQK": "Both sides: thinner angle numbers, closer to the vertex", "XRD": "Both sides: thinner angle numbers, closer to the vertex"},specs:()=>['BJN','XY8','VQK','XRD'].map(srSpec)},
+  {n:54,step:'l1',who:'teacher',why:{"7K4": "Front: shorter question", "W45": "Front: shorter question", "EXW": "Front: two bullets in the question. Back: “crossing” blinks on the drawing", "PED": "Front: two bullets in the question. Back: “crossing” blinks on the drawing"},specs:()=>['7K4','EXW','PED','W45'].map(srSpec)},
+  {n:54,step:'l2',who:'teacher',why:{"3BS": "Back: “crossing” blinks on the drawing", "498": "Back: “crossing” blinks on the drawing", "EKP": "Back: “crossing” blinks on the drawing", "RRP": "Back: “crossing” blinks on the drawing", "7BY": "Back: “crossing” blinks if both clicked angles are at the same crossing", "9TG": "Back: “crossing” blinks if both clicked angles are at the same crossing", "NAH": "Back: “crossing” blinks if both clicked angles are at the same crossing", "UKN": "Back: “crossing” blinks if both clicked angles are at the same crossing", "2FS": "Back: the sentence about the lines flashes", "B2V": "Back: the sentence about the lines flashes", "GEB": "Back: the sentence about the lines flashes", "J3A": "Back: the sentence about the lines flashes", "YA6": "Back: the sentence about the lines flashes"},specs:()=>['2FS','3BS','498','7BY','9TG','B2V','EKP','GEB','J3A','NAH','RRP','UKN','YA6'].map(srSpec)},
+  {n:54,step:'b3',who:'teacher',why:{"X7J": "Back: explains ∠ and m∠", "YQH": "Back: explains ∠ and m∠", "77J": "Both sides: arcs touch the sides, smaller dots at points", "ESZ": "Both sides: arcs touch the sides, smaller dots at points", "HRY": "Both sides: arcs touch the sides, smaller dots at points", "V37": "Both sides: arcs touch the sides, smaller dots at points"},specs:()=>['X7J','YQH','77J','ESZ','HRY','V37'].map(srSpec)},
+  {n:54,step:'c4',who:'teacher',why:{"cH5V": "Both sides, if angles are marked: thinner numbers, closer to the vertex", "cTAE": "Both sides: thinner angle numbers, closer to the vertex"},specs:()=>['cH5V','cTAE'].map(srSpec)},
+  {n:54,step:'conc1',who:'teacher',why:{"xalt": "Back: the name flashes", "xcen": "Back: a sentence about cardboard and physics", "xort": "Back: what “ortho-” means", "xinc": "Back: smaller circle that barely touches the sides", "xbis": "Back: the name flashes", "xmed": "Back: the name flashes", "xhow": "It is the first card of the topic now", "xpt": "Front: “of a triangle” added", "xplay": "Front: hints, thinner lines"},specs:()=>['xalt','xort','xinc','xcen','xbis','xhow','xmed','xpt','xplay'].map(srSpec)},
+  {n:54,step:'tri1',who:'teacher',why:{"t99N": "Both sides: thinner angle numbers, closer to the vertex", "tBS7": "Both sides: thinner angle numbers, closer to the vertex", "tDBM": "Both sides: thinner angle numbers, closer to the vertex", "tFVV": "Both sides: thinner angle numbers, closer to the vertex", "tP7V": "Both sides: thinner angle numbers, closer to the vertex", "tWPC": "Both sides: thinner angle numbers, closer to the vertex", "tB5X": "Back: smaller triangle", "tCWJ": "Front: no drawing. Back: smaller drawing", "tVX5": "Front: no drawing. Back: smaller drawing"},specs:()=>['t99N','tB5X','tBS7','tCWJ','tDBM','tFVV','tP7V','tVX5','tWPC'].map(srSpec)},
+  {n:54,step:'tri2',who:'teacher',why:{"t25X": "Both sides: thinner angle numbers, closer to the vertex", "tMYA": "Both sides: thinner angle numbers, closer to the vertex", "tZS4": "Both sides: thinner angle numbers, closer to the vertex", "t5GZ": "Back: smaller drawing", "tA4T": "Back: smaller drawing", "tH4K": "Back: smaller drawing", "tCSX": "Both sides: smaller triangle. Back: “We never assume…”", "tD4S": "Both sides: smaller triangle. Back: “We never assume…”", "tM23": "Both sides: smaller triangle. Back: “We never assume…”"},specs:()=>['t25X','t5GZ','tA4T','tCSX','tD4S','tH4K','tM23','tMYA','tZS4'].map(srSpec)},
+  {n:54,step:'tri3',who:'teacher',why:{"t8TB": "Both sides: smaller triangle", "t8AZ": "Both sides: arcs touch the sides, smaller dots at points", "tURP": "Both sides: arcs touch the sides, smaller dots at points"},specs:()=>['t8TB','t8AZ','tURP'].map(srSpec)},
+  {n:54,step:'tri6',who:'teacher',why:{"altout": "Back: thinner angle numbers, right at the arcs", "alt": "Back: thinner angle numbers, right at the arcs", "bis": "Back: thinner angle numbers, right at the arcs", "median": "Back: thinner angle numbers, right at the arcs"},specs:()=>['altout','alt','bis','median'].map(srSpec)},
+  {n:54,step:'iso1',who:'teacher',why:{"baseang": "Both sides: smaller triangle", "ileg": "Both sides: smaller triangle", "apex": "Both sides: smaller triangle", "base": "Both sides: smaller triangle", "ibase": "Both sides: smaller triangle", "apexang": "Both sides: smaller triangle", "legs": "Both sides: smaller triangle", "iperx": "New card: T5-BWR without a drawing", "ipera": "Front: sometimes the leg is given and the base is asked"},specs:()=>['baseang','ipera','ileg','apex','base','ibase','apexang','legs','iperx'].map(srSpec)},
+  {n:54,step:'iso2',who:'teacher',why:{"jbac": "Front: type “how many”", "j60": "Both sides: thinner angle numbers, closer to the vertex", "j45": "Front: “isosceles right triangle” in the question", "jbat": "Front: type the word “base” too", "jas": "Both sides: other letters for the points", "jrot": "Both sides: thinner angle numbers, closer to the vertex", "jang": "Both sides: thinner angle numbers, closer to the vertex", "jeq": "Back: smaller triangle", "jsa": "Both sides: other letters for the points"},specs:()=>['jbac','j60','j45','jbat','jas','jrot','jang','jeq','jsa'].map(srSpec)},
+  {n:54,step:'iso3',who:'teacher',why:{"ksid": "Both sides: other letters for the points", "kbld": "Front: a list to choose the name from, shorter words", "knam": "Front: shorter words", "kdep": "Both sides: other letters, shorter words", "kgrp": "Front: shorter words", "knum": "Both sides: other letters, shorter words"},specs:()=>['ksid','kbld','knam','kdep','kgrp','knum'].map(srSpec)},
+  {n:54,step:'cm',who:'teacher',why:{"cCXY": "Both sides: thinner angle numbers, closer to the vertex"},specs:()=>['cCXY'].map(srSpec)},
+  {n:54,step:'c1',who:'teacher',why:{"cSS2": "Both sides: arcs touch the sides, smaller dots at points"},specs:()=>['cSS2'].map(srSpec)},
+  {n:54,step:'c3',who:'teacher',why:{"eZJX": "Both sides: arcs touch the sides, smaller dots at points"},specs:()=>['eZJX'].map(srSpec)},
+  {n:54,step:'cz',who:'teacher',why:{"c53M": "Both sides: arcs touch the sides, smaller dots at points"},specs:()=>['c53M'].map(srSpec)},
+  {n:54,step:'c5',who:'teacher',why:{"cSDB": "Both sides: thinner angle numbers, closer to the vertex"},specs:()=>['cSDB'].map(srSpec)}
 ];
 
 /* ================= Mastery: graduate → green, master → gold ================= */
@@ -6028,6 +6038,7 @@ function cloudMerge(R){if(!R||typeof R!=='object')return false;const L=ST;let ch
   L.gm=L.gm||{};Object.entries(R.gm||{}).forEach(([sid,g])=>{const l=L.gm[sid];if(!l){L.gm[sid]=g;ch=true;return;}
     l.st=l.st||{};Object.entries(g.st||{}).forEach(([k,v])=>{if((l.st[k]||0)<v){l.st[k]=v;ch=true;}});l.mast=l.mast||[];(g.mast||[]).forEach(k=>{if(!l.mast.includes(k)){l.mast.push(k);ch=true;}});});
   L.mp=L.mp||{};Object.entries(R.mp||{}).forEach(([k,v])=>{if((L.mp[k]||0)<v){L.mp[k]=v;ch=true;}});
+  Object.entries(R.updd||{}).forEach(([d,V])=>Object.entries(V||{}).forEach(([k,v])=>{const D=((L.updd=L.updd||{})[d]=L.updd[d]||{});if((D[k]||0)<v){D[k]=v;ch=true;}}));
   L.upd=L.upd||{};Object.entries(R.upd||{}).forEach(([k,v])=>{if((L.upd[k]||0)<v){L.upd[k]=v;ch=true;}});
   L.lv=L.lv||{};Object.entries(R.lv||{}).forEach(([k,v])=>{if(!L.lv[k]||(L.lv[k].total||0)<(v.total||0)){L.lv[k]=v;ch=true;}});
   L.res=L.res||{};Object.entries(R.res||{}).forEach(([k,v])=>{const l=L.res[k];if(!l||((l.log||[]).length<(v.log||[]).length&&!(L.done||[]).includes(k))){L.res[k]=v;ch=true;}});
@@ -6174,7 +6185,7 @@ function wswBack(on,f){document.querySelectorAll('.wswback').forEach(x=>x.remove
 function oneCard(spec,st){const k=spec.srk||(srIs(st.id)?srKind(spec.id,st.id):''),s=k?{...spec,srk:k}:spec,q=[s],c=orderedCtrl(q);
   if(k)c.result=(x,ok,inst)=>{if(x!==s||(ok!==true&&ok!==false))return;SRSKIP.delete(srKey(k));
     /* a topic with a NEW tag that wasn't started yet still opens as a whole later, not only its changed cards */
-    SR_IDS.filter(id=>srLv(id).includes(k)&&!srBegun(id)&&pendUpd(id).length).forEach(id=>{const u=updRec(id);u.st=1;ST.updn=ST.updn||{};ST.updn[id]=u;});
+    SR_IDS.filter(id=>srLv(id).includes(k)&&!srBegun(id)&&pendUpd(id).length).forEach(id=>{const u=updRec(id);u.st=1;ST.updn=ST.updn||{};ST.updn[updAt(id)]=u;});
     srResult(s,ok,null,inst);SRHELP=[];};
   return c;}
 function wswRows(){const M=whoMap(),rows=[];
@@ -6766,7 +6777,7 @@ function srJoin(L,R){if(!R||!R.c)return L;if(!L||!L.c)return R;const o={day:Math
   Object.keys(o.m).forEach(g=>{if(!o.c[g])delete o.m[g];});return o;}
 {const _ls=loadStore;loadStore=function(){_ls.apply(this,arguments);srGo();};
  const _cm=cloudMerge;cloudMerge=function(R){const L=ST.sr?JSON.parse(JSON.stringify(ST.sr)):null,ch=_cm.apply(this,arguments);if(R&&typeof R==='object')ST.sr=srJoin(L,R.sr)||undefined;const a=JSON.stringify(ST.sr);try{srInit();}catch(e){console.error(e);}return ch||a!==JSON.stringify(L)||a!==JSON.stringify(ST.sr);};
- const _tr=teacherReset;teacherReset=function(id){if(srIs(id)){const o=srStore();o.rst[id]=NOW();SR_ALL[id].forEach(k=>{delete o.c[k];const m=srMg(k);if(m&&(o.j[k]||o.m[m.n])){delete o.j[k];if(o.m[m.n]||!m.K.some(x=>o.j[x])){delete o.m[m.n];delete o.c[m.n];}}});if(o.fst)delete o.fst[id];delete o.open['>'+id];delete o.k[id];if(o.pop)delete o.pop[id];updSeen(id);if(ST.updn)delete ST.updn[id];if(id==='conc1')delete ST.conc;}return _tr.apply(this,arguments);};}
+ const _tr=teacherReset;teacherReset=function(id){if(srIs(id)){const o=srStore();o.rst[id]=NOW();SR_ALL[id].forEach(k=>{delete o.c[k];const m=srMg(k);if(m&&(o.j[k]||o.m[m.n])){delete o.j[k];if(o.m[m.n]||!m.K.some(x=>o.j[x])){delete o.m[m.n];delete o.c[m.n];}}});if(o.fst)delete o.fst[id];delete o.open['>'+id];delete o.k[id];if(o.pop)delete o.pop[id];if(ST.updn){delete ST.updn[updAt(id)];delete ST.updn[id];}updSeen(id);if(id==='conc1')delete ST.conc;}return _tr.apply(this,arguments);};}
 /* ---------- a session: missed card again, then due cards (not green first), then new ones; review cards from other levels in between ---------- */
 let SRSKIP=new Set(),SRLASTK={},SRTOP=null,SRHELP=[],RVONLY=false,RVBTN=false;
 const srSpec=k=>SRS[k]?{...SRS[k]}:k==='median'||k==='bis'?tConstruct(k,Math.random()<.5?6:7):k==='alt'?tConstruct('alt',6):k==='altout'?ALTOUT:isoTap(k);
@@ -6837,10 +6848,10 @@ const srRvPush=(k,fst)=>{const spec=srCard(k);if(fst)spec.fst=fst;const h=STEPS.
 /* the round of updated cards: an answer there counts like any other answer, so the card isn't due again right after (Alina, Dec 24) */
 /* teacher view, a topic with a NEW tag (Alina, Dec 26: "see how the topic works for students"): not started = the whole topic as a student gets it. Started: first
    the cards with changes that weren't answered yet, in the order of the topic. The tag stays until every changed card was answered. ST.updn[id] = {at: last update, k: [answered], st: started this way} */
-const updKey=s=>srKey(srKind(s.id)||s.id),updRec=id=>{const m=Math.max(0,...pendUpd(id).map(u=>u.n)),r=(ST.updn||{})[id];return r&&r.at===m?r:{at:m,k:[],st:0};};
+const updKey=s=>srKey(srKind(s.id)||s.id),updRec=id=>{const m=Math.max(0,...pendUpd(id).map(u=>u.n)),r=(ST.updn||{})[updAt(id)];return r&&r.at===m?r:{at:m,k:[],st:0};};
 const updLeft=id=>{const r=updRec(id);return updSpecs(pendUpd(id)).filter(s=>!r.k.includes(updKey(s)));};
-function updNow(id){if(!TEACHER)return [];const pu=pendUpd(id);if(!pu.length)return [];const r=updRec(id);if(!srBegun(id)){if(!r.st&&id==='conc1')delete ST.conc;r.st=1;}if(r.st){ST.updn=ST.updn||{};ST.updn[id]=r;}if(r.st&&srLeft(id))return [];return pu;}
-function updDone(s){if(!TEACHER)return;const k=srKey(s.srz||s.srk);SR_IDS.forEach(id=>{const pu=pendUpd(id);if(!pu.length||!updSpecs(pu).some(x=>updKey(x)===k))return;const r=updRec(id);if(!r.k.includes(k))r.k.push(k);ST.updn=ST.updn||{};ST.updn[id]=r;if(!updLeft(id).length){updSeen(id);delete ST.updn[id];}});}
+function updNow(id){if(!TEACHER)return [];const pu=pendUpd(id);if(!pu.length)return [];const r=updRec(id);if(!srBegun(id)){if(!r.st&&id==='conc1')delete ST.conc;r.st=1;}if(r.st){ST.updn=ST.updn||{};ST.updn[updAt(id)]=r;}if(r.st&&srLeft(id))return [];return pu;}
+function updDone(s){if(!TEACHER)return;const k=srKey(s.srz||s.srk);SR_IDS.forEach(id=>{const pu=pendUpd(id);if(!pu.length||!updSpecs(pu).some(x=>updKey(x)===k))return;const r=updRec(id);if(!r.k.includes(k))r.k.push(k);ST.updn=ST.updn||{};const at=updAt(id);ST.updn[at]=r;if(!updLeft(id).length){updSeen(id);delete ST.updn[at];}});}
 const updSort=(id,S)=>{const L=srLv(id),F=SR_FIRST[id],at=s=>{const k=srKind(s.id);if(F&&F[0]===k)return id==='iso2'?L.indexOf('jeq')-.5:-1;const n=L.indexOf(k);return n<0?999:n;};return S.map((s,n)=>[s,at(s),n]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);};
 function updCtrl(id,pu){const L=srLv(id),o=srStore(),c=blockCtrl(updSort(id,updLeft(id)).map(s=>{const k=srKind(s.id),one=SR_MG.find(m=>m.one===k&&m.g.includes(srG()));
     if(one&&o.c[one.n])return {...s,srk:one.n};if(k&&SR_FIRST[id]&&SR_FIRST[id][0]===k)return {...s,srk:k,fst:id};if(!k||!L.includes(k))return s;const key=srKey(k);return key===k?{...s,srk:k}:{...s,srk:key,srz:k};}));
