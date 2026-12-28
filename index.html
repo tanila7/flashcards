@@ -388,10 +388,10 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 .cnc .chintw{border:0;background:none;padding:6px 7px;margin:-6px -4px;font:600 11.5px/1 Nunito,sans-serif;color:var(--muted);text-decoration:underline;cursor:pointer}.cnc .cback{align-self:flex-start}
 .cnc .crow{position:relative}.cnc .cmenu{position:absolute;z-index:4;left:0;top:calc(100% - 6px);display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:9px;box-shadow:0 6px 20px rgb(0 0 0/.22);overflow:hidden}.cnc .cmenu button{border:0;background:none;color:var(--ink);font:600 14px/1.2 Nunito,sans-serif;text-align:left;padding:8px 12px;cursor:pointer;white-space:nowrap}.cnc .cmenu button:hover{background:color-mix(in srgb,var(--muted) 14%,transparent)}.cnc .cmenu button+button{border-top:1px solid var(--line)}.cnc .chint .chb{display:flex;gap:14px;margin-top:3px}.cnc .chint .chb button{border:0;background:none;padding:3px 0;font:700 13px/1.1 Nunito,sans-serif;color:var(--ink);text-decoration:underline;cursor:pointer}
 .cnc.free .crow{grid-template-columns:1fr auto}.cnc .cfound{font-weight:700;color:var(--good);border-radius:8px}@keyframes cncfl{25%,75%{background:color-mix(in srgb,var(--good) 45%,transparent)}50%{background:none}}.cnc .cfound.fl{animation:cncfl 1.5s 1}.cnc .cfind{display:flex;align-items:center;gap:9px;font-weight:800;border:1.5px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);color:var(--ink);font-family:Nunito,sans-serif;font-size:17px;cursor:pointer}.cnc .cfind .ck{flex:none;pointer-events:none}
-.cnc .crep{position:absolute;right:0;top:-31px;font-size:13px;padding:3px 9px}#thcard:has(.cnc){min-height:0;padding:8px 8px 20px;justify-content:flex-start}#thcard .ref:has(.cnc){width:100%}#thcard:has(.cnc) .rtitle{margin-bottom:4px}
-@media(max-width:600px){.cnc .crep span{display:none}.cnc{flex-direction:column;gap:4px}.cnc .cbox{flex:none}.cnc .cside{width:auto;gap:3px}.cnc .crow{padding:2px 0;grid-template-columns:1fr 56px 70px}.cnc .crow small{display:inline}.cnc .ck{width:27px;height:27px}.cnc .cpop{font-size:16px;padding:8px 10px 11px}.cnc .cpop h2{font-size:17px}.cnc svg text{font-size:13px;stroke-width:3px}.cnc svg .cpct{font-size:27px}.cnc .ch button{height:27px;font-size:13px}.cnc .cq span{min-width:150px}}
+.cnc .cfs,.cnc .chz{display:flex;flex-direction:column;gap:6px}.cnc .cfs:empty{display:none}.cnc .chs{display:flex;flex-direction:column;gap:4px;font-size:13.5px;line-height:1.25;font-weight:600}.cnc .chs>div{background:var(--csoft);border-radius:8px;padding:4px 8px}.cnc .chs>div:last-child:not(:first-child){animation:cncpop .3s}.cnc .crep{position:absolute;right:0;top:-31px;font-size:13px;padding:3px 9px}#thcard:has(.cnc){min-height:0;padding:8px 8px 20px;justify-content:flex-start}#thcard .ref:has(.cnc){width:100%}#thcard:has(.cnc) .rtitle{margin-bottom:4px}
+@media(max-width:600px){.cnc .cfs{flex-direction:row;gap:14px}.cnc .cfind{padding:3px 10px}.cnc .chz{min-height:124px;gap:4px}.cnc .chelp{padding:5px 14px}.cnc .chs{font-size:13px;line-height:1.2}.cnc .chs>div{padding:3px 8px}.cnc .crep span{display:none}.cnc{flex-direction:column;gap:4px}.cnc .cbox{flex:none}.cnc .cside{width:auto;gap:3px}.cnc .crow{padding:2px 0;grid-template-columns:1fr 56px 70px}.cnc .crow small{display:inline}.cnc .ck{width:27px;height:27px}.cnc .cpop{font-size:16px;padding:8px 10px 11px}.cnc .cpop h2{font-size:17px}.cnc svg text{font-size:13px;stroke-width:3px}.cnc svg .cpct{font-size:27px}.cnc .ch button{height:27px;font-size:13px}.cnc .cq span{min-width:150px}}
 /* cards after the play card, and Isosceles 1 and 2 */
-.opt-btn:has(>.ccap){flex-direction:column;justify-content:space-between}.ccap{display:block;font-size:15px;font-weight:600;line-height:1.2;padding:0 2px 3px}.cen{color:#d1107e}@media(prefers-color-scheme:dark){.cen{color:#ff7cc8}}
+.opt-btn:has(>.ccap){flex-direction:column;justify-content:space-between}.ccap{display:block;font-size:15px;font-weight:600;line-height:1.2;padding:0 2px 3px}.cen,.ckey{color:#d1107e}@media(prefers-color-scheme:dark){.cen,.ckey{color:#ff7cc8}}.ckey{font-weight:800}.cagain{border:1px solid var(--line);background:none;color:var(--muted);border-radius:10px;padding:6px 11px;font:600 14px/1.2 Nunito,system-ui,sans-serif;cursor:pointer}.cagain:hover{color:var(--ink)}.cplayhow{text-align:center;font-size:15px;color:var(--muted);margin:0 0 4px}
 @keyframes cname{0%,100%{background:transparent}50%{background:color-mix(in srgb,#ffb800 38%,transparent)}}.ntq{white-space:nowrap}.ntq .nt{font-size:1.08em}@media(max-width:600px){.opt-btn .cpic circle{r:9px}.opt-btn .cpic [stroke-width]{stroke-width:1.3px}}.cans{text-align:center;font-size:19px;line-height:1.35;margin:2px 0 8px}.cans .cname{display:table;margin:2px auto 0;padding:0 8px;font-size:1.25em}.cname{border-radius:6px;padding:0 3px;margin:0 -3px;animation:cname .8s .6s 3}
 .ctrio{display:flex;justify-content:center;gap:10px;width:100%;margin:2px auto 4px}.ctrio>div{flex:1 1 0;min-width:0;max-width:230px;font-size:16px;line-height:1.25;font-weight:600}.ctrio svg{width:100%!important;height:auto!important;display:block;margin:0!important}
 .crows{display:flex;flex-direction:column;gap:10px;margin:6px auto 4px}.crows.tab .crw{display:grid;grid-template-columns:150px auto;align-items:center;gap:12px;text-align:left;font-size:20px;font-weight:600}.crows .cro{display:flex;gap:8px;justify-content:center}.crows .gopt{font-size:18px;min-width:48px}.crows .gopt.right{border-color:var(--good);background:var(--good-soft)}.crows .gopt.wrong{border-color:var(--bad);background:var(--bad-soft)}
@@ -3354,7 +3354,7 @@ function frontHTML(s,q){
   else if(q.kind==='click'){h+=`<div class="numrow"><span class="selinfo" id="selinfo">${s.sel?s.sel.size:0} picked</span>${done?'':`<button class="btn primary chk" id="checkclick" ${(s.sel&&s.sel.size)?'':'disabled'}>Check</button>`}</div>`;}
   else if(q.kind==='multi'){const cls=q.figOpts?(q.cols===3?'figopts g3':'figopts'):q.cols===4?'four':q.cols===3?'three':'';s.msel=s.msel||new Set();
     h+=`<div class="opts ${cls}">${q.opts.map((o,k)=>{let c=s.msel.has(k)?'picked':'';if(done){c=q.correct.includes(k)?(s.msel.has(k)?'right':'missed'):s.msel.has(k)?'wrong':'';}
-      return `<button class="opt-btn ${c}" data-m="${k}" ${done?'disabled':''}>${o}</button>`;}).join('')}</div>${done?'':`<div class="numrow"><button class="btn primary chk" id="checkmulti">Check</button></div>`}`;}
+      return `<button class="opt-btn ${c}" data-m="${k}" ${done?'disabled':''}>${o}</button>`;}).join('')}</div>${done?'':`<div class="numrow">${q.beside||''}<button class="btn primary chk" id="checkmulti">Check</button></div>`}`;}
   else if(q.kind==='two'){s.pa=s.pa??null;s.pb=s.pb??null;const row=(part,key)=>`<div class="twolab">${part.label}</div><div class="opts four">${part.opts.map((o,k)=>{let c=s[key]===k?'picked':'';if(done)c=part.ok.includes(k)?'right':s[key]===k?'wrong':'';
       return `<button class="opt-btn ${c}" data-${key}="${k}" ${done?'disabled':''}>${o}</button>`;}).join('')}</div>`;
     if(q.build){const rawL=k=>k===null?'_ _':String(q.partA.opts[k]).replace(/<[^>]+>/g,'');const sk=s.pb===null?null:SYMOPTS[s.pb].k;const txt=rawL(s.pa);
@@ -4626,7 +4626,8 @@ const UPDATES=[
   {n:56,step:'a1',who:'teacher',why:{"XRD": "Front: the question mark is twice as big"},specs:()=>['XRD'].map(srSpec)},
   {n:56,step:'tri1',who:'teacher',why:{"tP7V": "Front: the question mark is twice as big"},specs:()=>['tP7V'].map(srSpec)},
   {n:56,step:'c4',who:'teacher',why:{"cH5V": "Front: the question mark is twice as big"},specs:()=>['cH5V'].map(srSpec)},
-  {n:56,step:'cm',who:'teacher',why:{"cWHA": "Both sides: the question marks are twice as big"},specs:()=>['cWHA'].map(srSpec)}
+  {n:56,step:'cm',who:'teacher',why:{"cWHA": "Both sides: the question marks are twice as big"},specs:()=>['cWHA'].map(srSpec)},
+  {n:57,step:'conc1',who:'teacher',why:{"xplay": "Front: “Done” says if it’s right, a tiny pink point when the triangle is gone, hints stay (up to 3). At the end: key words in pink", "xmed": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xbis": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xalt": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xpt": "Back: a new sentence, key words in pink"},specs:()=>['xplay','xmed','xbis','xalt','xpt'].map(srSpec)}
 ];
 
 /* ================= Mastery: graduate → green, master → gold ================= */
@@ -4696,7 +4697,7 @@ let TH=null;
 const thOK=s=>(TEACHER||isDone(s.id))&&thIds(s.id).length>0;
 const thLevels=()=>STEPS.filter(thOK);
 /* teacher only: which reference sheets changed, and when (a dot on the 📖 button until you open that sheet) */
-const REF_CHANGED={'Ref: iso2-1':['Dec 28','new drawings for the two theorems, “Base Angles Theorem Converse”'],'Ref: iso3-1':['Dec 28','full names of the theorems'],'Ref: iso3-2':['Dec 28','“from the same vertex” is gone, capital letters in parentheses'],'Ref: b3-1':['Dec 25','m∠ABC no longer says "in degrees"'],'Ref: l1-1':['Dec 24','the transversal is easier to see in dark mode'],'Ref: l1-2':['Dec 24','the transversal is easier to see in dark mode'],'Ref: l3-2':['Dec 24','the 90° drawing is gone'],'Ref: c1-1':['Dec 24','the Play buttons no longer cover the names on a phone']};
+const REF_CHANGED={'Ref: conc-names':['Dec 28','key words in pink'],'Ref: pinkfree':['Dec 28','a tiny pink point when the pink triangle is gone'],'Ref: iso2-1':['Dec 28','new drawings for the two theorems, “Base Angles Theorem Converse”'],'Ref: iso3-1':['Dec 28','full names of the theorems'],'Ref: iso3-2':['Dec 28','“from the same vertex” is gone, capital letters in parentheses'],'Ref: b3-1':['Dec 25','m∠ABC no longer says "in degrees"'],'Ref: l1-1':['Dec 24','the transversal is easier to see in dark mode'],'Ref: l1-2':['Dec 24','the transversal is easier to see in dark mode'],'Ref: l3-2':['Dec 24','the 90° drawing is gone'],'Ref: c1-1':['Dec 24','the Play buttons no longer cover the names on a phone']};
 const refChgKey=id=>id+'|'+(REF_CHANGED[id]||[''])[0];
 /* the dot goes away when the deck is opened, the "Changed" line shows only the first time the card is opened (Alina, Dec 24) */
 const refChgIn=sid=>TEACHER?[...new Set((thIds(sid)||[]).flat(3).filter(sp=>sp&&REF_CHANGED[sp.id]).map(sp=>refChgKey(sp.id)))]:[];
@@ -5434,11 +5435,13 @@ const hints=(id,how,h,eq)=>{const always=id==='small'||id==='gone';
 const TRY=[['Make it <b>really small</b>','1% or less',''],['Make it <b>really big</b>','25% or more','Pick a height for at least one vertex. Then put two vertices on the same side of the height.'],['Make it <b>bigger than the whole triangle</b>','','Pick a height for at least one vertex, put two vertices on the same side of it, and make one angle very obtuse.'],
  ['Make it go <b>partly outside</b>','','Pick a height for at least one vertex. Then put two vertices on the same side of the height.'],['Make it go <b>completely outside</b>','','Pick at least 2 heights. Then make the angle obtuse at the vertex that doesn\'t have a height.'],['Make it <b>disappear for good</b>, even when you move the vertices','','Pick the same kind of segment for all three vertices.']];
 const HINT3=['Look at the <b>names</b> of your segments.','What if some of them were <b>the same</b>?','Pick the <b>same special segment</b> at all three vertices.'],SOON='Not so soon! Try first.',MORE3=n=>`Try a combination you haven't tried yet that is similar to the solution${n>1?'s':''} you found.`;
+/* the hints of "never makes a pink triangle": f = kinds found so far. They stay on the screen until the next solution (Alina, Dec 28) */
+const HINTN=f=>{const n=f.length,L=K.filter(t=>!f.includes(t)).map(t=>'3 '+PLUR[t]),U=f.map(t=>'3 '+PLUR[t]).join(' and ');return n?[MORE3(n),`In ${n>1?'both of your solutions':'your solution'}, you picked the <b>same special segment</b> at all three vertices.`,n>1?`You used ${U}. Which special segment is left?`:`You used ${U}. Now try ${L.join(' or ')}.`]:HINT3;};
 const PINK='<span class="hotw">pink triangle</span>';
 
 /* host: an empty element. st: a plain object that keeps everything, so the card can be drawn again at any time.
    o.free: only play. o.look: only play, starts with 3 segments of this kind, which stay for the first 30 seconds; o.close(): its button. o.done(): the end, now the statement comes.
-   o.more(): "Play more" was picked. o.keep(x): save the progress. o.replay: show "Replay" */
+   o.bare: only play, with nothing beside the drawing. o.more(): "Play more" was picked. o.keep(x): save the progress. o.replay: show "Replay" */
 return function(host,st,o={}){
   const free=!!o.free;/* only play: no lists to finish */const play=()=>free||st.ph==='more',touch=matchMedia('(hover:none)').matches,LOCK=3e4,locked=()=>!!o.look&&Date.now()-st.t0<LOCK;
   host.innerHTML=`<div class="cnc${free?' free':''}"><div class="cbox"><svg role="img" aria-label="Triangle with vertices that you can move"></svg><div class="cpop" role="dialog" aria-live="assertive" hidden></div></div><div class="cside" hidden></div>${o.replay&&!free?'<button class="cb crep" type="button" title="Replay from the beginning">↺<span> Replay</span></button>':''}</div>`;
@@ -5454,7 +5457,7 @@ return function(host,st,o={}){
   const pct=(p=st.P)=>{if(gone(p))return 0;const v=100*area(pink(p,st.sel))/area(p);return v<9.95?Math.max(.1,Math.round(v*10)/10):Math.round(v);};
   function now(p=st.P){const f={};if(!full())return f;const v=pct(p),g=gone(p);f.gone=g;f.small=v<=1;f.big=v>=25;f.over=v>100;if(!g){const q=pink(p,st.sel),D=q.map(v=>outBy(v,p)*view.s);
     /* completely outside: no overlap that anyone could see. Never possible with fewer than 2 heights */f.out=heights()>1&&D.some(d=>d>3)&&common(q,p)<.01*Math.min(area(q),area(p));f.part=f.out||D.some(d=>d>3);}return f;}
-  const phone=()=>W<430,keep=()=>{if(o.keep)o.keep({p:st.ph,l:st.lists,f:st.found,g:st.got,s:st.sets});};
+  const phone=()=>W<430,keep=()=>{if(o.keep)o.keep({p:st.ph,l:st.lists,f:st.found,g:st.got,s:st.sets,h:st.hn});};
 
   /* ---- drawing ---- */
   const rect=()=>phone()?{l:36,r:36,t:70,b:70}:{l:62,r:62,t:44,b:44};
@@ -5479,8 +5482,11 @@ return function(host,st,o={}){
       for(let t=t0;t<=t1;t+=.1)pad.push([...Object.values(add(p[k],d,t)),3]);h+=ln(p[k],F[k],col,1.9);}
     for(let k=0;k<3;k++){const a=p[k],b=p[(k+1)%3];segs.push([a,b]);h+=ln(a,b,'var(--ink)',1.7);for(let t=0;t<1;t+=.08)pad.push([...Object.values(add(a,sub(b,a),t)),4]);}
     if(non&&o.look){const c=q[0];h+=`<circle class="ring" cx="${c.x}" cy="${c.y}" r="6" fill="none" stroke="var(--hot)" stroke-width="3"/><circle class="cpt" cx="${c.x}" cy="${c.y}" r="6.5" fill="var(--hot)" stroke="var(--card)" stroke-width="1.5"/>`;pad.push([c.x,c.y,60]);[-18,18].forEach(z=>pad.push([c.x+z,c.y,30],[c.x,c.y+z,30]));}
+    else if(non)pad.push([q[0].x,q[0].y,60]);
     let M=null;if(!busy){M=measure(p,F,q,non);h+=M.marks;M.place([]);F.forEach((f,k)=>{if(sel[k]==='alt')[[0,0],[10,0],[-10,0],[0,10],[0,-10]].forEach(z=>pad.push([f.x+z[0],f.y+z[1],25]));});M.L.forEach(l=>{if(!l.hide)[-.5,0,.5].forEach(z=>pad.push([l.x+l.w*z,l.y,st.sel.every(Boolean)?6:25]));});}
     for(let k=0;k<3;k++){h+=`<g class="cv" data-k="${k}"><circle cx="${p[k].x}" cy="${p[k].y}" r="26" fill="transparent"/><circle cx="${p[k].x}" cy="${p[k].y}" r="10" fill="#2f6fde" stroke="var(--card)" stroke-width="2.5"/></g>`;pad.push([p[k].x,p[k].y,40]);[[-12,0],[12,0],[0,-12],[0,12]].forEach(z=>pad.push([p[k].x+z[0],p[k].y+z[1],25]));}
+    /* the pink triangle is gone: a tiny pink point where the three segments meet, also on top of a vertex (Alina, Dec 28) */
+    if(non&&!o.look)h+=`<circle class="cdot" cx="${clip(q[0].x)}" cy="${clip(q[0].y)}" r="4" fill="var(--hot)" stroke="var(--card)" stroke-width="1" pointer-events="none"/>`;
     svg.setAttribute('viewBox',`0 0 ${W} ${H}`);let B=[];if(!busy){svg.innerHTML=h;B=chips(p,pad);M.place(B.filter((b,k)=>shown(k)));labels=M.L.filter(l=>!l.hide);h+='<g>'+labels.map(l=>`<text class="${l.c}" x="${l.x.toFixed(1)}" y="${l.y.toFixed(1)}" style="${l.col?`fill:${l.col};`:''}${l.fs?`font-size:${l.fs}px`:''}">${l.t}</text>`).join('')+'</g>';}
     if(all){const v=pct(),t=v>1000?'over 1000%':v+'%';spot=blank(t,segs,p,B,busy?[]:labels);h+=`<text class="cpct" x="${spot.x}" y="${spot.y}">${t}</text>`;}
     svg.innerHTML=h;if(!busy&&!moved)putPop();}
@@ -5548,17 +5554,17 @@ return function(host,st,o={}){
     pick:()=>['<h2>Pick a special segment to draw from each vertex.</h2>',[['OK',()=>{st.fl=1;root.classList.add('flash');later(()=>root.classList.remove('flash'),1500);}]]],
     big:()=>[`<h2>Look, a pink triangle!</h2>Your three segments make it. Move the vertices around. Can you make it really small? Really big? Bigger than the whole triangle? Go outside? Disappear?<p>Watch the <b>percent</b>. It shows how big the pink triangle is compared to the whole triangle.</p>`,[['Let\'s go',()=>st.lists.length?list0():say('set')]]],
     set:()=>['For each set of special segments you choose, the tasks on the list <b>might or might not be possible</b>. Try to figure out which are impossible, if any.',[['OK',list0]]],
-    wrong:a=>[`<h2>Not yet!</h2>Your answer is wrong for:<br>${a.map(id=>`<b>${LIST.find(l=>l[0]===id)[1]}</b>`).join('<br>')}<p>Try again, or click a hint if you need any.</p>`,[['OK']]],
+    wrong:a=>[`<h2>Not yet!</h2>Your answer is wrong for:<br>${a.map(id=>`<b>${LIST.find(l=>l[0]===id)[1]}</b>`).join('<br>')}`,[['OK']]],
     /* all: everything on the list was possible */
     right:all=>[`<h2>All correct!</h2>Can you pick a combination of segments that makes ${all?'one of the tasks <b>impossible</b>, no matter how you move the vertices':'the impossible tasks <b>possible</b>'}?<p>Click a hint if you need any.</p>`,[['OK']]],
     hint:t=>[t,[['OK']]],
     /* auto: right after a finished list, not from the button */
-    sec:auto=>[`<h2>${auto?'All correct!<br>':''}In a second!</h2>We have to talk about something first. Try to pick a combination of special segments such that the pink triangle <b>never appears</b>, no matter how you move the vertices.`,[['OK']]],
-    have:auto=>{const f=st.found.map(t=>'<b>3 '+PLUR[t]+'</b>'),n=f.length;return [`${auto?'<h2>All correct!</h2>':''}You already found ${n>1?'combinations that never make':'a combination that never makes'} a pink triangle: ${f.join(' and ')}.<p>Do you think ${n>1?'these are the only solutions':'this is the only solution'}?</p>`,[['Yes',()=>say('more',false)],['No',()=>say('more',true)]]];},
+    sec:auto=>[`${auto?'<h2>Correct!</h2>Now try':'<h2>In a second!</h2>We have to talk about something first. Try'} to pick a combination of special segments such that the pink triangle <b>never appears</b>, no matter how you move the vertices.`,[['OK']]],
+    have:auto=>{const f=st.found.map(t=>'<b>3 '+PLUR[t]+'</b>'),n=f.length;return [`${auto?'<h2>Correct!</h2>':''}You already found ${n>1?'combinations that never make':'a combination that never makes'} a pink triangle: ${f.join(' and ')}.<p>Do you think ${n>1?'these are the only solutions':'this is the only solution'}?</p>`,[['Yes',()=>say('more',false)],['No',()=>say('more',true)]]];},
     good:n=>[`<h2>Good job!</h2>Do you think ${n>1?'these are the only solutions':'this is the only solution'}?`,[['Yes',()=>say('more',false)],['No',()=>say('more',true)]]],
     more:ok=>[`<h2>${ok?'Right, there is another one!':'There is another one!'}</h2>Try to find it.`,[['OK',()=>side0()]]],
     /* no way around the statement: it comes after "Move on", here or later */
-    end:()=>['<h2>Good job! You found all three!</h2>',[['Move on',()=>{if(o.done)o.done();}],['Play more',()=>{st.ph='more';st.open=-1;keep();side0();if(o.more)o.more();}]]]};
+    end:auto=>[`<h2>${auto?'Correct!':'Good job!'} You found all three!</h2>`,[['Move on',()=>{if(o.done)o.done();}],['Play more',()=>{st.ph='more';st.open=-1;keep();side0();if(o.more)o.more();}]]]};
   const list0=()=>{st.ph='list';side0();};
   function say(k,a){st.msg={k,a};showMsg(true);}
   function showMsg(fresh){const m=st.msg;pop.hidden=!m;root.classList.toggle('frozen',!!m);if(!m)return;const [t,B]=MSG[m.k](m.a);
@@ -5580,7 +5586,7 @@ return function(host,st,o={}){
   function hintBox(id){const d=st.hd;if(!d||d.id!==id)return '';if(!d.how)return `<div class="cmenu"><button type="button" data-how="yes">How to make this possible</button><button type="button" data-how="no">How to make this impossible</button></div>`;
     const L=hints(id,d.how,setH(),same()),n=Math.min(d.n,L.length-1);return `<div class="chint">${L[n]}<div class="chb">${n<L.length-1?'<button type="button" class="chn">Next hint</button>':''}<button type="button" class="chx">Close</button></div></div>`;}
   const HOW=`<div class="chow">${touch?'Tap':'Point at'} a vertex to change its segment.</div>`;
-  function side0(){const was=side.hidden;root.classList.toggle('free',play());side.hidden=!free&&st.ph==='pick';if(!side.hidden)sideDraw();press();if(was!==side.hidden||phone())measureBox(true);}
+  function side0(){const was=side.hidden;root.classList.toggle('free',play());side.hidden=!!o.bare||!free&&st.ph==='pick';if(!side.hidden)sideDraw();press();if(was!==side.hidden||phone())measureBox(true);}
   /* from the second list on: a "?" blinks now and then in the square of everything that was never done; it rests while the line is marked "not possible" */
   const never=id=>st.lists.length>0&&!st.over&&!st.ans[id]&&!st.got.includes(id);
   const ck=(id,no)=>`<button type="button" class="ck${no?' no':''}${st.ans[id]===(no?'no':'did')?' on':''}${!no&&never(id)?' q':''}" data-id="${id}" data-no="${no?1:''}" aria-label="${no?'not possible':'I did it'}">✓</button>`;
@@ -5596,8 +5602,8 @@ return function(host,st,o={}){
       side.querySelectorAll('.cmenu button').forEach(b=>b.onclick=()=>re({...st.hd,how:b.dataset.how}));
       const nx=side.querySelector('.chn'),cx=side.querySelector('.chx'),mo=side.querySelector('.cready');if(nx)nx.onclick=()=>re({...st.hd,n:st.hd.n+1});if(cx)cx.onclick=()=>re(null);if(mo)mo.onclick=()=>{if(!st.msg&&!drag)moveOn();};
       const d=side.querySelector('.cdone');if(d)d.onclick=check;}
-    else if(st.ph==='never'){const kinds=st.found.map(t=>`<div class="cfound">✓ 3 ${PLUR[t]}</div>`).join('');side.innerHTML=`<h3>Find a combination of segments that <span class="hotw">never</span> makes a ${PINK}.</h3>${HOW}${kinds}<button type="button" class="cb chelp">I need a hint</button><button type="button" class="cfind"><span class="ck">✓</span>I found it!</button><div class="cmsg" style="color:var(--bad);font-weight:700;min-height:20px"></div>`;
-      side.querySelector('.chelp').onclick=()=>{const n=st.found.length;if(n){say('hint',MORE3(n));side.querySelectorAll('.cfound').forEach(e=>{e.classList.remove('fl');e.offsetWidth;e.classList.add('fl');});return;}if(st.act<3e4&&!st.hn)return say('hint',`<h2>${SOON}</h2>`);say('hint',HINT3[Math.min(st.hn,HINT3.length-1)]);st.hn++;};side.querySelector('.cfind').onclick=found;}
+    else if(st.ph==='never'){const HN=HINTN(st.found),hn=Math.min(st.hn||0,HN.length),kinds=`<div class="cfs">${st.found.map(t=>`<div class="cfound">✓ 3 ${PLUR[t]}</div>`).join('')}</div>`;side.innerHTML=`<h3>Find a combination of segments that <span class="hotw">never</span> makes a ${PINK}.</h3>${HOW}${kinds}<button type="button" class="cfind"><span class="ck">✓</span>I found it!</button><div class="cmsg" style="color:var(--bad);font-weight:700;min-height:20px"></div><div class="chz">${hn<HN.length?`<button type="button" class="cb chelp">${hn?'Another hint':'I need a hint'}</button>`:''}<div class="chs" aria-live="polite">${HN.slice(0,hn).map(t=>`<div>${t}</div>`).join('')}</div></div>`;
+      const hb=side.querySelector('.chelp');if(hb)hb.onclick=()=>{const n=st.found.length;if(st.msg)return;if(!n&&st.act<3e4&&!st.hn)return say('hint',`<h2>${SOON}</h2>`);st.hn++;keep();sideDraw();if(n&&st.hn===1)side.querySelectorAll('.cfound').forEach(e=>e.classList.add('fl'));};side.querySelector('.cfind').onclick=found;}
   }
   function note(el,t){if(!el)return;el.textContent=t;clearTimeout(shake);shake=setTimeout(()=>{if(el.isConnected)el.textContent='';},3500);}
   /* "I did it" checks itself, "not possible" is the student's answer */
@@ -5613,7 +5619,7 @@ return function(host,st,o={}){
   function moveOn(auto){const n=st.found.length;st.act=0;st.hn=0;st.mv=0;st.ph=n>2?'end':'never';keep();st.ph='never';side0();say(n>2?'end':n?'have':'sec',!!auto);}
   const ready=()=>same()&&st.mv&&!st.found.includes(st.sel[0]);
   function found(){if(st.msg||drag)return;const m=side.querySelector('.cmsg');if(!ready())return note(m,!gone()?'The pink triangle is still here.':st.found.includes(st.sel[0])&&same()?'You already have this one. Find another one.':'Is it gone for good? Move the vertices and see.');
-    st.found.push(st.sel[0]);if(st.found.length>2)st.ph='end';keep();if(st.ph==='end')st.ph='never';sideDraw();side.querySelector('.cfind .ck').classList.add('on');if(st.found.length>2)say('end');else say('good',st.found.length);}
+    st.found.push(st.sel[0]);st.hn=0;if(st.found.length>2)st.ph='end';keep();if(st.ph==='end')st.ph='never';sideDraw();side.querySelector('.cfind .ck').classList.add('on');if(st.found.length>2)say('end');else say('good',st.found.length);}
 
   /* ---- playing ---- */
   function busyTime(){const t=Date.now();if(st.ph==='never'&&st.last&&t-st.last<6000)st.act+=t-st.last;st.last=t;}
@@ -5651,18 +5657,20 @@ return function(host,st,o={}){
   function start(){Object.assign(st,{ph:free?'free':'pick',lists:[],sets:[],found:[],got:[],t0:Date.now(),sel:o.look?[o.look,o.look,o.look]:o.pre?[o.pre,o.pre,o.pre]:free?['median','bis','alt']:[null,null,null],msg:null,mv:0,act:0,hn:0,open:-1});newList();
     let P;for(let n=0;n<9999;n++){P=[0,1,2].map(()=>({x:rnd(0,380),y:rnd(0,340)}));const A=[0,1,2].map(k=>ang(P,k));if(okTri(P)&&A.every(a=>a>40&&a<82)&&Math.abs(A[0]-A[1])>6&&Math.abs(A[1]-A[2])>6&&Math.abs(A[0]-A[2])>6&&Math.max(...[0,1,2].map(k=>len(sub(P[k],P[(k+1)%3]))))>260)break;}
     if(crs(sub(P[1],P[0]),sub(P[2],P[0]))<0)P=[P[1],P[0],P[2]];st.P=P;
-    if(!free){const s=o.saved;if(s){st.lists=s.l||[];st.found=s.f||[];st.sets=s.s||st.lists.map(String);/* saved before Dec 26: worked out from the finished lists */const L=st.lists;st.got=s.g||(L.includes(2)?LIST.map(l=>l[0]):L.includes(1)?['small','big','over','part','gone']:L.length?['small','gone']:[]);
+    if(!free){const s=o.saved;if(s){st.lists=s.l||[];st.hn=s.h||0;st.found=s.f||[];st.sets=s.s||st.lists.map(String);/* saved before Dec 26: worked out from the finished lists */const L=st.lists;st.got=s.g||(L.includes(2)?LIST.map(l=>l[0]):L.includes(1)?['small','big','over','part','gone']:L.length?['small','gone']:[]);
       if(s.p==='never'||s.p==='more'){st.ph=s.p;st.sel=['median','bis','alt'];}else if(s.p==='end'){st.ph='never';st.sel=['median','median','median'];st.msg={k:'end'};}else if(s.p==='ask'){st.ph='never';st.sel=['median','bis','alt'];st.msg={k:'sec'};}}if(!st.msg&&st.ph==='pick')st.msg={k:'pick'};}}
   if(!st.P)start();
   for(let k=0;k<3;k++){const d=document.createElement('div');d.className='ch';d.innerHTML=K.map(t=>`<button type="button" data-t="${t}" style="--k:var(--${t})">${NAME[t]}</button>`).join('');d.onclick=e=>{const t=e.target.dataset.t;if(t)pick(k,t);};box.insertBefore(d,pop);}
   const rb=root.querySelector('.crep');if(rb)rb.onclick=()=>{if(o.replay)o.replay();};
-  side.hidden=!free&&st.ph==='pick';root.classList.toggle('free',play());press();if(!side.hidden)sideDraw();showMsg(true);measureBox(false);if(st.ph==='more'&&o.more)o.more();
+  side.hidden=!!o.bare||!free&&st.ph==='pick';root.classList.toggle('free',play());press();if(!side.hidden)sideDraw();showMsg(true);measureBox(false);if(st.ph==='more'&&o.more)o.more();
   if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(()=>{if(!alive())return ro.disconnect();if(!drag)measureBox(false);});ro.observe(root);}
   root.__c={st,S,U,now,pct,gone,labels:()=>labels,little,set(p,s){st.P=p;if(s)st.sel=s;press();if(!side.hidden)sideDraw();fit(false,true);settled();},view:()=>view,spot:()=>spot};
   };
 })();
 /* the play card. Done: only the statement, in the usual look of a definition; Next goes on from there */
-const CONC_SAY='<div class="def">In any triangle, the special segments of the same kind meet at <b>one point</b>. We say they <b>concur</b>, and the point is called the <b>concurrency point</b>.</div>';
+/* the important words of the statement: bold, all in the pink of the point (Alina, Dec 28) */
+const CKEY=t=>`<b class="ckey">${t}</b>`;
+const CONC_SAY='<div class="def">In any triangle, the special segments of the '+CKEY('same kind')+' meet at '+CKEY('one point')+'. We say they '+CKEY('concur')+', and the point is called the '+CKEY('concurrency point')+'.</div>';
 const CONC_SPEC=S_('pinktri',()=>({kind:'custom',q:'',ansText:'',back:CONC_SAY,oneSide:true,
   html:s=>s.done&&!s.replay?'<div class="cncend">'+CONC_SAY+(TEACHER?'<button class="btn small cncre" type="button">↺ Replay</button>':'')+'</div>':'<div data-conc data-mount="-" style="width:100%"></div>',
   mount(card,s){const again=()=>{ST.conc={};saveStore();s.cg={};s.moveOn=null;s.replay=!!s.done;paint();},re=card.querySelector('.cncre');if(re)re.onclick=e=>{e.stopPropagation();again();};
@@ -5679,8 +5687,8 @@ function concNext(){const s=slots[i],b=$('next'),on=!!(s&&s.moveOn&&!s.replay&&f
 /* to play with: in the reference pages, and from any card with concPlay() */
 window.concFree=el=>concGame(el,{},{free:true});
 function concPlay(k){let ov=$('thdeck');if(!ov){ov=document.createElement('div');ov.id='thdeck';document.body.appendChild(ov);}TH=null;ov.style.display='';
-  ov.innerHTML='<div class="thbox wide"><div class="thhead"><span>Play with the pink triangle</span><button class="link" id="thx">✕ Close</button></div><div class="card thcard"><div id="concpl" style="width:100%"></div></div></div>';
-  concGame($('concpl'),{},{free:true,pre:k});$('thx').onclick=thClose;ov.onclick=e=>{if(e.target===ov)thClose();};}
+  ov.innerHTML='<div class="thbox wide"><div class="thhead"><span>Play with the pink triangle</span><button class="link" id="thx">✕ Close</button></div><div class="card thcard"><div class="cplayhow">Move the vertices. '+(matchMedia('(hover:none)').matches?'Tap':'Point at')+' a vertex to change its segment.</div><div id="concpl" style="width:100%"></div></div></div>';
+  concGame($('concpl'),{},{free:true,pre:k,bare:true});$('thx').onclick=thClose;ov.onclick=e=>{if(e.target===ov)thClose();};}
 
 /* ---------- Triangle basics 5, the cards after the play card (Alina, Dec 25) ---------- */
 const CKIND={median:{n:'medians',one:'median',pt:'centroid'},bis:{n:'angle bisectors',one:'angle bisector',pt:'incenter'},alt:{n:'heights',one:'height',pt:'orthocenter'}};
@@ -5718,11 +5726,11 @@ function howPic(kind){const p=[P(95,12),P(20,132),P(185,132)],D=HOWD,col=`var(--
     return [E.seg(V,F,{col,w:2,on:[k*D,k*D+D-.3,3*D],grow:.7}),...m.map(e=>({...e,on:[k*D+.7,k*D+D-.3,3*D]}))];})],null,{W:210,H:152,pad:9});}
 /* click all possible scenarios. A miss: the triangle of the play card with these 3 segments, then the same card once more (the first try counts) */
 const X_ALL=k=>S_('Conc: possible scenarios, '+k,()=>{const alt=k==='alt',K=CKIND[k],cap=[['in','One point, inside the triangle'],['on',alt?'One point, at a vertex':'One point, on a side'],['out','One point, outside the triangle'],['mid','A small triangle, inside'],['part','A small triangle, partly outside']];
-  const ord=shuffle([0,1,2,3,4]),ok=ord.map((c,j)=>c<(alt?3:1)?j:-1).filter(j=>j>=0),ans=t=>`<div class="cans">${t}<b class="cname">${K.pt.toUpperCase()}</b></div>`,btn='<div class="numrow"><button class="btn small" type="button" onclick="event.stopPropagation();concPlay(\''+k+'\')">Play with animation again</button></div>';
+  const ord=shuffle([0,1,2,3,4]),ok=ord.map((c,j)=>c<(alt?3:1)?j:-1).filter(j=>j>=0),ans=t=>`<div class="cans">${t}<b class="cname">${K.pt.toUpperCase()}</b></div>`;
   const T=[P(95,12),P(20,132),P(185,132)];
-  const back=alt?ans('The 3 heights (or their extensions) always meet at one point, the')+cTrio([['in','Acute triangle: inside'],['on','Right triangle: at the vertex of the right angle'],['out','Obtuse triangle: outside']].map(([h,t])=>[cSegPic(k,h),t]))+btn
-    :ans(`The 3 ${K.n} always meet at one point inside the triangle, the`)+cSegPic(k,'in',{tight:true})+btn;
-  return {...multi(`Click all possible scenarios. The 3 ${K.n} are shown (not drawn to scale).`,'',ord.map(c=>cSegPic(k,cap[c][0])+`<span class="ccap">${cap[c][1]}</span>`),ok,back,{figOpts:true,cols:3,ansText:''}),c5:true,
+  const back=alt?ans('The 3 heights (or their extensions) always meet at one point, the')+cTrio([['in','Acute triangle: inside'],['on','Right triangle: at the vertex of the right angle'],['out','Obtuse triangle: outside']].map(([h,t])=>[cSegPic(k,h),t]))
+    :ans(`The 3 ${K.n} always meet at one point inside the triangle, the`)+cSegPic(k,'in',{tight:true});
+  return {...multi(`Click all possible scenarios. The 3 ${K.n} are shown (not drawn to scale).`,'',ord.map(c=>cSegPic(k,cap[c][0])+`<span class="ccap">${cap[c][1]}</span>`),ok,back,{figOpts:true,cols:3,ansText:''}),c5:true,beside:`<button class="cagain" type="button" onclick="event.stopPropagation();concPlay('${k}')">Play the pink triangle again to make sure</button>`,
     look:s=>s.look==='game'?'<div data-mount="concLook" style="width:100%"></div>':`<div class="verdict bad">Not quite.</div><div class="numrow"><button class="btn primary" type="button" id="seefor">See for yourself</button></div>`,k};});
 window.concLook=(el,s)=>{s.cl=s.cl||{};concGame(el,s.cl,{free:true,look:s.inst.k,close(){s.look='';s.msel=new Set();paint();}});};
 const X_NAME=k=>S_('Conc: name of the point, '+k,()=>{const K=CKIND[k],opts=['centroid','incenter','orthocenter'],all='All three names have a center hiding inside: <b class="cen">centr</b>oid, in<b class="cen">center</b>, ortho<b class="cen">center</b>.';
@@ -5730,11 +5738,14 @@ const X_NAME=k=>S_('Conc: name of the point, '+k,()=>{const K=CKIND[k],opts=['ce
       pic=fig([E.circ(I,r,{fill:WARN,op:.12,stroke:WARN,w:1}),E.poly(T,{w:1.2}),...[0,1,2].map(j=>E.seg(T[j],I,{col:GOOD,w:1.2})),E.dot(I,{r:4,col:'#ff2fa8'})],null,{W:340,H:176,pad:8});say='The incenter is the center of the circle that fits exactly <b>in</b>side the triangle.';}
     else{pic=cSegPic(k,'in',{tight:true});say=k==='median'?'In physics, the centroid is the center of mass. Cut a triangle out of cardboard or wood, and it balances on this point.':'<b>Ortho-</b> means <i>right</i>, as in right angle. In math, <b>ortho-</b> means <i>perpendicular</i>.';}
   return choice(`What is the point where all ${K.n} of a triangle meet called?`,'',opts,opts.indexOf(K.pt),pic+DEF(all)+EXP(say),{cols:3});});
+/* students don't have to remember the three names: any answer goes to the schedule, the counts and the reports as right. The card itself still says "Not quite" (Alina, Dec 28) */
+const okAny=s=>!!(s&&s.spec&&CONC_NAMES.has(s.spec.id));
 const X_POINT=S_('Conc: what is a concurrency point',()=>choice('What is a <b>concurrency point</b> of a triangle?','',['Where 3 special segments of the same kind meet','Where a special segment meets a side','Where 2 sides of a triangle meet','The middle of a side'],0,
-  cTrio(['median','bis','alt'].map(k=>[cSegPic(k,'in'),CKIND[k].pt]))+DEF('The point where 3 special segments of the same kind meet.'),{cols:1}));
+  cTrio(['median','bis','alt'].map(k=>[cSegPic(k,'in'),CKIND[k].pt]))+DEF(`The point where 3 special segments of the ${CKEY('same kind')} meet.<div style="margin-top:6px">Centroid, incenter, and orthocenter are ${CKEY('concurrency points')}.</div>`),{cols:1}));
 const CONC_CARDS={xhow:X_HOW,xplay:CONC_SPEC,xmed:X_ALL('median'),xbis:X_ALL('bis'),xalt:X_ALL('alt'),xcen:X_NAME('median'),xinc:X_NAME('bis'),xort:X_NAME('alt'),xpt:X_POINT};
+const CONC_NAMES=new Set(['xcen','xinc','xort'].map(k=>CONC_CARDS[k].id));
 const CONC_STEP={id:'conc1',topic:'Triangles',name:'Concurrency points',teacherOnly:true,req:['tri6'],groups:()=>[orderedCtrl(srLv('conc1').map(k=>SRS[k]))]};
-REF_PAGES.conc1=[REFP('pinkfree','Play with the pink triangle','<div data-mount="concFree" style="width:100%"></div>'),REFP('conc-names','Concurrency points',cTrio([['median','<b>Centroid</b><br>the 3 medians, always inside'],['bis','<b>Incenter</b><br>the 3 angle bisectors, always inside'],['alt','<b>Orthocenter</b><br>the 3 heights: inside, at the vertex of a right angle, or outside']].map(([k,t])=>[cSegPic(k,'in'),t]))+rNote('Three special segments of the same kind always meet at one point. They <b>concur</b> at the <b>concurrency point</b>.'))];
+REF_PAGES.conc1=[REFP('pinkfree','Play with the pink triangle','<div data-mount="concFree" style="width:100%"></div>'),REFP('conc-names','Concurrency points',cTrio([['median','<b>Centroid</b><br>the 3 medians, always inside'],['bis','<b>Incenter</b><br>the 3 angle bisectors, always inside'],['alt','<b>Orthocenter</b><br>the 3 heights: inside, at the vertex of a right angle, or outside']].map(([k,t])=>[cSegPic(k,'in'),t]))+rNote(`Three special segments of the ${CKEY('same kind')} always meet at ${CKEY('one point')}. They ${CKEY('concur')} at the ${CKEY('concurrency point')}.`))];
 {const _tc=triInstall;triInstall=function(){_tc();const at=STEPS.findIndex(s=>s.id==='conc1');if(!(TEACHER||CONC_ON)){if(at>=0)STEPS.splice(at,1);return;}if(at<0){const j=STEPS.findIndex(s=>s.id==='tri6');if(j>=0)STEPS.splice(j+1,0,CONC_STEP);}};}
 
 /* ================= Isosceles 1: four more cards, Isosceles 2: Base Angles Theorem and Converse (Alina, Dec 25) =================
@@ -6118,7 +6129,7 @@ function cloudLoad(){PULLT=Date.now();PULLP=null;if(!cloudOn()){CLOUD_READY=true
       q&&q.kind==='click'&&s.sel&&s.sel.size&&q.validate?`clicked ${s.sel.size}: ${q.validate(s.sel)?'a correct choice':'not a correct choice'}`:
       q&&q.kind==='click'&&s.sel&&s.sel.size&&q.correct?(()=>{const sel=[...s.sel],ok=sel.filter(x=>q.correct.includes(x)).length;return `clicked ${sel.length}: ${ok} right, ${sel.length-ok} wrong (needed ${q.correct.length})`;})():
       q&&q.kind==='custom'&&!s.given?'(drawing task)':'')).slice(0,160);
-    clogAdd({q:(st0===2&&s.inst&&s.inst.q&&s.inst.q!==(q&&q.q)?String(s.inst.q).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,150)+' → ':'')+String(q&&q.q||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,200),t:Date.now(),level:lvName(STEPS.find(x=>x.id===(step.id==='pin'?'':step.id))||step),card:(s.krev&&typeof krevCode==='function'&&krevCode(s.krev)?krevCode(s.krev)+' (review)':cardCode(s)+(s.home?' (review)':''))+(st0===2?' (follow-up)':''),res:ok===true?'right':ok===false?'wrong':String(ok),typed});}catch(_){}};
+    clogAdd({q:(st0===2&&s.inst&&s.inst.q&&s.inst.q!==(q&&q.q)?String(s.inst.q).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,150)+' → ':'')+String(q&&q.q||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,200),t:Date.now(),level:lvName(STEPS.find(x=>x.id===(step.id==='pin'?'':step.id))||step),card:(s.krev&&typeof krevCode==='function'&&krevCode(s.krev)?krevCode(s.krev)+' (review)':cardCode(s)+(s.home?' (review)':''))+(st0===2?' (follow-up)':''),res:ok===true||ok===false&&okAny(s)?'right':ok===false?'wrong':String(ok),typed});}catch(_){}};
   window.addEventListener('online',()=>{CQ_NEXT=0;CLOG_NEXT=0;cqFlush();cloudSave(true);clogFlush();});
   setInterval(()=>{cqFlush();clogFlush();},30000);
  }
@@ -6596,6 +6607,14 @@ SR_ALL.tri6=['median','bis','alt','altout'];SR_ALL.iso1=[...ISO_KEYS,...Object.k
 Object.assign(SRS,CONC_CARDS,ISO_MORE,ISO2_CARDS,ISO3_CARDS,RT1_CARDS,RT2_CARDS);
 /* these come one after another, in this order (Isosceles 1: after the five tap cards) */
 SR_AFTER.ileg=ISO_KEYS.slice();[SR_ALL.conc1,Object.keys(ISO_MORE),SR_ALL.iso2,SR_ALL.iso3,SR_ALL.rt1,SR_ALL.rt2].forEach(L=>L.slice(1).forEach((k,j)=>SR_AFTER[k]=[L[j]]));SR_AFTER.xmed=['!xplay'];
+/* Concurrency points: the three scenario cards and the three name cards come in a random order, each student their own (Alina, Dec 28). It is worked out from the student's code
+   and the last reset of the topic, so it stays the same after a reload and on another device, and a reset draws a new one */
+function concOrd(){const sd=hc(PID||'')+'|'+(srStore().rst.conc1||0);let h=2166136261;for(const ch of sd)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;
+  const rn=()=>{h=(h+0x6D2B79F5)>>>0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;},mix=L=>{L=L.slice();for(let j=L.length-1;j>0;j--){const n=Math.floor(rn()*(j+1));[L[j],L[n]]=[L[n],L[j]];}return L;};
+  /* teacher view: never the old order, so it can be seen that it changes */let A=mix(['xmed','xbis','xalt']);while(TEACHER&&A.join()==='xmed,xbis,xalt')A=mix(A);
+  return ['xhow','xplay',...A,...mix(['xcen','xinc','xort']),'xpt'];}
+/* outside of all the other steps of record() */{const _r=record;record=function(s,ok){return _r.call(this,s,ok===false&&okAny(s)?true:ok);};}
+const CONC_IN=new Set(SR_ALL.conc1),srAft=k=>{if(!CONC_IN.has(k))return SR_AFTER[k]||[];const L=concOrd(),j=L.indexOf(k);return j<1?[]:[(L[j-1]==='xplay'?'!':'')+L[j-1]];};
 /* new cards that only the teacher sees until they are released */
 const SR_TNEW=new Set([...(CONC_ON?[]:SR_ALL.conc1),...(ISO_MORE_ON?[]:Object.keys(ISO_MORE)),...(ISO2_ON?[]:SR_ALL.iso2),...(ISO3_ON?[]:SR_ALL.iso3),...(RT_ON?[]:[...SR_ALL.rt1,...SR_ALL.rt2])]),SR_TLV=['conc1','iso1','iso2','iso3','rt1','rt2'];
 /* a topic that starts, or goes on, with a card of Triangle basics 1: [card, when]. It keeps its own record there: shown also when it isn't due, and a right answer never makes its wait shorter (Alina, Dec 25) */
@@ -6694,7 +6713,7 @@ const srCards=id=>[...new Set(srLv(id).map(srKey))];
 const srDueNow=k=>{const c=srStore().c[k];return !!c&&c.due<=NOW()&&!srRest(k);};
 const srOk=c=>!!(c&&(c.o||c.keep)),srPass=c=>srOk(c)||!!(c&&c.ni);
 /* a new card may have to wait for another one (a question about medians comes after the definition) */
-const srAvail=(k,L)=>(SR_AFTER[k]||[]).every(x=>{const y=x.replace('!','');if(!L.includes(y))return true;const c=srRec(y);return x[0]==='!'?srPass(c):!!(c&&c.n);});
+const srAvail=(k,L)=>srAft(k).every(x=>{const y=x.replace('!','');if(!L.includes(y))return true;const c=srRec(y);return x[0]==='!'?srPass(c):!!(c&&c.n);});
 const srNewOf=id=>{const L=srLv(id);return L.filter(k=>!srRec(k)&&srAvail(k,L));};
 /* a review card whose sibling was answered less than 30 minutes ago waits: it doesn't count as due or late */
 const srWait=k=>{const o=srStore().c,c=o[k];return !!(c&&c.gr&&!c.again&&SR_SIB[k])&&Object.keys(o).some(x=>srSibs(x,k)&&o[x].last>NOW()-30*MIN&&o[x].last<=NOW());};
@@ -6778,6 +6797,8 @@ function srInit(){if(!ST||PID==='preview'||PID==='guest')return;const o=srStore(
     const rk=isDone(id)?mPct(id)>=100?2:1:0;if(rk>(o.k[id]||0)){o.k[id]=rk;SR_ALL[id].filter(k=>!ISO_MORE[k]).forEach(k=>{const kk=srKey(k),c=o.c[kk]=o.c[kk]||{mode:'grow',iv:1,due:now,n:0};if(!c.x)c.keep=Math.max(c.keep||0,rk);});}
     if(!o.open['>'+id]&&(isDone(id)||(id==='tri6'&&o.open.iso1)||earlyOld(id)))o.open['>'+id]=1;
     srCards(id).forEach(k=>{const c=o.c[k];if(c&&/[gy]/.test(srCol(c)))c.gr=1;});});
+  /* the three names: misses from before Dec 28 count as right too */
+  ['xcen','xinc','xort'].forEach(k=>{const c=o.c[k];if(!c||!c.w&&(!c.mode||c.mode==='grow'))return;['w','fw','x','again','run','ni'].forEach(f=>delete c[f]);c.o=1;c.r=c.n||1;if(c.mode!=='grow')srGrow(c,1,c.last||now);});
   /* the play card was finished before its topic had more cards: it counts as learned */
   if(isDone('conc1')&&!o.c.xplay&&!o.rst.conc1)o.c.xplay={mode:'grow',iv:1,n:1,o:1,gr:1,last:now,due:now};
   if(!o.mv&&srRdy()){srMove(SR_NEW);o.mv=1;}/* Congruence came later (Alina, Dec 25) */if(!o.mv2&&srRdy()){srMove(SR_CON);o.mv2=1;}srFold();srBack();
@@ -6849,7 +6870,7 @@ function srCtrl(id){const c0=k=>srStore().c[k];let last=null;const spec=k=>{last
       const T=[due.filter(k=>!green(k)),due.filter(green),nw].filter(x=>x.length),t=T.find(far)||T[0];if(t)return spec(other(t));
       if(all.length)return spec(other(shuffle(all)));
       /* cards that were never shown wait for a missed card: it comes back now, not after its minutes, so the level doesn't stop before them */
-      const LV=srLv(id),W=[...new Set(LV.filter(k=>!srRec(k)&&!srAvail(k,LV)).flatMap(k=>(SR_AFTER[k]||[]).filter(x=>x[0]==='!'&&LV.includes(x.slice(1))&&!srPass(srRec(x.slice(1)))).map(x=>srKey(x.slice(1)))))].filter(k=>c0(k)&&!SRSKIP.has(k));
+      const LV=srLv(id),W=[...new Set(LV.filter(k=>!srRec(k)&&!srAvail(k,LV)).flatMap(k=>srAft(k).filter(x=>x[0]==='!'&&LV.includes(x.slice(1))&&!srPass(srRec(x.slice(1)))).map(x=>srKey(x.slice(1)))))].filter(k=>c0(k)&&!SRSKIP.has(k));
       return W.length?spec(other(W)):null;},
     result(s,ok,inst){srResult(s,ok,ctl,inst);},
     status(plain){const G=srLv(id).map(srColK),P=['r','o','l','g','y'].map(c=>[c,G.filter(x=>x===c).length]).filter(x=>x[1]);return plain?P.map(([c,n])=>`${n} ${SR_WORD[c]}`).join(' · '):`<span class="lvst">${P.map(([c,n])=>`<em class="kc${c}">${n} ${SR_WORD[c]}</em>`).join('')}</span>`;}};
@@ -6878,7 +6899,7 @@ const updKey=s=>srKey(srKind(s.id)||s.id),updRec=id=>{const m=Math.max(0,...pend
 const updLeft=id=>{const r=updRec(id);return updSpecs(pendUpd(id)).filter(s=>!r.k.includes(updKey(s)));};
 function updNow(id){if(!TEACHER)return [];const pu=pendUpd(id);if(!pu.length)return [];const r=updRec(id);if(!srBegun(id)){if(!r.st&&id==='conc1')delete ST.conc;r.st=1;}if(r.st){ST.updn=ST.updn||{};ST.updn[updAt(id)]=r;}if(r.st&&srLeft(id))return [];return pu;}
 function updDone(s){if(!TEACHER)return;const k=srKey(s.srz||s.srk);SR_IDS.forEach(id=>{const pu=pendUpd(id);if(!pu.length||!updSpecs(pu).some(x=>updKey(x)===k))return;const r=updRec(id);if(!r.k.includes(k))r.k.push(k);ST.updn=ST.updn||{};const at=updAt(id);ST.updn[at]=r;if(!updLeft(id).length){updSeen(id);delete ST.updn[at];}});}
-const updSort=(id,S)=>{const L=srLv(id),F=SR_FIRST[id],at=s=>{const k=srKind(s.id);if(F&&F[0]===k)return id==='iso2'?L.indexOf('jeq')-.5:-1;const n=L.indexOf(k);return n<0?999:n;};return S.map((s,n)=>[s,at(s),n]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);};
+const updSort=(id,S)=>{const L=id==='conc1'?concOrd():srLv(id),F=SR_FIRST[id],at=s=>{const k=srKind(s.id);if(F&&F[0]===k)return id==='iso2'?L.indexOf('jeq')-.5:-1;const n=L.indexOf(k);return n<0?999:n;};return S.map((s,n)=>[s,at(s),n]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);};
 function updCtrl(id,pu){const L=srLv(id),o=srStore(),c=blockCtrl(updSort(id,updLeft(id)).map(s=>{const k=srKind(s.id),one=SR_MG.find(m=>m.one===k&&m.g.includes(srG()));
     if(one&&o.c[one.n])return {...s,srk:one.n};if(k&&SR_FIRST[id]&&SR_FIRST[id][0]===k)return {...s,srk:k,fst:id};if(!k||!L.includes(k))return s;const key=srKey(k);return key===k?{...s,srk:k}:{...s,srk:key,srz:k};}));
   c.result=(s,ok,inst)=>srResult(s,ok,null,inst);return c;}
