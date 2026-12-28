@@ -1912,6 +1912,8 @@ function xType0(ch){
   if(ch==='='&&XE.steps&&!XE.expOnly){const l=XE.root[XE.root.length-1];if(!l||(l.t==='op'&&l.v==='='))return;/* the box is still empty */XE.pw=null;XE.ri=null;XE.buf='';XE.cur=XE.root;XE.pos=XE.root.length;xIns({t:'op',v:'='});return;}
   /* letters with powers on any letter: an operator after the power ends it */
   /* + and − stay in a power that has something in it: x^(−2−4) (Alina, Dec 23). Only when the answer has a sum outside its powers, x³(x² + 1), do they end it */
+  /* the power of a number in the work, on a card whose answer has none: a sign after it is back on the line, 3^3 − 2^2 */
+  if(XE.pw&&XE.pw.t==='num'&&XE.pw.p&&!XE.numPow&&!XE.anyPow&&/^[+\-]$/.test(ch))XE.pw=null;
   if(XE.pw&&/^[+\-]$/.test(ch)&&!XE.trig&&!XE.expOnly&&!XE.sumOut&&XE.pw.p){xPwType(ch);return;}
   /* a power box that opened by itself and is still empty: (a + b) + …, (a) − b */
   if(XE.pw&&!XE.pw.p&&!XE.pwCaret&&!XE.trig&&!XE.expOnly&&(ch==='+'||(ch==='-'&&XE.sumOut)))XE.pw=null;
@@ -1950,7 +1952,7 @@ function xType0(ch){
   /* ^ opens the power of the letter before the cursor (cards that allow powers of any letter) */
   if(XE.cur[XE.pos]&&XE.cur[XE.pos].orp&&!XE.pw&&/^[\^\/÷]$/.test(ch)){XE.pos++;xMend();if(ch==='^'){xPwIn(XE.cur[XE.pos-1],0);return;}}
   if(ch==='^'){/* a power box that opened by itself: the digits in it were still the number (441^n), and now it is a power for sure */
-    if(XE.pw){const w=XE.pw;if(w.auto){if(/^\d+$/.test(w.p)){w.v+=w.p;w.p='';XE.pp=0;}w.auto=0;}XE.pwAuto=false;XE.pwCaret=true;/* ^ typed after a letter whose power box is already open: x^(3/4) */return;}const it=XE.cur[XE.pos-1];if(it&&(it.t==='b'||((XE.numPow||XE.anyPow)&&it.t==='num')||(it.t==='par'))){if(it.p==null)it.p='';xPwIn(it);XE.pwCaret=true;}return;}
+    if(XE.pw){const w=XE.pw;if(w.auto){if(/^\d+$/.test(w.p)){w.v+=w.p;w.p='';XE.pp=0;}w.auto=0;}XE.pwAuto=false;XE.pwCaret=true;/* ^ typed after a letter whose power box is already open: x^(3/4) */return;}const it=XE.cur[XE.pos-1];if(it&&/^(b|num|par)$/.test(it.t)){if(it.p==null)it.p='';xPwIn(it);XE.pwCaret=true;}return;}
   if(ch==='a'||ch==='b'||(XE.anyPow&&/^[a-z]$/.test(ch))){xLeave();if(XE.flat){xIns({t:'v',v:ch});return;}const it=xIns({t:'b',v:ch,p:''});if(XE.lines)return;if(xParNext())return;/* a line: ^ opens a power */const w=xWantPow();if(w===false)return;/* the answer has no power here: stay on the line */xPwIn(it,0);XE.pwAuto=true;return;}
   if(ch==='.'&&XE.pw&&XE.pw.auto&&/^\d*$/.test(XE.pw.p)){const it=XE.pw;it.v+=it.p;it.p=null;it.auto=0;it.noauto=1;XE.pw=null;xAfter(it);}
   if(/^[0-9.]$/.test(ch)){if(XE.pw){xPwType(ch);if(ch!=='.')xUnPow();xUnFE();return;}const l=L[XE.pos-1];if(ch==='.'&&l&&l.t==='num'&&l.v.includes('.'))return;const it=l&&l.t==='num'?l:xIns({t:'num',v:''});if(it===l){if(it.auto&&it.p===''){it.p=null;it.auto=0;it.noauto=1;}l.v+=ch;}else it.v=ch;
