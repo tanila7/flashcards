@@ -5457,7 +5457,7 @@ const ISO_STEP={id:'iso1',topic:'Triangles',name:'Level 5: Isosceles triangles',
 /* ================= Triangle basics 5: concurrency points, the pink triangle (Alina, Dec 25) =================
    Pick a segment for each vertex -> a list of things to do with the pink triangle, with hints (until one set had everything possible and one didn't, or "I am ready to move on" after 2 sets) -> find the segments
    that never make a pink triangle, all three kinds -> "Move on" (the statement) or "Play more". Alina's messages of Dec 25. New cards: students get them when CONC_ON is true. */
-const CONC_ON=false;
+const CONC_ON=true;/* released Dec 28, 2026 */
 const concGame=(()=>{
 const R=Math.PI/180,K=['median','bis','alt'],NAME={median:'median',bis:'angle bisector',alt:'height'},PLUR={median:'medians',bis:'angle bisectors',alt:'heights'},GONE=2.2;/* a pink triangle under this many pixels = gone */
 const sub=(a,b)=>({x:a.x-b.x,y:a.y-b.y}),add=(a,b,t=1)=>({x:a.x+b.x*t,y:a.y+b.y*t}),dot=(a,b)=>a.x*b.x+a.y*b.y,crs=(a,b)=>a.x*b.y-a.y*b.x,len=a=>Math.hypot(a.x,a.y),uni=a=>{const l=len(a)||1;return {x:a.x/l,y:a.y/l};},oth=k=>[0,1,2].filter(j=>j!==k),rnd=(a,b)=>a+Math.random()*(b-a);
@@ -5992,7 +5992,7 @@ REF_PAGES.iso3=[REFP('iso3-1','Coincidence Theorems',cohAll()+rNote('We can writ
 /* ================= Right triangles 1: Review, 2: Congruence in right triangles (Alina, Dec 27) =================
    New cards: students get topic 1 when RT_ON is true, topic 2 when RT2_ON is true. */
 const RT_ON=true;/* Review, released Dec 28, 2026 */
-const RT2_ON=false;
+const RT2_ON=true;/* Congruence in right triangles, released Dec 28, 2026 */
 /* groups in which a card stays in review; '' = it rests once it is mastered. Alina decides later (question 1119) */
 const RT_MK={rclk:'ABCD',rleg:'ABCD',rhyp:'ABCD',rmny:'ABCD',racu:'ABCD',rgiv:'ABCD',rpar:'ABCD',rwhy:'',rhow:'',rtwo:'',rsas:'ABCD',rasa:'ABCD',raas:'ABCD',rsam:'ABCD',rssa:'ABCD',rsss:'ABCD',rcnt:'',rabc:'',rtyp:'ABCD'};
 /* right triangle: the right angle, the acute angle a, the other acute angle. Its longer leg is 150 */
