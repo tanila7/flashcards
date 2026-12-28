@@ -4633,7 +4633,9 @@ const UPDATES=[
   {n:57,step:'conc1',who:'teacher',why:{"xplay": "Front: “Done” says if it’s right, a tiny pink point when the triangle is gone, hints stay (up to 3). At the end: key words in pink", "xmed": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xbis": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xalt": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xpt": "Back: a new sentence, key words in pink"},specs:()=>['xplay','xmed','xbis','xalt','xpt'].map(srSpec)},
   {n:58,step:'rt2',who:'teacher',why:{"rsas":"Back: a new last line, “That's why SAS becomes LL.”","rasa":"Back: a new last line, “That's why ASA becomes LA.”","raas":"Front: a message when they find only one answer. Back: a new last line, “That's why AAS becomes HA or LA.”","rssa":"Back: a new last line, “That's why SSA becomes HL.”"},specs:()=>['rsas','rasa','raas','rssa'].map(srSpec)},
   {n:59,step:'rt2',who:'teacher',why:{"cC59":"Now also comes in Right triangles 2, after T9-NCR"},specs:()=>[srSpec('cC59')]},
-  {n:59,step:'rt2',fresh:1,who:'teacher',specs:()=>['rwhy','rhow'].map(srSpec)}
+  {n:59,step:'rt2',fresh:1,who:'teacher',specs:()=>['rwhy','rhow'].map(srSpec)},
+  {n:60,step:'iso1',who:'teacher',why:{"tCWJ":"Now always opens Isosceles 1, due or not"},specs:()=>[srSpec('tCWJ')]},
+  {n:60,step:'iso2',who:'teacher',why:{"tVX5":"Now always comes in Isosceles 2, before the equilateral card, due or not"},specs:()=>[srSpec('tVX5')]}
 ];
 
 /* ================= Mastery: graduate → green, master → gold ================= */
@@ -6649,8 +6651,9 @@ function concOrd(){const sd=hc(PID||'')+'|'+(srStore().rst.conc1||0);let h=21661
 const CONC_IN=new Set(SR_ALL.conc1),srAft=k=>{if(!CONC_IN.has(k))return SR_AFTER[k]||[];const L=concOrd(),j=L.indexOf(k);return j<1?[]:[(L[j-1]==='xplay'?'!':'')+L[j-1]];};
 /* new cards that only the teacher sees until they are released */
 const SR_TNEW=new Set([...(CONC_ON?[]:SR_ALL.conc1),...(ISO_MORE_ON?[]:Object.keys(ISO_MORE)),...(ISO2_ON?[]:SR_ALL.iso2),...(ISO3_ON?[]:SR_ALL.iso3),...(RT_ON?[]:SR_ALL.rt1),...(RT2_ON?[]:SR_ALL.rt2)]),SR_TLV=['conc1','iso1','iso2','iso3','rt1','rt2'];
-/* a topic that starts, or goes on, with a card of Triangle basics 1: [card, when]. It keeps its own record there: shown also when it isn't due, and a right answer never makes its wait shorter (Alina, Dec 25) */
-const SR_FIRST={iso1:['tCWJ',()=>!ISO_KEYS.some(k=>srRec(k))],iso2:['tVX5',()=>!!srRec('j45')&&!srRec('jeq')],rt2:['cC59',()=>!!srRec('rpar')&&!srRec('rwhy')]};let SRFRUN='';
+/* a topic that starts, or goes on, with a card of Triangle basics 1: [card, when]. It keeps its own record there: shown also when it isn't due, and a right answer never makes its wait shorter (Alina, Dec 25).
+   It comes once to every student, new in the topic or not; one who is already past its place gets it when the topic is opened next (Alina, Dec 28) */
+const SR_FIRST={iso1:['tCWJ',()=>true],iso2:['tVX5',()=>!!srRec('j45')],rt2:['cC59',()=>!!srRec('rpar')&&!srRec('rwhy')]};let SRFRUN='';
 /* the group whose cards and marks count: the list being made for "who gets it", the student's own; the teacher view goes by group B */
 const srG=()=>WHOG||(TEACHER?'B':GRP);
 const srLv=id=>{const g=srG();return id==='a0'?SR_ALL.a0.filter(k=>/[AB]/.test(g)?!SRS[k].one:!SRS[k].six):id==='tri3'&&g==='A'?SR_ALL.tri3.filter(k=>k!=='tFH4'):id==='c1'&&g!=='A'?SR_ALL.c1.filter(k=>!SRS[k].def):SR_TLV.includes(id)&&!(TEACHER&&!WHOG)?SR_ALL[id].filter(k=>!SR_TNEW.has(k)):SR_ALL[id];};
@@ -6969,7 +6972,7 @@ ISO_STEP.groups=()=>[orderedCtrl(srLv('iso1').map(srSpec))];
   if(pu.length){RUNMODE='upd';UPDRUN={id,n:Math.max(...pu.map(u=>u.n))};ST.lvBak=ST.lvBak||{};ST.lvBak[id]=JSON.parse(JSON.stringify(lvRec(id)));}
   step=STEPS.find(s=>s.id===id);ctrls=pu.length?[updCtrl(id,pu)]:[srCtrl(id)];window.MOBS=[];ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();};
  const _pl=pull;pull=function(){tabSync();const c=ctrls[0],fresh=!RVBTN&&!!(c&&c.fresh);let ag=false;
-  if(fresh&&step.id==='rt2'&&srRvOn()&&!SRHELP.length){const k=srFirst();if(k)return srRvPush(k,'rt2');}
+  if(fresh&&srRvOn()&&!SRHELP.length){const k=srFirst();if(k)return srRvPush(k,step.id);}
   if(srRvOn()){if(SRHELP.length){slots.push({spec:{...SRHELP.shift()},ctrl:null,rev:true,plain:true});return true;}
     if(!fresh){const o=srStore().c,rk=Object.keys(o).find(k=>o[k].again&&o[k].gr&&SR_TOP[k]&&!SRSKIP.has(k)&&!srRest(k)&&!(step&&srIs(step.id)&&srCards(step.id).includes(k)));const fk=srFirst();if(fk)return srRvPush(fk,step.id);if(rk)return srRvPush(rk);
     ag=!!(c&&c.sr&&(c.again()||c.pair()||(RVONLY&&c.jump&&c.jump())));
