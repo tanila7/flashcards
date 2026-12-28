@@ -4647,7 +4647,8 @@ const UPDATES=[
   {n:60,step:'iso1',who:'teacher',why:{"tCWJ":"Now always opens Isosceles 1, due or not"},specs:()=>[srSpec('tCWJ')]},
   {n:60,step:'iso2',who:'teacher',why:{"tVX5":"Now always comes in Isosceles 2, before the equilateral card, due or not"},specs:()=>[srSpec('tVX5')]},
   {n:61,step:'rt2',who:'teacher',why:{"rsas":"Front: the big SAS on top. Back: a new sentence about the legs","rasa":"Front: the big ASA on top","raas":"Front: the big AAS on top, its two A's swap colors every 3 seconds. Back: each row in its own order of colors, the hypotenuse is blue","rssa":"Back: a new animation, step by step. LH, not HL","rsss":"Front: a new question. It comes right after T9-PE8 now. Back: LH, not HL","rsam":"Front: a new first sentence. Back: a new second sentence. It comes after the card that counts the rules"},specs:()=>['rsas','rasa','raas','rssa','rsss','rsam'].map(srSpec)},
-  {n:61,step:'rt2',fresh:1,who:'teacher',specs:()=>['rcnt','rabc','rtyp'].map(srSpec)}
+  {n:61,step:'rt2',fresh:1,who:'teacher',specs:()=>['rcnt','rabc','rtyp'].map(srSpec)},
+  {n:62,step:'conc1',who:'teacher',why:{"xplay":"“The pink triangle”, not “it”, in the first message and in “Play more”. New words in the hints about heights"},specs:()=>[srSpec('xplay')]}
 ];
 
 /* ================= Mastery: graduate → green, master → gold ================= */
@@ -5447,13 +5448,13 @@ const LIST=[['small','really small','1% or less',()=>true],['big','really big','
 /* every task has two sets of hints: how to make it possible / impossible. h: heights in this set (0 for three of the same kind), eq: three of the same kind. What is done already is skipped */
 const ALW='It\'s always possible, with any segments.',EQ3='Three segments of the same kind never make a pink triangle. Change at least one of them.',SIDE='Put two vertices on the <b>same side</b> of the height.',OBT='Make the angle <b>very obtuse</b> at a vertex that doesn\'t have a height.';
 const hints=(id,how,h,eq)=>{const always=id==='small'||id==='gone';
-  if(how==='no')return always?['You can\'t. It\'s always possible, with any segments.']:id==='out'?['What do you need to make going completely outside possible? Try not to have that.','The pink triangle can go completely outside only when there are <b>at least 2 heights</b>.','With fewer than 2 heights, at least some part of the pink triangle stays inside.']
-    :['What do you need to make this possible? Try not to have that.','This is possible only when there is <b>at least 1 height</b>.','With no heights, the pink triangle stays small and inside.'];
+  if(how==='no')return always?['You can\'t. It\'s always possible, with any segments.']:id==='out'?['What do you need to make going completely outside possible? Try not to have that.','The pink triangle can go completely outside only when there are <b>exactly 2 heights</b>.','With fewer than 2 heights, at least some part of the pink triangle stays inside.']
+    :['What do you need to make this possible? Try not to have that.','This is possible only when there is a <b>height</b>.','With no heights, the pink triangle stays small and inside.'];
   if(always)return eq?[ALW]:[ALW,id==='small'?'Move a vertex slowly and keep the percent going down.':'Move a vertex slowly until the percent is 0.'];if(eq)return [EQ3];
-  if(id==='out')return [...(h<2?['You need <b>at least two heights</b>.']:[]),'Make the angle <b>obtuse</b> at the vertex that doesn\'t have a height.'];
-  return [...(h?[]:['You need <b>at least one height</b>.']),SIDE,...(id==='part'?[]:[OBT])];};
-const TRY=[['Make it <b>really small</b>','1% or less',''],['Make it <b>really big</b>','25% or more','Pick a height for at least one vertex. Then put two vertices on the same side of the height.'],['Make it <b>bigger than the whole triangle</b>','','Pick a height for at least one vertex, put two vertices on the same side of it, and make one angle very obtuse.'],
- ['Make it go <b>partly outside</b>','','Pick a height for at least one vertex. Then put two vertices on the same side of the height.'],['Make it go <b>completely outside</b>','','Pick at least 2 heights. Then make the angle obtuse at the vertex that doesn\'t have a height.'],['Make it <b>disappear for good</b>, even when you move the vertices','','Pick the same kind of segment for all three vertices.']];
+  if(id==='out')return [...(h<2?['You need <b>exactly two heights</b>.']:[]),'Make the angle <b>obtuse</b> at the vertex that doesn\'t have a height.'];
+  return [...(h?[]:['You need a <b>height</b>.']),SIDE,...(id==='part'?[]:[OBT])];};
+const TRY=[['Make the pink triangle <b>really small</b>','1% or less',''],['Make the pink triangle <b>really big</b>','25% or more','Pick a <b>height</b>. Then put two vertices on the same side of the height.'],['Make the pink triangle <b>bigger than the whole triangle</b>','','Pick a <b>height</b>, put two vertices on the same side of it, and make one angle very obtuse.'],
+ ['Make the pink triangle go <b>partly outside</b>','','Pick a <b>height</b>. Then put two vertices on the same side of the height.'],['Make the pink triangle go <b>completely outside</b>','','Pick <b>exactly 2 heights</b>. Then make the angle obtuse at the vertex that doesn\'t have a height.'],['Make the pink triangle <b>disappear for good</b>, even when you move the vertices','','Pick the same kind of segment for all three vertices.']];
 const HINT3=['Look at the <b>names</b> of your segments.','What if some of them were <b>the same</b>?','Pick the <b>same special segment</b> at all three vertices.'],SOON='Not so soon! Try first.',MORE3=n=>`Try a combination you haven't tried yet that is similar to the solution${n>1?'s':''} you found.`;
 /* the hints of "never makes a pink triangle": f = kinds found so far. They stay on the screen until the next solution (Alina, Dec 28) */
 const HINTN=f=>{const n=f.length,L=K.filter(t=>!f.includes(t)).map(t=>'3 '+PLUR[t]),U=f.map(t=>'3 '+PLUR[t]).join(' and ');return n?[MORE3(n),`In ${n>1?'both of your solutions':'your solution'}, you picked the <b>same special segment</b> at all three vertices.`,n>1?`You used ${U}. Which special segment is left?`:`You used ${U}. Now try ${L.join(' or ')}.`]:HINT3;};
@@ -5572,7 +5573,7 @@ return function(host,st,o={}){
   /* ---- messages: over the drawing, never over the pink triangle or the point; everything waits for a click ---- */
   const MSG={
     pick:()=>['<h2>Pick a special segment to draw from each vertex.</h2>',[['OK',()=>{st.fl=1;root.classList.add('flash');later(()=>root.classList.remove('flash'),1500);}]]],
-    big:()=>[`<h2>Look, a pink triangle!</h2>Your three segments make it. Move the vertices around. Can you make it really small? Really big? Bigger than the whole triangle? Go outside? Disappear?<p>Watch the <b>percent</b>. It shows how big the pink triangle is compared to the whole triangle.</p>`,[['Let\'s go',()=>st.lists.length?list0():say('set')]]],
+    big:()=>[`<h2>Look, a pink triangle!</h2>Your three segments make it. Move the vertices around. Can you make the pink triangle really small? Really big? Bigger than the whole triangle? Go outside? Disappear?<p>Watch the <b>percent</b>. It shows how big the pink triangle is compared to the whole triangle.</p>`,[['Let\'s go',()=>st.lists.length?list0():say('set')]]],
     set:()=>['For each set of special segments you choose, the tasks on the list <b>might or might not be possible</b>. Try to figure out which are impossible, if any.',[['OK',list0]]],
     wrong:a=>[`<h2>Not yet!</h2>Your answer is wrong for:<br>${a.map(id=>`<b>${LIST.find(l=>l[0]===id)[1]}</b>`).join('<br>')}`,[['OK']]],
     /* all: everything on the list was possible */
@@ -5613,7 +5614,7 @@ return function(host,st,o={}){
   function sideDraw(){
     side.style.setProperty('--qd',-(performance.now()%5000|0)+'ms');/* all the question marks blink together, also after a new drawing */
     if(o.look){const L=locked();side.innerHTML=`<h3>Move the vertices.</h3><div>Where do the 3 ${PLUR[o.look]} meet?</div>${L?'':HOW}<button type="button" class="cb pri cback">Back to the question</button>`;side.querySelector('.cback').onclick=()=>o.close();if(L)later(()=>{press();sideDraw();if(phone())measureBox(true);},LOCK-(Date.now()-st.t0)+30);return;}
-    if(play()){side.innerHTML='<h3>Try:</h3>'+TRY.map(([t,s,h],k)=>`<div class="crow" style="font-weight:600"><span>${t}${s?` <small>${s}</small>`:''}</span>${h?`<button type="button" class="chintw" data-k="${k}">hint</button>`:'<span></span>'}${st.open===k?`<div class="chint">${h}</div>`:''}</div>`).join('')+HOW;
+    if(play()){side.innerHTML='<h3>Try:</h3>'+TRY.map(([t,s,h],k)=>`<div class="crow" style="font-weight:600"><span>${t}${s?` <small>${s}</small>`:''}</span>${h?`<button type="button" class="chintw" data-k="${k}">hint</button>`:'<span></span>'}${st.open===k?`<div class="chint">${same()&&k<5?EQ3:h}</div>`:''}</div>`).join('')+HOW;
       side.querySelectorAll('.chintw').forEach(b=>b.onclick=()=>{st.open=st.open===+b.dataset.k?-1:+b.dataset.k;sideDraw();if(phone())measureBox(true);});return;}
     if(st.ph==='list'){side.innerHTML=`<h3>${st.over?'All correct! Now pick other segments.':'Can you make the pink triangle:'}</h3>${st.over?HOW:''}<div class="crow hd"><span></span><span>I did it</span><span>not possible</span></div>`+LIST.map(([id,t,s])=>`<div class="crow" data-r="${id}"><span>${t.replace(/\S+$/,'')}<span class="cnb">${t.match(/\S+$/)[0]} <button type="button" class="chintw" data-id="${id}">hint</button></span>${s?` <small>${s}</small>`:''}</span>${ck(id)}${ck(id,1)}${st.bad.includes(id)?'<div class="cmsg">Wrong answer. Try again.</div>':''}${hintBox(id)}</div>`).join('')+(st.over?'':`<button type="button" class="cb pri cdone" ${LIST.every(l=>st.ans[l[0]])?'':'disabled'}>Done</button>`)+(st.sets.length>1?'<button type="button" class="cb cready">I am ready to move on</button>':'');
       side.querySelectorAll('.ck').forEach(b=>b.onclick=()=>tick(b.dataset.id,!!b.dataset.no));
@@ -5644,7 +5645,7 @@ return function(host,st,o={}){
   /* ---- playing ---- */
   function busyTime(){const t=Date.now();if(st.ph==='never'&&st.last&&t-st.last<6000)st.act+=t-st.last;st.last=t;}
   function pick(k,t){if(st.msg||drag||locked())return;if(st.sel[k]===t)return close(k);busyTime();
-    st.sel=st.sel.slice();st.sel[k]=t;st.mv=0;press();close(k);if(st.ph==='list'){newList();sideDraw();if(innerWidth<=600)measureBox(false);}if(!fit(true))settled();}
+    st.sel=st.sel.slice();st.sel[k]=t;st.mv=0;press();close(k);if(st.ph==='list'){newList();sideDraw();if(innerWidth<=600)measureBox(false);}else if(play()&&st.open>=0)sideDraw();if(!fit(true))settled();}
   /* the start: nothing on the list may be true already, so the triangle moves a little if it has to */
   let bigT=0,go1=false;/* no message while a vertex is being moved: picked() runs again when it is let go */
   function picked(){if(st.ph!=='pick'||!full()||st.msg)return;const none=p=>!Object.values(now(p)).some(Boolean);if(none(st.P)){clearTimeout(bigT);bigT=later(()=>{if(st.ph==='pick'&&!st.msg&&!drag)say('big');},700);return;}
