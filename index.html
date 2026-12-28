@@ -255,8 +255,8 @@ body.ccmode #banner,body.ccmode #who,body.ccmode #skipt,body.ccmode #support,bod
 .askrow{align-items:center;justify-content:center;font-weight:600}.askrow span{margin-right:6px}
 /* one box for all sentences of a back (alignBack) */.tjp{width:auto!important}
 .tj{text-align:justify!important;text-align-last:left;text-wrap:wrap;hyphens:manual;margin-left:auto;margin-right:auto;max-width:100%}.tj.tjm,.tj.tjl{text-align:left!important}
-.def,.q,.explain,.revealbox,.missone,.hintbox{width:fit-content;max-width:min(560px,100%);margin-left:auto;margin-right:auto;text-align:justify;text-align-last:left;hyphens:manual}
-.verdict.neutral{color:var(--accent)}.sm2{font-size:15px;color:var(--muted);margin-bottom:6px}
+.def,.q,.explain,.revealbox,.missone,.wwhy,.hintbox{width:fit-content;max-width:min(560px,100%);margin-left:auto;margin-right:auto;text-align:justify;text-align-last:left;hyphens:manual}
+.verdict.neutral{color:var(--accent)}.wwhy{font-size:22px;font-weight:600;line-height:1.35;margin:2px 0 10px}@media(max-width:600px){.wwhy{font-size:20px}}.sm2{font-size:15px;color:var(--muted);margin-bottom:6px}
 .twolab{font-weight:600;margin:10px 0 4px;width:100%;max-width:560px;text-align:left}
 .given{font-size:18px;margin-top:6px}.given.big{font-size:36px;font-weight:600;margin:8px 0 2px}.given.big .sy{height:1.05em}.muted{color:var(--muted)}
 a.hardbtn{text-decoration:none;display:inline-block}a.btn{text-decoration:none;text-align:center}
@@ -446,7 +446,7 @@ body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.
 .sbs.bk>.sba{flex:1 1 0;align-items:stretch;gap:10px}.sbs.bk .tj,.sbs.bk .def,.sbs.bk .explain{width:auto!important;max-width:100%!important;margin-left:0;margin-right:0}
 .sbs.pair>*{flex:1 1 0!important;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}.sbs.pair .tanimbox{width:100%}
 /* Right triangles (Dec 27) */
-.rto{color:#d97706}.rtp{color:#7c3aed}.rtg{color:var(--good)}@media(prefers-color-scheme:dark){.rto{color:#ffab52}.rtp{color:#b79bff}}
+.rtw{white-space:nowrap}#card .rtwhy{margin-top:10px}.wwhy .tj+br,.def:has(+.rtwhy) .tj+br{display:none}.rto{color:#d97706}.rtp{color:#7c3aed}.rtg{color:var(--good)}@media(prefers-color-scheme:dark){.rto{color:#ffab52}.rtp{color:#b79bff}}
 .rtto{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 12px;margin:6px 0 8px;font-weight:800;font-size:31px;line-height:1.2}.rtto i{font-style:normal;padding:0 1px}.rtto em{font-style:normal;color:var(--muted);font-size:26px}.rtto small{font-size:19px;font-weight:600}.rtx{opacity:.55;text-decoration:line-through;text-decoration-thickness:2px}
 .rtk{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:560px;margin:4px auto;font-size:19px;font-weight:600;text-align:center}.rtk .rtto{font-size:26px;margin:0 0 6px}.rtk .rtto small{flex-basis:100%;font-size:17px;text-align:center}.rtc{font-size:22px;font-weight:600;margin:20px 0 24px}
 .rtck{display:grid;gap:22px;width:fit-content;margin:20px auto 12px}.rtcr{display:grid;grid-template-columns:34px 150px 84px 14px;align-items:center;gap:10px;font-size:21px;font-weight:600;text-align:left}.rtct{cursor:pointer}#card .rtck .box{width:84px;margin:0}
@@ -701,11 +701,13 @@ function sweep(v,a,b,via,reflex){
 }
 function arcD(v,r,a1,d){const s=P(v.x+r*Math.cos(a1),v.y+r*Math.sin(a1)),e=P(v.x+r*Math.cos(a1+d),v.y+r*Math.sin(a1+d));
   return `M${f(s.x)},${f(s.y)} A${r},${r} 0 ${Math.abs(d)>Math.PI?1:0} ${d>0?1:0} ${f(e.x)},${f(e.y)}`;}
-function head(tip,from,col){const a=Math.atan2(tip.y-from.y,tip.x-from.x),s=13;
+/* small and narrow arrowheads (Alina, Dec 28), but always a bit wider than the line, or they disappear in it */
+const headLen=w=>Math.max(8,(w/2+.9)/Math.tan(.27));
+function head(tip,from,col,w=2.6){const a=Math.atan2(tip.y-from.y,tip.x-from.x),s=headLen(w);
   const q=d=>`${f(tip.x-s*Math.cos(a+d))},${f(tip.y-s*Math.sin(a+d))}`;
-  return `<polygon points="${f(tip.x)},${f(tip.y)} ${q(.36)} ${q(-.36)}" fill="${col}" stroke="${col}" stroke-width="1" stroke-linejoin="miter"/>`;}
+  return `<polygon points="${f(tip.x)},${f(tip.y)} ${q(.27)} ${q(-.27)}" fill="${col}" stroke="${col}" stroke-width="1" stroke-linejoin="miter"/>`;}
 /* pull a line end back so its round cap hides inside the arrowhead */
-const trimEnd=(p,from,d=9)=>{const u=unit(sub(p,from));return P(p.x-u.x*d,p.y-u.y*d);};
+const trimEnd=(p,from,w=2.6)=>{const d=.78*headLen(w);const u=unit(sub(p,from));return P(p.x-u.x*d,p.y-u.y*d);};
 
 function draw(els,o={}){
   const W=o.W||340,H=o.H||220,pad=o.pad??36;
@@ -715,9 +717,9 @@ function draw(els,o={}){
   es.forEach(c=>{if(c.k!=='chev')return;const t0=c.t||.5;es.forEach(t=>{if(t.k!=='tick')return;const same=len(sub(t.a,c.a))<1&&len(sub(t.b,c.b))<1,rev=len(sub(t.a,c.b))<1&&len(sub(t.b,c.a))<1;if(!same&&!rev)return;
     const tt=same?(t.t||.5):1-(t.t||.5);if(Math.abs(tt-t0)<.2)c.t=tt<=.5?Math.min(.85,tt+.3):Math.max(.15,tt-.3);});});
   /* never put a point on top of an arrowhead: push the arrow past the point */
-  {const dots=es.filter(e=>e.k==='dot').map(e=>e.p);const near=q=>dots.some(d=>len(sub(d,q))<6);
+  {const dots=es.filter(e=>e.k==='dot').map(e=>e.p);const push=(q,u)=>{let m=0;dots.forEach(d=>{const v=sub(q,d),n=len(v);if(n<6)m=24;else if(n<19&&Math.abs(v.x*u.y-v.y*u.x)<2&&v.x*u.x+v.y*u.y>0)m=Math.max(m,24-n);});return m;};
    es=es.map(e=>{if(e.k!=='ray'&&e.k!=='line')return e;let a=e.a,b=e.b;const u=unit(sub(b,a));let ch=false;
-     if(near(b)){b=add(b,mul(u,24));ch=true;}if(e.k==='line'&&near(a)){a=add(a,mul(u,-24));ch=true;}return ch?{...e,a,b}:e;});}
+     const mb=push(b,u),ma=e.k==='line'?push(a,mul(u,-1)):0;if(mb){b=add(b,mul(u,mb));ch=true;}if(ma){a=add(a,mul(u,-ma));ch=true;}return ch?{...e,a,b}:e;});}
   /* a question mark is twice as big as a number (Alina, Dec 28) */
   es=es.map(e=>(e.k==='lab'||e.k==='alab')&&e.t==='?'?{...e,size:2*(e.size||(e.k==='lab'?16:15)),dist:(e.dist||15)+7}:e);
   let s=1,ox=0,oy=0;
@@ -789,8 +791,8 @@ function draw(els,o={}){
     let h='';
     const L=(a,b,c=col,ww=w)=>`<line x1="${f(a.x)}" y1="${f(a.y)}" x2="${f(b.x)}" y2="${f(b.y)}" stroke="${c}" stroke-width="${ww}"${dash}/>`;
     if(e.k==='seg'){let a=F(e.a),b=F(e.b);if(e.off){const n=mul(perp(unit(sub(b,a))),e.off);a=add(a,n);b=add(b,n);}h=L(a,b);}
-    else if(e.k==='line'){const a=F(e.a),b=F(e.b);h=L(trimEnd(a,b),trimEnd(b,a))+head(a,b,col)+head(b,a,col);}
-    else if(e.k==='ray'){const a=F(e.a),b=F(e.b);h=L(a,trimEnd(b,a))+head(b,a,col);}
+    else if(e.k==='line'){const a=F(e.a),b=F(e.b);h=L(trimEnd(a,b,w),trimEnd(b,a,w))+head(a,b,col,w)+head(b,a,col,w);}
+    else if(e.k==='ray'){const a=F(e.a),b=F(e.b);h=L(a,trimEnd(b,a,w))+head(b,a,col,w);}
     else if(e.k==='dot'){const p=F(e.p);h=`<circle cx="${f(p.x)}" cy="${f(p.y)}" r="${Math.max(2,(e.r||4.2)/2)}" fill="${col}" stroke="none"/>`;}
     else if(e.k==='xword'){const p=F(e.p);labs+=`<circle class="xdot" cx="${f(p.x)}" cy="${f(p.y)}" r="4.4" fill="currentColor" stroke="none"/><g class="xword"><text x="${f(p.x)}" y="${f(p.y)}" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="600" fill="${e.col||'var(--xwg)'}" ${halo}>crossing</text></g>`;return;}
     else if(e.k==='tlab'){const a=F(e.a),b=F(e.b);let ang=Math.atan2(b.y-a.y,b.x-a.x);const n0=P(-Math.sin(ang),Math.cos(ang));let sd=e.side||1;if(e.aw){const w=F(e.aw),mm=lerp(a,b,.5);sd=(n0.x*(w.x-mm.x)+n0.y*(w.y-mm.y))>0?-1:1;}
@@ -1387,7 +1389,7 @@ function openingSVG(deg,oo={}){const cx=150,cy=118,R=92,r=30,dur=deg<=180?1.6:2.
   <line x1="${cx}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="currentColor" stroke-width="2.8"/>
   <path d="M${cx+r},${cy} A${r},${r} 0 1 0 ${cx-r},${cy} A${r},${r} 0 1 0 ${cx+r},${cy}" fill="none" stroke="${WARN}" stroke-width="3.4" stroke-dasharray="${f(L)}" stroke-dashoffset="${f(L)}">
     ${oo.loop?`<animate attributeName="stroke-dashoffset" values="${f(L)};${f(L*(1-frac))};${f(L*(1-frac))}" keyTimes="0;${(dur/(dur+1)).toFixed(3)};1" dur="${dur+1}s" begin="0.3s" repeatCount="indefinite"/>`:`<animate attributeName="stroke-dashoffset" from="${f(L)}" to="${f(L*(1-frac))}" dur="${dur}s" begin="0.3s" fill="freeze"/>`}${oo.square?(oo.loop?`<animate attributeName="opacity" values="1;0" keyTimes="0;${((dur+0.05)/(dur+1)).toFixed(3)}" calcMode="discrete" dur="${dur+1}s" begin="0.3s" repeatCount="indefinite"/>`:`<set attributeName="opacity" to="0" begin="${(dur+0.35).toFixed(2)}s" fill="freeze"/>`):''}</path>
-  <g><line x1="${cx}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="${ACC}" stroke-width="3.4"/><polygon points="${cx+R},${cy} ${cx+R-9},${cy-4} ${cx+R-9},${cy+4}" fill="${ACC}"/>
+  <g><line x1="${cx}" y1="${cy}" x2="${cx+R-7}" y2="${cy}" stroke="${ACC}" stroke-width="3.4"/><polygon points="${cx+R},${cy} ${cx+R-9},${cy-2.9} ${cx+R-9},${cy+2.9}" fill="${ACC}"/>
     ${oo.loop?`<animateTransform attributeName="transform" type="rotate" values="0 ${cx} ${cy};${-deg} ${cx} ${cy};${-deg} ${cx} ${cy}" keyTimes="0;${(dur/(dur+1)).toFixed(3)};1" dur="${dur+1}s" begin="0.3s" repeatCount="indefinite"/>`:`<animateTransform attributeName="transform" type="rotate" from="0 ${cx} ${cy}" to="${-deg} ${cx} ${cy}" dur="${dur}s" begin="0.3s" fill="freeze"/>`}</g>
   ${oo.square?`<path d="M${cx+14},${cy} L${cx+14},${cy-14} L${cx},${cy-14}" fill="none" stroke="currentColor" stroke-width="2.4" opacity="0">${oo.loop?`<animate attributeName="opacity" values="0;1" keyTimes="0;${((dur+0.05)/(dur+1)).toFixed(3)}" calcMode="discrete" dur="${dur+1}s" begin="0.3s" repeatCount="indefinite"/>`:`<set attributeName="opacity" to="1" begin="${(dur+0.35).toFixed(2)}s" fill="freeze"/>`}</path>`:''}
   <circle cx="${cx}" cy="${cy}" r="2.1" fill="currentColor"/></svg>`+(oo.replay?'<div><button class="link replay" onclick="event.stopPropagation();const s=this.parentNode.previousElementSibling;if(s&&s.setCurrentTime)s.setCurrentTime(0);">↻ replay</button></div>':'');}
@@ -3351,7 +3353,7 @@ function frontHTML(s,q){
   else if(q.kind==='words'){let n=0;h+=`<div class="numrow wrap">${q.boxes.map(b=>b?`<span class="fixed">${b}</span>`:`<input class="box wbox ${q.boxes.length===1?'wide':''}" data-n="${n++}" type="text" autocomplete="off" ${done?'disabled':''} value="${done?(s.words||[])[n-1]||'':''}">`).join('')}${done?'':'<button class="btn primary chk" id="check">Check</button>'}</div>`;}
   else if(q.kind==='zpairs'){s.zp=s.zp||[];h+=q.render(s.zp)+`<div class="numrow"><span class="selinfo" id="zinfo">${q.one?'':`${s.zp.length} pair${s.zp.length===1?'':'s'} picked · click an angle again to un-pick`}</span>${q.one||done?'':'<button class="btn primary chk" id="zcheck">Check</button>'}</div>`;}
   else if(q.kind==='click'&&q.groups){s.gsel=s.gsel||[];s.gord=s.gord||q.groups.map(g=>optOrder(g.opts));h+=q.groups.map((g,gi)=>`<div class="ask2">${g.q}</div><div class="gopts">${s.gord[gi].map(k=>[g.opts[k],k]).map(([o,k])=>`<button class="gopt ${s.gsel[gi]===k?'picked':''}" data-g="${gi}" data-k="${k}" ${done?'disabled':''}>${o}</button>`).join('')}</div>`).join('')+`<div class="numrow"><span class="selinfo" id="selinfo">${s.sel?s.sel.size:0} of 2 angles picked</span>${done?'':`<button class="btn primary chk" id="checkclick" disabled>Check</button>`}</div>`;}
-  else if(q.kind==='click'){h+=`<div class="numrow"><span class="selinfo" id="selinfo">${s.sel?s.sel.size:0} picked</span>${done?'':`<button class="btn primary chk" id="checkclick" ${(s.sel&&s.sel.size)?'':'disabled'}>Check</button>`}</div>`;}
+  else if(q.kind==='click'){h+=(s.more&&!done?`<div class="missone moremsg"${s.sel&&s.sel.size>1?' style="visibility:hidden"':''}>There is another answer to this. Find it too.</div>`:'')+`<div class="numrow"><span class="selinfo" id="selinfo">${s.sel?s.sel.size:0} picked</span>${done?'':`<button class="btn primary chk" id="checkclick" ${(s.sel&&s.sel.size)?'':'disabled'}>Check</button>`}</div>`;}
   else if(q.kind==='multi'){const cls=q.figOpts?(q.cols===3?'figopts g3':'figopts'):q.cols===4?'four':q.cols===3?'three':'';s.msel=s.msel||new Set();
     h+=`<div class="opts ${cls}">${q.opts.map((o,k)=>{let c=s.msel.has(k)?'picked':'';if(done){c=q.correct.includes(k)?(s.msel.has(k)?'right':'missed'):s.msel.has(k)?'wrong':'';}
       return `<button class="opt-btn ${c}" data-m="${k}" ${done?'disabled':''}>${o}</button>`;}).join('')}</div>${done?'':`<div class="numrow">${q.beside||''}<button class="btn primary chk" id="checkmulti">Check</button></div>`}`;}
@@ -3403,7 +3405,7 @@ function cardHTML(s){
   else if(s.correct===null&&s.soft)v=`<div class="verdict neutral">You have the correct idea!</div><div class="sm2">${s.hint||''}</div>`;
   else if(s.correct===null)v=`<div class="verdict neutral">Here's the answer: ${ansTxt}</div>${s.hint?`<div class="sm2">${s.hint}</div>`:''}`;
   else if(s.late===2)v='<div class="verdict good">Now it\'s right!</div>';
-  else v=s.correct?`<div class="verdict good">✓ Correct!</div>${s.hint?(/^<div/.test(s.hint)?s.hint:`<div class="missone">${s.hint}</div>`):''}`:`<div class="verdict bad">Not quite.${ansTxt?` The answer is ${ansTxt}.`:''}</div>${(()=>{const ww=typeof inst.wrongWhy==='function'?inst.wrongWhy(s.sel||new Set()):'';const h=[s.hint,ww].filter(Boolean).join(' ');return h?`<div class="sm2">${h}</div>`:'';})()}`;
+  else v=s.correct?`<div class="verdict good">✓ Correct!</div>${s.hint?(/^<div/.test(s.hint)?s.hint:`<div class="missone">${s.hint}</div>`):''}`:`<div class="verdict bad">Not quite.${ansTxt?` The answer is ${ansTxt}.`:''}</div>${(()=>{const ww=typeof inst.wrongWhy==='function'?inst.wrongWhy(s.sel||new Set()):'';const h=[s.hint,ww].filter(Boolean).join(' ');return h?`<div class="wwhy">${h}</div>`:'';})()}`;
   return tag+v+(inst.backFn?inst.backFn(s.sel||new Set(),s.gsel||[],s.r3||{},s):inst.back);
 }
 function formHref(question,msg){return REPORT_FORM_URL.replace('STUDENT',encodeURIComponent(PID)).replace('QUESTION',encodeURIComponent(question)).replace('MESSAGE',encodeURIComponent(msg));}
@@ -3503,12 +3505,12 @@ function paint0(){
     card.querySelectorAll('.hot').forEach(h=>{if(s.sel.has(h.dataset.h))h.classList.add('sel');
       h.onclick=e=>{e.stopPropagation();const id=h.dataset.h;const need=q.need;
         if(s.sel.has(id))s.sel.delete(id);else{if(need&&s.sel.size>=need){const first=[...s.sel][0];s.sel.delete(first);card.querySelector(`.hot[data-h="${first}"]`).classList.remove('sel');}s.sel.add(id);}
-        h.classList.toggle('sel',s.sel.has(id));$('selinfo').textContent=`${s.sel.size} picked`;$('checkclick').disabled=!s.sel.size;};});
+        h.classList.toggle('sel',s.sel.has(id));$('selinfo').textContent=`${s.sel.size} picked`;$('checkclick').disabled=!s.sel.size;const mm=card.querySelector('.moremsg');if(mm)mm.style.visibility=s.sel.size>1?'hidden':'';};});
     if(q.groups){const ready=()=>s.sel.size===2&&q.groups.every((g,gi)=>s.gsel[gi]!==undefined);const upd=()=>{$('checkclick').disabled=!ready();$('selinfo').textContent=`${s.sel.size} of 2 angles picked`;};
       card.querySelectorAll('.hot').forEach(h=>{const f=h.onclick;h.onclick=e=>{f(e);upd();};});
       card.querySelectorAll('.gopt').forEach(bt=>bt.onclick=e=>{e.stopPropagation();const gi=+bt.dataset.g;s.gsel[gi]=+bt.dataset.k;card.querySelectorAll(`.gopt[data-g="${gi}"]`).forEach(x=>x.classList.toggle('picked',x===bt));upd();});
       upd();$('checkclick').onclick=e=>{e.stopPropagation();if(!ready())return;const r=q.grade3(s.sel,s.gsel);s.r3=r;answered(r.ok);};}
-    else     $('checkclick').onclick=e=>{e.stopPropagation();const ok=q.validate?q.validate(s.sel):(s.sel.size===q.correct.length&&[...s.sel].every(x=>q.correct.includes(x)));answered(ok);};}
+    else     $('checkclick').onclick=e=>{e.stopPropagation();/* the second click of a double click doesn't count */if(s.more&&Date.now()-s.more<500)return;if(q.more&&!s.more&&q.more(s.sel)){s.more=Date.now();paint();return;}const ok=q.validate?q.validate(s.sel):(s.sel.size===q.correct.length&&[...s.sel].every(x=>q.correct.includes(x)));answered(ok);};}
   const isFlip=s.inst.kind==='flip';const done=!!s.done;
   const idkMode=!isFlip&&!s.answered;$('flip').textContent=idkMode?'🤷 I don\'t know':'Flip';$('flip').classList.toggle('idk',idkMode);$('flip').disabled=false;$('next').disabled=!done&&!onlyNext(s);animWaitMark();$('prev').disabled=i===0;
   $('markrow').style.display=isFlip&&s.seen&&!s.done&&!s.asking&&!s.hi&&!s.noGrade&&!s.inst.only?'flex':'none';$('askrow').style.display=s.asking?'flex':'none';
@@ -3717,7 +3719,7 @@ function alignBack(){const K=$('card');if(!K||face!=='back')return;const T=[],MA
     [...el.childNodes].forEach(n=>{if(n.nodeType===1&&n.classList.contains('tj')){put();T.push(n);}else if(n.nodeType===1&&n.tagName==='BR')put();else if(n.nodeType===1&&n.matches('svg.sy'))run.push(n);else if(n.nodeType===1&&(n.matches(TJNOT)||TJBLK(n)&&!n.querySelector)){put();}
       else if(n.nodeType===1&&TJBLK(n)&&!/inline/.test(getComputedStyle(n).display)){put();if(ok(n))walk(n);}else if(n.nodeType!==8)run.push(n);});put();};
   const ok=e=>{const c=getComputedStyle(e);return !e.matches(TJNOT)&&c.display==='block'&&/^rgba\(0, 0, 0, 0\)$|^transparent$/.test(c.backgroundColor)&&c.borderTopWidth==='0px';};
-  K.querySelectorAll('.def,.explain,.missone,.hintbox,.sm2,.sm').forEach(e=>{if(!/^That's OK!/.test(e.textContent)&&!e.closest('svg,table,.tj')&&!e.parentElement.closest('.def,.explain,.missone,.hintbox,.sm2,.sm')&&ok(e))walk(e);});
+  K.querySelectorAll('.def,.explain,.missone,.hintbox,.wwhy,.sm2,.sm').forEach(e=>{if(!/^That's OK!/.test(e.textContent)&&!e.closest('svg,table,.tj')&&!e.parentElement.closest('.def,.explain,.missone,.hintbox,.wwhy,.sm2,.sm')&&ok(e))walk(e);});
   const V=T.filter(d=>d.isConnected&&d.parentNode.offsetWidth);if(!V.length)return;const c=getComputedStyle(K),max=K.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight);let W=0;
   V.forEach(d=>{let a=d.parentElement;while(a&&a!==K){a.classList.add('tjp');a=a.parentElement;}d.style.width=max+'px';d.classList.add('tjm');});
   V.forEach(d=>{const r=document.createRange();r.selectNodeContents(d);const l=d.getBoundingClientRect().left,N=[];
@@ -4627,7 +4629,8 @@ const UPDATES=[
   {n:56,step:'tri1',who:'teacher',why:{"tP7V": "Front: the question mark is twice as big"},specs:()=>['tP7V'].map(srSpec)},
   {n:56,step:'c4',who:'teacher',why:{"cH5V": "Front: the question mark is twice as big"},specs:()=>['cH5V'].map(srSpec)},
   {n:56,step:'cm',who:'teacher',why:{"cWHA": "Both sides: the question marks are twice as big"},specs:()=>['cWHA'].map(srSpec)},
-  {n:57,step:'conc1',who:'teacher',why:{"xplay": "Front: “Done” says if it’s right, a tiny pink point when the triangle is gone, hints stay (up to 3). At the end: key words in pink", "xmed": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xbis": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xalt": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xpt": "Back: a new sentence, key words in pink"},specs:()=>['xplay','xmed','xbis','xalt','xpt'].map(srSpec)}
+  {n:57,step:'conc1',who:'teacher',why:{"xplay": "Front: “Done” says if it’s right, a tiny pink point when the triangle is gone, hints stay (up to 3). At the end: key words in pink", "xmed": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xbis": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xalt": "Front: random order, “Play the pink triangle again to make sure” before the answer. Back: no play button", "xpt": "Back: a new sentence, key words in pink"},specs:()=>['xplay','xmed','xbis','xalt','xpt'].map(srSpec)},
+  {n:58,step:'rt2',who:'teacher',why:{"rsas":"Back: a new last line, “That's why SAS becomes LL.”","rasa":"Back: a new last line, “That's why ASA becomes LA.”","raas":"Front: a message when they find only one answer. Back: a new last line, “That's why AAS becomes HA or LA.”","rssa":"Back: a new last line, “That's why SSA becomes HL.”"},specs:()=>['rsas','rasa','raas','rssa'].map(srSpec)}
 ];
 
 /* ================= Mastery: graduate → green, master → gold ================= */
@@ -4697,7 +4700,7 @@ let TH=null;
 const thOK=s=>(TEACHER||isDone(s.id))&&thIds(s.id).length>0;
 const thLevels=()=>STEPS.filter(thOK);
 /* teacher only: which reference sheets changed, and when (a dot on the 📖 button until you open that sheet) */
-const REF_CHANGED={'Ref: conc-names':['Dec 28','key words in pink'],'Ref: pinkfree':['Dec 28','a tiny pink point when the pink triangle is gone'],'Ref: iso2-1':['Dec 28','new drawings for the two theorems, “Base Angles Theorem Converse”'],'Ref: iso3-1':['Dec 28','full names of the theorems'],'Ref: iso3-2':['Dec 28','“from the same vertex” is gone, capital letters in parentheses'],'Ref: b3-1':['Dec 25','m∠ABC no longer says "in degrees"'],'Ref: l1-1':['Dec 24','the transversal is easier to see in dark mode'],'Ref: l1-2':['Dec 24','the transversal is easier to see in dark mode'],'Ref: l3-2':['Dec 24','the 90° drawing is gone'],'Ref: c1-1':['Dec 24','the Play buttons no longer cover the names on a phone']};
+const REF_CHANGED={'Ref: conc-names':['Dec 28, later','link to the pink triangle'],'Ref: iso2-1':['Dec 28','new drawings for the two theorems, “Base Angles Theorem Converse”'],'Ref: iso3-1':['Dec 28','full names of the theorems'],'Ref: iso3-2':['Dec 28','“from the same vertex” is gone, capital letters in parentheses'],'Ref: b3-1':['Dec 25','m∠ABC no longer says "in degrees"'],'Ref: l1-1':['Dec 24','the transversal is easier to see in dark mode'],'Ref: l1-2':['Dec 24','the transversal is easier to see in dark mode'],'Ref: l3-2':['Dec 24','the 90° drawing is gone'],'Ref: c1-1':['Dec 24','the Play buttons no longer cover the names on a phone']};
 const refChgKey=id=>id+'|'+(REF_CHANGED[id]||[''])[0];
 /* the dot goes away when the deck is opened, the "Changed" line shows only the first time the card is opened (Alina, Dec 24) */
 const refChgIn=sid=>TEACHER?[...new Set((thIds(sid)||[]).flat(3).filter(sp=>sp&&REF_CHANGED[sp.id]).map(sp=>refChgKey(sp.id)))]:[];
@@ -5684,11 +5687,10 @@ function concNext(){const s=slots[i],b=$('next'),on=!!(s&&s.moveOn&&!s.replay&&f
  /* a self-graded back with an animation: the two buttons come after it */
  const _w=animWaitMark;animWaitMark=function(){_w.apply(this,arguments);const s=slots[i],m=$('markrow'),hold=()=>!!(s&&s.inst&&s.inst.markLate&&face==='back'&&$('next').classList.contains('animwait'));clearTimeout(window.MARKW);m.style.visibility=hold()?'hidden':'';if(hold())window.MARKW=setTimeout(()=>{if(slots[i]===s)animWaitMark();},Math.max(50,s.inst.anim*1000-(Date.now()-s.animT0)+40));};
  const _f=flip;flip=function(){const s=slots[i];if(s&&s.inst&&s.inst.oneSide)return;return _f.apply(this,arguments);};}
-/* to play with: in the reference pages, and from any card with concPlay() */
-window.concFree=el=>concGame(el,{},{free:true});
-function concPlay(k){let ov=$('thdeck');if(!ov){ov=document.createElement('div');ov.id='thdeck';document.body.appendChild(ov);}TH=null;ov.style.display='';
+/* to play with, from any card or reference page with concPlay(); Close goes back to the reference page */
+function concPlay(k){let ov=$('thdeck');if(!ov){ov=document.createElement('div');ov.id='thdeck';document.body.appendChild(ov);}const from=TH,shut=()=>{thClose();if(from){TH=from;ov.style.display='';thPaint();}};TH=null;ov.style.display='';
   ov.innerHTML='<div class="thbox wide"><div class="thhead"><span>Play with the pink triangle</span><button class="link" id="thx">✕ Close</button></div><div class="card thcard"><div class="cplayhow">Move the vertices. '+(matchMedia('(hover:none)').matches?'Tap':'Point at')+' a vertex to change its segment.</div><div id="concpl" style="width:100%"></div></div></div>';
-  concGame($('concpl'),{},{free:true,pre:k,bare:true});$('thx').onclick=thClose;ov.onclick=e=>{if(e.target===ov)thClose();};}
+  concGame($('concpl'),{},{free:true,pre:k,bare:true});$('thx').onclick=shut;ov.onclick=e=>{if(e.target===ov)shut();};}
 
 /* ---------- Triangle basics 5, the cards after the play card (Alina, Dec 25) ---------- */
 const CKIND={median:{n:'medians',one:'median',pt:'centroid'},bis:{n:'angle bisectors',one:'angle bisector',pt:'incenter'},alt:{n:'heights',one:'height',pt:'orthocenter'}};
@@ -5745,7 +5747,7 @@ const X_POINT=S_('Conc: what is a concurrency point',()=>choice('What is a <b>co
 const CONC_CARDS={xhow:X_HOW,xplay:CONC_SPEC,xmed:X_ALL('median'),xbis:X_ALL('bis'),xalt:X_ALL('alt'),xcen:X_NAME('median'),xinc:X_NAME('bis'),xort:X_NAME('alt'),xpt:X_POINT};
 const CONC_NAMES=new Set(['xcen','xinc','xort'].map(k=>CONC_CARDS[k].id));
 const CONC_STEP={id:'conc1',topic:'Triangles',name:'Concurrency points',teacherOnly:true,req:['tri6'],groups:()=>[orderedCtrl(srLv('conc1').map(k=>SRS[k]))]};
-REF_PAGES.conc1=[REFP('pinkfree','Play with the pink triangle','<div data-mount="concFree" style="width:100%"></div>'),REFP('conc-names','Concurrency points',cTrio([['median','<b>Centroid</b><br>the 3 medians, always inside'],['bis','<b>Incenter</b><br>the 3 angle bisectors, always inside'],['alt','<b>Orthocenter</b><br>the 3 heights: inside, at the vertex of a right angle, or outside']].map(([k,t])=>[cSegPic(k,'in'),t]))+rNote(`Three special segments of the ${CKEY('same kind')} always meet at ${CKEY('one point')}. They ${CKEY('concur')} at the ${CKEY('concurrency point')}.`))];
+REF_PAGES.conc1=[REFP('conc-names','Concurrency points',cTrio([['median','<b>Centroid</b><br>the 3 medians, always inside'],['bis','<b>Incenter</b><br>the 3 angle bisectors, always inside'],['alt','<b>Orthocenter</b><br>the 3 heights: inside, at the vertex of a right angle, or outside']].map(([k,t])=>[cSegPic(k,'in'),t]))+rNote(`Three special segments of the ${CKEY('same kind')} always meet at ${CKEY('one point')}. They ${CKEY('concur')} at the ${CKEY('concurrency point')}.`)+'<div style="text-align:center;margin-top:10px"><button class="cagain" type="button" onclick="event.stopPropagation();concPlay()">Play with the pink triangle</button></div>')];
 {const _tc=triInstall;triInstall=function(){_tc();const at=STEPS.findIndex(s=>s.id==='conc1');if(!(TEACHER||CONC_ON)){if(at>=0)STEPS.splice(at,1);return;}if(at<0){const j=STEPS.findIndex(s=>s.id==='tri6');if(j>=0)STEPS.splice(j+1,0,CONC_STEP);}};}
 
 /* ================= Isosceles 1: four more cards, Isosceles 2: Base Angles Theorem and Converse (Alina, Dec 25) =================
@@ -5951,7 +5953,7 @@ const rtO=t=>`<b class="rto">${t}</b>`,rtP=t=>`<b class="rtp">${t}</b>`,rtG=t=>`
 /* SAS -> LL: letters with their colors (o right angle, p acute angle, g side); the right angle is crossed out */
 const rtTo=(from,to,say)=>`<div class="rtto"><span>${from.map(([c,k])=>`<i class="rt${k}${k==='o'?' rtx':''}">${c}</i>`).join('')}</span><em>→</em><span>${to.map(([c,k])=>`<i class="rt${k}">${c}</i>`).join('')}</span><small>${say}</small></div>`;
 /* tap sides: ok = the right ones, why(sel) = a word about a mistake */
-function rtTap(q,p,extra,ok,why,back){const tf=TF();return {kind:'click',q,fig:fig([E.poly(p),...extra,...rtHot(p)],tf,RTO),correct:ok,wrongWhy:sel=>{const w=why([...sel]),m=ok.filter(k=>!sel.has(k)).length;return [w,m&&sel.size&&ok.length>1&&[...sel].some(k=>ok.includes(k))?'You missed one.':''].filter(Boolean).join(' ');},
+function rtTap(q,p,extra,ok,why,back){const tf=TF();return {kind:'click',q,fig:fig([E.poly(p),...extra,...rtHot(p)],tf,RTO),correct:ok,wrongWhy:sel=>{const w=why([...sel]),m=ok.filter(k=>!sel.has(k)).length;return [w,m&&sel.size&&ok.length>1&&[...sel].some(k=>ok.includes(k))?'You missed one.':''].filter(Boolean).join('<br>');},
   backFn:sel=>back(tf,[...(sel||[])].filter(k=>!ok.includes(k)).map(k=>rtSeg(p,k,RED)))};}
 const R_CLICK=S_('Right triangles: click all',()=>{const T=shuffle([['right','sq'],['right','num'],['right','both'],['acute'],['obtuse'],[pick(['acute','obtuse'])]]).map(([t,m])=>({t,els:triByAngles(t,m),tf:{angle:rf(-.3,.3)+(Math.random()<.5?Math.PI:0),fl:Math.random()<.5?-1:1}})),d=x=>draw(x.els,{...x.tf,W:200,H:145,pad:12});
   return multi('Click <b>all</b> the <b>right</b> triangles.','',T.map(d),T.map((x,k)=>x.t==='right'?k:-1).filter(k=>k>=0),
@@ -5975,11 +5977,13 @@ const R_PAIR=S_('Two right triangles: what we already know',()=>({kind:'custom',
     const n=typedNum(v.m[0]||''),ok=!!v.on[0]&&!v.on[1]&&Math.abs(n-90)<.01;if(!ok)s.hint=v.on[1]?"We don't know anything about the sides yet.":'Right angles are 90° each.';answered(ok);}}));
 const R_TWO=S_('Right triangles: two more parts',()=>{const n=(w,k)=>w===String(k)||w===['zero','one','two','three'][k];return fillQ('',['<span class="rt2b"></span>To use a congruence rule, we need',null,'pairs of matching parts. In two right triangles, we already know one pair (the 90° angles), so we only have to find',null,'more.'],(a,b)=>n(a,3)&&n(b,2),'3, 2',
   `<div class="rtc">1 pair of right angles + ${rtG('2 more pairs')} = 3 pairs</div>`+DEF("That's why right triangle rules have 2 letters, not 3.","Let's see how they work."));});
-const rtBk=(tf,els,to,t,sm)=>to+fig(els,tf,{...RTO,H:230,pad:26})+DEF(t,sm);
-const R_SAS=S_('Right triangle: SAS',()=>{const p=rtAt(rtA());return rtTap(`The ${rtO('right angle')} is the ${rtO('A')} in <b>S${rtO('A')}S</b>.<br>Tap two sides that can be the S's.`,p,[rtSq(p,WARN)],['l1','l2'],w=>w.includes('h')?"The red side doesn't touch the right angle.":'',(tf,bad)=>rtBk(tf,[E.poly(p),rtSeg(p,'l1'),rtSeg(p,'l2'),...bad,rtSq(p,WARN),rtNm(p,'l1'),rtNm(p,'l2')],rtTo([['S','g'],['A','o'],['S','g']],[['L','g'],['L','g']],'Leg, Leg'),'The right angle is between the legs, so the two sides are the legs.'));});
-const R_ASA=S_('Right triangle: ASA',()=>{const p=rtAt(rtA());return rtTap(`The ${rtO('right angle')} is one A in <b>${rtO('A')}S${rtP('A')}</b>.<br>The ${rtP('acute angle')} is the other A.<br>Tap the side that can be the S.`,p,[rtAc(p),rtSq(p,WARN)],['l1'],w=>w.some(k=>k!=='l1')?'In ASA, the side is between the two angles.':'',(tf,bad)=>rtBk(tf,[E.poly(p),rtSeg(p,'l1'),...bad,rtAc(p),rtSq(p,WARN),rtNm(p,'l1')],rtTo([['A','o'],['S','g'],['A','p']],[['L','g'],['A','p']],'Leg, Angle'),'The side between the two angles is always a leg.'));});
+/* the last line of a back: "That's why SAS becomes LL." (Alina, Dec 28), letters in the colors of the row on top */
+const rtLt=L=>`<b class="rtw">${L.map(([c,k])=>`<span class="rt${k}">${c}</span>`).join('')}</b>`,rtWhy=(from,...to)=>`<div class="def rtwhy">That's why ${rtLt(from)} becomes ${to.map(rtLt).join(' or ')}.</div>`;
+const rtBk=(tf,els,from,to,say,t)=>rtTo(from,to,say)+fig(els,tf,{...RTO,H:230,pad:26})+DEF(t)+rtWhy(from,to);
+const R_SAS=S_('Right triangle: SAS',()=>{const p=rtAt(rtA());return rtTap(`The ${rtO('right angle')} is the ${rtO('A')} in <b>S${rtO('A')}S</b>.<br>Tap two sides that can be the S's.`,p,[rtSq(p,WARN)],['l1','l2'],w=>w.includes('h')?"The red side doesn't touch the right angle.":'',(tf,bad)=>rtBk(tf,[E.poly(p),rtSeg(p,'l1'),rtSeg(p,'l2'),...bad,rtSq(p,WARN),rtNm(p,'l1'),rtNm(p,'l2')],[['S','g'],['A','o'],['S','g']],[['L','g'],['L','g']],'Leg, Leg','The right angle is between the legs, so the two sides are the legs.'));});
+const R_ASA=S_('Right triangle: ASA',()=>{const p=rtAt(rtA());return rtTap(`The ${rtO('right angle')} is one A in <b>${rtO('A')}S${rtP('A')}</b>.<br>The ${rtP('acute angle')} is the other A.<br>Tap the side that can be the S.`,p,[rtAc(p),rtSq(p,WARN)],['l1'],w=>w.some(k=>k!=='l1')?'In ASA, the side is between the two angles.':'',(tf,bad)=>rtBk(tf,[E.poly(p),rtSeg(p,'l1'),...bad,rtAc(p),rtSq(p,WARN),rtNm(p,'l1')],[['A','o'],['S','g'],['A','p']],[['L','g'],['A','p']],'Leg, Angle','The side between the two angles is always a leg.'));});
 const R_AAS=S_('Right triangle: AAS',()=>{const p=rtAt(rtA()),A=[['A','o'],['A','p'],['S','g']];
-  return rtTap(`The ${rtO('right angle')} is one A in <b>${rtO('A')}${rtP('A')}S</b>.<br>The ${rtP('acute angle')} is the other A.<br>Tap each side that can be the S.`,p,[rtAc(p),rtSq(p,WARN)],['h','l2'],w=>w.includes('l1')?'The side between the two angles is ASA, not AAS.':'',()=>DEF('In AAS, the side is NOT between the two angles.')+`<div class="rtk">${rtTo(A,[['H','g'],['A','p']],'Hypotenuse, Angle')}${rtTo(A,[['L','g'],['A','p']],'Leg, Angle')}</div>`+rtDuo(36,(q,k)=>{const s=k?'l2':'h';return [rtSeg(q,s),rtAc(q),rtSq(q,WARN),rtNm(q,s)];}));});
+  return {...rtTap(`The ${rtO('right angle')} is one A in <b>${rtO('A')}${rtP('A')}S</b>.<br>The ${rtP('acute angle')} is the other A.<br>Tap each side that can be the S.`,p,[rtAc(p),rtSq(p,WARN)],['h','l2'],w=>w.includes('l1')?'The side between the two angles is ASA, not AAS.':'',()=>DEF('In AAS, the side is NOT between the two angles.')+`<div class="rtk">${rtTo(A,[['H','g'],['A','p']],'Hypotenuse, Angle')}${rtTo(A,[['L','g'],['A','p']],'Leg, Angle')}</div>`+rtDuo(36,(q,k)=>{const s=k?'l2':'h';return [rtSeg(q,s),rtAc(q),rtSq(q,WARN),rtNm(q,s)];})+rtWhy(A,[['H','g'],['A','p']],[['L','g'],['A','p']])),more:sel=>sel.size===1&&!sel.has('l1')};});
 /* a leg and an acute angle, but not in the same place: next to each other in one triangle, opposite in the other. Drawn to scale */
 const R_SAME=S_('Right triangles: LA in different places',()=>{const n=ri(4,9),a=ri(29,36),t=Math.tan(a*D2R),z=90,sw=kflip('o',.5),A=[P(0,0),P(z,0),P(0,-z*t)],B=[P(0,0),P(z/t,0),P(0,-z)],W=q=>Math.max(...q.map(v=>v.x)),L=sw?[B,A]:[A,B],T=[L[0],L[1].map(v=>P(v.x+W(L[0])+55,v.y))];
   const els=hl=>T.flatMap((q,k)=>{const nx=L[k]===A,[i,j]=nx?[0,1]:[0,2];return [E.poly(q),...(hl?[E.seg(q[i],q[j],{col:GOOD,w:4})]:[]),rtSq(q),E.arc(q[1],q[0],q[2],{r:30}),E.alab(q[1],q[0],q[2],a+'°',{r:54,size:17}),E.lab(lerp(q[i],q[j],.5),String(n),{dir:nx?P(0,1):P(-1,0),dist:14,size:23,col:hl?GOOD:undefined})];}),o={W:370,H:180,pad:30,maxS:1.12,cls:'wide'};
@@ -5993,7 +5997,7 @@ function rtSwing(){const X=230,Y=164,h=150,c=188,d=Math.sqrt(c*c-h*h),A=P(X,Y-h)
     <g><line x1="${X}" y1="${f(A.y)}" x2="${f(X+d)}" y2="${Y}" stroke="${GOOD}" stroke-width="4.4" stroke-linecap="round" transform="rotate(-32 ${X} ${f(A.y)})"><animateTransform attributeName="transform" type="rotate" from="-32 ${X} ${f(A.y)}" to="0 ${X} ${f(A.y)}" begin=".5s" dur="1.3" fill="freeze"/><animateTransform attributeName="transform" type="rotate" from="0 ${X} ${f(A.y)}" to="${ang.toFixed(2)} ${X} ${f(A.y)}" begin="2.9s" dur="1.6" fill="freeze"/></line></g>
     <circle cx="${X}" cy="${f(A.y)}" r="2.6" fill="currentColor"/>`,460,204);}
 const R_SSA=S_('Right triangle: SSA',()=>{const p=rtAt(ri(30,39)),tf=TFs();return {...choice(`SSA is not a rule for all triangles. Will it work if the ${rtO('A')} is a ${rtO('right angle')}?`,fig([E.poly(p),rtSeg(p,'h'),rtSeg(p,'l2'),rtSq(p,WARN)],tf,RTO),['Yes','No'],0,
-  rtTo([['S','g'],['S','g'],['A','o']],[['H','g'],['L','g']],'Hypotenuse, Leg')+rtSwing()+DEF('The hypotenuse swings and touches the line in 2 places.','The two triangles are mirror images, so they are congruent.<br>HL works only in right triangles.'),{cols:2}),anim:RT_SW};});
+  rtTo([['S','g'],['S','g'],['A','o']],[['H','g'],['L','g']],'Hypotenuse, Leg')+rtSwing()+DEF('The hypotenuse swings and touches the line in 2 places.','The two triangles are mirror images, so they are congruent.<br>HL works only in right triangles.')+rtWhy([['S','g'],['S','g'],['A','o']],[['H','g'],['L','g']]),{cols:2}),anim:RT_SW};});
 const R_SSS=S_('Right triangle: SSS',()=>{const p=rtAt(ri(30,39)),tf=TFs();
   return choice(`Can the ${rtO('right angle')} replace a letter in <b>SSS</b>?`,fig([E.poly(p),rtSq(p,WARN)],tf,RTO),['Yes','No'],1,DEF("SSS has no A, so it doesn't get shorter.","But in right triangles, 2 sides are enough:")+rtDuo(36,(q,k)=>{const S=k?['h','l2']:['l1','l2'];return [...S.map(s=>rtSeg(q,s)),rtSq(q,WARN),...S.map(s=>rtNm(q,s))];})+`<div class="rtk"><div>2 legs: ${rtG('LL')}</div><div>hypotenuse and leg: ${rtG('HL')}</div></div>`,{cols:2});});
 const RT1_CARDS={rclk:R_CLICK,rleg:R_LEG,rhyp:R_HYP,rmny:R_MANY,racu:R_ACUTE},RT2_CARDS={rgiv:R_GIVEN,rpar:R_PAIR,rtwo:R_TWO,rsas:R_SAS,rasa:R_ASA,raas:R_AAS,rsam:R_SAME,rssa:R_SSA,rsss:R_SSS};
