@@ -428,11 +428,11 @@ body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.
 @media (max-width:430px){.tabw{display:none}}body.ccmode .othertab{display:none!important}
 /* dark mode: lighter purple and blue on cards, darker blue under white words (Alina, Dec 24) */
 :root{--pu1:#8e4ec6;--pu2:#9333ea;--bl2:#2563eb}@media (prefers-color-scheme:dark){:root{--pu1:#c49bf2;--pu2:#c084fc;--bl2:#7aa8ff}.btn.primary:not(.sbtn){background:#3b72e0;border-color:#3b72e0}#chk{border-color:#3b72e0 #3b72e0 #1d4aa0}.newtag{background:#b85c10}}
-/* wide screens: the buttons stand in a column beside the card, always in the same place of the window: Check / Next first, "I don't know" second (Alina, Dec 25) */
+/* wide screens: the buttons stand in a column beside the card, always in the same place of the window (Alina, Dec 25) */
 @media (min-width:1020px){
-#card .sidecol{position:absolute;left:calc(100% + 28px);top:0;width:180px}#card .sidein{position:fixed;top:12px;width:180px;display:flex;flex-direction:column;gap:10px}
-/* every button has its own place, on fronts and backs: Check or Next, I don't know, mission impossible, Flip, Back, Skip; .sgh = a gray one that this side doesn't use (Alina, Dec 29) */
-.sidein :is(.ftr,.tnav){display:contents}.sidein .btn{flex:none!important;width:100%;box-sizing:border-box;height:49px;padding:0 10px;order:1}.sidein :is(#idk,.gh2){order:2}.sidein [data-xw],.sidein .gh3{order:3;flex:none;width:100%;box-sizing:border-box;height:46px!important;padding:0 6px}.sidein .gh3{visibility:hidden}.sidein :is(.gh1,.gh2){opacity:.35;cursor:default}.sidein .tnav .btn{height:44px}.sidein #tflip{order:4;margin-top:12px}.sidein #tback{order:5}.sidein #tskip{order:6}
+#card .sidecol{position:absolute;left:calc(100% + 28px);top:0;width:180px}/* centered on the middle of a card of standard height, which starts 6px below the top of the window; on a taller card the places stay (Alina, Dec 29) */#card .sidein{position:fixed;top:calc(6px + (var(--std) + var(--thx))/2);transform:translateY(-50%);width:180px;display:flex;flex-direction:column;gap:10px}
+/* every button has its own place, on fronts and backs: I don't know, mission impossible, Check or Next, Flip, Back, Skip; .sgh = a gray one that this side doesn't use (Alina, Dec 29) */
+.sidein :is(.ftr,.tnav){display:contents}.sidein .btn{flex:none!important;width:100%;box-sizing:border-box;height:49px;padding:0 10px;order:3}.sidein :is(#idk,.gh2){order:1}.sidein [data-xw],.sidein .gh3{order:2;flex:none;width:100%;box-sizing:border-box;height:46px!important;padding:0 6px}.sidein .sgh{opacity:.35;cursor:default}.sidein .gh3{margin:0;font-size:16px;line-height:1.15;white-space:nowrap}.sidein .tnav .btn{height:44px}.sidein #tflip{order:4;margin-top:12px}.sidein #tback{order:5}.sidein #tskip{order:6}
 }
 @media (min-width:1020px) and (max-width:1210px){body>.wrap{margin-right:208px;min-width:0}}
 /* smaller margins everywhere (Alina, Dec 25) */
@@ -479,6 +479,8 @@ ol li,.msg li{text-wrap:pretty}#support{white-space:nowrap;font-size:min(16px,3.
 #card{--thx:0px;--std:clamp(320px,100vh - 276px,440px);--std:clamp(320px,100svh - 276px,440px)}#card:has(.whog){--thx:92px}@media(min-width:1020px){/* tall enough for all Trig cards but PER-REF, never taller than the window (Alina, Dec 29) */#card{--std:min(660px,100vh - 24px - var(--thx))}#card:has(.whog){--thx:30px}}#card:has(>.cid,>.tag>.cid){min-height:calc(var(--std) + var(--thx));box-sizing:border-box}#card:has(.cid)>.ftr{margin-top:auto}@media(min-width:1020px){#card:has(.cid)>.ftr:has(.tf){margin-top:16px}}
 /* only the sign is wrong: it flashes in "Yours" (Alina, Dec 28). .sgm = the place where a minus is missing */.sgw{display:inline-block;font-weight:900;animation:mifl .5s ease-in-out .5s 6}.perp{text-align:center;text-align-last:center}.sgm{display:inline-block;width:.62em;height:.95em;border:1.5px dashed currentColor;border-radius:3px;vertical-align:-.12em;margin-right:2px;animation:mifl .5s ease-in-out .5s 6}@media(prefers-reduced-motion:reduce){.ndg.nfl,.sgw,.sgm,#card .howb.hown.nfl{animation:none}}
 .mimsg::before{content:'';position:absolute;left:var(--ax,50%);top:-9px;transform:translateX(-50%);border:10px solid transparent;border-top:0;border-bottom-color:#9aa1ae}.mimsg::after{content:'';position:absolute;left:var(--ax,50%);top:-7px;transform:translateX(-50%);border:8.5px solid transparent;border-top:0;border-bottom-color:#fff}.mimsg b{font-weight:900}
+/* beside the card the message stands left of its button and points at it: Check is right below */
+@media (min-width:1020px){.sidein .mimsg{left:auto;right:calc(100% + 16px);top:var(--ay,50%);transform:translateY(-50%);width:200px;box-sizing:border-box}.sidein .mimsg::before,.sidein .mimsg::after{left:auto;top:50%;transform:translateY(-50%);border:10px solid transparent;border-right:0;border-left-color:#9aa1ae}.sidein .mimsg::before{right:-10px}.sidein .mimsg::after{right:-7px;border-width:8.5px 0 8.5px 8.5px;border-left-color:#fff}}
 .key.miglow{box-shadow:0 0 0 4px #f5b301;animation:mifl .6s ease-in-out 3}@keyframes mifl{0%,100%{opacity:1}50%{opacity:.15}}@media(prefers-reduced-motion:reduce){.mimsg,.key.miglow{animation:none}}
 /* our own keyboard, teacher view on phones and tablets only (Alina, Dec 26) */
 #mkb{position:fixed;left:0;right:0;bottom:0;z-index:99;background:#d5d8de;border-top:1px solid #c3c7cf;padding:6px max(4px,calc(50% - 380px)) calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -1081,7 +1083,7 @@ const curVer=card=>TEACHER&&CUR&&CUR.card===card&&CUR.inst&&CUR.inst.ver!=null&&
 function header(card){const vn=curVer(card);return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid" role="button" title="Copy">${kindCode(card)||shortId(card.id)}${vn==null?'':' '+VERS[card.id][vn].n}</div>${newLabel(card)}${TEACHER?`<div class="whog" data-id="${card.id}" data-k="${kindCode(card)}" data-v="${vn==null?'':vn}">${relNames(card,kindCode(card),vn,true)}</div>`:''}`;}
 /* a version left on screen before its kind stopped being this student's: a new one is made */
 const keptOK=card=>{/* left before the card changed: its old back would come back with it (Alina, Dec 28) */if(ST.kept[card.id]&&ST.kept[card.id].cv!==CARD_V[card.id])return false;const o=ST.kept[card.id]&&ST.kept[card.id].inst,v=o&&o.v;if(!v)return true;if(o.kz&&o.kz.dec===1&&NODEC.includes(card.id))return false;if(card.kinds&&!(v.kind!=null&&kOn(card).includes(v.kind)))return false;return !VERS[card.id]||verOK(card,verOf(card,v,o.kz));};
-function showCard(card,preview){RELJT=null;if(UPDATE&&!preview&&!TEACHER){showUpdate();return;}REFK=-1;if(!preview&&FORCE){if(card.id===FORCE.id)FORCE=null;else FORCE.n--;}$('card').classList.remove('plain','ang','bk-ok','bk-no','bk-nt');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);if(!preview){SEEN1.add(card.id);if(RECENT[0]!==card.id)RECENT.unshift(card.id);RECENT.length=Math.min(RECENT.length,8);}CUR={card,wy:whyL(card),fromNew:!preview&&CHG.includes(card.id),T:null,typed:'',t0:Date.now(),made:{},kept:!preview&&!TEACHER&&ST.kept&&keptOK(card)&&ST.kept[card.id]||null};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;CUR.wasSeen=!!((ST.seenv||{})[card.id]||(ST.cards[card.id]||{}).n);
+function showCard(card,preview){RELJT=null;if(UPDATE&&!preview&&!TEACHER&&!VIEWQ){CUR=null;showUpdate();return;}REFK=-1;if(!preview&&FORCE){if(card.id===FORCE.id)FORCE=null;else FORCE.n--;}$('card').classList.remove('plain','ang','bk-ok','bk-no','bk-nt');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);if(!preview){SEEN1.add(card.id);if(RECENT[0]!==card.id)RECENT.unshift(card.id);RECENT.length=Math.min(RECENT.length,8);}CUR={card,wy:whyL(card),fromNew:!preview&&CHG.includes(card.id),T:null,typed:'',t0:Date.now(),made:{},kept:!preview&&!TEACHER&&ST.kept&&keptOK(card)&&ST.kept[card.id]||null};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;CUR.wasSeen=!!((ST.seenv||{})[card.id]||(ST.cards[card.id]||{}).n);
   const el=$('card');
   if(card.R){CUR.noSched=false;card.R.show(card);return;}
   if(card.cls==='P'||card.xe){xShow(card);return;}
@@ -3869,7 +3871,7 @@ function miDue(now){if(TEACHER||PREVIEW)return false;const s=(ST.sess||[])[(ST.s
 function miMsg(){const b=document.querySelector('#card .ftr [data-xw]'),now=Date.now();if(!b||!(TEACHER?MITEST:miDue(now)))return;
   if(TEACHER)MITEST=false;else{ST.mi={n:((ST.mi||{}).n||0)+1,t:now};saveStore();}
   const d=document.createElement('div');d.className='mimsg';d.innerHTML='Use this button for <b>no solution</b>, <b>undefined</b>, <b>not simplifiable</b>, etc.';b.closest('.ftr').appendChild(d);b.classList.add('miglow');
-  const put=()=>{if(!d.isConnected)return;d.style.setProperty('--ax',b.offsetLeft+b.offsetWidth/2+'px');const o=d.getBoundingClientRect().bottom+8-innerHeight;if(o>0)scrollBy(0,o);};setTimeout(put,120);
+  const put=()=>{if(!d.isConnected)return;d.style.setProperty('--ax',b.offsetLeft+b.offsetWidth/2+'px');d.style.setProperty('--ay',b.offsetTop+b.offsetHeight/2+'px');const o=d.getBoundingClientRect().bottom+8-innerHeight;if(o>0)scrollBy(0,o);};setTimeout(put,120);
   /* it goes when the student starts typing or taps, but not before 6 seconds */
   const off=()=>{d.remove();b.classList.remove('miglow');},act=()=>{if(!d.isConnected)return end();const left=now+6000-Date.now();if(left<=0){end();off();}else{end();setTimeout(off,left);}},end=()=>['pointerdown','keydown','input'].forEach(n=>document.removeEventListener(n,act,true));
   ['pointerdown','keydown','input'].forEach(n=>document.addEventListener(n,act,true));}
@@ -3943,9 +3945,9 @@ function ansRow(K){const k=K.querySelector('.t2keys:has([data-tf],[data-sg]),.t2
 /* the places of buttons that this side of the card doesn't use stay, gray */
 function sideGh(d){const G=(cl,need,h)=>{const g=d.querySelector('.'+cl);if(need&&!g)d.insertAdjacentHTML('beforeend',h);else if(!need&&g)g.remove();};
   G('gh1',!d.querySelector('.ftr .btn.primary'),'<button class="btn primary sgh gh1" disabled tabindex="-1">Check</button>');G('gh2',!d.querySelector('#idk'),'<button class="btn sgh gh2" disabled tabindex="-1">I don\'t know</button>');
-  G('gh3',!!d.querySelector('.tnav')&&!d.querySelector('.ftr [data-xw]'),MIBTN.replace('key word','key word sgh gh3').replace(' data-xw="cant"',' disabled tabindex="-1" aria-hidden="true"'));}
+  G('gh3',!d.querySelector('.ftr [data-xw]'),MIBTN.replace('key word','key word sgh gh3').replace(' data-xw="cant"',' disabled tabindex="-1"'));}
 function sideMove(){const K=$('card');ansRow(K);let c=K.querySelector(':scope>.sidecol');if(!WIDE.matches){if(c){c.querySelectorAll('.sgh').forEach(e=>e.remove());[...c.firstChild.children].forEach(e=>K.insertBefore(e,c));c.remove();}return;}
-  if(!CUR||!CUR.card)return;const L=[...K.querySelectorAll('.ftr,.tnav')].filter(e=>!e.closest('.sidecol')&&!e.querySelector('.tf,#upd,#mok'));if(!L.length){if(c)sideGh(c.firstChild);return;}
+  if(!CUR||!CUR.card)return;const L=[...K.querySelectorAll('.ftr,.tnav')].filter(e=>!e.closest('.sidecol')&&!e.querySelector('.tf,#upd,#mok'));if(!L.length){if(c){sideGh(c.firstChild);return;}if(!K.querySelector('.cid')||K.querySelector('#upd,#mok'))return;/* a card without buttons of its own (T-BRACE): the gray ones stand there */}
   if(!c){c=document.createElement('div');c.className='sidecol';c.innerHTML='<div class="sidein"></div>';K.appendChild(c);}L.forEach(e=>c.firstChild.appendChild(e));sideGh(c.firstChild);rstPlace();}
 new MutationObserver(sideMove).observe($('card'),{childList:true,subtree:true});WIDE.addEventListener('change',sideMove);
 const THIST=[];let TBACK=false;
@@ -3969,14 +3971,28 @@ let WAIT_T=null,AUTO=false;
 function lvlInfo(L,now){const cs_=MYC().filter(c=>inSets(L.sets,c));let due=0,nw=0;
   const dots=cs_.map(c=>{const s=ST.cards[c.id];if(!TSKIP.has(c.id)&&!twWait(c.id,now)&&(isDue(s,now)||((!s||s.mode==='new')&&reqOK(c)))){due++;return 'd';}if(!s||s.mode==='new')return 'g';
     return s.mode==='grow'||s.mode==='done'?'l':'g';});return {due,nw,dots,n:cs_.length};}
-/* new version published while the app is open: the next card is "tap to refresh" (checked every 3 minutes) */
-let UPDATE=false,APPH=null;const hsh=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;};
-function verCheck(){fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():null).then(t=>{if(!t)return;const h=hsh(t);if(APPH==null)APPH=h;else if(h!==APPH)UPDATE=true;}).catch(()=>{});}
+/* new version published while the app is open (Alina, Dec 29: "we should update automatically for everyone"): checked every 3 minutes, on the map and when the student comes back.
+   It loads by itself on the map, never during a card; between two cards there is "tap to refresh", as before. The page compares its own source with what its address gives now
+   (an unchanged file is not sent again). Not in teacher view and not where the teacher looks at a student's map */
+const MYSRC=document.currentScript.textContent,MYCSS=document.querySelector('style').textContent;let UPDATE=false,UPDP=null,UPDT=0,UPGO=false;const hsh=t=>{let h=0;for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h;};
+const updTried=(h,set)=>{try{if(set)sessionStorage.setItem('trig_upd',JSON.stringify({h,t:Date.now()}));const o=JSON.parse(sessionStorage.getItem('trig_upd')||'null');return !!o&&o.h===h&&Date.now()-o.t<10*MIN;}catch(e){return !set;}};
+/* gives the number of the new version, or 0: nothing new, no connection, or this one was just loaded and the old page came again */
+function verCheck(){if(UPDP)return UPDP;const c=typeof AbortController!=='undefined'?new AbortController():null,tm=setTimeout(()=>c&&c.abort(),20000);UPDT=Date.now();
+  return UPDP=fetch(location.href.split('#')[0],{cache:'no-cache',...(c?{signal:c.signal}:{})}).then(r=>r.ok?r.text():'').then(t=>{if(!/<\/html>\s*$/.test(t)||!t.includes('function verCheck('))return 0;const h=t.includes(MYSRC)&&t.includes(MYCSS)?0:hsh(t)||1;return h&&!updTried(h)?h:0;}).catch(()=>0).then(h=>{clearTimeout(tm);UPDP=null;UPDATE=!!h;return h;});}
+const onMap=()=>!UPGO&&!TEACHER&&!VIEWQ&&!!PID&&CLOUD_READY&&!CUR&&!!$('card').querySelector('.home')&&$('codebox').style.display==='none'&&document.visibilityState==='visible';
+/* age: not again when the last look was that short ago. The "well done" message on the map is not taken away */
+function updLook(age){if(!onMap())return;if(UPDATE){if(!$('card').querySelector('.home .big'))updGo();return;}if(Date.now()-UPDT<age)return;verCheck().then(h=>{if(h&&onMap()&&!$('card').querySelector('.home .big'))updGo();});}
+/* first everything is saved and sent (up to 3 seconds), then one more look, so that a page without a connection isn't lost; when that fails, the map comes back */
+function updGo(){if(UPGO)return;UPGO=true;$('card').innerHTML='<div class="msg" style="text-align:center;text-align-last:center;margin:24px 0">Loading the new version…</div>';const t0=Date.now();
+  let kept=false;try{saveStore();cloudSave(true);clogFlush();kept=JSON.parse(localStorage.getItem(SKEY())).sv===TABID&&(!CLOG_MEM.length||localStorage.getItem(CLK())!==null)&&!!localStorage.getItem(CODEKEY);}catch(e){}
+  const sent=new Promise(ok=>{const go=()=>NETN>0&&Date.now()-t0<3000?setTimeout(go,60):ok();setTimeout(go,60);}),look=Promise.race([verCheck(),new Promise(ok=>setTimeout(()=>ok(0),8000))]);
+  Promise.all([look,sent]).then(([h])=>{if(h&&kept&&updTried(h,true)){location.reload();return;}UPDATE=false;UPGO=false;if(!CUR)showHome();});}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')updLook(20000);});window.addEventListener('focus',()=>updLook(20000));
 /* the green/red back styling goes away whenever the card shows something that isn't a back (home, messages, update notice) */
 new MutationObserver(()=>{const c=$('card');if(c&&!c.querySelector('.verdict')){c.classList.remove('bk-ok','bk-no','bk-nt');c.style.minHeight='';}}).observe($('card'),{childList:true});
 function showUpdate(){$('card').innerHTML=`<div class="tag">Update</div><div style="font:700 20px Nunito,sans-serif;margin:18px 0 8px;text-align:center">There's a new version of the app.</div><div class="msg">Your progress is saved.</div><div class="ftr"><button class="btn primary" id="upd" style="flex:1">Tap to refresh</button></div>`;
-  $('upd').onclick=()=>{try{saveStore();}catch(e){}setTimeout(()=>location.reload(),300);};}
-verCheck();setInterval(()=>{verCheck();relLoad();},180000);
+  $('upd').onclick=updGo;}
+setInterval(()=>{verCheck().then(()=>updLook(1e9));relLoad();},180000);
 /* every card starts at the top of the window, front and back, on all screens (Alina, Dec 25); the page is long enough for a short card too. The map starts at the top of the page */
 let FINT=0;
 function toTop(){const k=$('card');if(!k||!CUR||!CUR.card)return;const y=Math.max(0,Math.round((document.querySelector('.wswback')||k).getBoundingClientRect().top+scrollY)-6);document.body.style.minHeight=y+innerHeight+'px';if(Math.abs(scrollY-y)>1)scrollTo(0,y);}
@@ -4021,7 +4037,7 @@ function keepCard(card){if(!CUR||CUR.card!==card||CUR.fin||PREVIEW)return;ST.kep
 function leaveCard(){if(!CUR||!CUR.card||CUR.fin||PREVIEW||TEACHER)return;const card=CUR.card;FORCE={id:card.id,n:Math.floor(Math.random()*10)};const same=!!(ST.kept&&ST.kept[card.id]);
   ST.left=(ST.left||0)+1;try{saveStore();}catch(e){}
   clogAdd({q:card.id,t:Date.now(),level:logLevel(card),card:card.id,res:'left',typed:same?'(left the card; same one comes back)':'(left the card; new version comes back)',sec:Math.round(Math.min(8000,Math.max(0,Date.now()-(CUR.t0||Date.now())))/100)/10});}
-function showHome(msg){wswBack(false);leaveCard();tabSync();cloudPull(20000);REPEAT=null;if(keepOn()){FOCUS=null;FCLS=null;}if(UPDATE&&!TEACHER){showUpdate();return;}/* new messages are checked on the map too, at most once a minute */if(Date.now()-LASTMSG>60000){LASTMSG=Date.now();showMsgs(()=>{if(!CUR)showHome(msg);},true);}clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');el.classList.remove('pc');
+function showHome(msg){wswBack(false);leaveCard();tabSync();cloudPull(20000);REPEAT=null;if(keepOn()){FOCUS=null;FCLS=null;}if(UPGO)return;if(UPDATE&&!TEACHER&&!VIEWQ&&!msg){CUR=null;updGo();return;}setTimeout(()=>updLook(60000),0);/* new messages are checked on the map too, at most once a minute */if(Date.now()-LASTMSG>60000){LASTMSG=Date.now();showMsgs(()=>{if(!CUR)showHome(msg);},true);}clearInterval(WAIT_T);ED=null;CUR=null;REFK=-1;paintStats();const now=Date.now(),el=$('card');el.classList.add('plain');el.classList.remove('pc');
   const avail=availFor(null);
   el.innerHTML=`<div class="home">${msg?`<div style="text-align:center"><div class="big">🎉</div><div class="q" style="text-align:center;text-align-last:center;max-width:none">${msg}</div></div>`:''}
     <div class="prow">${CLS==='TP'?`<button class="btn primary sbtn sA" id="practice" ${avail?'':'disabled'}>${avail?'Practice all':'All done for now'}</button>`:''}${['Trig','Pre-Calc'].filter(mp=>LEVELS.some(L=>L.map===mp&&lvlInfo(L,now).n)).map(mp=>{const sub=mp==='Trig'?'T':'P',ok=availFor(sub);
