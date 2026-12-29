@@ -335,6 +335,8 @@ sup .mo-b{margin:0 .14em}
 #card:is(.bk-ok,.bk-no,.bk-nt)>.swp{--ink:var(--acc0)!important;--accent:var(--acc0)!important;color:var(--acc0)!important;font-family:'Times New Roman',serif!important}.rstb{font:15px/18px 'Times New Roman',serif;color:var(--muted);text-align:center;margin:0 0 2px}:root{--sol:#5b6170;--acc0:var(--accent)}@media (prefers-color-scheme:dark){:root{--sol:#b6bbc8}}#card:is(.bk-ok,.bk-no,.bk-nt)>:is(.msg,.icol,.t7t,.t7c,.swp,.swpr,.how,:is(.how,.msg:not(.verdict+.msg))~.eqrow){--accent:var(--sol);--ink:var(--sol)}#card:is(.bk-ok,.bk-no,.bk-nt)>:is(.t7t,.icol,.swp,.swpr,:is(.how,.msg:not(.verdict+.msg))~.eqrow,.icp){color:var(--sol)}#card:is(.bk-ok,.bk-no,.bk-nt)>.icp{--ink:var(--sol);--accent:var(--sol)}#card:is(.bk-ok,.bk-no,.bk-nt)>.msg{font-size:16px}#card:is(.bk-ok,.bk-no,.bk-nt)>* :is([style*="--accent"],button){--accent:var(--acc0)}#card:is(.bk-ok,.bk-no,.bk-nt)>:is(:is(.msg,.icol,.t7t,.t7c,.swp,.swpr,.how,:is(.how,.msg:not(.verdict+.msg))~.eqrow),.icp) :is(.m,.mu,.stmt,.iadd,.iadd *){font-family:Nunito,sans-serif;font-weight:400}#card:is(.bk-ok,.bk-no,.bk-nt)>.swp,#card:is(.bk-ok,.bk-no,.bk-nt)>.swpr{font-family:Nunito,sans-serif}#card:is(.bk-ok,.bk-no,.bk-nt)>:is(.msg,.how) .m{font-size:1.13em}#card:is(.bk-ok,.bk-no,.bk-nt)>* .m .m{font-size:1em}#card:is(.bk-ok,.bk-no,.bk-nt)>:is(:is(.how,.msg:not(.verdict+.msg))~.eqrow,.icp){font-size:19px}#card:is(.bk-ok,.bk-no,.bk-nt)>:is(:is(.how,.msg:not(.verdict+.msg))~.eqrow,.icp) .m{font-size:1em}#card:is(.bk-ok,.bk-no,.bk-nt)>* .rbx,#card:is(.bk-ok,.bk-no,.bk-nt)>* .icol,#card:is(.bk-ok,.bk-no,.bk-nt)>.icol{font-size:20px}#card:is(.bk-ok,.bk-no,.bk-nt)>* .rbx .m,#card:is(.bk-ok,.bk-no,.bk-nt)>* .icol .m,#card:is(.bk-ok,.bk-no,.bk-nt)>.icol .m{font-size:1em}#card:is(.bk-ok,.bk-no,.bk-nt)>:is(.msg,.icol,.t7t,.t7c,.swp,.swpr,.how,:is(.how,.msg:not(.verdict+.msg))~.eqrow) .m sup{font-size:max(11px,.62em)!important;vertical-align:.5em!important}#card:is(.bk-ok,.bk-no,.bk-nt)>:is(.msg,.icol,.t7t,.t7c,.swp,.swpr,.how,:is(.how,.msg:not(.verdict+.msg))~.eqrow) .m .mo-t{margin:0 .05em}.bsep{width:min(300px,86%);height:0;margin:2px auto 6px;border-top:1px solid color-mix(in srgb,var(--muted) 38%,transparent)}.asm{font-size:12px;line-height:14px;color:var(--muted);text-align:center;margin:0 0 2px}.rst{position:absolute;z-index:2;font:17px/19px 'Times New Roman',serif;color:var(--muted);text-align:left;text-align-last:left;white-space:nowrap;pointer-events:none}
 .rst>span{display:block}.rst.one>span{display:inline}.rst.one>span+span::before{content:', '}.rst.c2{display:grid;grid-template-rows:auto auto;grid-auto-flow:column;column-gap:12px}.rst.c2:has(>:nth-child(5)){grid-template-rows:repeat(3,auto)}
 .eqrow.inl{flex-wrap:nowrap;gap:6px;margin:26px 0 18px}.eqrow.inl .xed{min-width:1.7em;text-align:center}
+/* AV-LE: "for all x, so:" always stands on the line of |x − 8| = |8 − x|; fitMath makes both lines smaller until it fits (Alina, Dec 29) */
+.avf{width:100%;white-space:nowrap;text-align:center;text-align-last:center;margin:0 0 8px;line-height:1.45;font-size:21px}#card .avf .m{font-size:1em}.avw{font:600 .72em Nunito,sans-serif;color:var(--muted)}#card .avw i{font-family:'Times New Roman',serif;font-size:1.1em}@media(max-width:560px){.t7c.avl{grid-template-columns:4fr 5fr}}
 .avl .msg{font-size:15.5px;line-height:1.35;margin:0 0 8px;width:100%;box-sizing:border-box;padding:0 4px;text-align:left;text-align-last:left}.avl .eqrow{font-size:21px;margin:0 0 6px;white-space:nowrap}.avl .icol{font-size:22px}@media(max-width:560px){.avl .eqrow{font-size:min(16px,4.2vw)}.avl .msg{font-size:14.5px}}
 .t7col .rbq{white-space:normal;line-height:1.3;font-size:15px}.msg .wk.nrw.nrf{line-height:3.9}
 .idw .xed.slim.tb{width:min(290px,68vw);text-align:center}
@@ -653,6 +655,10 @@ const midnight=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime();};
 function dayDue(days,now){if(days<=3)return now+Math.round(days*DAY);const d=new Date(now),n=Math.floor(days);d.setDate(d.getDate()+n);return midnight(d.getTime()+Math.round((days-n)*DAY));}
 /* the time since the last answer: over 72 hours it counts whole calendar days (Friday to Friday = 7) */
 function gapOf(a,b){const g=b-a;if(g<=3*DAY)return g;const x=new Date(a),y=new Date(b);return Math.round((Date.UTC(y.getFullYear(),y.getMonth(),y.getDate())-Date.UTC(x.getFullYear(),x.getMonth(),x.getDate()))/DAY)*DAY;}
+/* since Dec 29 (Alina): "every day at 6 am, all today's cards become due regardless of their actual due time on that day", so that nobody waits because they practiced earlier the day before.
+   dueAt = when a card really opens: 6 AM of its due day, or its own time if that is earlier, or if it was answered after 6 AM that same day (the short waits after a mistake stay).
+   c.due stays the time by the interval, and an answer between the two counts as given at c.due (see schedule) */
+function dueAt(s){if(s.due==null)return null;const d=new Date(s.due);d.setHours(6,0,0,0);const x=d.getTime();return s.due>x&&(s.last||0)<x?x:s.due;}
 /* saved cards: over 72 hours moves to 0:00 of the due day; 72 hours or less that came back at midnight (the rule before Dec 22) moves to last answer + exact days */
 function fix24(){let ch=false;Object.values(ST.cards).forEach(c=>{if(!c||c.mode!=='grow'||!c.iv||!c.last||!c.due)return;const at=midnight(c.due)===c.due;if(c.iv>3?at:!at)return;
     const e=dayDue(c.iv,c.last),d=c.iv>3&&Math.abs(e-c.due)>2*DAY?midnight(c.due):e;if(d!==c.due){c.due=d;ch=true;}});return ch;}
@@ -679,11 +685,11 @@ const STEPS=[1*MIN,5*MIN,10*MIN,30*MIN,1*HR,2*HR,12*HR,24*HR],MISS_NEW=5,MISS_MA
 function gateRun(c,f,ok,now,days){const g=c[f]=c[f]||{n:0};g.n=ok?g.n+1:0;if(!ok)return;if(g.n>=3&&g.t&&gapOf(g.t,now)>=days*DAY)g.p=g.p||now;g.t=now;}
 const gateMet=(id,f)=>{const s=ST&&ST.cards[id];return !!(s&&s[f]&&s[f].p);};
 function schedule(c,ok,now,card){
-  const fresh=!c.mode||c.mode==='new',gap=fresh||!c.last?0:gapOf(c.last,now),never=(c.n||0)===(c.w||0);
+  const fresh=!c.mode||c.mode==='new',open=dueAt(c),gap=fresh||!c.last?0:gapOf(c.last,open!=null&&open<=now?Math.max(now,c.due):now),never=(c.n||0)===(c.w||0);
   /* an extra showing (answered right with a small slip, see CUR.flag): a right answer changes nothing else */
   /* answered before it was due: only in the sections that keep going */
-  const early=!fresh&&!c.again&&c.mode!=='done'&&c.due!=null&&c.due>now;
-  const extra=!fresh&&c.rep&&c.rep<=now&&!(c.mode!=='done'&&c.due!=null&&c.due<=now);delete c.rep;
+  const early=!fresh&&!c.again&&c.mode!=='done'&&open!=null&&open>now;
+  const extra=!fresh&&c.rep&&c.rep<=now&&!(c.mode!=='done'&&open!=null&&open<=now);delete c.rep;
   const was=c.last;c.n=(c.n||0)+1;c.last=c.v=now;if(!ok)c.w=(c.w||0)+1;
   if(ok&&CUR&&CUR.flag)c.rep=now+3*MIN; /* a 2 on a square root or an exponent 1: shown once more after 3 minutes */
   if(ok&&extra)return;
@@ -732,8 +738,8 @@ function upCards(){let ch=false;Object.values(ST.cards).forEach(c=>{if(!c||!c.mo
 let REPEAT=null;
 function repeatCard(){const A=MYC().filter(c=>{const s=ST.cards[c.id];return s&&s.again&&!TSKIP.has(c.id)&&!twWait(c.id);});if(!A.length)return null;
   return A.find(c=>c.id===REPEAT)||A.filter(c=>(!SUBJ||(c.cls||'T')===SUBJ)&&(!FOCUS||inSets(FOCUS,c))).sort((a,b)=>ST.cards[b.id].last-ST.cards[a.id].last)[0]||null;}
-const isDue=(s,now)=>s&&s.mode!=='new'&&((s.mode!=='done'&&s.due!=null&&s.due<=now)||(s.rep&&s.rep<=now));
-const effDue=s=>Math.min(s.due==null||s.mode==='done'?Infinity:s.due,s.rep||Infinity);
+const isDue=(s,now)=>s&&s.mode!=='new'&&((s.mode!=='done'&&s.due!=null&&dueAt(s)<=now)||(s.rep&&s.rep<=now));
+const effDue=s=>Math.min(s.due==null||s.mode==='done'?Infinity:dueAt(s),s.rep||Infinity);
 
 /* ===== storage ===== */
 let ST=null;
@@ -894,19 +900,19 @@ let FOCUS=null; /* sets of the level the student tapped: its due cards come firs
 let FCLS=null;  /* subject of that level (T or P): its other topics come next, then the other subject */
 let SUBJ=null;  /* practising one subject only (T or P), or everything (null) */
 const SEEN1=new Set(); /* cards shown this session, for cards a group sees at most once a session */
-/* siblings: cards that ask the same question (Alina, Dec 24). m = how many different ones may come close together; after that the others wait 30 minutes,
+/* siblings: cards that ask the same question (Alina, Dec 24). m = how many different ones may come close together; after that the others wait 15 minutes (30 until Dec 29),
    counted from the last answer to any card of the set. While a card is being learned it doesn't wait (but see nextApart), in review it does, unless nothing else is left.
    s = strict: they wait from the first time on, also when nothing else is left */
 const SIBS=[{m:1,s:1,c:['RF-2','RF-4']},{m:1,s:1,c:['RF-1','RF-3']},{m:2,c:['TS-1','TS-2','TS-3','TS-4']},
   ...['PER-','PER2-','SEG-'].map(p=>({m:2,c:['SIN','COS','TAN','COT'].map(f=>p+f)})),{m:2,c:['SIN','COS','TAN','COT'].flatMap(f=>[1,2,3,4].map(q=>'SG-'+f+q))},
   ...[['ANG-I','ANG-T'],['R-TAP-RAD','R-TAP-IDX'],['L-TAP-B','L-TAP-E','L-TAP-A'],['L-WB-LOG','L-WB-LN'],['L-DOM-X','L-DOM-B','L-LIM'],['T-HYP0','T-HYP'],['E-TAN','E-COT'],['ID-SIN2','ID-COS2'],['ID-TAN','ID-COT'],['SQD-1','SQD-2'],['DP-RT','DP-OD','SQ-SMALL'],
     ['L-UND-B0','L-UND-B1','L-UND-A0','L-UND-AN','L-UND-NB','L-UND-AA']].map(c=>({m:1,c}))];
-const SIBOF={};SIBS.forEach(g=>g.c.forEach(id=>{SIBOF[id]=g;}));
+const SIBW=15*MIN,SIBOF={};SIBS.forEach(g=>g.c.forEach(id=>{SIBOF[id]=g;}));
 const sibs=id=>SIBOF[id]?SIBOF[id].c:[];
 /* until when this card waits for its siblings (0 = it doesn't). hard: only the strict sets */
 function twEnd(id,now,hard){const g=SIBOF[id];if(!g||(hard&&!g.s))return 0;const s=ST.cards[id]||{};if(s.again||(!g.s&&s.mode!=='grow'))return 0;now=now||Date.now();
-  const L=g.c.filter(x=>x!==id).map(x=>ST.cards[x]).filter(x=>x&&x.n&&x.last).map(x=>x.last).sort((a,b)=>b-a);let n=0,p=now;for(const l of L){if(p-l>=30*MIN)break;n++;p=l;}
-  return n>=g.m?L[0]+30*MIN:0;}
+  const L=g.c.filter(x=>x!==id).map(x=>ST.cards[x]).filter(x=>x&&x.n&&x.last).map(x=>x.last).sort((a,b)=>b-a);let n=0,p=now;for(const l of L){if(p-l>=SIBW)break;n++;p=l;}
+  return n>=g.m?L[0]+SIBW:0;}
 const twWait=(id,now,hard)=>twEnd(id,now,hard)>0;
 /* the cards shown last, newest first; TWFAR = none of the last so many may be a sibling, TWOK = cards that wait may come */
 const RECENT=[];let TWFAR=0,TWOK=false;
@@ -2495,8 +2501,8 @@ function lineWhy(I,s){try{const L=lineSols(s);if(!Array.isArray(L)||!L.some(a=>a
 /* boxes for periods and triangle sides: right once the work left is done */
 const boxUnf=(ok,near,n)=>!ok&&near?UNF.replace('value',n>1?'values':'value')+(n>1?'simplify them.':'simplify it.'):'';
 const unfNote=(ok,idk)=>!ok&&!idk&&!CUR.word&&CUR.unf?`<div class="t2remind" style="margin:4px 0 10px"><div>${CUR.unf}</div></div>`:'';
-/* a multiplication sign that stands between two numbers, 4·3⁴, is needed, so it gets no "next time you don't need it" (Alina, Dec 29) */
-const DOTL=/(\d|\d\^\{[^{}]*\}|\[-?\d+\]\^\{[^{}]*\}|\(\d+\)\/\(\d+\)|\[\(\d+\)\/\(\d+\)\](\^\{[^{}]*\})?)$/,DOTR=/^(\d|\(\d+\)\/\(\d|\[-?\d+\]\^|\[\(\d+\)\/\(\d+\)\])/,
+/* a multiplication sign that stands between two numbers, 4·3⁴, is needed, so it gets no "next time you don't need it" (Alina, Dec 29). The same between two logarithms (LVB) */
+const DOTL=/(\d|\d\^\{[^{}]*\}|\[-?\d+\]\^\{[^{}]*\}|\(\d+\)\/\(\d+\)|\[\(\d+\)\/\(\d+\)\](\^\{[^{}]*\})?|(log_\{[^{}]*\}|ln|log)\((?:[^()]|\([^()]*\))*\))$/,DOTR=/^(\d|log|ln|\(\d+\)\/\(\d|\[-?\d+\]\^|\[\(\d+\)\/\(\d+\)\])/,
   dotX=s=>[...s].some((c,i)=>c==='*'&&!(DOTL.test(s.slice(0,i))&&DOTR.test(s.slice(i+1))));
 function xCheck(card){XFL={};const s=xStr(lastSeg());/* step cards: only the last part after = is the answer */const dot=dotX(s);const S=xside(card),s2=s.replace(/\*/g,'');let ok=S.check?S.check(s2,s):S.A.includes(s2);
   /* extra parentheses that change nothing: around one letter or number, or around the whole answer */
@@ -3416,7 +3422,7 @@ function rfPlay(k,I){const v=document.querySelector('#card .rfs.bk');if(!v||matc
 const rfArc=(P,r,a0,a1)=>{let d='';for(let i=0;i<=8;i++)d+=(i?'L':'M')+P(r,a0+(a1-a0)*i/8).map(v=>v.toFixed(1)).join(' ');return d;};
 const R_RF={
   show(card){const k=card.qk,I=CUR.inst=RU('inst',()=>rfGen(k));
-    $('card').innerHTML=header(card)+`<div class="q rfq">Angle ${M('<i>α</i>')} is shown in standard position.<br>Tap the terminal side of this angle.</div><div class="rfbox rffr">${rfSVG(k,I,false)}<div class="rfb">${M(I.L)}</div></div><div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
+    $('card').innerHTML=header(card)+`<div class="q rfq">Angle ${M('<i>α</i>')} is shown in standard position.<br>Tap the terminal side of this angle:</div><div class="rfbox rffr">${rfSVG(k,I,false)}<div class="rfb">${M(I.L)}</div></div><div class="ftr"><button class="btn" id="idk">I don't know</button></div>`;
     const G=[...document.querySelectorAll('#card .ray')],off=()=>G.forEach(g=>g.classList.remove('up'));
     G.forEach(g=>{/* a finger has no hover: the side wakes up while the finger is on it */g.addEventListener('pointerdown',()=>{off();g.classList.add('up');});['pointerup','pointercancel','pointerleave'].forEach(e=>g.addEventListener(e,()=>g.classList.remove('up')));
       g.addEventListener('click',()=>{CUR.ray=g.dataset.ray;const [x,s]=CUR.ray.split('/').map(Number);finish(x===k%4&&s===I.s,`asked ${I.T}, tapped ${rfName(x,s)}`);});});
@@ -3704,6 +3710,7 @@ function fitMath(root){if(!root)return;mathFix(root);
   root.querySelectorAll('.rbx').forEach(e=>{const K=e.closest('.t7col')||e.closest('.card'),cs=K&&getComputedStyle(K),w=K?K.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight):0;if(!(w>0)||!e.offsetWidth)return;const wide=()=>{const B=[...e.querySelectorAll('.rbe,.rbl')].map(x=>x.getBoundingClientRect());return Math.max(...B.map(b=>b.right))-Math.min(...B.map(b=>b.left))>w;};
     let z=e.closest('#card:is(.bk-ok,.bk-no,.bk-nt)')?20:24;e.style.fontSize=z+'px';while(z>15&&wide())e.style.fontSize=(--z)+'px';
     e.querySelectorAll('.rbq>span').forEach(q=>{let y=17;q.style.fontSize='';while(y>12&&q.offsetWidth>w)q.style.fontSize=(--y)+'px';});dArr(e);});
+  root.querySelectorAll('.avf').forEach(e=>{const w=e.clientWidth;if(!w)return;let z=innerWidth<=560?17:21;e.style.fontSize=z+'px';while(z>9&&e.scrollWidth>w)e.style.fontSize=(z-=.5)+'px';});
   /* "tap the base" cards: a long number makes the whole line smaller, so it fits on a phone */
   root.querySelectorAll('.tapx').forEach(e=>{const K=e.closest('.card')||root,s=()=>{const c=K.getBoundingClientRect();return [...e.querySelectorAll('*')].some(x=>{if(x.closest('svg')&&x.tagName!=='svg')return false;const b=x.getBoundingClientRect();return b.width&&(b.right>c.right-6||b.left<c.left+6);});};
     let z=46;e.style.fontSize=z+'px';while(z>26&&s())e.style.fontSize=(z-=2)+'px';});
@@ -4546,10 +4553,10 @@ add7({id:'AV-EXP',set:25,only73:true,spec:{gen:avExpGen,rad:true}});
 /* when is |x − a| = x − a (or a − x)? (7_3) */
 const avIneq=up=>()=>{const a=rnd(1,10)*R7([1,1,-1]),mxa=a<0?`−${X_} − ${-a}`:mx(a);const L=up?`|${xm(a)}| = ${xm(a)}`:`|${xm(a)}| = ${mxa}`;
   /* the second way for |x − 8| = 8 − x: turn the inside around (Alina, Dec 24) */
-  const T2=up?'':`<div class="t7t">Two ways to solve</div><div class="t7c avl"><div class="t7col"><div class="t7h">Use the opposite</div><div class="msg">The absolute value of a number is its opposite only when it is negative or zero, so:</div>${ineqCol(1,-a,false,'≤')}</div>
-    <div class="t7col"><div class="t7h">Flip the inside</div><div class="eqrow bl">${M(`|${xm(a)}| = |${mxa}|`)}</div><div class="eqrow bl">${M(`|${mxa}| = ${mxa}`)}</div><div class="msg">The absolute value of a number is the number itself only when it is positive or zero, so:</div>${ineqCol(1,a,true,'≥')}</div></div>`;
+  const T2=up?'':`<div class="t7t">Two ways to solve</div><div class="t7c avl"><div class="t7col"><div class="t7h">Use the opposite</div><div class="msg">The absolute value of a number is its opposite only when the number is negative or zero, so:</div>${ineqCol(1,-a,false,'≤')}</div>
+    <div class="t7col"><div class="t7h">Flip the inside</div><div class="avf"><div>${M(`|${xm(a)}| = |${mxa}|`)}<span class="avw"> for all ${X_}, so:</span></div><div>${M(`|${mxa}| = ${mxa}`)}</div></div><div class="msg">The absolute value of a number is the number itself only when the number is positive or zero, so:</div>${ineqCol(1,a,true,'≥')}</div></div>`;
   return {solve:true,two:T2,q:`Solve for ${X_}.`,L,C:[DC(x=>x-a,up?'≥':'≤',`${xm(a)} ${up?'≥':'≤'} 0<br>${X_} ${up?'≥':'≤'} ${nH(a)}`,'')],col:ineqCol(1,-a,false,up?'≥':'≤'),
-    say:up?'The absolute value of a number is the number itself only when it is positive or zero, so:':'The absolute value of a number is its opposite only when it is negative or zero, so:'};};
+    say:up?'The absolute value of a number is the number itself only when the number is positive or zero, so:':'The absolute value of a number is its opposite only when the number is negative or zero, so:'};};
 add7({id:'AV-GE',solve:true,set:25,only73:true,R:R_DOM,oneIneq:true,dgen:avIneq(true),spec:{}});
 add7({id:'AV-LE',solve:true,set:25,only73:true,R:R_DOM,oneIneq:true,dgen:avIneq(false),spec:{}});
 
@@ -5077,6 +5084,7 @@ up('T-FX','Back: sums and differences of cubes are factored too',I=>!!I.cb);up([
 up(['PER-SIN','PER-COS'],'Back: the line about a full turn is back');up(['L-B1-B','L-BB-B','L-BM-B'],'Front: no box, only the cursor');up(['L-QU-F','L-PR-F'],'Front: no conditions');
 up(['RF-1','RF-2','RF-3','RF-4'],'Back: the angle in green at the end of its side');up(['SQ-FACT','RD-1','RD-2','RD-3'],'Back: “Factor out…” is plain and stands right under the line');
 up(['RF-1','RF-2','RF-3','RF-4'],'Front: the angle stands beside the drawing');
+up(['RF-1','RF-2','RF-3','RF-4'],'Front: a colon at the end of the prompt');up('AV-GE','Back: “only when the number is…”');up('AV-LE','Back: “only when the number is…”, “for all x, so:” where we flip');up('L-CBP-B','Back: with the dot, it no longer says that you don’t need it');
 up('MON-DEG','Back: powers of powers as one number, no multiplication in the exponent',has(/<span class="xpar">\(<\/span><i>\w<\/i><sup>/));}
 /* the kinds that have them */['XN-PRODP-B','XN-QUOTP-B','RS-4'].forEach(id=>{byId(id).vk=[2];});byId('R-RAT-F').vk=[1,2];byId('L-RW').vk=[0];
 /* ===== the "Release" button (Alina, Dec 24) =====
@@ -5160,7 +5168,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 29, 2:05 AM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 29, 2:44 PM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <button class="chip" id="wswb" title="Which cards a class or group gets">Who sees what</button> <select class="chip vsel" id="vsel" title="Only to look at. Nothing is saved." style="display:none"></select> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
