@@ -218,6 +218,7 @@ i.v{font-style:italic;font-family:Georgia,serif;font-weight:700}
 .ha{position:absolute;font-weight:900;color:#d6409f;font-size:17px;opacity:0;animation:hapop 1.2s infinite}.ha.h1{left:-30px;top:6px}.ha.h2{right:-34px;top:-6px;animation-delay:.4s}.ha.h3{left:30px;top:-22px;animation-delay:.8s}
 @keyframes hapop{0%{opacity:0;transform:scale(.4) translateY(6px)}30%{opacity:1;transform:scale(1.15)}80%{opacity:1}100%{opacity:0;transform:scale(1) translateY(-10px)}}
 .gopts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 4px}.gopt{font:600 15px Nunito,sans-serif;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.gopt.picked{border-color:var(--accent);background:var(--accent-soft);font-weight:800}
+/* same-side, alternate, corresponding: a column each (Alina, Dec 28) */.gopts.g3n{display:grid;grid-template-columns:repeat(3,auto);width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}@media(max-width:600px){.gopts.g3n{gap:6px;width:100%;grid-template-columns:1.15fr 1fr 1fr}.gopts.g3n .gopt{font-size:13px;padding:9px 1px;letter-spacing:-.01em}}
 .facts{text-align:left;max-width:460px;margin:8px auto;font-size:16px}.facts ul{margin:4px 0 0;padding-left:20px}.facts li{margin:2px 0}
 
 #ccmodal{position:fixed;inset:0;background:rgba(20,24,33,.55);display:none;align-items:flex-start;justify-content:center;z-index:60;overflow:auto;padding:24px 10px}
@@ -250,7 +251,7 @@ body.ccmode #banner,body.ccmode #who,body.ccmode #skipt,body.ccmode #support,bod
 .maprow{display:flex;gap:12px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}.maptopic{width:110px;font-weight:700;padding-top:6px;flex:none}
 .mapsteps{display:flex;flex-wrap:wrap;gap:6px}.mstep{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:6px 10px;font:500 13px Nunito,sans-serif;cursor:pointer;text-align:left}
 .mstep.done{background:var(--good-soft);border-color:transparent;color:var(--good)}.mstep.open{border-color:var(--accent)}.mstep.next{background:var(--accent);color:#fff;border-color:var(--accent)}
-.mstep.locked{opacity:.5;cursor:not-allowed}.mapfoot{margin-top:8px;font-size:13px;color:var(--muted)}.champ{font-weight:700;color:var(--good)}
+.mstep.locked{opacity:.5}.mapfoot{margin-top:8px;font-size:13px;color:var(--muted)}.champ{font-weight:700;color:var(--good)}
 .banner{background:var(--warn-soft);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:14px}
 .askrow{align-items:center;justify-content:center;font-weight:600}.askrow span{margin-right:6px}
 /* one box for all sentences of a back (alignBack) */.tjp{width:auto!important}
@@ -442,7 +443,10 @@ body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.
 .sbs>.sba{flex:0 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px}.sba>*{max-width:100%;margin-top:0!important}
 .sba>.opts{grid-template-columns:1fr!important;width:auto;min-width:170px;margin:0;gap:8px}.sba>.opts.two{grid-template-columns:1fr 1fr!important}.sba>.opts .opt-btn{padding-top:11px;padding-bottom:11px}
 .sbs.low .opts{gap:6px!important}.sbs.low .opt-btn{padding-top:7px!important;padding-bottom:7px!important;min-height:0}
-.sba .twolab{width:auto;align-self:flex-start;margin:6px 0 0!important}.sba .box.wide{width:220px;font-size:19px}.sba .numsgrid{flex-direction:column;align-items:flex-end;gap:10px}
+.sba .twolab{width:auto;align-self:flex-start;margin:6px 0 0!important}
+/* the question is always bigger than its answers (Alina, Dec 28, about A5-HSE) */
+#card .twolab{font-size:20px;line-height:1.3}#card .twolab+.opts .opt-btn:not(.symbtn){font-size:17px;padding:7px 6px;min-height:42px}#card .ask2{font-size:20px}#card .ask2+.opts .opt-btn{font-size:18px}@media(max-width:600px){#card .twolab{font-size:18px}#card .twolab+.opts .opt-btn:not(.symbtn){font-size:16px;min-height:44px}}
+.sba .box.wide{width:220px;font-size:19px}.sba .numsgrid{flex-direction:column;align-items:flex-end;gap:10px}
 .sbs.bk>.sba{flex:1 1 0;align-items:stretch;gap:10px}.sbs.bk .tj,.sbs.bk .def,.sbs.bk .explain{width:auto!important;max-width:100%!important;margin-left:0;margin-right:0}
 .sbs.pair>*{flex:1 1 0!important;min-width:0;display:flex;flex-direction:column;align-items:center;gap:10px}.sbs.pair .tanimbox{width:100%}
 /* Right triangles (Dec 27) */
@@ -541,6 +545,11 @@ body{padding:10px 10px 40px}body.tabs .top{margin:0 -8px}body.tabs #tabpanel{mar
 body:has(#ctlin>.whog) #card:has(.cnc){padding-bottom:8px!important}
 #ctlin{overflow:visible}#ctlin>.whog{position:absolute;left:0;bottom:calc(100% + 8px);width:180px;padding:0 2px;margin:0;text-align:left;font-size:11px;line-height:1.3;font-weight:600;color:var(--muted);background:none;border-radius:0}
 .whorow{display:flex;align-items:center;gap:10px;flex:0 0 100%;width:100%}.whorow .whog{flex:1 1 0;min-width:0;position:static!important;transform:none!important;white-space:normal!important}#card .whorow .btn.chk{flex:0 0 auto;min-width:150px;margin:0}
+/* a student's map in teacher view */
+#map.viewing>:not(.codefind){display:none}#viewsel{flex:0 1 230px;cursor:pointer}#viewbox{margin-bottom:14px}#viewbox iframe{display:block;width:100%;height:600px;border:0;background:transparent}
+.viewh{display:flex;align-items:center;gap:10px;margin:2px 4px 8px;font-size:18px}.viewh span{font-size:13px;color:var(--muted)}.viewh .btn{margin-left:auto}.viewm{margin:0 4px 6px;font-size:15px}.viewm:empty{display:none}
+.viewonly body{padding:0!important;background:transparent;overflow:hidden}.viewonly .wrap{max-width:none;padding:0;margin:0}.viewonly #map{margin:0}.viewonly #map button{cursor:default}
+.viewonly .top,.viewonly #banner,.viewonly .tools,.viewonly .keys,.viewonly #buddy,.viewonly #codebox,.viewonly #donesend,.viewonly .mapfoot,.viewonly .ftcredit,.viewonly #supportbox,.viewonly .apptabs{display:none!important}
 </style></head>
 <body>
 <div class="wrap">
@@ -591,6 +600,13 @@ body:has(#ctlin>.whog) #card:has(.cnc){padding-bottom:8px!important}
 <div id="codebox" style="display:none"><div class="codecard"><h2>Welcome! 👋</h2><p>Type your code:</p><input id="codein" type="text" autocomplete="off" placeholder="like abcd-1234" class="box wide"><button class="btn primary" id="codego">Start</button><div id="codemsg" class="codemsg"></div><p class="sm2">Use the code Ms. Alina gave you. Your progress is saved with your code, so you can continue on any device.</p><div class="ftcredit">Created by Alina Ter-Saakov</div></div></div>
 <script src="progress.js"></script>
 <script>
+/* A student's map for the teacher (Alina, Dec 28): this same page inside a closed frame. The student's code and progress come in the frame's name. In there the browser's storage is a stand-in
+   that is gone with the frame, nothing can be sent and nothing can be clicked, so nothing is saved or logged */
+const VIEWN=(()=>{try{return window.parent!==window&&/^geo-view\|/.test(window.name)?JSON.parse(window.name.slice(9)):null;}catch(e){return null;}})();
+if(VIEWN){window.name='';const M=new Map([['geo_code',VIEWN.c],...(VIEWN.d?[['geo4_'+VIEWN.c,VIEWN.d]]:[])]);
+  Object.defineProperty(window,'localStorage',{configurable:true,value:{getItem:k=>M.has(k)?M.get(k):null,setItem:(k,v)=>{M.set(k,String(v));},removeItem:k=>{M.delete(k);}}});
+  window.fetch=()=>Promise.reject(new Error('view only'));navigator.sendBeacon=()=>false;document.documentElement.classList.add('viewonly');
+  ['click','dblclick','keydown','keyup','keypress','input','change','submit','pointerdown','mousedown','touchstart'].forEach(n=>window.addEventListener(n,e=>{e.stopImmediatePropagation();if(!/^(pointer|touch|mouse)/.test(n)&&!(n==='keydown'&&/^(Arrow|Page|Home|End|Tab)/.test(e.key)))e.preventDefault();},{capture:true,passive:false}));}
 /* =====================================================================
    Little helpers
    ===================================================================== */
@@ -1224,7 +1240,7 @@ function genWhichLine(rel){
 const PAIRNAME={comp:'Complementary',supp:'Supplementary',vert:'Vertical',linear:'Linear pair',adj:'Adjacent'};
 const PAIRWHY={comp:'Complementary: they add up to 90°. They don\'t have to touch.',supp:'Supplementary: they add up to 180°. They don\'t have to touch.',
   vert:'Vertical angles (also called vertically opposite angles): across from each other where 2 lines cross. Always congruent.',linear:'Linear pair: <span class="chant">side by side on a straight line</span>. Always add up to 180°.',
-  adj:'Adjacent: they share a vertex and a side, and don\'t overlap.'};
+  adj:'Adjacent: <span class="chant">share a vertex, share a side, no overlap inside</span>.'};
 function genPairType(){
   const nl=window.NOLIN&&window.NOLIN.id==='Angle pair type'&&window.NOLIN.v;const t=kpick('kind',nl?['comp','supp','vert','adj']:['comp','supp','vert','linear','adj']);if(t==='linear')window.LINLAST=true;const V_='Vertical';
   const sets={comp:['Complementary','Supplementary',V_,'Linear pair'],supp:['Supplementary','Complementary',V_,'Linear pair'],vert:[V_,'Linear pair','Adjacent','Complementary'],linear:['Linear pair',V_,'Complementary'],adj:['Adjacent',V_,'Linear pair','Complementary']};
@@ -1238,7 +1254,7 @@ function genPairPick(kind){
 }
 function bisPic(kind){const m=ri(60,120),A=pol(100,0),B=pol(100,m),V0=P(0,0);
   if(kind==='yes'){const Mb=pol(105,m/2);return [E.ray(V0,A),E.ray(V0,B),E.ray(V0,Mb,{col:ACC,w:3.4}),E.arc(V0,A,Mb,{r:30}),E.arc(V0,Mb,B,{r:40}),E.dot(V0)];}
-  if(kind==='diff'){const t=m*rf(.3,.4),Mb=pol(105,t);return [E.ray(V0,A),E.ray(V0,B),E.ray(V0,Mb,{col:ACC,w:3.4}),E.arc(V0,A,Mb,{r:30}),E.arc(V0,Mb,B,{r:40,n:2}),E.dot(V0)];}
+  if(kind==='diff'){const t=m*rf(.3,.4),Mb=pol(105,t);return [E.ray(V0,A),E.ray(V0,B),E.ray(V0,Mb,{col:ACC,w:3.4}),E.arc(V0,A,Mb,{r:30}),E.arc(V0,Mb,B,{r:30,n:2}),E.dot(V0)];}
   if(kind==='nomark'){const Mb=pol(105,m/2);return [E.ray(V0,A),E.ray(V0,B),E.ray(V0,Mb,{col:ACC,w:3.4}),E.dot(V0)];}
   const Mb=pol(105,m+ri(30,60));return [E.ray(V0,A),E.ray(V0,B),E.ray(V0,Mb,{col:ACC,w:3.4}),E.arc(V0,A,B,{r:30}),E.dot(V0)];}
 function genBisectorPick(){return pickPics('Which picture shows an <b>angle bisector</b>?',[{name:'Angle bisector (same arcs)',mk:()=>bisPic('yes')},{name:'Different arcs: not congruent halves',mk:()=>bisPic('diff')},{name:'No marks: we can\'t tell',mk:()=>bisPic('nomark')},{name:'The ray is outside the angle',mk:()=>bisPic('out')}],false,`An angle bisector cuts an angle into 2 congruent angles (marked by the same arcs). ${NOSCALE}`);}
@@ -1325,7 +1341,7 @@ function pairEls(name,parallel){const b=transBase({parallel});const pos=pick(PAI
 function eightEls(numbers,colorGroups){
   const b=transBase({parallel:true});const els=[...b.els];let n=1;const groups={a:[],o:[]};
   ['top','bot'].forEach(w=>['TL','TR','BL','BR'].forEach(r=>{const R=b.reg[w][r];const acute=regionAng(R)<90;(acute?groups.a:groups.o).push(n);
-    if(colorGroups)els.push(regionArc(R,{col:acute?WARN:ACC,fill:acute?WARN:ACC,op:.3,r:32}));
+    if(colorGroups)els.push(regionArc(R,{col:acute?WARN:ACC,fill:acute?WARN:ACC,op:.3,r:46}));
     if(numbers)els.push(regionNum(R,n));n++;}));
   return {els,groups};
 }
@@ -1334,7 +1350,7 @@ function genEightQ(){const tf=TFs(),o={W:420,H:270,cls:'wide'};const e=eightEls(
     back:fig(e2.els,tf,o)+EXP('Just 1!','Every pair of angles is either congruent or supplementary, but ONLY if the lines are parallel!')};}
 function genMeasuresQ(){const tf=TFs(),o={W:420,H:270,cls:'wide'};const base=transBase({parallel:true});
   const build=color=>{const els=[...base.els];let n=1;const g={a:[],o:[]};['top','bot'].forEach(w=>['TL','TR','BL','BR'].forEach(r=>{const R=base.reg[w][r];const acute=regionAng(R)<90;(acute?g.a:g.o).push(n);
-    if(color)els.push(regionArc(R,{col:acute?WARN:ACC,fill:acute?WARN:ACC,op:.3,r:32}));els.push(regionNum(R,n));n++;}));return {els,g};};
+    if(color)els.push(regionArc(R,{col:acute?WARN:ACC,fill:acute?WARN:ACC,op:.3,r:46}));els.push(regionNum(R,n));n++;}));return {els,g};};
   const f=build(false),bk=build(true);const list=a=>a.map(k=>NO('∠'+k)).join(', ');
   return {kind:'num',q:'Two parallel lines and a transversal form 8 angles. Some of them are congruent to each other. How many <b>DIFFERENT</b> angle measures do we have across the 8 angles?',fig:fig(f.els,tf,o),ans:2,unit:'',
     back:fig(bk.els,tf,o)+EXP('2',`<span style="color:${WARN}">${list(bk.g.a)}</span> have the <b>SAME</b> measure, and <span style="color:${ACC}">${list(bk.g.o)}</span> are <b>SUPPLEMENTARY</b> to them. ONLY if the lines are parallel!<br>(If the transversal is perpendicular, all eight angles are 90°.)`)};}
@@ -1746,8 +1762,11 @@ function genRuleTyped(rule,hard){
   let backAdd='';if(rule==='AAA'){const t=pr.t1,c=cen(t);const mv=(sc,dx)=>t.map(p=>add(mul(sub(p,c),sc),P(dx,0)));const A=mv(1,-120),B=mv(.55,140);
     const marks=T=>T.map((v,k)=>E.arc(v,T[(k+1)%3],T[(k+2)%3],{r:T===A?22:16,n:k+1,col:WARN}));
     backAdd=`<div class="sm" style="margin-top:6px">Same angles, different sizes: these two are <b>similar</b>, not congruent.</div>`+fig([...[A,B].flatMap(T=>T.map((p,k)=>E.seg(p,T[(k+1)%3]))),...marks(A),...marks(B)],{angle:0,fl:1},{W:440,H:190,pad:16,cls:'wide'});}
-  return pairProblem({backAdd,base:[...triEls(pr.t1,L1),...triEls(pr.t2,L2)],parts:triParts(pr,rule),rule,key:['SSA','AAA'].includes(rule)?'NONE':rule,c1:cen(pr.t1),c2:cen(pr.t2),
+  const q=pairProblem({backAdd,base:[...triEls(pr.t1,L1),...triEls(pr.t2,L2)],parts:triParts(pr,rule),rule,key:['SSA','AAA'].includes(rule)?'NONE':rule,c1:cen(pr.t1),c2:cen(pr.t2),
     q:`Are ${TRI(L1.join(''))} and ${TRI(L2.join(''))} congruent? Which rule?`,tf:hard?{angle:rf(-.4,.4),fl:1}:{angle:0,fl:1},o:{W:440,H:270,pad:20,cls:'wide'}});
+  /* Congruence 5: the two that are not rules stand between the answers (Alina, Dec 28). They are never right */
+  if(hard){q.opts=[...q.opts,'SSA','AAA'];q.cols=4;q.seven=true;q.wrongWhy={...(q.wrongWhy||{}),5:rule==='SSA'?'You are right that these parts are SSA, but SSA is not a congruence rule.':'SSA is not a congruence rule.',6:rule==='AAA'?'You are right that these parts are AAA, but AAA is not a congruence rule.':'AAA is not a congruence rule.'};}
+  return q;
 }
 const spyO={W:440,H:260,cls:'wide'};
 function bowtie(rule){rule=rule||kpick('rule',['SAS','ASA','AAS']);const th=rf(0,360),ps=ri(45,80),s1=ri(70,105),s2=ri(70,105);
@@ -2082,7 +2101,9 @@ function angRange(pp){const a=Math.atan2(pp[1].y-pp[0].y,pp[1].x-pp[0].x),b=Math
 function arcStep(es){const A=es.filter(e=>e.k==='arc'&&!e.full&&!e.reflex&&!e.via);if(A.length<2)return es;const G=[],T=2*Math.PI,eq=(x,y)=>{const d=Math.abs(x-y)%T;return Math.min(d,T-d)<.05;};
   A.forEach(e=>{const R=angRange([e.v,e.a,e.b]);let g=G.find(g=>len(sub(g.v,e.v))<.6&&eq(g.R[0],R[0])&&eq(g.R[1],R[1]));if(!g)G.push(g={v:e.v,R,L:[],d:0});g.L.push(e);});if(G.length<2)return es;
   G.forEach(g=>{const w=g.R[1]-g.R[0],r=g.L.map(e=>{const q=e.r||22;return w*q<15&&w>.02?Math.min(Math.max(q,15/w),Math.max(q,46)):q;});g.lo=Math.min(...r);g.hi=Math.max(...r.map((q,k)=>q+((g.L[k].n||1)-1)*5));});
-  G.forEach((g,n)=>{const N=G.slice(0,n).filter(h=>len(sub(h.v,g.v))<.6),B=N.filter(h=>!angOverlap(h.R,g.R)&&(eq(h.R[0],g.R[1])||eq(h.R[1],g.R[0])));if(!B.length)return;const gap=(h,d)=>Math.max(g.lo+d-h.hi-h.d,h.lo+h.d-g.hi-d);
+  /* only arcs with the same color and the same number of arcs can look like one arc (Alina, Dec 28, about A5-GNU) */
+  const twin=(h,g)=>h.L.some(x=>g.L.some(y=>(x.n||1)===(y.n||1)&&(x.col||'')===(y.col||'')));
+  G.forEach((g,n)=>{const N=G.slice(0,n).filter(h=>len(sub(h.v,g.v))<.6),B=N.filter(h=>!angOverlap(h.R,g.R)&&(eq(h.R[0],g.R[1])||eq(h.R[1],g.R[0]))&&twin(h,g));if(!B.length)return;const gap=(h,d)=>Math.max(g.lo+d-h.hi-h.d,h.lo+h.d-g.hi-d);
     if(B.every(h=>gap(h,0)>=6))return;for(const d of [9,12,15,20,26])if(N.every(h=>gap(h,d)>=(B.includes(h)?8:4))){g.d=d;return;}});
   if(!G.some(g=>g.d))return es;return es.map(e=>{const g=e.k==='arc'?G.find(g=>g.L.includes(e)):e.k==='alab'&&e.r?G.find(g=>{const R=angRange([e.v,e.a,e.b]);return len(sub(g.v,e.v))<.6&&eq(g.R[0],R[0])&&eq(g.R[1],R[1]);}):null;return g&&g.d?{...e,r:(e.r||22)+g.d}:e;});}
 function angOverlap(r1,r2){for(const sh of [-2*Math.PI,0,2*Math.PI]){const s=Math.max(r1[0],r2[0]+sh),e=Math.min(r1[1],r2[1]+sh);if(e-s>0.06)return true;}return false;}
@@ -2893,7 +2914,7 @@ function genParClick(){const how=kpick('how',['marks','stated']);const [la,lb]=L
   const stated=how==='stated'?`<div class="given big">Given: ${V(la)} ∥ ${V(lb)}</div>`:'';
   return {kind:'click',need:2,q:`These lines are parallel. It means that some pairs of angles are related to each other somehow. Which pair relation do you know? There are multiple correct answers — choose your favorite. <b>Click two angles.</b>${stated}`,
     fig:fig([...b.els,...labs,...hots],tf,o),correct:[],
-    groups:[{q:'What are the two angles that you clicked called?',opts:PNAMES},{q:'What do you know about the 2 angles that you clicked?',opts:PKNOW}],
+    groups:[{q:'What are the two angles that you clicked called?',opts:PNAMES,ord:[3,1,0,4,2,5]},{q:'What do you know about the 2 angles that you clicked?',opts:PKNOW}],
     grade3(sel,g){const ids=[...sel];if(ids.length!==2)return {ok:false,why:'Pick two angles.'};const [a,c]=ids;const [w1,r1]=a.split('-'),[w2,r2]=c.split('-');
       if(w1===w2)return {ok:false,same:true,why:'Those two angles are at the same crossing, and it is not what we are looking for when we talk about angles formed by a transversal.'};
       const name=pairNameOf(a,c);const cong=congClass(r1)===congClass(r2);const fact=cong?'Congruent':'Supplementary';
@@ -3171,7 +3192,9 @@ const SHOWSTAND=()=>GRP==='A'||TEACHER;
    Saved progress (one per student link, on this computer)
    ===================================================================== */
 let ST={done:[],cards:{},sessions:0};const NOW=()=>Date.now();const SESS=NOW();
-function loadStore(){ST={done:[],cards:{},sessions:0};try{ST=JSON.parse(localStorage.getItem('geo4_'+PID))||ST;}catch(e){}ST.done=ST.done||[];ST.cards=ST.cards||{};((prof(PID)||{}).done||[]).forEach(x=>{if(!ST.done.includes(x))ST.done.push(x);});((prof(PID)||{}).mast||[]).forEach(x=>{ST.mp=ST.mp||{};ST.mp[x]=Math.max(ST.mp[x]||0,100);ST.mrep=ST.mrep||{};ST.mrep[x]=1;});if(ST.done.includes('tri'))['tri1','tri2'].forEach(x=>{if(!ST.done.includes(x))ST.done.push(x);});ST.sessions=(ST.sessions||0)+1;lvRestore();saveStore();}
+/* topics credited by hand (done in PROFH) belong to the saved progress too: every copy that is loaded, combined or sent has them (Alina, Dec 28) */
+function credit(){let ch=false;if(ST&&!TEACHER)((prof(PID)||{}).done||[]).forEach(x=>{ST.done=ST.done||[];if(!ST.done.includes(x)){ST.done.push(x);ch=true;}});return ch;}
+function loadStore(){ST={done:[],cards:{},sessions:0};try{ST=JSON.parse(localStorage.getItem('geo4_'+PID))||ST;}catch(e){}ST.done=ST.done||[];ST.cards=ST.cards||{};credit();((prof(PID)||{}).mast||[]).forEach(x=>{ST.mp=ST.mp||{};ST.mp[x]=Math.max(ST.mp[x]||0,100);ST.mrep=ST.mrep||{};ST.mrep[x]=1;});if(ST.done.includes('tri'))['tri1','tri2'].forEach(x=>{if(!ST.done.includes(x))ST.done.push(x);});ST.sessions=(ST.sessions||0)+1;lvRestore();saveStore();}
 /* two tabs of one browser (Alina, Dec 26: every answer and Skip counts). geo4w_ = the tab that saved last: if it was another one, its answers are taken over first */
 const TABID=Math.random().toString(36).slice(2);let TABBUSY=false;
 function tabSync(){if(TABBUSY||!ST||!PID)return false;TABBUSY=true;try{const w=localStorage.getItem('geo4w_'+PID);if(!w||w===TABID)return false;const R=JSON.parse(localStorage.getItem('geo4_'+PID)||'null');localStorage.setItem('geo4w_'+PID,TABID);return takeOver(R);}catch(e){return false;}finally{TABBUSY=false;}}
@@ -3186,7 +3209,8 @@ const STRICT=new Set(['182ifyo.15nvq1x']);
 const fullyDone=r=>isDone(r)&&!pendSend(r)&&!(ST.left&&ST.left[r]&&ST.left[r].length);
 const EARLY={tri6:2},EARLYK={tri6:['median','bis','alt','altout']};/* Triangles 4: the next level opens after 2 right in a row on each construction */
 let earlyOK=r=>{const n=EARLY[r];if(!n)return false;const g=(ST.gm||{})[r];if(!g||!g.best)return false;return (EARLYK[r]||[]).every(k=>(g.best[k]||0)>=n);};
-const unlocked=s=>TEACHER?true:(PID&&STRICT.has(hc(PID)))?(isDone(s.id)||s.req.every(r=>fullyDone(r)||earlyOK(r))):(((prof(PID)||{}).open||[]).includes(s.id))||s.req.every(r=>(isDone(r)&&!pendSend(r))||earlyOK(r))||isDone(s.id)||!!(ST.lv&&ST.lv[s.id]&&ST.lv[s.id].total>0);
+/* a topic never locks again when all its cards are passed; '+'+id: opened because there was nothing else to do (srFree) */
+const unlocked=s=>TEACHER?true:!!(ST.sr&&ST.sr.open&&ST.sr.open['+'+s.id])||srIs(s.id)&&srLv(s.id).length>0&&earlyOK(s.id)?true:(PID&&STRICT.has(hc(PID)))?(isDone(s.id)||s.req.every(r=>fullyDone(r)||earlyOK(r))):(((prof(PID)||{}).open||[]).includes(s.id))||s.req.every(r=>(isDone(r)&&!pendSend(r))||earlyOK(r))||isDone(s.id)||!!(ST.lv&&ST.lv[s.id]&&ST.lv[s.id].total>0);
 function cardRec(id){return ST.cards[id]=ST.cards[id]||{views:0,got:0,wrong:0,sv:{},lastT:0,lastSess:0,firstSess:0,firstT:0,phase2:0,askedSess:0};}
 /* review rules for self-marked cards (by group) */
 const MIN=60000,HR=3600000,DAY=24*HR;
@@ -3313,13 +3337,32 @@ function pull(){
 }
 /* cards Ms. Alina pinned for one student: shown right away, until the student presses "Got it" */
 function pinsLeft(){const p=prof(PID);if(!p||!p.pin)return [];return p.pin.filter(id=>SPEC_BY_ID[id]&&!(ST.cards[id]&&ST.cards[id].got));}
-function startPin(){const ids=pinsLeft();if(!ids.length||step)return;window.LVSTART=Date.now();window.LVSEEN=new Set();JUSTDONE=null;
+function startPin(){const ids=pinsLeft();if(VIEWN||!ids.length||step)return;window.LVSTART=Date.now();window.LVSEEN=new Set();JUSTDONE=null;
   step={id:'pin',topic:'💬',name:'From Ms. Alina',groups:()=>[orderedCtrl(ids.map(id=>SPEC_BY_ID[id]))],req:[]};ctrls=step.groups();ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();}
 function stepDone(){if(step&&step.cc!==undefined){ccLevel(step.cc+1);return;}if(step&&step.id==='pin'){if(step.tonly)PINMSG='That was the last card that is only in teacher view.';step=null;slots=[];showMap(true);paint();return;}actTick();
   if(RUNMODE){const id=step.id,wasUpd=RUNMODE==='upd';if(wasUpd){updSeen(id);if(!TEACHER){const st=STEPS.find(x=>x.id===id);try{fetch(formHref(`NEW CARDS DONE: ${lvName(st)}`,lvLine(id)),{mode:'no-cors',keepalive:true});}catch(_){}}}
     lvRestore();RUNMODE='';UPDRUN=null;if(ST.res)delete ST.res[id];saveStore();buddyShow('levelup');step=null;slots=[];showMap(true);paint();return;}
   const r=lvRec(step.id);JUSTDONE=step.id;if(ST.res)delete ST.res[step.id];updSeen(step.id);if(!isDone(step.id)){ST.done.push(step.id);if(!TEACHER){ST.pend=ST.pend||[];if(!ST.pend.includes(step.id))ST.pend.push(step.id);}}saveStore();
   const all=STEPS.every(s=>isDone(s.id));buddyShow(all?'champ':'levelup');step=null;slots=[];showMap(true);paint();}
+
+/* ---------- teacher view: a dropdown with all students, their maps to look at (Alina, Dec 28) ----------
+   The names come from the spreadsheet after the teacher code was accepted, and stay in memory only: not in this page, not in the browser's storage */
+let VNAMES=null,VNOW='',VRUN=0;
+function viewSel(){if(!VNAMES||!VNAMES.length)return '';return `<select id="viewsel" class="tsin" aria-label="See a student's map"><option value="">👀 See a student's map</option>${VNAMES.map(([c,n],k)=>`<option value="${k}"${c===VNOW?' selected':''}>${viewEsc(n)}</option>`).join('')}</select>`;}
+const viewEsc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const viewGet=c=>fetch(SAVE_URL+'?code='+encodeURIComponent(c)).then(r=>r.json()).then(j=>{if(!j||!j.ok)throw new Error('no answer');return j.data;});
+function viewNames(t=0){if(!TEACHER||!cloudOn()||VNAMES)return;const me=storedCode();if(!isTeacherC(me))return;
+  viewGet(me).then(d=>{if(!TEACHER||VNAMES||!d)return;const S=new Set(),L=(JSON.parse(d).names||[]).map(([c,n])=>[String(c||'').trim(),String(n||'').replace(/\s*\(geometry code\)/i,'').trim()]).filter(([c,n])=>c&&n&&prof(c)&&!S.has(c)&&S.add(c));
+    VNAMES=L.map(([c,n])=>[c,L.filter(x=>x[1]===n).length>1?`${n} (${prof(c).g})`:n]).sort((a,b)=>a[1].localeCompare(b[1]));
+    const b=$('map').querySelector('.codefind');if(b&&!$('viewsel')){b.insertAdjacentHTML('beforeend',viewSel());viewWire();}}).catch(()=>{if(t<3)setTimeout(()=>viewNames(t+1),4000*(t+1));});}
+function viewWire(){const s=$('viewsel');if(s)s.onchange=()=>{const x=VNAMES[+s.value];if(s.value===''||!x)viewClose();else viewOpen(x);};}
+function viewClose(){VRUN++;VNOW='';const b=$('viewbox');if(b)b.remove();$('map').classList.remove('viewing');if($('viewsel'))$('viewsel').value='';}
+function viewOpen([c,n]){const run=++VRUN;VNOW=c;let b=$('viewbox');if(!b){b=document.createElement('div');b.id='viewbox';$('map').after(b);}$('map').classList.add('viewing');
+  b.innerHTML=`<div class="viewh"><b>${viewEsc(n)}</b><span>view only</span><button class="btn small" id="viewx">Back to my map</button></div><div class="viewm" id="viewm">⏳ Loading…</div>`;$('viewx').onclick=viewClose;
+  const say=t=>{const m=$('viewm');if(m)m.textContent=t;};
+  viewGet(c).then(d=>{if(run!==VRUN||!TEACHER)return;say(d?'':'Nothing saved yet. This is how the map looks at the start.');const f=document.createElement('iframe');f.title='Map, view only';f.setAttribute('sandbox','allow-scripts');f.name='geo-view|'+JSON.stringify({c,d:d||''});f.src=location.pathname;b.appendChild(f);}).catch(()=>{if(run===VRUN)say('The map didn\'t load. Pick the name again.');});}
+window.addEventListener('message',e=>{const f=document.querySelector('#viewbox iframe');if(f&&e.source===f.contentWindow&&e.data&&typeof e.data.viewH==='number')f.style.height=Math.min(4000,Math.max(200,e.data.viewH))+'px';});
+if(VIEWN){const say=()=>window.parent.postMessage({viewH:Math.ceil($('map').getBoundingClientRect().bottom+scrollY+6)},'*');if(window.ResizeObserver)new ResizeObserver(say).observe($('map'));window.addEventListener('load',say);}
 
 /* ---------- map of topics & levels ---------- */
 let PINMSG=''; /* the end of the "Only in teacher view" run (Alina, Dec 24) */
@@ -3328,7 +3371,7 @@ function mapHTML(){
   const pid0=JUSTDONE&&pendSend(JUSTDONE)?JUSTDONE:(ST.pend||[]).find(x=>STEPS.some(y=>y.id===x)&&!TEACHER);const jd=pid0?STEPS.find(x=>x.id===pid0):(JUSTDONE?STEPS.find(x=>x.id===JUSTDONE):null);const jdP=jd&&pendSend(jd.id);
   const lm=LADMSG?`<div class="donebox" style="background:#fff3cd">⏳ ${LADMSG}</div>`:'';LADMSG='';
   const pm=PINMSG?`<div class="donebox">${PINMSG}</div>`:'';PINMSG='';
-  let h=pm+lm+(jd?`<div class="donebox">🎉 You finished <b>${lvSh(jd)}</b>!${jdP?`<a class="btn primary" id="donesend" data-id="${jd.id}" href="${levelDoneHref(jd.id)}" target="_blank" rel="noopener">💾 Click this button to save your progress<span class="btnsub">(a page might open - just close it)</span></a>`:''}</div>`:'')+`${TEACHER?'<div class="codefind"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" aria-label="Find a card" autocomplete="off" autocorrect="off" spellcheck="false"><div id="tsres" class="tsres"></div><button class="btn small" id="wswb" title="Which cards a group gets">Who sees what</button>'+(()=>{const n=tonlySpecs().length;return n?`<button class="btn small" id="tonlyb" title="Cards that students don\'t have yet">Only in teacher view (${n})</button>`:'';})()+'</div><div class="pvlinks">Preview: <a href="#" data-pv="fin-new">Finished</a> · <a href="#" data-pv="fin-old">Finished (old link)</a> · <a href="#" data-pv="move-none">Moving screen</a> · <a href="#" data-pv="move-go">Moving (a little done)</a> · <a href="#" data-pv="move-stay">Moving (¾ done)</a></div>':''}<div class="maphead"><b>${TEACHER?'Teacher view: everything is unlocked':'Your path'}</b>${nu?`<button class="btn primary small" id="gonext">▶ Next up: ${lvLong(nu)}</button>`:jdP?'':STEPS.every(s=>isDone(s.id))?'<span class="champ">🏆 You finished everything!</span>':'<span class="champ">✓ All done for now</span>'}</div>`;
+  let h=pm+lm+(jd?`<div class="donebox">🎉 You finished <b>${lvSh(jd)}</b>!${jdP?`<a class="btn primary" id="donesend" data-id="${jd.id}" href="${levelDoneHref(jd.id)}" target="_blank" rel="noopener">💾 Click this button to save your progress<span class="btnsub">(a page might open - just close it)</span></a>`:''}</div>`:'')+`${TEACHER?'<div class="codefind"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" aria-label="Find a card" autocomplete="off" autocorrect="off" spellcheck="false"><div id="tsres" class="tsres"></div><button class="btn small" id="wswb" title="Which cards a group gets">Who sees what</button>'+(()=>{const n=tonlySpecs().length;return n?`<button class="btn small" id="tonlyb" title="Cards that students don\'t have yet">Only in teacher view (${n})</button>`:'';})()+viewSel()+'</div><div class="pvlinks">Preview: <a href="#" data-pv="fin-new">Finished</a> · <a href="#" data-pv="fin-old">Finished (old link)</a> · <a href="#" data-pv="move-none">Moving screen</a> · <a href="#" data-pv="move-go">Moving (a little done)</a> · <a href="#" data-pv="move-stay">Moving (¾ done)</a></div>':''}<div class="maphead"><b>${TEACHER?'Teacher view: everything is unlocked':'Your path'}</b>${nu?`<button class="btn primary small" id="gonext">▶ Next up: ${lvLong(nu)}</button>`:!TEACHER&&!jdP&&STEPS.some(s=>!unlocked(s))?`<button class="btn primary small" id="gonext">▶ Next up: review cards</button>`:jdP?'':STEPS.every(s=>isDone(s.id))?'<span class="champ">🏆 You finished everything!</span>':'<span class="champ">✓ All done for now</span>'}</div>`;
   h+=srLegend();
   const chs=[...CHAPS,...TOPIC_ORDER.map(t=>({t,rows:[{n:'',L:STEPS.filter(s=>s.topic===t&&!CHAT[s.id]).map(s=>[s.id])}]}))];/* a section that is not in CHAPS still shows, under its topic */
   const has=w=>w.L.some(([id])=>STEPS.some(s=>s.id===id));chs.forEach(c=>{if(!c.rows.some(has))return;h+=`<div class="chap"><div class="chapt">${c.t}</div><div class="chapr">`;c.rows.filter(has).forEach(w=>{h+=`<div class="srow${w.n?'':' nol'}"><div class="srowt">${w.n}</div><div class="mapsteps">`+w.L.map(([id])=>STEPS.find(s=>s.id===id)).filter(Boolean).map(s=>{const nw=isDone(s.id)&&pendUpd(s.id).length>0,d=isDone(s.id)&&!nw,u=unlocked(s)||nw;
@@ -3342,18 +3385,18 @@ function mapHTML(){
   h+=`<div class="mapfoot"><button class="link" id="reset">Start over</button><span id="resetask" style="display:none">Erase all progress on this computer? <button class="btn small" id="resetyes">Yes, start over</button> <button class="btn small" id="resetno">No</button></span></div><div class="ftcredit">Created by Alina Ter-Saakov</div>`;
   return h;
 }
-function showMap(open){if(open){wswBack(false);if(TOPK)scrollTo(0,0);}TOPK=open?topKey():'';$('map').classList.toggle('closed',!open);}
+function showMap(open){if(!open&&VNOW)viewClose();if(open){wswBack(false);if(TOPK)scrollTo(0,0);}TOPK=open?topKey():'';$('map').classList.toggle('closed',!open);}
 function wireMap(){
   if($('pquiz'))$('pquiz').onclick=()=>{poke();startQuiz();};
   if($('ccheck'))$('ccheck').onclick=()=>{poke();ccOpen();};
   document.querySelectorAll('.mstep[data-id]').forEach(b=>b.onclick=()=>{poke();startStep(b.dataset.id);});
   document.querySelectorAll('.thbtn[data-th]').forEach(b=>b.onclick=e=>{e.stopPropagation();poke();
     if(matchMedia('(hover: none)').matches&&!b.dataset.armed){document.querySelectorAll('.thbtn').forEach(x=>{delete x.dataset.armed;x.classList.remove('armed');});b.dataset.armed='1';b.classList.add('armed');return;}thOpen(b.dataset.th);});
-  if($('gonext'))$('gonext').onclick=()=>{poke();startStep(nextUp().id);};
+  if($('gonext'))$('gonext').onclick=()=>{poke();const n=nextUp();if(n)startStep(n.id);else srReview('mix');};
   document.querySelectorAll('[data-pv]').forEach(x=>x.onclick=e=>{e.preventDefault();teacherPreview(x.dataset.pv);});
   if($('tonlyb'))$('tonlyb').onclick=()=>{poke();openTonly();};
   if($('wswb'))$('wswb').onclick=()=>{poke();wswOpen();};
-  if($('tsrch'))findWire();
+  if($('tsrch'))findWire();viewWire();if(VNOW)$('map').classList.add('viewing');
   $('reset').onclick=()=>{$('resetask').style.display='';};$('resetno').onclick=()=>{$('resetask').style.display='none';};
   if(typeof cloudOn==='function'&&cloudOn()&&!CLOUD_READY){$('map').querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.add('sendwait');});const mh=$('map').querySelector('.maphead');if(mh&&!$('cloudwait'))mh.insertAdjacentHTML('afterend','<div id="cloudwait" class="cloudwait">⏳ Loading your progress…</div>');}
   if($('donesend')){$('map').querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.add('sendwait');});}
@@ -3375,7 +3418,7 @@ function frontHTML(s,q){
   else if(q.kind==='words'&&q.inline){let n=0;h+=`<div class="inlsent">${q.boxes.map(b=>b?`<span>${b} </span>`:`<input class="box wbox" data-n="${n++}" type="text" autocomplete="off"${q.phs&&q.phs[n-1]?` placeholder="${q.phs[n-1]}"`:''} ${done?'disabled':''} value="${done?(s.words||[])[n-1]||'':''}">`).join('').replace(/(<input[^>]*>)<span>([.,])/g,'<span style="white-space:nowrap">$1$2</span><span>')}</div>${done?'':'<div class="numrow"><button class="btn primary chk" id="check">Check</button></div>'}`;}
   else if(q.kind==='words'){let n=0;h+=`<div class="numrow wrap">${q.boxes.map(b=>b?`<span class="fixed">${b}</span>`:`<input class="box wbox ${q.boxes.length===1?'wide':''}" data-n="${n++}" type="text" autocomplete="off" ${done?'disabled':''} value="${done?(s.words||[])[n-1]||'':''}">`).join('')}${done?'':'<button class="btn primary chk" id="check">Check</button>'}</div>`;}
   else if(q.kind==='zpairs'){s.zp=s.zp||[];h+=q.render(s.zp)+`<div class="numrow"><span class="selinfo" id="zinfo">${q.one?'':`${s.zp.length} pair${s.zp.length===1?'':'s'} picked · click an angle again to un-pick`}</span>${q.one||done?'':'<button class="btn primary chk" id="zcheck">Check</button>'}</div>`;}
-  else if(q.kind==='click'&&q.groups){s.gsel=s.gsel||[];s.gord=s.gord||q.groups.map(g=>optOrder(g.opts));h+=q.groups.map((g,gi)=>`<div class="ask2">${g.q}</div><div class="gopts">${s.gord[gi].map(k=>[g.opts[k],k]).map(([o,k])=>`<button class="gopt ${s.gsel[gi]===k?'picked':''}" data-g="${gi}" data-k="${k}" ${done?'disabled':''}>${o}</button>`).join('')}</div>`).join('')+`<div class="numrow"><span class="selinfo" id="selinfo">${s.sel?s.sel.size:0} of 2 angles picked</span>${done?'':`<button class="btn primary chk" id="checkclick" disabled>Check</button>`}</div>`;}
+  else if(q.kind==='click'&&q.groups){s.gsel=s.gsel||[];s.gord=s.gord||q.groups.map(g=>g.ord||optOrder(g.opts));h+=q.groups.map((g,gi)=>`<div class="ask2">${g.q}</div><div class="gopts${g.ord?' g3n':''}">${s.gord[gi].map(k=>[g.opts[k],k]).map(([o,k])=>`<button class="gopt ${s.gsel[gi]===k?'picked':''}" data-g="${gi}" data-k="${k}" ${done?'disabled':''}>${o}</button>`).join('')}</div>`).join('')+`<div class="numrow"><span class="selinfo" id="selinfo">${s.sel?s.sel.size:0} of 2 angles picked</span>${done?'':`<button class="btn primary chk" id="checkclick" disabled>Check</button>`}</div>`;}
   else if(q.kind==='click'){h+=(s.more&&!done?`<div class="missone moremsg"${s.sel&&s.sel.size>1?' style="visibility:hidden"':''}>There is another answer to this. Find it too.</div>`:'')+`<div class="numrow"><span class="selinfo" id="selinfo">${s.sel?s.sel.size:0} picked</span>${done?'':`<button class="btn primary chk" id="checkclick" ${(s.sel&&s.sel.size)?'':'disabled'}>Check</button>`}</div>`;}
   else if(q.kind==='multi'){const cls=q.figOpts?(q.cols===3?'figopts g3':'figopts'):q.cols===4?'four':q.cols===3?'three':'';s.msel=s.msel||new Set();
     h+=`<div class="opts ${cls}">${q.opts.map((o,k)=>{let c=s.msel.has(k)?'picked':'';if(done){c=q.correct.includes(k)?(s.msel.has(k)?'right':'missed'):s.msel.has(k)?'wrong':'';}
@@ -3453,13 +3496,13 @@ function lvLine(id){const st=STEPS.find(x=>x.id===id);const r=(ST.lvBak&&ST.lvBa
   const top=Object.entries(r.missed).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>k+(v>1?' ×'+v:'')).join(', ');
   return `${nm}: ${r.right}/${r.total} right on first try (${Math.round(100*r.right/r.total)}%), ${Math.max(1,Math.round(r.secs/60))} min${top?', missed most: '+top:''}${r.extra?' · '+r.extra:''}`;}
 function levelDoneHref(id){const st=STEPS.find(x=>x.id===id);return formHref(`LEVEL DONE: ${lvName(st)}`,lvLine(id));}
-function reportHref(msg){const s=slots[i];if(!s)return formHref('(map)',msg);const what=`${cardCode(s)} | ${(cur(s).q||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,160)}`;
+function reportHref(msg){const s=slots[i];if(!s)return formHref('(map)',msg);const what=`${cardCode(s)} | ${(cur(s).q||cur(s).ask||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,160)}`;
   const typed=s.given||(s.words||[]).filter(Boolean).join(' | ');if(typed)msg+=`\n[Typed answer: "${typed}"]`;
   const pv=i>0?slots[i-1]:null,pt=pv&&(pv.given||(pv.words||[]).filter(Boolean).join(' | '));if(pt)msg+=`\n[Previous card ${cardCode(pv)} · typed: "${pt}" · ${pv.correct===true?'marked right':pv.correct===false?'marked wrong':'not graded'}]`;
   return REPORT_FORM_URL.replace('STUDENT',encodeURIComponent(PID)).replace('QUESTION',encodeURIComponent(what)).replace('MESSAGE',encodeURIComponent(msg));}
 /* one height for all cards, front and back: 640 px (phones 540), less only when the window is too low for the card and its buttons; what needs more room is taller. Set after the layout, which works with the natural height; svh: a phone's address bar doesn't change it */
 const oneH=()=>Math.max(400,Math.min(BESIDE()?640:540,innerHeight-(WIDE.matches?12:102)));
-function oneHeight(){const K=$('card');if(!step||!slots[i]||K.querySelector('.cnc'))return;const ph=!BESIDE();K.style.minHeight=`max(400px,min(${ph?540:640}px,calc(100svh - ${WIDE.matches?12:102}px)))`;}
+function oneHeight(){const K=$('card');if(!step||!slots[i]||K.querySelector('.cnc'))return;const ph=!BESIDE(),s=slots[i];/* a taller front: its back is as tall, the buttons stay where they were (Alina, Dec 28) */const f=face==='back'&&s.fh&&s.fh[0]===innerWidth?s.fh[1]:400;K.style.minHeight=`max(${f}px,min(${ph?540:640}px,calc(100svh - ${WIDE.matches?12:102}px)))`;}
 /* teacher view, who gets this card (Alina, Dec 26: "next to check everywhere"): next to Check, or to Next where a card has no Check. The buttons don't move */
 function whoRow(){const K=$('card'),w=K.querySelector(':scope>.whog');$('ctlin').querySelectorAll(':scope>.whog').forEach(e=>e.remove());if(w&&WIDE.matches){K.style.paddingBottom='';$('ctlin').appendChild(w);return;}const c=K.querySelector('.btn.chk');K.style.paddingBottom='';if(!w||!c||BESIDE()||K.querySelector('.cnc'))return;const d=document.createElement('div');d.className='whorow';c.before(d);d.append(w,c);}
 /* the drawings are laid out tight, a corner may stand beside the text. Where the card has room, the text gets a line of its own and the drawing starts below it, the same for text under a drawing; other gaps stay, and the card doesn't grow */
@@ -3487,7 +3530,7 @@ function cstFit(){const s=slots[i],K=$('card'),q=step&&s&&s.inst&&s.inst.cst,b=q
     q.place(cardRoom(),Math.max(230,lim-rest-(s.ct==null&&face==='front'?14:0)-12));q.key=key;}
   b.innerHTML=face==='front'?q.front(s):q.back(s);}
 const chantGo=()=>$('card').querySelectorAll('.chant').forEach(e=>{if(!window.IntersectionObserver){e.classList.add('on');return;}const o=new IntersectionObserver(L=>{if(L.some(x=>x.isIntersecting)){e.classList.add('on');o.disconnect();}},{threshold:.9});o.observe(e);});
-function paint(){$('card').style.minHeight='';sideClear();paint0();sideMove();whoRow();cstFit();thnFit();oneLineQ();cropFig();sideAns();oneLine();fitBack();sideJust();oneHeight();airUp();whoCorner();toTop();sideMid();chantGo();}
+function paint(){$('card').style.minHeight='';sideClear();paint0();sideMove();whoRow();cstFit();thnFit();oneLineQ();cropFig();sideAns();oneLine();fitBack();sideJust();oneHeight();airUp();whoCorner();toTop();sideMid();chantGo();{const s=step&&slots[i];if(s&&face==='front')s.fh=[innerWidth,$('card').offsetHeight];}}
 function paint0(){
   {const h=slots&&slots[i];if(h&&(h.hi||h.noGrade)&&h.seen&&!h.done){h.done=true;h.answered=true;}}
   $('map').innerHTML=mapHTML();wireMap();
@@ -3497,7 +3540,7 @@ function paint0(){
   const st=ctrls[Math.min(ci,ctrls.length-1)];const lh=step.tonly&&slots[i]&&slots[i].home||step;$('lvlinfo').innerHTML=`<span>${lvNo(lh)?`<b>${lvShort(lh)}</b>: ${lvIn(lh).replace(/^\d+\. /,'')}`:`<b>${lh.topic}</b> · ${lh.name}`}${lh!==step?' · only in teacher view':''}</span><button class="btn mapbtn" id="openmap">🗺️ Back to map</button><div class="gstat">${st&&st.status?st.status():''}</div>`;
   $('openmap').onclick=()=>{const open=$('map').classList.contains('closed');if(open)TOPK='-';showMap(open);if(!open)toTop();};
   const s=slots[i];if(!s)return;
-  if(!s.inst){const seen=slots.slice(0,i).some(x=>x.spec.id===s.spec.id);FIRST=step.topic==='Basics'&&!seen;try{s.inst=kGen(s.spec);}finally{FIRST=false;}}
+  if(!s.inst){const seen=slots.slice(0,i).some(x=>x.spec.id===s.spec.id);FIRST=step.topic==='Basics'&&!seen;try{s.inst=verGen(s.spec);}finally{FIRST=false;}}
   const card=$('card');card.innerHTML=symFix(cardHTML(s));card.classList.toggle('clickable',s.inst.kind==='flip'||s.answered);card.classList.toggle('shortb',SHORTB.has(s.spec.id));card.classList.toggle('roomy',ROOMY.has(s.spec.id));
   if(face==='back')tAnimStart(card,.35);else if(!s.f0)s.f0=Date.now();
   if(face==='front'&&s.inst.frontClick&&!s.answered)card.querySelectorAll('svg [id]').forEach(g=>{if(card.querySelector(`[begin^="${g.id}.click"]`))g.addEventListener('click',()=>{if(!s.fc)s.fc=Date.now();});});
@@ -3708,7 +3751,7 @@ function sideAns(){if(!BESIDE()||face!=='front')return;const K=$('card'),kids=[.
   a.classList.add('nw');const N=[...a.querySelectorAll('.opt-btn,.twolab,.selinfo')],n0=N.map(e=>parseFloat(getComputedStyle(e).fontSize));let q=0,g=30;
   for(g of [30,GAP]){for(const z of [1,.94,.88,.82]){if(z<1)N.forEach((e,i)=>e.style.fontSize=n0[i]*z+'px');else N.forEach(e=>e.style.fontSize='');a.style.width='max-content';const need=Math.max(150,Math.max(a.scrollWidth,a.offsetWidth)+2);a.style.width='';q=Math.min(1,(cardRoom()-g-need)/w);if(q>=.8)break;}if(q>=(g>GAP?.72:.8))break;}
   D._gap=g;D.style.gap=g+'px';if(q<1)size(Math.max(.5,q));a.style.maxWidth=cardRoom()-g-w*q+'px';
-  if(two||q<(g>GAP?.72:.8)||transv()&&!WIDE.matches&&w*q<.96*oldScale(f)*vbOf(f)[2]||K.offsetHeight>Math.max(K.matches('.roomy')?(parseFloat(getComputedStyle(K).minHeight)||400)+40:440,h0,(innerHeight-12-(WIDE.matches?0:90))*.85)||[...a.querySelectorAll('button')].some(btnOver)){D.before(f,...A);D.remove();O.forEach(o=>o.classList.remove('two'));f.setAttribute('viewBox',vb);f.setAttribute('style',st);N.forEach(e=>e.style.fontSize='');}
+  if(two||q<(g>GAP?.72:.8)||transv()&&O.length>1&&q<.97||transv()&&!WIDE.matches&&w*q<.96*oldScale(f)*vbOf(f)[2]||K.offsetHeight>Math.max(K.matches('.roomy')?(parseFloat(getComputedStyle(K).minHeight)||400)+40:440,h0,(innerHeight-12-(WIDE.matches?0:90))*.85)||[...a.querySelectorAll('button')].some(btnOver)){D.before(f,...A);D.remove();O.forEach(o=>o.classList.remove('two'));f.setAttribute('viewBox',vb);f.setAttribute('style',st);N.forEach(e=>e.style.fontSize='');}
   if(act&&act!==document.activeElement&&K.contains(act))act.focus({preventScroll:true});}
 /* back: the explanation beside the drawing (at least 250 px wide; what is too wide goes under both), or two drawings beside each other */
 function sideBack(){if(!BESIDE()||face!=='back')return;const K=$('card'),kids=[...K.children].filter(e=>!e.matches('.code,.tag,.whog')),fi=kids.findIndex(e=>e.matches('svg.fig,svg.k11,.tanimbox')&&bigFigs(e).length);if(fi<0)return;
@@ -3787,16 +3830,18 @@ function turn(to){const card=$('card');card.classList.add('turn');const i0=i,s0=
 function animLen(){let T=0;$('card').querySelectorAll('svg animate,svg animateTransform,svg animateMotion,svg set').forEach(a=>{const b=a.dataset.b||a.getAttribute('begin')||'0',d=parseFloat(a.getAttribute('dur'))||0;if(!/[a-z_]\w*\.|indefinite/i.test(b)||a.dataset.b)T=Math.max(T,(parseFloat(b)||0)+d+(a.dataset.b?.35:0));});
   $('card').querySelectorAll('svg *').forEach(e=>{if(getComputedStyle(e).animationName!=='none')e.getAnimations().forEach(a=>{if(!/^SVGAnimation/.test(a.constructor.name)&&a.animationName){const t=a.effect.getComputedTiming();if(isFinite(t.endTime))T=Math.max(T,t.endTime/1000);}});});return T>.8?T+.2:0;}
 /* the teacher waits only on cards that have nothing but Next: there Skip is beside it */
+/* the animation of this card counts as watched. Congruence 3, why SSS, SAS and ASA work: for 7 days since the last time (Alina, Dec 28), other cards: for good */
+const animSeen=s=>{const c=cardRec(s.spec.id);return !!c.animOk&&(!s.inst.animWeek||Date.now()-(c.animT||0)<7*864e5);},animDone=s=>{const c=cardRec(s.spec.id);c.animOk=1;if(s.inst.animWeek)c.animT=Date.now();};
 const animFree=s=>TEACHER&&!onlyNext(s)&&!(s&&s.inst&&s.inst.animHold);
 /* a drawing on the front that moves by itself (A5-WTH) or after a click (C3-WP3, C1-YWH): first watch, then answer */
 function frontWait(s){if(TEACHER||!s||!s.inst||face!=='front'||s.answered||s.seen||s.done)return false;const rec=cardRec(s.spec.id);if(rec.animOk)return false;const t=s.inst.frontAnim,c=s.inst.frontClick;if(!t&&!c)return false;
   if(c&&!s.fc){buddyShow('tryfig');return true;}if(Date.now()-(c?s.fc:s.f0||0)>=(t||c)*1000){rec.animOk=1;return false;}buddyShow('wait');return true;}
-function animWaitMark(){const s=slots[i],nb=$('next');if(!nb)return;nb.classList.remove('animwait');clearTimeout(window.ANIMW);if(s&&s.inst&&s.inst.animClick&&!s.animStarted&&!animFree(s)&&face==='back'&&!cardRec(s.spec.id).animOk){nb.classList.add('animwait');return;}if(!animFree(s)&&s&&face==='back'&&s.inst&&s.inst.anim&&s.animT0&&!(cardRec(s.spec.id).animOk&&!s.inst.animStrict)){const left=s.inst.anim*1000-(Date.now()-s.animT0);if(left>0){nb.classList.add('animwait');window.ANIMW=setTimeout(()=>nb.classList.remove('animwait'),left);}}}
-function animBlock(){const s=slots[i];if(s&&s.skipd)return false;if(s&&s.inst&&s.inst.anim&&s.inst.kind!=='flip'&&s.answered&&face==='front'&&(s.inst.animStrict||!cardRec(s.spec.id).animOk))return true;
-  if(!animFree(s)&&s&&s.inst&&s.inst.animClick&&face==='back'){const rec=cardRec(s.spec.id);if(rec.animOk)return false;
-    if(!s.animStarted){buddyShow(s.inst.tryit||'tryit');return true;}if(Date.now()-s.animT0>=s.inst.anim*1000){rec.animOk=1;return false;}buddyShow('wait');return true;}
-  if(animFree(s)||!s||face!=='back'||!s.inst||!s.inst.anim||!s.animT0)return false;const rec=cardRec(s.spec.id);
-  if(Date.now()-s.animT0>=s.inst.anim*1000){rec.animOk=1;return false;}if(!s.inst.animStrict&&rec.animOk)return false;
+function animWaitMark(){const s=slots[i],nb=$('next');if(!nb)return;nb.classList.remove('animwait');clearTimeout(window.ANIMW);if(s&&s.inst&&s.inst.animClick&&!s.animStarted&&!animFree(s)&&face==='back'&&!animSeen(s)){nb.classList.add('animwait');return;}if(!animFree(s)&&s&&face==='back'&&s.inst&&s.inst.anim&&s.animT0&&!(animSeen(s)&&!s.inst.animStrict)){const left=s.inst.anim*1000-(Date.now()-s.animT0);if(left>0){nb.classList.add('animwait');window.ANIMW=setTimeout(()=>nb.classList.remove('animwait'),left);}}}
+function animBlock(){const s=slots[i];if(s&&s.skipd)return false;if(s&&s.inst&&s.inst.anim&&s.inst.kind!=='flip'&&s.answered&&face==='front'&&(s.inst.animStrict||!animSeen(s)))return true;
+  if(!animFree(s)&&s&&s.inst&&s.inst.animClick&&face==='back'){if(animSeen(s))return false;
+    if(!s.animStarted){buddyShow(s.inst.tryit||'tryit');return true;}if(Date.now()-s.animT0>=s.inst.anim*1000){animDone(s);return false;}buddyShow('wait');return true;}
+  if(animFree(s)||!s||face!=='back'||!s.inst||!s.inst.anim||!s.animT0)return false;
+  if(Date.now()-s.animT0>=s.inst.anim*1000){animDone(s);return false;}if(!s.inst.animStrict&&animSeen(s))return false;
   buddyShow('wait');return true;}
 function flip(){const s=slots[i];if(!s)return;if(frontWait(s))return;if(s.inst.kind!=='flip'&&!s.answered)return;if(s.inst.noBack&&s.inst.then&&s.answered){go(1);return;}if(face==='back'&&animBlock())return;s.seen=true;turn(face==='front'?'back':'front');}
 /* a card that only tells something (Alina, Dec 25): no "I knew this" buttons, Next is enough. It counts as known */
@@ -3845,7 +3890,7 @@ document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'){if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if(!e.repeat&&e.target.closest('#card'))checkTyped();}return;}
   if(e.key===' '){e.preventDefault();flip();}else if(e.key==='Enter'){e.preventDefault();if(!e.repeat)enterKey(s);}
   else if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1);
-  else if(/^[1-5]$/.test(e.key)&&s.inst&&cur(s).kind==='choice'&&!s.answered&&face==='front')answer(s.ordNow?s.ordNow[+e.key-1]:+e.key-1);
+  else if(/^[1-9]$/.test(e.key)&&s.inst&&cur(s).kind==='choice'&&+e.key<=cur(s).opts.length&&!s.answered&&face==='front')answer(s.ordNow?s.ordNow[+e.key-1]:+e.key-1);
 });
 
 /* quiet send: submit the form in the background; if the browser blocks it, turn the button into a normal link */
@@ -3872,9 +3917,13 @@ function pendUpd(id){const seen=(ST.upd||{})[id]||0,dv=DEVK(),sd=((ST.updd||{})[
 function updSpecs(pu){const m=new Map();pu.forEach(u=>u.specs().forEach(s=>{if(s&&!m.has(s.id))m.set(s.id,s);}));return [...m.values()];}
 function updSeen(id){const dv=DEVK(),U=UPDATES.filter(u=>u.step===id),m=Math.max(0,...U.filter(u=>!u.dev).map(u=>u.n)),d=Math.max(0,...U.filter(u=>u.dev===dv).map(u=>u.n));ST.upd=ST.upd||{};ST.upd[id]=Math.max(ST.upd[id]||0,m);
   if(d){ST.updd=ST.updd||{};const D=ST.updd[dv]=ST.updd[dv]||{};D[id]=Math.max(D[id]||0,d);}}
+/* teacher view, cards with versions: u.ver = {card: [what the back or the front of that version has, its name]}. Until the change is answered, the card comes in that version (Alina, Dec 28, about A4-GEB) */
+function updVer(sp){if(!TEACHER||!sp||(typeof CC!=='undefined'&&CC&&CC.on)||typeof updRec!=='function')return null;const kd=x=>srKind(x.id)||x.id,me=kd(sp);let V=null,n=0;
+  try{STEPS.forEach(st=>{const pu=pendUpd(st.id);if(!pu.length)return;const done=updRec(st.id).k;pu.forEach(u=>{if(!u.ver||!u.ver[me]||u.n<n)return;const x=u.specs().find(x=>x&&kd(x)===me);if(x&&!done.includes(updKey(x))){V=u.ver[me];n=u.n;}});});}catch(e){}return V;}
+function verGen(sp){const V=updVer(sp),ok=o=>V[0].test([o.q,o.front,o.fig,o.back].join(' '));let o=kGen(sp);if(V)for(let n=0;n<80&&!ok(o);n++)o=kGen1(sp);return o;}
 /* teacher view: what changed on a card whose change wasn't answered yet, newest first (Alina, Dec 28: "it will be nice to know why the card was updated"). null = not an updated card */
 function updWhy(sp){if(!TEACHER||!sp||(typeof CC!=='undefined'&&CC&&CC.on)||typeof updRec!=='function')return null;const kd=x=>srKind(x.id)||x.id,me=kd(sp),O=[];let hit=false;
-  try{STEPS.forEach(st=>{const pu=pendUpd(st.id);if(!pu.length)return;const done=updRec(st.id).k;pu.forEach(u=>{if(u.fresh)return;const x=u.specs().find(x=>x&&kd(x)===me);if(!x||done.includes(updKey(x)))return;hit=true;const t=typeof u.why==='object'?u.why[me]:u.why;if(t)O.push([u.n,t]);});});}catch(e){return null;}
+  try{STEPS.forEach(st=>{const pu=pendUpd(st.id);if(!pu.length)return;const done=updRec(st.id).k;pu.forEach(u=>{if(u.fresh)return;const x=u.specs().find(x=>x&&kd(x)===me);if(!x||done.includes(updKey(x)))return;hit=true;const t=typeof u.why==='object'?u.why[me]:u.why,v=u.ver&&u.ver[me];if(t)O.push([u.n,v?t+` (${v[1]})`:t]);});});}catch(e){return null;}
   return hit?[...new Set(O.sort((a,b)=>b[0]-a[0]).map(x=>x[1]))].slice(0,3):null;}
 function resOK(){return !RUNMODE&&step&&step.cc===undefined&&step.id!=='pin'&&(typeof QUIZSTEP==='undefined'||step!==QUIZSTEP)&&!(typeof CC!=='undefined'&&CC&&CC.on);}
 function resLog(sid,ok){if(!resOK())return;ST.res=ST.res||{};const r=ST.res[step.id]=ST.res[step.id]||{log:[],at:null,n:0};r.log.push([sid,ok===undefined?null:ok]);if(r.at===sid){r.at=null;r.n=0;}saveStore();}
@@ -4680,16 +4729,24 @@ const UPDATES=[
   {n:63,step:'rt2',who:'teacher',why:{"rpar":"Front: a new question","rhow":"Back: the animations play on iPhones","rsas":"Back: the A is crossed out diagonally","rasa":"Back: the A is crossed out diagonally","raas":"Back: the A is crossed out diagonally","rssa":"Front: a new question. Back: Play starts the animation, Next waits for its end, two colors, one triangle folds onto the other in 3D","rsss":"Front: the rules are listed","rcnt":"Back: new words in the last two sentences","rabc":"Front: the cursor jumps to the next box, the hints are numbered. Back: what they typed, missed rules circled","rtyp":"Front: comma or space. Back: what they typed, missed rules circled"},specs:()=>['rpar','rhow','rsas','rasa','raas','rssa','rsss','rcnt','rabc','rtyp'].map(srSpec)},
   {n:63,step:'iso1',who:'teacher',why:{"apex":"Back: only the definition","legs":"Back: only the definition","base":"Back: only the definition","apexang":"Front: more to tap in small angles. Back: only the definition","baseang":"Front: more to tap in small angles. Back: only the definition","ileg":"Front: the choices are the real lengths, rounded","ibase":"Front: the choices are the real lengths, rounded. Back: two examples that look the same, 0.1 apart"},specs:()=>['apex','legs','base','apexang','baseang','ileg','ibase'].map(srSpec)},
   {n:63,step:'iso2',who:'teacher',why:{"jbat":"Front: the name of the theorem stays on one line","jang":"Base angles end in 0 or 5","jrot":"Base angles end in 0 or 5","j45":"Front: “What are the measures of…”","jwhy":"Back: x flashes together with its angle","jbac":"Front: the name of the theorem stays on one line. Back: a star before the last sentence"},specs:()=>['jbat','jang','jrot','j45','jwhy','jbac'].map(srSpec)},
-  {n:63,step:'iso3',who:'teacher',why:{"kbld":"Front: the name of the theorem stays on one line. Back: the bisector is purple","kdep":"Back: “base only” flashes. The bisector is purple","knum":"Back: “base only” flashes. The bisector is purple","knam":"Back: the bisector is purple","kgrp":"Back: the bisector is purple","kcri":"Back: the bisector is purple","ksid":"Back: the segment inside is never green","ktc":"Back: the names of the theorems are on yellow"},specs:()=>['kbld','kdep','knum','knam','kgrp','kcri','ksid','ktc'].map(srSpec)},
+  {n:63,step:'iso3',who:'teacher',ver:{knum:[/base only/,'the version where the answer is Yes']},why:{"kbld":"Front: the name of the theorem stays on one line. Back: the bisector is purple","kdep":"Back: “base only” flashes. The bisector is purple","knum":"Back: “base only” flashes. The bisector is purple","knam":"Back: the bisector is purple","kgrp":"Back: the bisector is purple","kcri":"Back: the bisector is purple","ksid":"Back: the segment inside is never green","ktc":"Back: the names of the theorems are on yellow"},specs:()=>['kbld','kdep','knum','knam','kgrp','kcri','ksid','ktc'].map(srSpec)},
   {n:63,step:'tri6',who:'teacher',why:{"median":"A bigger triangle. The end stops at the right place when it is moved very slowly","bis":"A bigger triangle. The end stops at the right place when it is moved very slowly","alt":"A bigger triangle. The end stops at the right place when it is moved very slowly","altout":"A bigger triangle. The end stops at the right place when it is moved very slowly"},specs:()=>['median','bis','alt','altout'].map(srSpec)},
   {n:63,step:'c4',who:'teacher',why:{"cTAE":"The two arcs at one vertex have different sizes"},specs:()=>['cTAE'].map(srSpec)},
   {n:64,step:'tri1',who:'teacher',why:{"tCWJ": "Back: the triangle stands with its base at the bottom", "tVX5": "Back: the triangle stands with its base at the bottom"},specs:()=>['tCWJ', 'tVX5'].map(srSpec)},
   {n:64,step:'iso1',who:'teacher',why:{"iperx": "Back: the apex is on top"},specs:()=>['iperx'].map(srSpec)},
   {n:64,step:'iso2',who:'teacher',why:{"j45": "Back: the apex is on top"},specs:()=>['j45'].map(srSpec)},
-  {n:64,step:'iso3',who:'teacher',why:{"kdep": "Back: “base only” just flashes, no yellow", "knum": "Back: the apex is on top. “Base only” just flashes, no yellow"},specs:()=>['kdep', 'knum'].map(srSpec)},
+  {n:64,step:'iso3',who:'teacher',ver:{knum:[/base only/,'the version where the answer is Yes']},why:{"kdep": "Back: “base only” just flashes, no yellow", "knum": "Back: the apex is on top. “Base only” just flashes, no yellow"},specs:()=>['kdep', 'knum'].map(srSpec)},
   {n:64,step:'rt2',who:'teacher',why:{"rssa": "Back: “How many triangles can we build with this segment as the hypotenuse?”, then it swings"},specs:()=>['rssa'].map(srSpec)},
-  {n:64,step:'a0',who:'teacher',why:{"88Y": "Back: “side by side on a straight line” just flashes, no yellow", "BSK": "Back: “side by side on a straight line” just flashes, no yellow", "N8X": "Back: “side by side on a straight line” just flashes, no yellow"},specs:()=>['88Y', 'BSK', 'N8X'].map(srSpec)},
-  {n:64,step:'l2',who:'teacher',why:{"B2V": "Back: “These lines are NOT parallel” just flashes, no yellow", "2FS": "Back: “These lines are NOT parallel” just flashes, no yellow", "GEB": "Back: “These lines are NOT parallel” just flashes, no yellow", "J3A": "Back: “These lines are NOT parallel” just flashes, no yellow", "YA6": "Back: “These lines are NOT parallel” just flashes, no yellow"},specs:()=>['B2V', '2FS', 'GEB', 'J3A', 'YA6'].map(srSpec)}
+  {n:64,step:'a0',who:'teacher',ver:{'88Y':[/side by side on a straight line/,'the version with a linear pair']},why:{"88Y": "Back: “side by side on a straight line” just flashes, no yellow", "BSK": "Back: “side by side on a straight line” just flashes, no yellow", "N8X": "Back: “side by side on a straight line” just flashes, no yellow"},specs:()=>['88Y', 'BSK', 'N8X'].map(srSpec)},
+  {n:64,step:'l2',who:'teacher',ver:{"B2V":[/lines are NOT parallel/,'the version where the lines aren’t parallel'],"2FS":[/lines are NOT parallel/,'the version where the lines aren’t parallel'],"GEB":[/lines are NOT parallel/,'the version where the lines aren’t parallel'],"J3A":[/lines are NOT parallel/,'the version where the lines aren’t parallel'],"YA6":[/lines are NOT parallel/,'the version where the lines aren’t parallel']},why:{"B2V": "Back: “These lines are NOT parallel” just flashes, no yellow", "2FS": "Back: “These lines are NOT parallel” just flashes, no yellow", "GEB": "Back: “These lines are NOT parallel” just flashes, no yellow", "J3A": "Back: “These lines are NOT parallel” just flashes, no yellow", "YA6": "Back: “These lines are NOT parallel” just flashes, no yellow"},specs:()=>['B2V', '2FS', 'GEB', 'J3A', 'YA6'].map(srSpec)},
+  {n:65,step:'l3',who:'teacher',why:{"HSE": "Front: the question is bigger than the answers now", "MTJ": "Front: the question is bigger than the answers now", "DDZ": "Front: the question is bigger than the answers now", "479": "Front: the question is bigger than the answers now", "XRR": "Front: the question is bigger than the answers now", "944": "Front: the names stand in three columns: same-side, alternate, corresponding", "GNU": "Back: the arcs of angles next to each other have the same size again", "MN9": "Back: the arcs of angles next to each other have the same size again"},specs:()=>["HSE", "MTJ", "DDZ", "479", "XRR", "944", "GNU", "MN9"].map(srSpec)},
+  {n:65,step:'b2',who:'teacher',why:{"KGZ": "Front: the question is bigger than the answers now", "V3P": "Front: the question is bigger than the answers now", "XHB": "Front: the question is bigger than the answers now"},specs:()=>["KGZ", "V3P", "XHB"].map(srSpec)},
+  {n:65,step:'c0',who:'teacher',why:{"cXHP": "Front: the question is bigger than the answers now", "cYWH": "Front: the question is bigger than the answers now"},specs:()=>["cXHP", "cYWH"].map(srSpec)},
+  {n:65,step:'b3',who:'teacher',why:{"V37": "Back: the arcs of angles next to each other have the same size again", "ESZ": "Back: the arcs of angles next to each other have the same size again"},specs:()=>["V37", "ESZ"].map(srSpec)},
+  {n:65,step:'a0',who:'teacher',ver:{'88Y':[/no overlap inside/,'the version with adjacent angles']},why:{"88Y": "Back: “share a vertex, share a side, no overlap inside” flashes"},specs:()=>["88Y"].map(srSpec)},
+  {n:65,step:'l2',who:'teacher',ver:{GEB:[/lines are NOT parallel/,'the version where the lines aren’t parallel']},why:{"GEB": "Back: “These lines are NOT parallel” flashes"},specs:()=>["GEB"].map(srSpec)},
+  {n:65,step:'c1',who:'teacher',why:{"cDZR": "Back: Next stays closed until the animation ends, unless the student watched it here in the last 7 days", "c6M9": "Back: Next stays closed until the animation ends, unless the student watched it here in the last 7 days", "cSHK": "Back: Next stays closed until the animation ends, unless the student watched it here in the last 7 days"},specs:()=>["cDZR", "c6M9", "cSHK"].map(srSpec)},
+  {n:65,step:'c3',who:'teacher',why:{"eZFQ": "Front: SSA and AAA are answers too. Back: a line if they pick one of them", "e56Q": "Front: SSA and AAA are answers too. Back: a line if they pick one of them", "ePP8": "Front: SSA and AAA are answers too. Back: a line if they pick one of them", "e877": "Front: SSA and AAA are answers too. Back: a line if they pick one of them", "eNAQ": "Front: SSA and AAA are answers too. Back: a line if they pick one of them"},specs:()=>["eZFQ", "e56Q", "ePP8", "e877", "eNAQ"].map(srSpec)},
 ];
 
 /* ================= Mastery: graduate → green, master → gold ================= */
@@ -5734,7 +5791,7 @@ return function(host,st,o={}){
 /* the important words of the statement: bold, all in the pink of the point (Alina, Dec 28) */
 const CKEY=t=>`<b class="ckey">${t}</b>`;
 const CONC_SAY='<div class="def">In any triangle, the special segments of the '+CKEY('same kind')+' meet at '+CKEY('one point')+'. We say they '+CKEY('concur')+', and the point is called the '+CKEY('concurrency point')+'.</div>';
-const CONC_SPEC=S_('pinktri',()=>({kind:'custom',q:'',ansText:'',back:CONC_SAY,oneSide:true,
+const CONC_SPEC=S_('pinktri',()=>({kind:'custom',q:'',ask:'Play with the pink triangle: where do the special segments meet?',ansText:'',back:CONC_SAY,oneSide:true,
   html:s=>s.done&&!s.replay?'<div class="cncend">'+CONC_SAY+(TEACHER?'<button class="btn small cncre" type="button">↺ Replay</button>':'')+'</div>':'<div data-conc data-mount="-" style="width:100%"></div>',
   mount(card,s){const again=()=>{ST.conc={};saveStore();s.cg={};s.moveOn=null;s.replay=!!s.done;paint();},re=card.querySelector('.cncre');if(re)re.onclick=e=>{e.stopPropagation();again();};
     const el=card.querySelector('[data-conc]');if(!el)return;s.cg=s.cg||{};
@@ -5776,7 +5833,7 @@ function cSegPic(kind,how,o={}){const alt=kind==='alt',c=`var(--${kind})`,sb=(a,
 const cTrio=L=>`<div class="ctrio">${L.map(([p,t])=>`<div>${p}<span>${t}</span></div>`).join('')}</div>`;
 /* rows with a choice in each: [picture or word, choices, right one]; Check when every row has an answer */
 function rowsCard(q,rows,back,o={}){const ok=s=>rows.every((r,k)=>s.rw[k]===r[2]);
-  return {kind:'custom',q,ansText:o.ansText||'',back,...(o.anim?{anim:o.anim}:{}),html:s=>{s.rw=s.rw||[];const d=s.answered;return `<div class="crows ${o.cls||''}">${rows.map((r,k)=>`<div class="crw"><div class="crl">${r[0]}</div><div class="cro">${r[1].map(t=>`<button type="button" class="gopt ${d?t===r[2]?'right':s.rw[k]===t?'wrong':'':s.rw[k]===t?'picked':''}" data-r="${k}" data-t="${t}" ${d?'disabled':''}>${t}</button>`).join('')}</div></div>`).join('')}</div>${d?'':`<div class="numrow"><button class="btn primary chk" id="cstcheck" ${rows.every((r,k)=>s.rw[k])?'':'disabled'}>Check</button></div>`}`;},
+  return {kind:'custom',q,ansText:o.ansText||'',act:s=>rows.map((r,k)=>[String(r[0]).replace(/<\/(span|div|i)>/g,' ')+':',(s.rw||[])[k]||'?'].join(' ')).join('; '),back,...(o.anim?{anim:o.anim}:{}),html:s=>{s.rw=s.rw||[];const d=s.answered;return `<div class="crows ${o.cls||''}">${rows.map((r,k)=>`<div class="crw"><div class="crl">${r[0]}</div><div class="cro">${r[1].map(t=>`<button type="button" class="gopt ${d?t===r[2]?'right':s.rw[k]===t?'wrong':'':s.rw[k]===t?'picked':''}" data-r="${k}" data-t="${t}" ${d?'disabled':''}>${t}</button>`).join('')}</div></div>`).join('')}</div>${d?'':`<div class="numrow"><button class="btn primary chk" id="cstcheck" ${rows.every((r,k)=>s.rw[k])?'':'disabled'}>Check</button></div>`}`;},
     mount(card,s){if(s.answered)return;const b=$('cstcheck');card.querySelectorAll('.crw .gopt').forEach(x=>x.onclick=e=>{e.stopPropagation();s.rw[+x.dataset.r]=x.dataset.t;card.querySelectorAll(`.crw .gopt[data-r="${x.dataset.r}"]`).forEach(y=>y.classList.toggle('picked',y===x));b.disabled=!rows.every((r,k)=>s.rw[k]);});
       if(b)b.onclick=e=>{e.stopPropagation();answered(ok(s));};},onEnter:s=>{const b=$('cstcheck');if(!s.answered&&b&&!b.disabled)b.click();}};}
 const HOWD=2;
@@ -5922,7 +5979,7 @@ const cohAll=()=>`<div class="k3">${KS.map(k=>`<div>${cohFig([k,...kRest(k)])}<d
 const kIn=(n,v,d,w)=>`<input class="box wbox kin" data-n="${n}" type="text" autocomplete="off" autocapitalize="off" ${d?'disabled':''} value="${String(v||'').replace(/"/g,'&quot;')}"${w?` style="width:${w}px"`:''}>`;
 const kSel=(n,v,d)=>`<select class="box wbox kin ksel" data-n="${n}" aria-label="Name of the theorem" ${d?'disabled':''}><option value="">choose…</option>${['Median','Angle bisector','Height','Altitude'].map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('')}</select>`;
 const K_BUILD=S_('Coincidence Theorems: build one',()=>{const one=kLearned('kbld')?kTurn('kbld',KS):'';
-  return {kind:'custom',q:'',ansText:'',back:cohAll(),html:s=>{const v=s.kw||[],d=s.answered,D=s.kd=s.kd||[],nm=one?`<b>${kNm(one)}</b>`:'',n=one?0:1;
+  return {kind:'custom',q:'',ask:one?`Build this one: ${kNm(one)} to the Base Coincidence Theorem`:'Build the Coincidence Theorems, all 3',act:s=>{const v=s.kw||[],D=(s.kd||[]).filter(k=>!(s.correct&&one===k)).slice(0,s.correct?2:3);return (one||!D.length?'':`built: ${D.map(kNm).join(', ')}; `)+(v.length?`${one?'':v[0]+' to the Base: '}the ${v[one?0:1]} is also the ${v[one?1:2]} and the ${v[one?2:3]}`:'');},ansText:'',back:cohAll(),html:s=>{const v=s.kw||[],d=s.answered,D=s.kd=s.kd||[],nm=one?`<b>${kNm(one)}</b>`:'',n=one?0:1;
     /* between two rounds: a pop-up over the text, the finished sentence stays filled in until it is closed (Alina, Dec 28) */
     const pop=!d&&s.kpop,off=d||pop,rows=one?[]:D.slice(0,2),more=(D.length-(pop?1:0));
     return `<div class="kqs"><div class="kq">There are several <b class="thnm">Coincidence Theorems</b>. Each one says that in an isosceles triangle, one special segment to the base is also the other two special segments.</div><div class="kq kgo">${one?'Build this one:':more>=2?'Now build the last one:':more?'Now build another one:':'Build one of the Coincidence Theorems:'}</div>${pop?`<div class="kpop" role="dialog"><b>Right!</b><span>${D.length===2?'Now build the last one.':'Now build another one.'}</span><button type="button" class="btn primary" id="knext">Next one</button></div>`:''}</div>
@@ -5971,7 +6028,7 @@ const K_EX=S_('Coincidence: names in Statement | Reason',()=>{const ex=[kThm('bi
   return kTap('Tap <b>all</b> the names we can use for a <b>Coincidence Theorem</b> in the Statement | Reason format.',g,['Base Angles Theorem','Criteria Theorem','Coincidence Theorem Converse'],DEF('These names work:')+kNames(g)+DEF('The other names belong to different theorems.'));});
 /* the converse. Back: the base is the side that the segment goes to */
 const crBack=(a,b)=>cohFig([a,b],{base:true,W:420,H:250})+DEF(`The ${kc(a)} is also the ${kc(b)}, so the triangle is isosceles.`)+EXP('<b>Important:</b> the base is the side that this segment goes to.');
-const K_CRI=S_('Criteria Theorems: build one',()=>{const q={kind:'custom',q:'',ansText:'',back:crBack('median','alt'),html:s=>{const v=s.kw||[],d=s.answered;
+const K_CRI=S_('Criteria Theorems: build one',()=>{const q={kind:'custom',q:'',ask:'Build one of the Coincidence Theorem Converses (Criteria Theorems)',act:s=>s.kw&&s.kw.length?`If a ${s.kw[0]} of a triangle is also a ${s.kw[1]}, then the triangle is isosceles`:'',ansText:'',back:crBack('median','alt'),html:s=>{const v=s.kw||[],d=s.answered;
     return `<div class="kq">The Coincidence Theorems also have converses. We call them <mark class="kmk">Criteria Theorems</mark> for Isosceles Triangles. If two special segments of <b>any</b> triangle coincide, then the triangle is isosceles.</div><div class="kq kgo">Build one of the Coincidence Theorem Converses: it works for any two special segments.</div>
       <div class="inlsent kbl">If a ${kIn(0,v[0],d)} of a triangle is also a ${kIn(1,v[1],d)} , then the triangle is isosceles.</div><div class="missone" id="kmsg">${s.km||''}</div>${d?'':'<div class="numrow"><button class="btn primary chk" id="cstcheck">Check</button></div>'}`;},
     mount(card,s){if(s.answered)return;const bx=[...card.querySelectorAll('.kin')];if(matchMedia('(hover:hover)').matches&&bx[0])bx[0].focus({preventScroll:true});$('cstcheck').onclick=e=>{e.stopPropagation();q.onEnter(s);};},
@@ -6029,7 +6086,7 @@ const R_ACUTE=S_('Right triangle: the other angles',()=>{const a=rtA(),p=rtAt(a)
 const R_GIVEN=S_('Right triangle: what is already given',()=>{const p=rtAt(35);return choice('When a problem says "right triangle", it already gives us one measurement without writing it. What is it a measurement of?','',['an angle','a side','a vertex','a diagonal'],0,fig([E.poly(p),rtSq(p,WARN),E.alab(p[0],p[1],p[2],'90°',{r:44,size:18,col:WARN})],null,RTO)+DEF('An angle. Every right triangle has a 90° angle.'),{cols:2});});
 /* the same triangle twice in one drawing, so both have one size: els(corners, 0 or 1) */
 const rtDuo=(a,els)=>{const lo=(q,dx)=>{const x=Math.min(...q.map(v=>v.x)),y=Math.max(...q.map(v=>v.y));return q.map(v=>P(v.x-x+dx,v.y-y));},A=lo(rtAt(a),0),B=lo(rtAt(a),Math.max(...A.map(v=>v.x))+95);return fig([A,B].flatMap((q,k)=>[E.poly(q),...els(q,k)]),null,RTDO);};
-const R_PAIR=S_('Two right triangles: what we already know',()=>({kind:'custom',q:'A problem says that two triangles are right triangles. Which pair of congruent parts does this give us?',ansText:'2 angles, each 90°',
+const R_PAIR=S_('Two right triangles: what we already know',()=>({kind:'custom',q:'A problem says that two triangles are right triangles. Which pair of congruent parts does this give us?',ansText:'2 angles, each 90°',act:s=>{const v=s.rp||{on:[],m:[]};return [v.on[0]?`2 angles, each ${v.m[0]||'?'}°`:'',v.on[1]?`2 sides, each ${v.m[1]||'?'}`:''].filter(Boolean).join('; ');},
   back:rtDuo(35,q=>[rtSq(q,WARN),E.alab(q[0],q[1],q[2],'90°',{r:44,size:18,col:WARN})])+DEF('Both have a 90° angle.','This makes it easier to prove that the two triangles are congruent!'),
   html(s){const v=s.rp=s.rp||{on:[],m:['','']},d=s.answered;return `<div class="rtck">${[['2 angles, each','°'],['2 sides, each','']].map(([t,u],k)=>`<div class="rtcr"><button type="button" class="rtb ${v.on[k]?'on':''}" role="checkbox" aria-checked="${!!v.on[k]}" aria-label="${t.split(',')[0]}" data-r="${k}" ${d?'disabled':''}>✓</button><span class="rtct" data-r="${k}">${t}</span><input class="box nbox" data-r="${k}" aria-label="${t}" type="text" inputmode="decimal" autocomplete="off" value="${String(v.m[k]||'').replace(/"/g,'&quot;')}" ${d?'disabled':''}><span class="rtu">${u}</span></div>`).join('')}</div>${d?'':`<div class="numrow"><button class="btn primary chk" id="cstcheck" ${v.on.some(Boolean)?'':'disabled'}>Done</button></div>`}`;},
   mount(card,s){if(s.answered)return;const v=s.rp,B=[...card.querySelectorAll('.rtb')],I=[...card.querySelectorAll('.rtck .box')],set=(k,on)=>{v.on[k]=on;B[k].classList.toggle('on',on);B[k].setAttribute('aria-checked',on);$('cstcheck').disabled=!v.on.some(Boolean);};
@@ -6156,11 +6213,11 @@ Object.values({...RT1_CARDS,...RT2_CARDS}).forEach(s=>{SHORTB.add(s.id);ROOMY.ad
 
 /* ---- progress saved under the student's code (Google Apps Script web app); off while SAVE_URL is empty ---- */
 /* on only when the app runs on its own website (GitHub Pages / tersaakov.com); the claude.ai page may not contact other sites */
-const SAVE_URL=/(^|\.)github\.io$|(^|\.)tersaakov\.com$/.test(location.hostname)?'https://script.google.com/macros/s/AKfycbwsKDN_bPclueFdAjqtvN8yBbGbL-5R4ZL-npb_qKgEn3UIkoiC5gjXVF5EE4xZpBU/exec':'';
+const SAVE_URL=!VIEWN&&/(^|\.)github\.io$|(^|\.)tersaakov\.com$/.test(location.hostname)?'https://script.google.com/macros/s/AKfycbwsKDN_bPclueFdAjqtvN8yBbGbL-5R4ZL-npb_qKgEn3UIkoiC5gjXVF5EE4xZpBU/exec':'';
 let CLOUD_LAST='',CLOUD_T=null,CLOUD_READY=false;
 /* teacher progress is saved too (Saves tab only: no Activity, no reports) */
 const cloudOn=()=>!!SAVE_URL&&(TEACHER?PID==='teacher':!!prof(PID));
-function cloudSnap(){const o={...ST,sv:TABID};delete o.lvBak;let s=JSON.stringify(o);if(s.length>800000){delete o.cards;s=JSON.stringify(o);}return s;}
+function cloudSnap(){credit();const o={...ST,sv:TABID};delete o.lvBak;let s=JSON.stringify(o);if(s.length>800000){delete o.cards;s=JSON.stringify(o);}return s;}
 function cloudSave(now){if(!cloudOn()||!CLOUD_READY)return;clearTimeout(CLOUD_T);
   const me=PID,go=()=>{if(PID!==me)return;if(cloudSnap()===CLOUD_LAST)return;if(!goingAway()&&Date.now()-PULLT>=30000){cloudPull(30000).then(send);return;}send();},send=()=>{if(PID!==me)return;const s=cloudSnap();if(s===CLOUD_LAST)return;if(SV_BUSY&&!goingAway()){SV_AGAIN=true;return;}CLOUD_LAST=s;
     savePost(s,{type:'save',done:(ST.done||[]).length,data:s,mid:midSummary()});};
@@ -6252,18 +6309,18 @@ function takeOver(R){if(!R||typeof R!=='object')return false;const cut=(X,id)=>{
   return cloudMerge(R);}
 /* the copy in the spreadsheet is read again when the app comes back to the screen, when a topic is opened and before a save, at most once in 20 seconds (a save: 30), so that
    answers from another device count here and an older copy never replaces newer answers */
-let PULLT=0,PULLP=null;
+let PULLT=0,PULLP=null,CLN=0;
 function cloudPull(age){if(!cloudOn()||!CLOUD_READY)return Promise.resolve();if(PULLP)return PULLP;if(Date.now()-PULLT<age)return Promise.resolve();
   const me=PID,ctl=typeof AbortController!=='undefined'?new AbortController():null,tm=setTimeout(()=>{try{ctl&&ctl.abort();}catch(_){}},12000);PULLT=Date.now();
   const p=fetch(SAVE_URL+'?code='+encodeURIComponent(me),ctl?{signal:ctl.signal}:{}).then(x=>x.json()).then(j=>{if(PID!==me||!j||!j.ok||!j.data||(typeof CC!=='undefined'&&CC&&CC.on))return;const R=JSON.parse(j.data);if(R.sv===TABID)return;/* this tab saved last: nothing new */if(takeOver(R)){saveStore();if(!step&&!document.getElementById('celebrate')&&!$('donesend')){showMap(true);paint();}}})
     .catch(()=>{}).then(()=>{clearTimeout(tm);if(PULLP===p)PULLP=null;});return PULLP=p;}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&PID&&ST){tabSync();cloudPull(20000);}});
 window.addEventListener('focus',()=>{if(PID&&ST){tabSync();cloudPull(20000);}});
-function cloudLoad(){PULLT=Date.now();PULLP=null;if(!cloudOn()){CLOUD_READY=true;return;}const ctl=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>{try{ctl&&ctl.abort();}catch(_){}PULLT=0;CLOUD_READY=true;srGo();if(!step){showMap(true);paint();}},12000);
-  fetch(SAVE_URL+'?code='+encodeURIComponent(PID),ctl?{signal:ctl.signal}:{}).then(r=>r.json()).then(j=>{clearTimeout(tm);
+function cloudLoad(){PULLT=Date.now();PULLP=null;if(!cloudOn()){CLOUD_READY=true;return;}const N=++CLN,old=()=>N!==CLN;/* the code was changed meanwhile: this copy is somebody else's */const ctl=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(()=>{if(old())return;try{ctl&&ctl.abort();}catch(_){}PULLT=0;CLOUD_READY=true;srGo();if(!step){showMap(true);paint();}},12000);
+  fetch(SAVE_URL+'?code='+encodeURIComponent(PID),ctl?{signal:ctl.signal}:{}).then(r=>r.json()).then(j=>{clearTimeout(tm);if(old())return;
     if(j&&j.ok&&j.data){let R=null;try{R=JSON.parse(j.data);}catch(_){}
       if(cloudMerge(R)){saveStore();if(!step){showMap(true);paint();}}}
-    CLOUD_READY=true;srGo();cloudSave(true);if(j&&j.ok)repFix();if(!step){showMap(true);paint();}}).catch(()=>{clearTimeout(tm);PULLT=0;CLOUD_READY=true;srGo();if(!step){showMap(true);paint();}});}
+    CLOUD_READY=true;srGo();cloudSave(true);if(j&&j.ok)repFix();if(!step){showMap(true);paint();}}).catch(()=>{clearTimeout(tm);if(old())return;PULLT=0;CLOUD_READY=true;srGo();if(!step){showMap(true);paint();}});}
 {const _ss=saveStore;saveStore=function(){_ss();cloudSave(false);};
  /* on the website, reports go straight to the spreadsheet: no Google Form tab opens */
  if(SAVE_URL){
@@ -6282,12 +6339,12 @@ function cloudLoad(){PULLT=Date.now();PULLP=null;if(!cloudOn()){CLOUD_READY=true
       q&&q.opts&&s.choice!=null&&s.choice>=0?tx(q.opts[s.choice],s.choice):
       q&&q.kind==='click'&&s.sel&&s.sel.size&&q.validate?`clicked ${s.sel.size}: ${q.validate(s.sel)?'a correct choice':'not a correct choice'}`:
       q&&q.kind==='click'&&s.sel&&s.sel.size&&q.correct?(()=>{const sel=[...s.sel],ok=sel.filter(x=>q.correct.includes(x)).length;return `clicked ${sel.length}: ${ok} right, ${sel.length-ok} wrong (needed ${q.correct.length})`;})():
-      q&&q.kind==='custom'&&!s.given?'(drawing task)':'')).slice(0,160);
-    clogAdd({q:(st0===2&&s.inst&&s.inst.q&&s.inst.q!==(q&&q.q)?String(s.inst.q).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,150)+' → ':'')+String(q&&q.q||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,200),t:Date.now(),level:(st=>CHAT[st.id]?lvLong(st):lvName(st))(STEPS.find(x=>x.id===(step.id==='pin'?'':step.id))||step),card:(s.krev&&typeof krevCode==='function'&&krevCode(s.krev)?krevCode(s.krev)+' (review)':cardCode(s)+(s.home?' (review)':''))+(st0===2?' (follow-up)':''),res:ok===true||ok===false&&okAny(s)?'right':ok===false?'wrong':String(ok),typed});}catch(_){}};
+      q&&q.kind==='custom'&&q.act?String(q.act(s)||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim()||'(nothing picked)':q&&q.kind==='custom'&&!s.given?'(drawing task)':'')).slice(0,160);
+    clogAdd({q:(st0===2&&s.inst&&s.inst.q&&s.inst.q!==(q&&q.q)?String(s.inst.q).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,150)+' → ':'')+String(q&&(q.q||q.ask)||s.inst.front||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim().slice(0,200),t:Date.now(),level:(st=>CHAT[st.id]?lvLong(st):lvName(st))(STEPS.find(x=>x.id===(step.id==='pin'?'':step.id))||step),card:(s.krev&&typeof krevCode==='function'&&krevCode(s.krev)?krevCode(s.krev)+' (review)':cardCode(s)+(s.home?' (review)':''))+(st0===2?' (follow-up)':''),res:ok===true||ok===false&&okAny(s)?'right':ok===false?'wrong':String(ok),typed});}catch(_){}};
   window.addEventListener('online',()=>{CQ_NEXT=0;CLOG_NEXT=0;cqFlush();cloudSave(true);clogFlush();});
   setInterval(()=>{cqFlush();clogFlush();},30000);
  }
- const _sa=startApp;startApp=function(){CLOUD_READY=false;clearTimeout(CLOUD_T);CLOUD_LAST='';_sa();cloudLoad();};
+ const _sa=startApp;startApp=function(){CLOUD_READY=false;clearTimeout(CLOUD_T);CLOUD_LAST='';VNAMES=null;viewClose();_sa();cloudLoad();viewNames();};
  const _sd=stepDone;stepDone=function(){_sd.apply(this,arguments);cloudSave(true);};
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){cloudSave(true);clogFlush();}});
  window.addEventListener('pagehide',()=>cloudSave(true));}
@@ -6398,7 +6455,7 @@ function lvProgTxt(st){const t=lvTotal(st),l=Math.min(lvLearned(st.id),t||Infini
 /* students whose progress already lives on the new site: the old link is closed for them (no second move, no practising here) */
 const MOVED_H=new Set(["zf22f1.7tphcw","1x4o9pi.zzh27x","eb15ed.1tgzvse","1dsq9z1.1e4d1as","sy8tvv.uuuqxx","17p681k.10orcza","182ifyo.15nvq1x","uryril.11a8vxk","bbgrlm.1x6kl3q","19h5kmv.vkoi6c","5ah6m1.7vlc8k","1v2i3sg.1fqtvff","mqmg7g.1oxus6w"]);
 function movedDone(code){try{if(localStorage.getItem('geo_moved_'+code))return true;}catch(_){}return !!code&&MOVED_H.has(hc(code));}
-function showMoved(force){if(!force&&SAVE_URL||document.getElementById('moved'))return;
+function showMoved(force){if(VIEWN||!force&&SAVE_URL||document.getElementById('moved'))return;
   const code=(PID&&PID!=='guest'&&validCode(PID))?PID:'';
   if(code&&(TEACHER||movedDone(code))){const d=document.createElement('div');d.id='moved';
     d.innerHTML=`<div class="movedbox"><div style="font-size:54px">📐</div><h1>This page is closed</h1><p class="movedtxt">Your flashcards and all your progress are on the new website:</p>
@@ -6741,7 +6798,7 @@ const SR_SRC=(()=>{const ph=(L,p=0)=>L.map(s=>[s.self||s.def?p:p+1,s]);
       S_('Walk around the triangles',walkCard,{self:true}),S_('Corresponding parts',corrPartsCard,{self:true}),S_('Sequence C',()=>genSeqCard(true)),S_('Sequence D',()=>genSeqCard(false)),S_('Flip one?',flipCard),S_('Two copies of the same triangle',copiesCard)],
     C2=[S_('Can we figure it out?',fmIntroCard),...['ss','sa','aa'].flatMap(k=>[1,2].map(n=>S_('Find the missing ('+k+') '+n,()=>genFindKnown(k)))),S_('Level it up!',levelUpCard),...FM_SPECS],
     C3=[S_('Or are you?',exprCard),S_('Some parts are enough',somePartsCard),S_('One angle enough?',oneAngleCard),S_('How many parts?',howManyCard),S_('Match the rules',matchRulesCard,{self:true}),S_('Why do we have congruence rules?',whyRulesCard2,{self:true}),
-      ...R3.map(r=>S_(r+': why does it work?',whyRuleCard(r),{self:true})),...R3.map(stands),...R3.map(how),...R3.map(which),S_('AAS: a new rule',aasIntroCard),how('AAS'),stands('AAS'),which('AAS')],
+      ...R3.map(r=>S_(r+': why does it work?',()=>({...whyRuleCard(r)(),animWeek:true}),{self:true})),...R3.map(stands),...R3.map(how),...R3.map(which),S_('AAS: a new rule',aasIntroCard),how('AAS'),stands('AAS'),which('AAS')],
     rules=hard=>[...RULES.map(r=>ruleSpec(r,hard)),S_('Which rule? none',()=>genRuleTyped('NONE',hard))],
     C6=[S_('Letter order',genLetterOrder),S_('Find the missing part',genCongFind),S_('Shared side',()=>kite()),S_('Vertical angles',()=>bowtie())],
     C7=[...[0,1].map(k=>S_('Z-angles idea '+(k+1),Z_IDEAS[k],{self:true})),S_('Find a Z',()=>genZ('one')),S_('Find all Z pairs',()=>genZ('all')),S_('Z-angles idea 3',Z_IDEAS[2],{self:true}),S_('Find congruent Z pairs',()=>genZ('cong'))];
@@ -6869,7 +6926,8 @@ const srColK=k=>{const c=srRec(k);return srOnce(k)&&srOk(c)?'y':srCol(c);};
 const srLate=(c,k)=>{if(!c||!c.due||(k&&(srRest(k)||srWait(k))))return false;const d=new Date(c.due);d.setDate(d.getDate()+14);return NOW()>=d.getTime()&&srDay()>srStore().day;};
 const srCards=id=>[...new Set(srLv(id).map(srKey))];
 const srDueNow=k=>{const c=srStore().c[k];return !!c&&c.due<=NOW()&&!srRest(k);};
-const srOk=c=>!!(c&&(c.o||c.keep)),srPass=c=>srOk(c)||!!(c&&c.ni);
+const srOk=c=>!!(c&&(c.o||c.keep)),/* counts for the next topic: right on the first try, 2 right in a row after a miss, or after a right answer the card waits more than 12 hours (Alina, Dec 28) */
+  srLong=c=>!!c&&c.r>0&&!c.again&&(c.mode==='grow'?c.iv*DAY:c.cur||0)>12*HR,srPass=c=>srOk(c)||!!(c&&c.ni)||srLong(c);
 /* a new card may have to wait for another one (a question about medians comes after the definition) */
 const srAvail=(k,L)=>srAft(k).every(x=>{const y=x.replace('!','');if(!L.includes(y))return true;const c=srRec(y);return x[0]==='!'?srPass(c):!!(c&&c.n);});
 const srNewOf=id=>{const L=srLv(id);return L.filter(k=>!srRec(k)&&srAvail(k,L));};
@@ -6878,6 +6936,8 @@ const srWait=k=>{const o=srStore().c,c=o[k];return !!(c&&c.gr&&!c.again&&SR_SIB[
 const srDueN=id=>srCards(id).filter(k=>srDueNow(k)&&!srWait(k)).length;
 /* the number on the map (Alina, Dec 25): more than 12 due cards show as half, about one session. Only the label: what comes up doesn't change */
 const srShow=n=>n>12?Math.ceil(n/2):n;
+/* cards that were never shown because they wait for a missed card: it can come back now, not after its minutes */
+const srHid=id=>{const LV=srLv(id),o=srStore().c;return [...new Set(LV.filter(k=>!srRec(k)&&!srAvail(k,LV)).flatMap(k=>srAft(k).filter(x=>x[0]==='!'&&LV.includes(x.slice(1))&&!srPass(srRec(x.slice(1)))).map(x=>srKey(x.slice(1)))))].filter(k=>o[k]);};
 const srLeft=id=>srCards(id).filter(srDueNow).length+srNewOf(id).length;
 /* the kinds shown last; how many other cards ago a sibling of k was shown */
 const SRHIST=[];
@@ -6966,7 +7026,9 @@ function srInit(){if(!ST||PID==='preview'||PID==='guest')return;const o=srStore(
   const mvd=o.mv?SR_IDS.filter(id=>o.mv2||!SR_CON.includes(id)):[];
   mvd.forEach(id=>{if(!isDone(id)&&srBegun(id)&&srLv(id).some(srOnce)&&srLv(id).every(k=>/[yg]/.test(srColK(k)))){ST.done.push(id);o.k[id]=Math.max(o.k[id]||0,1);}});
   mvd.forEach(id=>{['left','leftT','res'].forEach(f=>{if(ST[f]&&ST[f][id])delete ST[f][id];});});
-  srMerge1();}
+  srMerge1();
+  /* a topic whose cards all count opens the next one for good */
+  if(srRdy())SR_IDS.forEach(id=>{if(!o.open['>'+id]&&srLv(id).length&&srLv(id).every(k=>srPass(srRec(k))))o.open['>'+id]=1;});}
 /* the saved copy from the spreadsheet is here (or can't be reached): now the old progress can be moved */
 function srGo(){try{srInit();saveStore();}catch(e){console.error(e);}}
 /* the kind of a card; l: its level, for a card name that stands in two levels */
@@ -6981,7 +7043,7 @@ function srJoin(L,R){if(!R||!R.c)return L;if(!L||!L.c)return R;const o={day:Math
   [L,R].forEach(x=>Object.entries(x.c).forEach(([k,c])=>{const mg=SR_MG.find(m=>m.K.includes(k)&&m.g.includes(srG()));if(o.j[k]||(mg&&o.m[mg.n])||gone(k,c.last))return;const y=o.c[k],w=!y||(c.last||0)>(y.last||0)?c:y,kp=Math.max(c.keep||0,(y&&y.keep)||0);o.c[k]=w;if(kp&&!w.x&&(w.keep||0)<kp)o.c[k]={...w,keep:kp};}));
   Object.keys(o.m).forEach(g=>{if(!o.c[g])delete o.m[g];});return o;}
 {const _ls=loadStore;loadStore=function(){_ls.apply(this,arguments);srGo();};
- const _cm=cloudMerge;cloudMerge=function(R){const L=ST.sr?JSON.parse(JSON.stringify(ST.sr)):null,ch=_cm.apply(this,arguments);if(R&&typeof R==='object')ST.sr=srJoin(L,R.sr)||undefined;const a=JSON.stringify(ST.sr);try{srInit();}catch(e){console.error(e);}return ch||a!==JSON.stringify(L)||a!==JSON.stringify(ST.sr);};
+ const _cm=cloudMerge;cloudMerge=function(R){const L=ST.sr?JSON.parse(JSON.stringify(ST.sr)):null,ch=[_cm.apply(this,arguments),credit()].some(Boolean);if(R&&typeof R==='object')ST.sr=srJoin(L,R.sr)||undefined;const a=JSON.stringify(ST.sr);try{srInit();}catch(e){console.error(e);}return ch||a!==JSON.stringify(L)||a!==JSON.stringify(ST.sr);};
  const _tr=teacherReset;teacherReset=function(id){if(srIs(id)){const o=srStore();o.rst[id]=NOW();SR_ALL[id].forEach(k=>{delete o.c[k];const m=srMg(k);if(m&&(o.j[k]||o.m[m.n])){delete o.j[k];if(o.m[m.n]||!m.K.some(x=>o.j[x])){delete o.m[m.n];delete o.c[m.n];}}});if(o.fst)delete o.fst[id];delete o.open['>'+id];delete o.k[id];if(o.pop)delete o.pop[id];if(ST.updn){delete ST.updn[updAt(id)];delete ST.updn[id];}updSeen(id);if(id==='conc1')delete ST.conc;}return _tr.apply(this,arguments);};}
 /* ---------- a session: missed card again, then due cards (not green first), then new ones; review cards from other levels in between ---------- */
 let SRSKIP=new Set(),SRLASTK={},SRTOP=null,SRHELP=[],RVONLY=false,RVBTN=false;
@@ -7008,7 +7070,7 @@ function srResult(s,ok,ctl,inst){const k=s.srk&&srKey(s.srk),z=s.srz||(k!==s.srk
   if(ok)srSpread(k,c,w0&&w0.due);if(z){kLearn('SR-'+k,{k:z},ok);if(!ok)c.mk=z;}
   if(/[gy]/.test(srCol(c)))c.gr=1;if(ok)SRHELP=[];else if(!nik)srHelp(s,c,inst);
   updDone(s);if(sk&&o.c[sk].sk)updDone({srk:sk});srMerge1();
-  home.forEach(id=>{if((ok||nik)&&!o.open['>'+id]&&earlyOK(id)){o.open['>'+id]=1;const N=srOpens(id);if(N.length&&ctl){const P=o.pop=o.pop||{};P[ctl.sr]=[...new Set([...(P[ctl.sr]||[]),...N])];}}
+  home.forEach(id=>{if((ok||nik)&&!o.open['>'+id]&&earlyOK(id)){o.open['>'+id]=1;const N=srOpens(id),at=ctl?ctl.sr:step&&step.id;if(N.length&&at){const P=o.pop=o.pop||{};P[at]=[...new Set([...(P[at]||[]),...N])];}}
     const G=srLv(id).map(srColK),n=G.length,g=G.filter(x=>/[yg]/.test(x)).length,y=G.filter(x=>x==='y').length;if((ST.lv||{})[id]||(ctl&&ctl.sr===id))lvRec(id).extra=`Graduated: ${g} of ${n} · Mastered: ${y} of ${n}`;
     const st=STEPS.find(x=>x.id===id),say=w=>{if(!TEACHER)try{fetch(formHref(`${w}: ${lvName(st)}`,lvLine(id)),{mode:'no-cors',keepalive:true});}catch(_){}};if(!st)return;
     if(ok&&g===n&&!isDone(id)){ST.done.push(id);o.k[id]=Math.max(o.k[id]||0,1);if(ctl)ctl.green=true;say('LEVEL DONE');}
@@ -7033,7 +7095,7 @@ function srCtrl(id){const c0=k=>srStore().c[k];let last=null;const spec=k=>{last
       const T=[due.filter(k=>!green(k)),due.filter(green),nw].filter(x=>x.length),t=T.find(far)||T[0];if(t)return spec(other(t));
       if(all.length)return spec(other(shuffle(all)));
       /* cards that were never shown wait for a missed card: it comes back now, not after its minutes, so the level doesn't stop before them */
-      const LV=srLv(id),W=[...new Set(LV.filter(k=>!srRec(k)&&!srAvail(k,LV)).flatMap(k=>srAft(k).filter(x=>x[0]==='!'&&LV.includes(x.slice(1))&&!srPass(srRec(x.slice(1)))).map(x=>srKey(x.slice(1)))))].filter(k=>c0(k)&&!SRSKIP.has(k));
+      const W=srHid(id).filter(k=>!SRSKIP.has(k));
       return W.length?spec(other(W)):null;},
     result(s,ok,inst){srResult(s,ok,ctl,inst);},
     status(plain){const G=srLv(id).map(srColK),P=['r','o','l','g','y'].map(c=>[c,G.filter(x=>x===c).length]).filter(x=>x[1]);return plain?P.map(([c,n])=>`${n} ${SR_WORD[c]}`).join(' · '):`<span class="lvst">${P.map(([c,n])=>`<em class="kc${c}">${n} ${SR_WORD[c]}</em>`).join('')}</span>`;}};
@@ -7069,7 +7131,7 @@ function updCtrl(id,pu){const L=srLv(id),o=srStore(),c=blockCtrl(updSort(id,updL
 /* what opens the next levels: every card right on the first try, or 2 right in a row after a mistake */
 const earlyOld=earlyOK;
 earlyOK=r=>srIs(r)?!!(ST.sr&&ST.sr.open&&(ST.sr.open['>'+r]||(r==='tri6'&&ST.sr.open.iso1)))||srLv(r).every(k=>srPass(srRec(k))):earlyOld(r);
-const srOpens=id=>STEPS.filter(s=>s.req.includes(id)&&!isDone(s.id)&&!((ST.lv||{})[s.id]||{}).total&&s.req.every(r=>r===id||isDone(r)||earlyOK(r))).map(s=>s.id);
+const srOpens=id=>STEPS.filter(s=>s.req.includes(id)&&!isDone(s.id)&&!srStore().open['+'+s.id]&&!((ST.lv||{})[s.id]||{}).total&&s.req.every(r=>r===id||isDone(r)||earlyOK(r))).map(s=>s.id);
 /* teacher view, under "who gets this card": in which groups it is on spaced repetition, and with which cards it merges (Alina, Dec 24).
    Worked out for every group with the rules above (srMarked, srOnce, SR_MG), so it can't differ from what the students get */
 const srCodeOf=k=>{const l=srHome(k);return cardCode({spec:srSpec(k),home:STEPS.find(s=>s.id===l)});};
@@ -7092,7 +7154,7 @@ ISO_STEP.groups=()=>[orderedCtrl(srLv('iso1').map(srSpec))];
 {const old=reviewDue,ids=new Set(Object.values(SRS).map(s=>s.id));reviewDue=function(id){return !ids.has(id)&&old(id);};ladReview=()=>null;krevList=()=>null;msRec=()=>{};msFix=()=>{};}
 {const _ro=resOK;resOK=function(){return !(step&&srIs(step.id))&&_ro();};
  const _ss=startStep;startStep=function(id){tabSync();cloudPull(20000);SRHELP=[];SRTOP=null;RVONLY=RVBTN=false;SRSKIP=new Set();srSeenNew(id);if(!srIs(id))return _ss.apply(this,arguments);
-  const pu=updNow(id);if(!pu.length&&(!srLeft(id)||srHeld(srCtrl(id)))){lvRestore();step=STEPS.find(s=>s.id===id);if(!srFresh(id)&&srRvDue(true).length)RVONLY=true;else{step=null;slots=[];showMap(true);paint();srBye(id,{});return;}}
+  const pu=updNow(id);if(!pu.length&&(!srLeft(id)&&!srHid(id).length||srHeld(srCtrl(id)))){lvRestore();step=STEPS.find(s=>s.id===id);if(!srFresh(id)&&srRvDue(true).length)RVONLY=true;else{step=null;slots=[];showMap(true);paint();srBye(id,{});return;}}
   lvRestore();window.LVSTART=window.ACTLAST=Date.now();window.LVSEEN=new Set();window.LEFTRUN=new Set();LEFTMSG=null;JUSTDONE=null;RUNMODE='';UPDRUN=null;
   if(pu.length){RUNMODE='upd';UPDRUN={id,n:Math.max(...pu.map(u=>u.n))};ST.lvBak=ST.lvBak||{};ST.lvBak[id]=JSON.parse(JSON.stringify(lvRec(id)));}
   step=STEPS.find(s=>s.id===id);ctrls=pu.length?[updCtrl(id,pu)]:[srCtrl(id)];window.MOBS=[];ci=0;slots=[];i=0;face='front';pull();showMap(false);paint();};
@@ -7107,7 +7169,7 @@ ISO_STEP.groups=()=>[orderedCtrl(srLv('iso1').map(srSpec))];
     if(!ag&&RVONLY&&(RVBTN||!(c&&c.sr&&srLeft(c.sr))))return false;
     if(!ag&&c&&c.held&&c.close()){const k=srRvPick();if(k)return srRvPush(k);}}}
   const n=slots.length,r=_pl.apply(this,arguments);if(r&&!ag&&!RVONLY&&!fresh&&slots.length>n&&!slots[slots.length-1].rev){const v=ST.rvn=ST.rvn||{l:0,r:0};v.l++;}return r;};
- const _sd=stepDone;stepDone=function(){const c=ctrls[0];if(!step||!srIs(step.id)||!c||!c.sr){
+ const _sd=stepDone;stepDone=function(){const c=ctrls[0];if(!step||step!==MIX_STEP&&(!srIs(step.id)||!c||!c.sr)){
    /* teacher view: the NEW cards are done, but the level still has due cards (new ones or reviews): go on instead of back to the map (Alina, Dec 25) */
    const go=TEACHER&&RUNMODE==='upd'&&step&&srIs(step.id)&&srLeft(step.id)?step.id:'';
    if(go){actTick();updSeen(go);startStep(go);return;}return _sd.apply(this,arguments);}
@@ -7120,13 +7182,17 @@ function srSeenNew(id){const P=(ST.sr||{}).pop;if(!P)return;Object.keys(P).forEa
 function srPopOf(id){const P=(ST.sr||{}).pop,N=((P||{})[id]||[]).filter(x=>STEPS.some(s=>s.id===x)&&!isDone(x)&&!((ST.lv||{})[x]||{}).total);if(P&&P[id]){delete P[id];saveStore();}return N;}
 const srBtnAdd=(ov,h,f)=>{const b=document.createElement('button');b.className='btn primary celebgo';b.innerHTML=h;b.onclick=()=>{ov.remove();f();};ov.classList.add('two');const k=ov.querySelector('.celebback')||ov.querySelector('.celebgo');k.className='btn celebgo celebback';k.before(b);};
 /* the cards of the other levels, and cards of this one as soon as they are due again. Skipped cards stay away */
-function srReview(id){lvRestore();SRHELP=[];SRTOP=null;SRSKIP=new Set([...SRSKIP].filter(k=>srCards(id).includes(k)));window.LVSTART=window.ACTLAST=Date.now();window.LVSEEN=new Set();window.LEFTRUN=new Set();LEFTMSG=null;JUSTDONE=null;RUNMODE='';UPDRUN=null;
-  step=STEPS.find(s=>s.id===id);RVONLY=RVBTN=true;ctrls=[srCtrl(id)];window.MOBS=[];ci=0;slots=[];i=0;face='front';if(!pull()){stepDone();return;}showMap(false);paint();}
+function srReview(id){const mix=id==='mix';lvRestore();SRHELP=[];SRTOP=null;SRFILL=false;SRSKIP=new Set(mix?[]:[...SRSKIP].filter(k=>srCards(id).includes(k)));window.LVSTART=window.ACTLAST=Date.now();window.LVSEEN=new Set();window.LEFTRUN=new Set();LEFTMSG=null;JUSTDONE=null;RUNMODE='';UPDRUN=null;
+  step=mix?MIX_STEP:STEPS.find(s=>s.id===id);RVONLY=RVBTN=true;ctrls=[mix?MIX_CTRL:srCtrl(id)];window.MOBS=[];ci=0;slots=[];i=0;face='front';if(!pull()){stepDone();return;}showMap(false);paint();}
 /* the picture with all the names belongs to Triangles 5 */
-function srBye(id,c){const now=NOW(),N=srPopOf(id),nm=`<b>${srLvTxt(id)}</b>`,only=c.rv&&!N.length,rv=c.rv?0:srRvDue(false,id).length;
-  const skipped=srCards(id).some(k=>{const x=srStore().c[k];return !srRest(k)&&x&&x.due<=now&&(SRSKIP.has(k)||!srWait(k));});
-  const ov=showLeftPop(only?'All done for now!':(N.length?`Nice work! You opened <b>${N.map(srLvTxt).join('</b>, <b>').replace(/,(?=[^,]*$)/,' and')}</b>.`:c.green?`You learned all the cards in ${nm}!`:`All done with ${nm} for now!`)+(skipped?'<br>Skipped cards are still here.':'')+(id==='iso1'?isoRef():''),'Back to map',null,true);
-  ov.querySelector('.celebbig').textContent=N.length?'🌟':'✅';if(id==='iso1'&&!only)ov.classList.add('srref');if(N.length)srBtnAdd(ov,'Next: '+srLvTxt(N[0]),()=>startStep(N[0]));if(rv)srBtnAdd(ov,'Review other cards so they stay fresh in your memory',()=>srReview(id));}
+function srBye(id,c){srFree(id);const now=NOW(),N=srPopOf(id),nm=`<b>${srLvTxt(id)}</b>`,only=c.rv&&!N.length,rv=c.rv?0:srRvDue(false,id).length;
+  /* after reviews, while topics are locked: on to the topic that has cards */
+  const nx=only&&srReal()&&srLocked().length?srWork():null;
+  const skipped=id==='mix'?[...SRSKIP].some(srDueNow):srCards(id).some(k=>{const x=srStore().c[k];return !srRest(k)&&x&&x.due<=now&&(SRSKIP.has(k)||!srWait(k));});
+  const ov=showLeftPop(nx?`Nice work! Now go on with <b>${srLvTxt(nx.id)}</b>.`:only?'All done for now!':(N.length?`Nice work! You opened <b>${N.map(srLvTxt).join('</b>, <b>').replace(/,(?=[^,]*$)/,' and')}</b>.`:c.green?`You learned all the cards in ${nm}!`:`All done with ${nm} for now!`)+(skipped?'<br>Skipped cards are still here.':'')+(id==='iso1'?isoRef():''),'Back to map',null,true);
+  ov.querySelector('.celebbig').textContent=N.length?'🌟':'✅';if(id==='iso1'&&!only)ov.classList.add('srref');if(N.length||nx)srBtnAdd(ov,'Next: '+srLvTxt(N.length?N[0]:nx.id),()=>startStep(N.length?N[0]:nx.id));if(rv)srBtnAdd(ov,'Review other cards so they stay fresh in your memory',()=>srReview(id));byeEnter(ov);}
+/* Enter = "Back to map" on the message at the end (Alina, Dec 28). The Enter that closed the last card doesn't count, nor a held key */
+function byeEnter(ov){const t0=Date.now(),f=e=>{if(!ov.isConnected){document.removeEventListener('keydown',f,true);return;}if(e.key!=='Enter')return;e.preventDefault();e.stopPropagation();if(e.repeat||Date.now()-t0<400)return;document.removeEventListener('keydown',f,true);(ov.querySelector('.celebback')||ov.querySelector('.celebgo')).click();};document.addEventListener('keydown',f,true);}
 function isoRef(){const A=[180,56],B=[62,236],C=[298,236],t=(x,y,s,c,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="17" font-weight="800" fill="${c}">${s}</text>`,
     arc=(p,q,r,R,n)=>{const u=v=>{const l=Math.hypot(v[0]-p[0],v[1]-p[1]);return [p[0]+(v[0]-p[0])/l*R,p[1]+(v[1]-p[1])/l*R];},a=u(q),b=u(r),cr=(q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);return `<path d="M${p} L${a} A${R},${R} 0 0 ${cr>0?1:0} ${b} Z" fill="${WARN}" fill-opacity=".3" stroke="${WARN}" stroke-width="3"/>${n?`<path d="M${u(q).map((v,i)=>v+(v-p[i])*.17)} A${R*1.17},${R*1.17} 0 0 ${cr>0?1:0} ${u(r).map((v,i)=>v+(v-p[i])*.17)}" fill="none" stroke="${WARN}" stroke-width="3"/>`:''}`;},
     tick=(p,q)=>{const m=[(p[0]+q[0])/2,(p[1]+q[1])/2],l=Math.hypot(q[0]-p[0],q[1]-p[1]),n=[-(q[1]-p[1])/l*9,(q[0]-p[0])/l*9];return `<path d="M${m[0]-n[0]},${m[1]-n[1]} L${m[0]+n[0]},${m[1]+n[1]}" stroke="${ACC}" stroke-width="3"/>`;};
@@ -7134,7 +7200,7 @@ function isoRef(){const A=[180,56],B=[62,236],C=[298,236],t=(x,y,s,c,a='middle')
    ${t(180,38,'apex',GOOD)}${t(100,140,'leg',ACC,'end')}${t(260,140,'leg',ACC,'start')}${t(180,255,'base',ACC)}${t(228,89,'apex angle',WARN,'start')}<path d="M223,83 H182 M189,78.5 L181,83 L189,87.5" fill="none" stroke="${WARN}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${t(82,255,'base angle',WARN)}${t(278,255,'base angle',WARN)}</svg></div>`;}
 /* ---------- map ---------- */
 /* the next level: the first one with cards still to learn, then one with review cards */
-nextUp=function(){return STEPS.find(s=>(srIs(s.id)?srOwn(s.id)>0:!isDone(s.id))&&unlocked(s))||STEPS.find(s=>srIs(s.id)&&srLeft(s.id)>0&&unlocked(s))||STEPS.find(s=>!srIs(s.id)&&isDone(s.id)&&pendUpd(s.id).length);};
+nextUp=function(){return STEPS.find(s=>(srIs(s.id)?srOwn(s.id)>0||srHid(s.id).length>0:!isDone(s.id))&&unlocked(s))||STEPS.find(s=>srIs(s.id)&&srLeft(s.id)>0&&unlocked(s))||STEPS.find(s=>!srIs(s.id)&&isDone(s.id)&&pendUpd(s.id).length);};
 const lvStarted=s=>isDone(s.id)||!!((ST.lv||{})[s.id]&&ST.lv[s.id].total)||!!((ST.res||{})[s.id]&&(ST.res[s.id].log||[]).length)||!!((ST.lad&&typeof LAD_LV!=='undefined'&&LAD_LV.includes(s.id)&&GRP==='A'&&!TEACHER)&&ladSpecs(s.id).some(x=>x&&ST.lad[x.id]));
 const SR_WORD={r:'not started',l:'learning',g:'learned',o:'needs work',y:'mastered'};
 function srBtn(s,open,next){const K=srLv(s.id),n=K.length,P=[],on=open&&srBegun(s.id);/* locked or not started: plain red */
@@ -7142,13 +7208,50 @@ function srBtn(s,open,next){const K=srLv(s.id),n=K.length,P=[],on=open&&srBegun(
   const all=c=>P.every(p=>c.includes(p.c)&&!p.d),one=P.length===1,cls=one&&P[0].c==='r'?'red':all('y')?'goldd':all('yg')?'green':'';let used=0;
   const parts=P.map((p,j)=>{const v=j===P.length-1?100-used:Math.round(100*p.m/n);used+=v;return `<b class="kc${p.c}${p.d?' du':''}" style="width:${100*p.m/n}%">${one||p.m/n<.14?'':`<u>${v}%</u>`}</b>`;}).join('');
   const due=on?srDueN(s.id):0,tip=P.map(p=>`${p.m} of ${n} ${SR_WORD[p.c]}${p.d?' (late)':''}`).join(', ');
-  return `<button class="mstep lvb ${one?'one ':''}${cls} ${open?'':'locked'} ${next?'next':''}" data-id="${s.id}" ${open?'':'disabled'} title="${tip}"><i class="lvin">${parts}${one&&cls!=='red'&&cls?'<i class="lvsh"></i>':''}</i><i class="lvt">${open?'':'🔒 '}${lvIn(s)}${TEACHER&&pendUpd(s.id).length?' <i class="newtag">NEW</i>':''}</i>${due?`<i class="lvbd">${srShow(due)} to review</i>`:''}</button>`;}
+  return `<button class="mstep lvb ${one?'one ':''}${cls} ${open?'':'locked'} ${next?'next':''}" data-id="${s.id}" title="${tip}"><i class="lvin">${parts}${one&&cls!=='red'&&cls?'<i class="lvsh"></i>':''}</i><i class="lvt">${open?'':'🔒 '}${lvIn(s)}${TEACHER&&pendUpd(s.id).length?' <i class="newtag">NEW</i>':''}</i>${due?`<i class="lvbd">${srShow(due)} to review</i>`:''}</button>`;}
 /* Tracker, "Working on" */
 {const _ms=midSummary;midSummary=function(){const L=[_ms.apply(this,arguments)];try{const o=ST.sr;if(o&&o.c)SR_IDS.forEach(id=>{const C=srCards(id).map(k=>o.c[k]).filter(c=>c&&c.n);if(isDone(id)||!C.length||!srBegun(id))return;const st=STEPS.find(x=>x.id===id);
   if(st)L.push(`${lvName(st)}: ${srLv(id).filter(k=>/[yg]/.test(srColK(k))).length}/${srLv(id).length} learned, ${C.reduce((a,c)=>a+c.n,0)} cards in`);});}catch(_){}return L.filter(Boolean).join('; ');};}
 /* the color key: one line at the top of the map, the words inside the bars (Alina, Dec 24) */
 const srLegend=()=>`<div class="lvleg">${['r','o','l','g','y'].map(c=>`<em class="kc${c}">${SR_WORD[c]}</em>`).join('')}</div>`;
 
+/* ---------- never locked with nothing to do (Alina, Dec 28) ----------
+   a. a student who has nothing to do now never has a locked topic: srFree() opens the one with the fewest cards in the way, on a tie the first one on the map. It stays open
+      (ST.sr.open['+'+id]); the cards that were in the way come back on their days. Topics that aren't released are not in STEPS, so they never open
+   b. a click on a locked topic: review cards from mixed topics (MIX_STEP). None due: one line with a button to the open topic
+   c. topics are locked and no open one has cards to learn, only cards on their short wait: the session goes on with reviews and says nothing about being done (SRFILL). A card whose wait is
+      over comes at once; when a topic opens, the message with its name comes */
+const MIX_STEP={id:'mix',topic:'Review',name:'mixed topics',req:[],groups:()=>[MIX_CTRL]},MIX_CTRL={next:()=>null,result(){},status:()=>''};
+let SRFILL=false;
+const srReal=()=>!TEACHER&&!!ST&&!!PID&&PID!=='guest'&&PID!=='preview'&&srRdy()&&!(typeof CC!=='undefined'&&CC&&CC.on);
+const srLocked=()=>STEPS.filter(s=>!unlocked(s)&&(!srIs(s.id)||srLv(s.id).length));
+/* an open topic with cards to learn now */
+const srWork=()=>STEPS.find(s=>unlocked(s)&&(srIs(s.id)?srOwn(s.id)>0||srHid(s.id).length>0:!isDone(s.id)));
+const srAny=()=>{const c=srStore().c;return !!srWork()||STEPS.some(s=>srIs(s.id)&&unlocked(s)&&srLeft(s.id)>0)||Object.keys(c).some(k=>c[k].gr&&SR_TOP[k]&&srDueNow(k));};
+const srMapNo=id=>{const L=CHAPS.flatMap(c=>c.rows.flatMap(w=>w.L.map(x=>x[0]))),n=L.indexOf(id);return n<0?L.length+STEPS.findIndex(s=>s.id===id):n;};
+/* the topics that keep s locked, with the ones before them */
+const srBlock=s=>{const B=new Set(),go=x=>x.req.forEach(q=>{if(B.has(q)||(isDone(q)&&!pendSend(q))||earlyOK(q))return;const t=STEPS.find(y=>y.id===q);if(!t)return;B.add(q);if(!unlocked(t))go(t);});go(s);return [...B];};
+const srWay=s=>srBlock(s).reduce((a,q)=>a+(srIs(q)?srLv(q).filter(k=>!srPass(srRec(k))).length:1),0);
+function srFree(at){if(!srReal()||srAny())return null;const L=srLocked().map(s=>[s,srWay(s),srMapNo(s.id)]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]);if(!L.length)return null;const s=L[0][0],o=srStore();o.open['+'+s.id]=NOW();
+  if(at){const P=o.pop=o.pop||{};P[at]=[...new Set([...(P[at]||[]),s.id])];}saveStore();return s;}
+const srFillOn=()=>srReal()&&srLocked().length>0&&!srWork();
+/* cards of the other open topics whose short wait ended during this session, or that were just missed */
+function srSoon(){const o=srStore().c,own=new Set(step&&srIs(step.id)?srCards(step.id):[]),L=[...new Set(STEPS.filter(s=>srIs(s.id)&&unlocked(s)).flatMap(s=>srCards(s.id)))].filter(k=>!own.has(k)&&!SRSKIP.has(k)&&o[k]&&!o[k].gr&&srDueNow(k)&&(o[k].again||o[k].due>(window.LVSTART||0)));return L.find(k=>o[k].again)||L[0];}
+function srLockClick(s){srFree();if(unlocked(s)){startStep(s.id);return;}SRSKIP=new Set();if(srRvDue(true,null).length){srReview('mix');return;}
+  /* the open topic that this one waits for, or the next one with cards */
+  const B=srBlock(s).map(q=>STEPS.find(x=>x.id===q)).filter(unlocked).sort((a,b)=>srMapNo(a.id)-srMapNo(b.id)),t=B.find(x=>srIs(x.id)?srLeft(x.id)>0||srHid(x.id).length>0:!isDone(x.id))||nextUp();if(!t)return;
+  const ov=showLeftPop(`Do <b>${srLvTxt(t.id)}</b> first.`,'Back to map',null,true);ov.querySelector('.celebbig').textContent='🔒';srBtnAdd(ov,`Go to ${srLvTxt(t.id)}`,()=>startStep(t.id));}
+{const _s=startStep;startStep=function(id){SRFILL=false;const s=STEPS.find(x=>x.id===id);if(s&&srReal()){if(!unlocked(s)){srLockClick(s);return;}
+   if(srIs(id)&&!srLeft(id)&&!srHid(id).length){srFree(id);if(srFillOn()){srSeenNew(id);SRSKIP=new Set();srReview(id);return;}}}
+   return _s.apply(this,arguments);};
+ const _r=resOK;resOK=function(){return step!==MIX_STEP&&_r();};
+ const _p=pull;pull=function(){if(!step||!(srIs(step.id)||step===MIX_STEP)||!srReal()||RUNMODE==='upd')return _p.apply(this,arguments);
+  if(RVONLY&&!SRFILL&&srFillOn())SRFILL=RVBTN=true;
+  if((SRFILL||step===MIX_STEP)&&!SRHELP.length){const o=srStore(),c=ctrls[0],own=!!(c&&c.sr&&(c.again()||c.pair()||c.jump()))||Object.keys(o.c).some(k=>o.c[k].again&&o.c[k].gr&&SR_TOP[k]&&!SRSKIP.has(k)&&!srRest(k));
+   if(!own){const k=srSoon();if(k&&o.c[k].again)return srRvPush(k);if(((o.pop||{})[step.id]||[]).length)return false;if(k)return srRvPush(k);}}
+  if(_p.apply(this,arguments))return true;
+  if(!SRFILL&&srFillOn()){SRFILL=RVONLY=RVBTN=true;return ((srStore().pop||{})[step.id]||[]).length?false:pull();}return false;};
+ const _m=mapHTML;mapHTML=function(){if(!step)srFree();return _m.apply(this,arguments);};}
 
 /* ---------- tabs: the students who are both in Geometry and in Algebra I switch between the two apps (Alina, Dec 24) ----------
    TWO_H: codes that are in both apps (PROFH in /index.html and CODE_7 in /9/index.html), as hashes. The same list is in both files. */
