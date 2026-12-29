@@ -593,9 +593,9 @@ const fits=(c,p)=>c.kinds?c.kinds.some(k=>fits(kcOf(c,k),p)):p.CLS==='X'?isAlg1(
 const kOn=c=>c.kinds.map((k,i)=>i).filter(i=>mineV(c,c.kinds[i],null));
 const MYC=()=>CARDS.filter(c=>!c.hidden&&(TEACHER||!c.lock||!c.lock())&&(TEACHER?(V7?isAlg1(c):!c.only7):mineC(c)));
 /* ----- groups (Alina, Dec 26): every card, and every version of a card, can be given to one group or taken from it -----
-   72, 73: Algebra I classes; PA, PB, PC: Pre-Calc groups; TA, TB, TC: Trig groups. A tap on a name on the card (teacher view) saves REL['<code>@<group>'],
+   71, 72, 73: Algebra I classes; PA, PB, PC: Pre-Calc groups; TA, TB, TC: Trig groups. A tap on a name on the card (teacher view) saves REL['<code>@<group>'],
    with '~a' after the code for version a. Without such a record the plan counts: fits(), the date, and the release of the whole card */
-const GN={72:['7_2',''],73:['7_3',''],PA:['A','Pre-Calc '],PB:['B','Pre-Calc '],PC:['C','Pre-Calc '],TA:['A','Trig '],TB:['B','Trig '],TC:['C','Trig ']};
+const GN={71:['7_1',''],72:['7_2',''],73:['7_3',''],PA:['A','Pre-Calc '],PB:['B','Pre-Calc '],PC:['C','Pre-Calc '],TA:['A','Trig '],TB:['B','Trig '],TC:['C','Trig ']};
 /* the group a student is in for this card; '' = the card isn't made for the student's class */
 const gkOf=(c,p)=>p.CLS==='X'?(isAlg1(c)?'7'+p.G7[0]:''):!p.CLS.includes(c.cls||'T')||c.only7?'':(c.cls||'T')==='P'?'P'+(p.PGRP||'C'):'T'+p.GRP;
 let WHOP=null;/* the students' classes and groups, each once */
@@ -604,6 +604,7 @@ const relId=(c,k,v)=>(k||c.id)+(v==null?'':'~'+VERS[c.id][v].n);
 /* the codes that a card, a kind (k) or a version (v) on screen stands for */
 const relIds=(c,k,v)=>v!=null?[relId(c,k,v)]:c.kinds&&!k?c.kinds.flatMap(x=>relIds(c,x)):(V=>V.length?V.map(i=>relId(c,k,i)):[relId(c,k)])(versOf(c,k));
 /* for every group that can have the card: {g, on: they have it, who: its students (a part of a class: 7_3 A, B), all, date: they get it then, pl: made for them, not released} */
+const P71=['1','1A','1B','1C'].map(G7=>({CLS:'X',GRP:'A',PGRP:'',G7}));
 function grps(c0,k,v){
   if(v==null){const V=versOf(c0,k),L=c0.kinds&&!k?c0.kinds.map(x=>grps(c0,x)):V.length?V.map(i=>grps(c0,k,i)):null;
     if(L){const m={};L.flat().forEach(x=>{const y=m[x.g];if(!y){m[x.g]={...x};return;}
@@ -611,6 +612,7 @@ function grps(c0,k,v){
   const c1=k?kcOf(c0,k):c0,c=v==null?c1:verC(c1,VERS[c0.id][v]),out=!c0.draft||(k?!(c0.kt&&c0.kt[k]):c0.relB),nodate={...c,from72:0},m={};
   if(c.hidden)return [];
   whop().forEach(p=>{const g=gkOf(c,p);if(!g)return;const x=m[g]=m[g]||{g,all:[],pn:[]};x.all.push(p);if(fits(nodate,p))x.pn.push(p);});
+  /* 7_1 has no student codes yet: its own cards show it all the same, so they can be released (Alina, Dec 29) */if(!m['71']&&isAlg1(c)&&c.g7&&c.g7.some(g=>g[0]==='1')){const all=P71.filter(p=>c.g7.includes(p.G7));m['71']={g:'71',all,pn:all};}
   return Object.keys(GN).filter(g=>m[g]).map(g=>{const {all,pn}=m[g],o=REL[relId(c0,k,v)+'@'+g],d=g==='72'&&c.from72||0,has=pn.length>0,late=d>Date.now();
     /* taken away before the date: back to the plan, they get it on that day */
     const on=o&&o.on?true:o&&!(d&&o.t<d)?false:out&&has&&!late;
@@ -5076,7 +5078,7 @@ const INFILE=new Set((`XN-PROD XS-SUM XN-QUOT XN-POW XN-PRODP-1F XN-PRODP-B XN-Q
   L-CBX-F L-WB-LOG TR-LSQ L-TAP-A D-MIX L-TAP-B ID-SIN2 ID-COS2 RS-4-2
   RS-4-3 RTF-1 RTB-1 RTB-2 RS-4-4 L-CBP-F L-CBP-B L-CBX-B L-CBR L-CBS TR-LBASE L-WB-LN L-TAP-E L-PW-F L-PW-B
   TS-1 TS-2 TS-3 TS-4 PER-REF PER-BOTH PER2-SIN T-FQ T-FDS T-FSS T-FC T-MSQ T-MDS T-HOM
-  EQ-AX1 RD-1 RD-2 RD-3 RD-4-1 SQ-EQ5 L-RW-1 L-RW-2 L-RD L-AXB L-LIM RTF-2 RTF-3 RTB-3 RTB-4 RTB-5`).split(/\s+/));
+  EQ-AX1 RD-1 RD-2 RD-3 RD-4-1 SQ-EQ5 L-RW-1 L-RW-2 L-RD L-AXB L-LIM RTF-2 RTF-3 RTB-3 RTB-4 RTB-5 D7-SGN D7-TEN D7-ORD`).split(/\s+/));
 CARDS.forEach(c=>{c.draft=!!c.tonly;});
 let REL={};try{REL=JSON.parse(localStorage.getItem('fc_released'))||{};}catch(e){}
 /* taken back for everybody (Alina, Dec 25: "unrelease for now for all"; RD-4-2, Dec 26: "Unrelease this version for now"): a release before this time
@@ -5139,7 +5141,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 29, 12:52 AM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 29, 1:50 AM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <button class="chip" id="wswb" title="Which cards a class or group gets">Who sees what</button> <select class="chip vsel" id="vsel" title="Only to look at. Nothing is saved." style="display:none"></select> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
@@ -5211,7 +5213,7 @@ function wswOpen(){const old=document.querySelector('.wsw');if(old)old.remove();
 function wswBack(on){document.querySelectorAll('.wswback').forEach(x=>x.remove());if(!on)return;const d=document.createElement('div');d.className='wswback';d.innerHTML='<button class="chip">← Back to the list</button>';d.firstChild.onclick=()=>wswOpen();$('card').insertAdjacentElement('beforebegin',d);}
 /* which groups get a card (or one version, kd): the same rule as on the card */
 function whoSet(c,kd,ver){const S=new Set();grps(c,kd,ver).forEach(x=>{if(!x.on&&!x.pl)return;const [n,p]=GN[x.g];if(p){S.add(p.trim());S.add(p+n);}else{S.add(n);x.who.forEach(q=>S.add(n+' '+q.G7[1]));}});
-  if(isAlg1(c)&&c.g7&&c.g7.some(g=>g[0]==='1'))S.add('7_1');return S;}
+  return S;}
 function wswRows(){whop();const g=(f,k)=>[...new Set(WHOP.filter(f).map(k))].sort(),rows=[];
   CARDS.filter(c=>!c.hidden&&(!V7||isAlg1(c))).forEach(c=>variants(c).forEach(x=>rows.push({sec:levelOf(c).name,o:LEVELS.indexOf(levelOf(c)),code:x.n,name:esc(x.t),rel:relOut(x),set:whoSet(c,x.kd,x.v),who:relNames(c,x.kd,x.v),
     open(){RANDQ=null;clearInterval(WAIT_T);openVar(x);}})));
