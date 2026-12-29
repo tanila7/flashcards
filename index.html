@@ -354,12 +354,14 @@ ul.pdl{margin:4px 0 2px 1.2em;padding:0;text-align:left}ul.pdl li{margin:2px 0}
 .lvsh{position:absolute;top:0;bottom:0;width:34%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:lvsh 4s ease-in-out infinite}@keyframes lvsh{0%,45%{left:-50%}85%,100%{left:125%}}@media(prefers-reduced-motion:reduce){.lvsh{display:none}}
 .lvin .du{filter:saturate(.38) brightness(.93)}.lvin .du::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(70,70,70,.2) 0 5px,transparent 5px 11px)}
 .lvbd{position:absolute;z-index:2;right:-6px;top:-14px;background:#2456d6;color:#fff;border:2px solid #fff;border-radius:12px;font-size:12px;line-height:1.3;padding:2px 8px;box-shadow:0 1px 4px rgba(0,0,0,.4);text-shadow:none;white-space:nowrap}
+.lvrs{position:absolute;z-index:2;left:-6px;top:-14px;background:#6b7280;color:#fff;border:2px solid #fff;border-radius:12px;font-size:12px;line-height:1.3;padding:2px 8px;box-shadow:0 1px 4px rgba(0,0,0,.4);text-shadow:none;white-space:nowrap}
+.lvleg.rs{display:flex}.lvleg.rs em{flex:1 1 auto}.lvleg .kcz{background:#6b7280;color:#fff;text-shadow:none;border-color:#6b7280;border-radius:12px}.lvb:has(.lvrs) .lvt{padding-top:4px}
 .lvb:has(.lvbd) .lvt{padding-top:4px}.lvt .newtag{text-shadow:none}#gonext{white-space:normal!important;text-align:left;min-width:0;max-width:100%}
 .mstep.lvred.locked,.mstep.lvb.locked{opacity:.7}.mstep.lvred.next,.mstep.lvb.next{outline:3px solid var(--accent);outline-offset:2px}
 .chap{display:flex;gap:8px;border-top:1px solid var(--line);padding:10px 0 6px}.chapt{width:110px;flex:none;font-weight:800;font-size:16px;line-height:1.2;padding-top:5px}.chapr{flex:1;min-width:0;display:flex;flex-direction:column;gap:11px}
 .srow{display:flex;gap:8px}.srowt{width:84px;flex:none;font-weight:600;font-size:14px;line-height:1.15;padding-top:6px}.srow.nol .srowt{display:none}.srow .mapsteps{flex:1;min-width:0;gap:11px 4px;align-items:flex-start}
 .srow .mwrap{gap:0;max-width:100%}.srow .mstep{min-width:0!important}.srow .mstep.lvb{padding:5px 10px 21px;font-size:13.5px;line-height:1.2;min-width:136px!important}.srow .mstep.lvb.one{padding:6px 10px;min-width:0!important}.srow .lvin u{bottom:3px;font-size:12px}.srow .thbtn{margin-left:-9px;flex:none}
-.srow .lvbd{top:-11px;right:2px;font-size:11px;padding:1px 6px}.srow .lvb:has(.lvbd) .lvt{padding-top:3px}
+.srow .lvbd{top:-11px;right:2px;font-size:11px;padding:1px 6px}.srow .lvrs{top:-11px;left:2px;font-size:11px;padding:1px 6px}.srow .lvb:has(.lvrs) .lvt{padding-top:3px}@media(max-width:560px){.srow .lvrs{left:-5px;padding:1px 5px}}.srow .lvb:has(.lvbd) .lvt{padding-top:3px}
 @media(max-width:560px){.chap{display:block;padding:5px 0 7px}.chapt{width:auto;padding:0 0 2px;font-size:17px}.srow{display:block}.srowt{width:auto;padding:0 0 9px}.srow.nol .srowt{display:none}.srow.nol .mapsteps{padding-top:7px}.chapr{gap:8px}.srow .mapsteps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.srow .mwrap{display:flex}.srow .mstep.mstep{flex:1;min-width:0!important}.srow .thbtn{margin-left:-14px}.srow .mwrap:has(.thbtn) .lvt{padding-right:5px}.srow .mwrap:has(.thbtn) .lvbd{right:6px}}
 /* ---------- the pink triangle: concurrency points (Alina, Dec 25) ---------- */
 #card:has(.cnc){min-height:0;padding:38px 8px 8px;justify-content:flex-start;cursor:default}#card:has(.cnc):not(:has(.whog)){padding-bottom:24px}body:has(#card .cnc):not(:has(#card .cnc.over)) #flip,body:has(#card .cnc) #stuckwrap,body:has(#card .cncend) #flip{display:none}#card:has(.cncend){cursor:default}.cncre{margin-top:14px;font-size:13px;padding:3px 9px}
@@ -600,6 +602,7 @@ body:has(#ctlin>.whog) #card:has(.cnc){padding-bottom:8px!important}
 <div id="codebox" style="display:none"><div class="codecard"><h2>Welcome! 👋</h2><p>Type your code:</p><input id="codein" type="text" autocomplete="off" placeholder="like abcd-1234" class="box wide"><button class="btn primary" id="codego">Start</button><div id="codemsg" class="codemsg"></div><p class="sm2">Use the code Ms. Alina gave you. Your progress is saved with your code, so you can continue on any device.</p><div class="ftcredit">Created by Alina Ter-Saakov</div></div></div>
 <script src="progress.js"></script>
 <script>
+const UPSRC=[...document.querySelectorAll('style')].map(x=>x.textContent).concat(document.currentScript.textContent);/* this page as it was loaded, to compare with the one on the website */
 /* A student's map for the teacher (Alina, Dec 28): this same page inside a closed frame. The student's code and progress come in the frame's name. In there the browser's storage is a stand-in
    that is gone with the frame, nothing can be sent and nothing can be clicked, so nothing is saved or logged */
 const VIEWN=(()=>{try{return window.parent!==window&&/^geo-view\|/.test(window.name)?JSON.parse(window.name.slice(9)):null;}catch(e){return null;}})();
@@ -6959,6 +6962,8 @@ const SRHIST=[];
 const srFar=k=>{const j=SRHIST.findIndex(x=>x!==k&&srSibs(x,k));return j<0?99:j;};
 const srSep=L=>{const f=L.filter(k=>srFar(k)>=3);if(f.length)return f;const m=Math.max(...L.map(srFar));return L.filter(k=>srFar(k)===m);};
 /* a level counts as started from the first answer in it; a card that stands in two levels and was answered in the other one doesn't start it (Alina, Dec 24) */
+/* teacher view, also a student's map in there: how many cards of a topic rest, a gray number; students don't see it (Alina, Dec 29). Counted like the bar */
+const RSON=()=>TEACHER||!!VIEWN,srRestN=id=>RSON()&&srBegun(id)?srLv(id).filter(k=>srRest(srKey(k))).length:0;
 const srBegun=id=>isDone(id)||!!((ST.lv||{})[id]||{}).total||srLv(id).some(k=>srRec(k)&&!SR_IDS.some(l=>l!==id&&srLv(l).includes(k)));
 /* cards of a level that still have to be learned there */
 const srOwn=id=>srNewOf(id).length+srCards(id).filter(k=>srDueNow(k)&&!srStore().c[k].gr).length;
@@ -7226,13 +7231,13 @@ function srBtn(s,open,next){const K=srLv(s.id),n=K.length,P=[],on=open&&srBegun(
   if(!on)P.push({c:'r',d:0,m:n});else ['y','g','l','o','r'].forEach(c=>[0,1].forEach(d=>{const m=K.filter(k=>{const r=srRec(k);return srColK(k)===c&&(/[yg]/.test(c)&&srLate(r,srKey(k))?1:0)===d;}).length;if(m)P.push({c,d,m});}));
   const all=c=>P.every(p=>c.includes(p.c)&&!p.d),one=P.length===1,cls=one&&P[0].c==='r'?'red':all('y')?'goldd':all('yg')?'green':'';let used=0;
   const parts=P.map((p,j)=>{const v=j===P.length-1?100-used:Math.round(100*p.m/n);used+=v;return `<b class="kc${p.c}${p.d?' du':''}" style="width:${100*p.m/n}%">${one||p.m/n<.14?'':`<u>${v}%</u>`}</b>`;}).join('');
-  const due=on?srDueN(s.id):0,tip=P.map(p=>`${p.m} of ${n} ${SR_WORD[p.c]}${p.d?' (late)':''}`).join(', ');
-  return `<button class="mstep lvb ${one?'one ':''}${cls} ${open?'':'locked'} ${next?'next':''}" data-id="${s.id}" title="${tip}"><i class="lvin">${parts}${one&&cls!=='red'&&cls?'<i class="lvsh"></i>':''}</i><i class="lvt">${open?'':'🔒 '}${lvIn(s)}${TEACHER&&pendUpd(s.id).length?' <i class="newtag">NEW</i>':''}</i>${due?`<i class="lvbd">${srShow(due)} to review</i>`:''}</button>`;}
+  const due=on?srDueN(s.id):0,rs=on?srRestN(s.id):0,tip=P.map(p=>`${p.m} of ${n} ${SR_WORD[p.c]}${p.d?' (late)':''}`).join(', ')+(rs?`, ${rs} resting`:'');
+  return `<button class="mstep lvb ${one?'one ':''}${cls} ${open?'':'locked'} ${next?'next':''}" data-id="${s.id}" title="${tip}"><i class="lvin">${parts}${one&&cls!=='red'&&cls?'<i class="lvsh"></i>':''}</i><i class="lvt">${open?'':'🔒 '}${lvIn(s)}${TEACHER&&pendUpd(s.id).length?' <i class="newtag">NEW</i>':''}</i>${rs?`<i class="lvrs">${rs}</i>`:''}${due?`<i class="lvbd">${srShow(due)} to review</i>`:''}</button>`;}
 /* Tracker, "Working on" */
 {const _ms=midSummary;midSummary=function(){const L=[_ms.apply(this,arguments)];try{const o=ST.sr;if(o&&o.c)SR_IDS.forEach(id=>{const C=srCards(id).map(k=>o.c[k]).filter(c=>c&&c.n);if(isDone(id)||!C.length||!srBegun(id))return;const st=STEPS.find(x=>x.id===id);
   if(st)L.push(`${lvName(st)}: ${srLv(id).filter(k=>/[yg]/.test(srColK(k))).length}/${srLv(id).length} learned, ${C.reduce((a,c)=>a+c.n,0)} cards in`);});}catch(_){}return L.filter(Boolean).join('; ');};}
 /* the color key: one line at the top of the map, the words inside the bars (Alina, Dec 24) */
-const srLegend=()=>`<div class="lvleg">${['r','o','l','g','y'].map(c=>`<em class="kc${c}">${SR_WORD[c]}</em>`).join('')}</div>`;
+const srLegend=()=>`<div class="lvleg${RSON()?' rs':''}">${['r','o','l','g','y'].map(c=>`<em class="kc${c}">${SR_WORD[c]}</em>`).join('')}${RSON()?'<em class="kcz">resting</em>':''}</div>`;
 
 /* ---------- never locked with nothing to do (Alina, Dec 28) ----------
    a. a student who has nothing to do now never has a locked topic: srFree() opens the one with the fewest cards in the way, on a tie the first one on the map. It stays open
@@ -7289,6 +7294,33 @@ function tabsPaint(){const on=TEACHER||TWO_H.has(hc(PID)),top=document.querySele
     const go=()=>{if(NETN>0&&Date.now()-t0<3000)return setTimeout(go,60);(window.top||window).location.href=u;};setTimeout(go,60);};}
 window.addEventListener('pageshow',e=>{if(e.persisted)document.querySelector('.top').classList.remove('away');});
 {const _sa=startApp;startApp=function(){const r=_sa.apply(this,arguments);tabsPaint();return r;};}
+
+/* ---------- a new version loads by itself (Alina, Dec 29) ----------
+   While the page is on the screen it asks the website every 5 minutes, also when the app comes back to the screen or to the map, if there is a newer page with other contents.
+   If so, the page is loaded again, but only on the map with nothing open on it, never in the middle of a card. Before that the progress is saved; answers and reports
+   that aren't sent yet wait in the browser and are sent afterwards. Without a connection nothing happens. At most 3 tries for one version, 10 minutes apart: no endless loading */
+let UPNEW=0,UPT=0,UPBUSY=false,UPGO=false,UPMINE=0;/* the date of the website's page that is known to be the same as this one (document.lastModified isn't used: its time zone can't be trusted) */
+const upFetch=(o,ms)=>{const c=typeof AbortController!=='undefined'?new AbortController():null,t=setTimeout(()=>{try{c&&c.abort();}catch(_){}},ms);return fetch(location.pathname,{...o,...(c?{signal:c.signal}:{})}).then(async r=>{const x=!r.ok||r.redirected?null:{at:Date.parse(r.headers.get('last-modified')||'')||0,t:o.method==='HEAD'?'':await r.text()};clearTimeout(t);return x;},e=>{clearTimeout(t);throw e;});};
+function upLook(age){if(!cloudOn()||UPNEW||UPBUSY||document.visibilityState==='hidden'||Date.now()-UPT<age)return;UPT=Date.now();UPBUSY=true;
+  upFetch({method:'HEAD',cache:'no-store'},15000).then(h=>!h||h.at<=UPMINE+5000?null:upFetch({cache:'no-cache'},60000)).then(x=>{if(!x||x.at<=UPMINE+5000||!/<\/html>\s*$/.test(x.t))return;if(UPSRC.every(p=>x.t.includes(p))){UPMINE=x.at;return;}/* only the other app has changed */UPNEW=x.at;})
+    .catch(()=>{}).then(()=>{UPBUSY=false;upGo();});}
+const upShown=q=>[...document.querySelectorAll(q)].some(e=>e.getClientRects().length>0);
+/* the map, and nothing on it that would be lost */
+const upFree=()=>cloudOn()&&CLOUD_READY&&!step&&!!ST&&document.visibilityState!=='hidden'&&!$('map').classList.contains('closed')&&!(typeof CC!=='undefined'&&CC&&CC.on)&&!VNOW&&!$('donesend')&&!upShown('#celebrate,#thdeck,.wsw,#ccmodal,#moved,#codebox,#zview')
+  &&![$('tsrch'),$('supportmsg')].some(e=>e&&e.value.trim());
+/* the progress is really in this browser, and the page will come up signed in as the same person */
+const upKept=()=>{try{saveStore();const h=location.hash.replace('#','').trim(),c=validCode(h)?h:storedCode();return localStorage.getItem('geo4_'+PID)===JSON.stringify(ST)&&(TEACHER?isTeacherC(c):c===PID);}catch(e){return false;}};
+function upGo(){if(!UPNEW||UPGO||!upFree()||!upKept())return;
+  try{const o=JSON.parse(sessionStorage.getItem('geo_up')||'{}'),n=o.v===UPNEW?o.n:0;if(n>=3||n&&Date.now()-o.t<6e5)return;}catch(e){return;}
+  UPGO=true;cloudSave(true);clogFlush();const t0=Date.now(),stop=()=>{UPGO=false;};
+  upFetch({method:'HEAD',cache:'no-store'},4000).then(h=>{if(!h||h.at<UPNEW)return stop();
+    (function go(){const w=Date.now()-t0;if(!upFree())return stop();if(CQ_BUSY&&w<8000||NETN>0&&w<500)return setTimeout(go,50);
+      if(!upKept())return stop();try{const o=JSON.parse(sessionStorage.getItem('geo_up')||'{}'),v=JSON.stringify({v:UPNEW,n:(o.v===UPNEW?o.n:0)+1,t:Date.now()});sessionStorage.setItem('geo_up',v);if(sessionStorage.getItem('geo_up')!==v)return stop();}catch(e){return stop();}
+      location.reload();setTimeout(stop,20000);})();}).catch(stop);}
+if(SAVE_URL){const _m=showMap;showMap=function(o){const r=_m.apply(this,arguments);if(o)setTimeout(()=>{upGo();upLook(60000);},0);return r;};
+ const back=()=>{upGo();upLook(20000);};document.addEventListener('visibilitychange',back);window.addEventListener('focus',back);window.addEventListener('pageshow',back);
+ document.addEventListener('click',()=>{if(UPNEW)setTimeout(upGo,0);},true);/* a message on the map was closed */
+ setInterval(()=>{upGo();upLook(3e5);},15000);}
 
 /* start */
 window.addEventListener('hashchange',()=>{location.reload();});
