@@ -248,15 +248,15 @@ sup .mo-b{margin:0 .14em}
 .iinr{font-size:19px}#card .iinr .lbox{font-size:26px;height:44px;width:min(300px,68vw)}#card .iinr .lbox::placeholder{font-size:21px}
 .tbx{position:relative}.xed.slim.tb{box-sizing:border-box}.xed.slim.tb:empty{min-height:1.5em}.cvx .deg{margin-left:-5px}.tbx .m{white-space:nowrap}
 .cvx{row-gap:8px}.cvx .xed.steps .xseg{padding:.12em .2em}
-.pertx{font:500 21px/1.75 Nunito,sans-serif;color:var(--accent);text-align:center}.pertx .tb{font-size:27px!important}.pertx .xed{font-size:1em;min-width:1.6em;vertical-align:baseline;text-align:center}.pertx .perin{white-space:nowrap}
+.pertx{font:500 21px/1.75 Nunito,sans-serif;color:var(--ink);text-align:center}.pertx .tb{font-size:27px!important}.pertx .xed{font-size:1em;min-width:1.6em;vertical-align:baseline;text-align:center}.pertx .perin{white-space:nowrap}
 /* angle cards: front and back keep every part in the same place; flipping only adds things */
 #card.ang .q,#card.ang .verdict{height:28px;margin:0;gap:8px;white-space:nowrap;display:flex;align-items:center;justify-content:center;text-align:center}
 #card.ang .q{font-size:18px}#card.ang .verdict.no{font-size:17px}#card.ang .vy{font:700 15px Nunito,sans-serif;color:var(--ink)}#card.ang .angsvg{max-width:100%}#card.ang .angbox{width:100%}
 #card.ang .angans{position:relative;display:grid;grid-template-columns:auto minmax(76px,auto) auto;grid-auto-rows:42px;gap:6px 7px;align-items:center;justify-content:center;white-space:nowrap;margin:2px 0 4px;font:25px 'Times New Roman',serif;color:var(--accent)}
-#card.ang .angans.rad{grid-auto-rows:56px}@media(max-width:520px){#card.ang .angans.rad{font-size:22px;column-gap:6px;grid-template-columns:auto minmax(68px,auto) auto}#card.ang .angans.rad .xed{min-width:64px}}#card.ang .angans .p{display:contents}
-#card.ang .angans label{text-align:right}#card.ang .angans .xed{font-size:1em;text-align:center;justify-self:center;min-width:72px;padding:.22em 5px .1em}
+#card.ang .angans.rad{grid-auto-rows:60px}@media(max-width:520px){#card.ang .angans.rad{font-size:22px;column-gap:6px;grid-template-columns:auto minmax(68px,auto) auto}#card.ang .angans.rad .xed{min-width:64px}}#card.ang .angans .p{display:contents}
+#card.ang .angans label{text-align:right}#card.ang .angans :is(label,.pu){font:500 21px Nunito,sans-serif;color:var(--ink)}#card.ang .angans .xed{font-size:1em;text-align:center;justify-self:center;min-width:72px;padding:.22em 5px .1em}
 #card.ang .angval{display:inline-flex;align-items:center;justify-content:center;line-height:1.05;min-width:64px}
-#card.ang .angval,#card.ang .angval .m *{color:var(--good)!important}#card.ang .angval small{font:700 12px Nunito,sans-serif;color:var(--bad)}
+#card.ang .angval,#card.ang .angval .m,#card.ang .angval .m *{color:var(--good)!important}#card.ang .angval small{font:700 12px Nunito,sans-serif;color:var(--bad)}
 #card.ang .angmid{min-height:44px;gap:2px;display:flex;flex-direction:column;align-items:center;justify-content:center}
 #card.ang .angmid .t2keys{margin:0;gap:6px;row-gap:2px}#card.ang .angmid .t2keys .sm{font-size:12px;line-height:1.25}#card.ang .ftr{margin-top:4px}#card.ang .angmid .msg{margin:0;font-size:14px;text-align:center}
 .t2keys{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;margin:8px 0}
@@ -345,8 +345,8 @@ sup .mo-b{margin:0 .14em}
 #card .howb{--q:color-mix(in srgb,var(--muted) 78%,transparent);font-size:9.5px;line-height:11px;font-weight:600;color:var(--q);text-decoration:none}#card .howb.howx::after{inset:-9px -7px}
 #card .howb.q1{width:14px;height:14px;font-size:9.5px;line-height:14px;font-weight:700;box-shadow:inset 0 0 0 1px var(--q)}#card .howb.q1::after{inset:-12px -9px}
 /* the "=" or "↵" beside the box: no circle and no fill, so it doesn't look like a key */
-#card .howb.hown{font-size:12px;line-height:12px;font-weight:400;color:color-mix(in srgb,var(--muted) 62%,transparent)} /* small, thin, pale (Alina, Dec 26: "= should be less visible. not as bold, not as big") */#card .howb.hown::after{inset:-15px -14px}
-#card .howb.eqp{animation:eqp 1.8s ease-in-out infinite}@keyframes eqp{0%,100%{transform:none}50%{transform:scale(1.4)}}
+#card .howb.hown{font-size:24px;line-height:24px;font-weight:400;color:color-mix(in srgb,var(--muted) 62%,transparent)} /* small, thin, pale (Alina, Dec 26: "= should be less visible. not as bold, not as big"; twice as big again: Dec 29) */#card .howb.hown::after{inset:-9px -8px}
+#card .howb.eqp{animation:eqp 1.8s ease-in-out infinite}@keyframes eqp{0%,100%{transform:none}50%{transform:scale(1.2)}}
 /* not while something else on the card asks for attention: the mission impossible message, a restriction that blinks */
 #card:has(.mimsg,.rst.blk,.cnd.blk,.xcond.blk) .howb.eqp{animation:none}@media(prefers-reduced-motion:reduce){#card .howb.eqp{animation:none;color:var(--ink)}}
 @media(hover:hover){#card .howb:not(.q1):hover{color:var(--muted)}#card .howb.howx:not(.q1):hover{text-decoration:underline}}
@@ -356,14 +356,14 @@ sup .mo-b{margin:0 .14em}
 .xed.on{border-color:var(--accent)}
 .xed.steps{border:0!important;outline:0!important;background:none!important;box-shadow:none!important;min-height:0;flex-wrap:wrap;row-gap:6px}
 .xed.steps .xsp{display:inline-flex;align-items:baseline;max-width:100%}.xed.steps .xseg{display:inline-block;text-align:center;min-width:1.6em;min-height:1.6em;padding:.25em .35em;border:1.5px solid color-mix(in srgb,var(--muted) 55%,transparent);border-radius:8px;justify-content:center;background:color-mix(in srgb,var(--accent) 7%,transparent)}
-.xed.steps.on .xsp:last-child .xseg{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.xed.steps.on .xsp:last-child .xseg{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}/* log_b |: no box, only the cursor (Alina, Dec 29) */.xed.steps.nobox .xsp .xseg{border-color:transparent!important;box-shadow:none!important;background:none!important;text-align:left;text-align-last:left;padding-left:0;min-width:4em}.ed.xed.nobox:not(.on) .caret{visibility:visible}
 .xed.steps{white-space:normal!important}.xed.steps .xsp{white-space:nowrap}.xed.steps .xeq{padding:0 .3em}.tmeq{white-space:pre}
 .cj{position:relative}.cja{display:inline-block;border-radius:8px}#card .cj .eqrow.ctr>#cjf{display:inline-flex;flex:none;white-space:nowrap}#card .cj .xed.slim[data-bx=a]:not(.steps){min-width:2.6em;text-align:center}
 .cjm{width:fit-content;max-width:100%;box-sizing:border-box;margin:10px auto 8px;padding:5px 6px 8px;border-radius:12px;background:color-mix(in srgb,var(--muted) 11%,transparent)}.cj.on .cjm{display:none}.cjt{font:600 14px/1.3 Nunito,sans-serif;color:var(--muted);text-align:center;text-wrap:balance;border-radius:6px}
 .cjr{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;font-size:22px}#card .cjr .xed.slim.tb{min-width:4.6em;font-size:22px;text-align:center;touch-action:none;background:var(--card)}.cjg{color:var(--muted);padding:7px 9px;cursor:grab;touch-action:none;display:inline-flex}
 .cjz{cursor:pointer;touch-action:none}.cj.aim .cjz{outline:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);outline-offset:-1px}.cj .cjz.over{background:color-mix(in srgb,var(--accent) 20%,transparent)}.cjp{display:inline-block;color:var(--accent);cursor:grab;border-radius:6px;background:color-mix(in srgb,var(--accent) 9%,transparent);user-select:none;-webkit-user-select:none}
 .need:is(.cjt,.cja,.cjz){animation:rdneed .4s ease-in-out 4 alternate}.cjbad,.cjbad i{color:var(--bad)}.cjq{display:inline-block;border:2px dashed var(--bad);color:var(--bad);border-radius:6px;padding:0 .35em;margin:1px 2px;font-size:.8em;line-height:1.15}.cjw{text-align:center;margin:2px 0 4px}.cjw .cylab{color:var(--bad)}
-.eqk{display:none}@media(hover:none){.eqk{display:inline-block}}
+.eqk{display:none}@media(hover:none){.eqk{display:inline-block}}.p2eq{text-align:center;margin-top:8px}@media(hover:hover){.p2eq{display:none}}body:is(.kb,.kbt) .p2eq{display:none}
 .perl{white-space:nowrap;gap:0!important;flex-wrap:nowrap!important}.perl .m{font-size:1em!important}#card .perl{font-size:min(30px,7vw)}#card .perl .xed{font-size:1em}.perl .perall{margin-left:.45em;font-size:.72em}#card .perl .perall .m{font-size:1.3em!important}.perl .xed{margin:0 3px}
 #card.ang .angans.long{display:block;white-space:normal}#card.ang .angans.long .p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 7px;margin:6px 0}#card.ang .angans .xed.steps{padding:0!important;justify-content:center;max-width:100%}#card.ang .angans .xseg{white-space:nowrap;min-width:62px;padding:.22em 5px .1em;min-height:0}#card.ang .angans.long .xseg{min-width:44px}
 .t3w+.spnote{margin-top:14px}div:has(>.t3w)+.spnote{margin-top:12px}
@@ -431,8 +431,8 @@ body.tabs .top>.who,body.tabs .top>span:not(.othertab){margin:0 0 8px auto}body.
 /* wide screens: the buttons stand in a column beside the card, always in the same place of the window: Check / Next first, "I don't know" second (Alina, Dec 25) */
 @media (min-width:1020px){
 #card .sidecol{position:absolute;left:calc(100% + 28px);top:0;width:180px}#card .sidein{position:fixed;top:12px;width:180px;display:flex;flex-direction:column;gap:10px}
-.sidein .ftr{flex-direction:column-reverse;margin:0!important}.sidein .ftr:has(#idk):not(:has(#chk)){padding-top:62px}.sidein .btn{flex:none!important;width:100%;padding:13px 10px}
-.sidein .tnav{flex-direction:column;margin:0;width:100%;padding-top:12px}
+/* every button has its own place, on fronts and backs: Check or Next, I don't know, mission impossible, Flip, Back, Skip; .sgh = a gray one that this side doesn't use (Alina, Dec 29) */
+.sidein :is(.ftr,.tnav){display:contents}.sidein .btn{flex:none!important;width:100%;box-sizing:border-box;height:49px;padding:0 10px;order:1}.sidein :is(#idk,.gh2){order:2}.sidein [data-xw],.sidein .gh3{order:3;flex:none;width:100%;box-sizing:border-box;height:46px!important;padding:0 6px}.sidein .gh3{visibility:hidden}.sidein :is(.gh1,.gh2){opacity:.35;cursor:default}.sidein .tnav .btn{height:44px}.sidein #tflip{order:4;margin-top:12px}.sidein #tback{order:5}.sidein #tskip{order:6}
 }
 @media (min-width:1020px) and (max-width:1210px){body>.wrap{margin-right:208px;min-width:0}}
 /* smaller margins everywhere (Alina, Dec 25) */
@@ -457,11 +457,11 @@ ol li,.msg li{text-wrap:pretty}#support{white-space:nowrap;font-size:min(16px,3.
 @media (min-width:700px){.card.bk-ok,.card.bk-no,.card.bk-nt{padding-top:7px}}
 /* the buttons under a card in one row, "mission impossible" between the other two (Alina, Dec 26) */
 .xkeys{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}@media(hover:hover){.xkeys.eqonly{display:none}}
-.stg{margin-left:.5em}.dgp{font-weight:700;color:var(--warnt)}.eqrow.ansT{position:relative;display:block;text-align:center;text-align-last:center;color:var(--accent)}.eqrow.ansT .al{white-space:nowrap;display:inline-block}.eqrow.ansT .m{font-size:var(--az,1.6em)}.eqrow.ansT .aw,.eqrow.ansT .aw .m{color:var(--good)}.eqrow.ansT .m *{color:inherit!important}.ansT.two .ap,.ansT.two .aq{display:block}.ansT.two .aq{margin-top:14px}.ansT.two .aj:first-child{margin-left:-.4em}.ansT.wr .al,.ansT.wr .m{white-space:normal}.aj{margin:0 .3em}.agap{display:inline-block;width:20px}.ansT.two .agap{width:0}.ansK{font:800 24px Nunito,sans-serif;color:var(--ink);margin:0 .25em}#vwbox{position:fixed;inset:0;z-index:900;background:var(--bg);display:flex;flex-direction:column}.vwh{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1.5px solid var(--line);background:var(--card)}.vwh .sm{flex:1;color:var(--muted)}.vwh .wx{border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer;padding:4px 8px}#vwbox iframe{flex:1;border:0;width:100%}body.vwon{overflow:hidden}.vsel{max-width:210px}.vwm #card{pointer-events:none}.vwm .top>span,.vwm .othertab,.vwm .brk,.vwm #support,.vwm p.sm{display:none!important}#card.dns :is(.msg,.msg .m,.wk .m){font-size:14.5px!important}#card.dns .rbx,#card.dns .rbx .m{font-size:17px!important}.ansK.sgk{font-size:18px;margin:0 .1em}.ansW.sgk{font-size:20px}.aw{white-space:nowrap}.awb{position:relative;width:fit-content;margin:0 auto}.angval{position:relative}.awf{position:absolute;box-sizing:border-box;border:2px solid var(--good);border-radius:12px;pointer-events:none}.awf.ov{border-radius:50%}.ansW{font:800 24px/1.25 Nunito,sans-serif}.ndg{font:900 23px/1.25 Nunito,sans-serif;color:var(--ink);text-align:center;margin:8px 0 4px;max-width:100%}.ansW.anss{font-size:19px}/* the answer of a True or false card (Alina, Dec 28) */.ansW.answ{font-size:38px;line-height:1.15}.eqrow.ansS .m,.eqrow.ansS .rdt{font-size:1.1em;color:var(--good)}.ansD{color:var(--good);font:30px 'Times New Roman',serif;text-align:center}.ansD span:not(.dwhy),.ansD i{color:inherit!important;font-size:1em!important}.ansD .brsvg{color:var(--good)}.ansL{font:800 24px Nunito,sans-serif}.eqrow.ansL .m{font-size:1.7em;font-weight:700;color:var(--good)!important}.eqrow.ansL .m i{color:inherit!important}.zp1{margin-top:6px;text-align:center;text-align-last:center}.dgn{margin-top:6px}.msg .wk.hasp{position:relative;padding-top:13px}.parr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}.parr path{fill:none;stroke:var(--pu1);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}.bk-ok .dgn{display:none}.ftr{position:relative}.t2keys:empty{display:none}.ftr.ans3 .btn{flex:1 1 0!important;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}.ftr.ans3 .btn.primary{border-width:1.5px 1.5px 4px;border-color:#2f6fde #2f6fde #1d4aa0}.ftr.ans3 .btn.primary:active{transform:translateY(3px);border-bottom-width:1.5px;margin-bottom:2.5px}@media(max-width:345px){.ftr.ans3 .btn{font-size:14px;padding-left:2px;padding-right:2px}}.ftr:has([data-xw]) .btn{flex:1 1 0;padding-left:4px;padding-right:4px;min-width:0;white-space:nowrap}
+.stg{margin-left:.5em}.dgp{font-weight:700;color:var(--warnt)}.eqrow.ansT{position:relative;display:block;text-align:center;text-align-last:center;color:var(--accent)}.eqrow.ansT .al{white-space:nowrap;display:inline-block}.eqrow.ansT .m{font-size:var(--az,1.6em)}.eqrow.ansT .aw,.eqrow.ansT .aw .m{color:var(--good)}.eqrow.ansT .m *{color:inherit!important}.ansT.two .ap,.ansT.two .aq{display:block}.ansT.two .aq{margin-top:14px}.ansT.two .aj:first-child{margin-left:-.4em}.ansT.wr .al,.ansT.wr .m{white-space:normal}.aj{margin:0 .3em}.agap{display:inline-block;width:20px}.ansT.two .agap{width:0}.ansK{font:800 24px Nunito,sans-serif;color:var(--ink);margin:0 .25em}#vwbox{position:fixed;inset:0;z-index:900;background:var(--bg);display:flex;flex-direction:column}.vwh{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1.5px solid var(--line);background:var(--card)}.vwh .sm{flex:1;color:var(--muted)}.vwh .wx{border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer;padding:4px 8px}#vwbox iframe{flex:1;border:0;width:100%}body.vwon{overflow:hidden}.vsel{max-width:210px}.vwm #card{pointer-events:none}.vwm .top>span,.vwm .othertab,.vwm .brk,.vwm #support,.vwm p.sm{display:none!important}#card.dns :is(.msg,.msg .m,.wk .m){font-size:14.5px!important}#card.dns .rbx,#card.dns .rbx .m{font-size:17px!important}.ansK.sgk{font-size:18px;margin:0 .1em}.ansW.sgk{font-size:20px}.aw{white-space:nowrap}.awb{position:relative;width:fit-content;margin:0 auto}.angval{position:relative}:root{--frm:#86cba9}@media(prefers-color-scheme:dark){:root{--frm:#a9e8c8}}.awrw{isolation:isolate}.awf{z-index:-1;position:absolute;box-sizing:border-box;border:2px solid var(--frm);border-radius:12px;pointer-events:none}.awf.ov{border-radius:50%}.ansW{font:800 24px/1.25 Nunito,sans-serif}.ndg{font:900 23px/1.25 Nunito,sans-serif;color:var(--ink);text-align:center;margin:8px 0 4px;max-width:100%}.ansW.anss{font-size:19px}/* the answer of a True or false card (Alina, Dec 28) */.ansW.answ{font-size:38px;line-height:1.15}.eqrow.ansS .m,.eqrow.ansS .rdt{font-size:1.1em;color:var(--good)}.ansD{color:var(--good);font:30px 'Times New Roman',serif;text-align:center}.ansD span:not(.dwhy),.ansD i{color:inherit!important;font-size:1em!important}.ansD .brsvg{color:var(--good)}.ansL{font:800 24px Nunito,sans-serif}.eqrow.ansL .m{font-size:1.7em;font-weight:700;color:var(--good)!important}.eqrow.ansL .m i{color:inherit!important}.zp1{margin-top:6px;text-align:center;text-align-last:center}.dgn{margin-top:6px}.msg .wk.hasp{position:relative;padding-top:13px}.parr{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}.parr path{fill:none;stroke:var(--pu1);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}.bk-ok .dgn{display:none}.ftr{position:relative}.t2keys:empty{display:none}.ftr.ans3 .btn{flex:1 1 0!important;min-width:0;padding-left:4px;padding-right:4px;white-space:nowrap}.ftr.ans3 .btn.primary{border-width:1.5px 1.5px 4px;border-color:#2f6fde #2f6fde #1d4aa0}.ftr.ans3 .btn.primary:active{transform:translateY(3px);border-bottom-width:1.5px;margin-bottom:2.5px}@media(max-width:345px){.ftr.ans3 .btn{font-size:14px;padding-left:2px;padding-right:2px}}.ftr:has([data-xw]) .btn{flex:1 1 0;padding-left:4px;padding-right:4px;min-width:0;white-space:nowrap}
 .ftr .key[data-xw]{flex:1 1 0;box-sizing:border-box;min-width:0;margin:0;padding:4px;font-size:16px;line-height:1.15;white-space:nowrap}.ftr .key[data-xw]:active{margin-bottom:2.5px}
 @media(max-width:619px){.ftr .key[data-xw]{flex:1 1 0;line-height:1.1}.ftr .mib{display:block}.ftr .mi2{display:none}}
 @media(max-width:345px){.ftr .key[data-xw]{font-size:14px}.ftr:has([data-xw]) .btn{font-size:14px;padding-left:2px;padding-right:2px}}
-@media(min-width:1020px){.sidein .ftr .key[data-xw]{order:-1;flex:none;width:100%;padding:9px 6px}}
+
 .mlr.mla .xed.slim.steps{min-width:0}.mlr.mla .xsp:only-child .xseg{min-width:2.4em}
 /* "How to work it out": a link next to the box, or a ? next to the card's code; the instructions open over the card */
 .cph{display:inline-block;vertical-align:middle;margin-left:3px;font:600 11px/1.15 Nunito,sans-serif;letter-spacing:0;color:var(--muted);text-align:center;white-space:nowrap;cursor:pointer}.caret+.cph{margin-left:1px}#card{touch-action:manipulation}#card .xed{-webkit-user-select:none;user-select:none}
@@ -476,7 +476,7 @@ ol li,.msg li{text-wrap:pretty}#support{white-space:nowrap;font-size:min(16px,3.
 /* checked again without a change (Alina, Dec 28) */.ndg.nfl,#card .howb.hown.nfl{animation:mifl .36s ease-in-out 4}#card .howb.hown.nfl{color:var(--ink);font-weight:800}
 /* the standard card (Alina, Dec 28): every front and back is this tall, so the buttons stay in the same row; only a card that needs more is taller. On a phone it ends above our own keyboard.
    The heights were chosen from all cards: about 9 of 10 fit. --thx = the teacher's rows (who gets the card, Back and Skip) */
-#card{--thx:0px;--std:clamp(320px,100vh - 276px,440px);--std:clamp(320px,100svh - 276px,440px)}#card:has(.whog){--thx:92px}@media(min-width:1020px){#card{--std:min(420px,100vh - 24px)}#card:has(.whog){--thx:30px}}#card:has(>.cid,>.tag>.cid){min-height:calc(var(--std) + var(--thx));box-sizing:border-box}#card:has(.cid)>.ftr{margin-top:auto}
+#card{--thx:0px;--std:clamp(320px,100vh - 276px,440px);--std:clamp(320px,100svh - 276px,440px)}#card:has(.whog){--thx:92px}@media(min-width:1020px){/* tall enough for all Trig cards but PER-REF, never taller than the window (Alina, Dec 29) */#card{--std:min(660px,100vh - 24px - var(--thx))}#card:has(.whog){--thx:30px}}#card:has(>.cid,>.tag>.cid){min-height:calc(var(--std) + var(--thx));box-sizing:border-box}#card:has(.cid)>.ftr{margin-top:auto}@media(min-width:1020px){#card:has(.cid)>.ftr:has(.tf){margin-top:16px}}
 /* only the sign is wrong: it flashes in "Yours" (Alina, Dec 28). .sgm = the place where a minus is missing */.sgw{display:inline-block;font-weight:900;animation:mifl .5s ease-in-out .5s 6}.perp{text-align:center;text-align-last:center}.sgm{display:inline-block;width:.62em;height:.95em;border:1.5px dashed currentColor;border-radius:3px;vertical-align:-.12em;margin-right:2px;animation:mifl .5s ease-in-out .5s 6}@media(prefers-reduced-motion:reduce){.ndg.nfl,.sgw,.sgm,#card .howb.hown.nfl{animation:none}}
 .mimsg::before{content:'';position:absolute;left:var(--ax,50%);top:-9px;transform:translateX(-50%);border:10px solid transparent;border-top:0;border-bottom-color:#9aa1ae}.mimsg::after{content:'';position:absolute;left:var(--ax,50%);top:-7px;transform:translateX(-50%);border:8.5px solid transparent;border-top:0;border-bottom-color:#fff}.mimsg b{font-weight:900}
 .key.miglow{box-shadow:0 0 0 4px #f5b301;animation:mifl .6s ease-in-out 3}@keyframes mifl{0%,100%{opacity:1}50%{opacity:.15}}@media(prefers-reduced-motion:reduce){.mimsg,.key.miglow{animation:none}}
@@ -531,21 +531,26 @@ const CARD_V={'ID-TC':2,'ID-TAN':1,'ID-COT':1,'E-TAN':2,'E-COT':2};
 /* (Pre-Calc cards get version 1 below, after they are made) */
 let CHG=[];
 /* a changed card leaves the "new" list when it is answered; one with several kinds, when every kind was */
-function seenNow(card){const v=updKey(card.id);if(card.vk&&CUR&&CUR.inst&&card.vk.includes(CUR.inst.kind)){updSeenAll(card.id);return;}ST.seenv=ST.seenv||{};if(card.kinds&&canReset()&&changed(card)&&CUR&&CUR.inst&&CUR.inst.kind!=null){ST.seenk=ST.seenk||{};const x=ST.seenk[card.id],k=x&&x.v===v?x.k:[];if(!k.includes(CUR.inst.kind))k.push(CUR.inst.kind);ST.seenk[card.id]={v,k};if(kOn(card).some(i=>!k.includes(i)))return;}updSeenAll(card.id);}
+function seenNow(card){const v=updKey(card.id);if(card.vk&&CUR&&CUR.inst&&card.vk.includes(CUR.inst.kind)||CUR&&CUR.inst&&(CUR.wy||[]).some(x=>x[2]&&whyT(x,CUR.inst))){updSeenAll(card.id);return;}ST.seenv=ST.seenv||{};if(card.kinds&&canReset()&&changed(card)&&CUR&&CUR.inst&&CUR.inst.kind!=null){ST.seenk=ST.seenk||{};const x=ST.seenk[card.id],k=x&&x.v===v?x.k:[];if(!k.includes(CUR.inst.kind))k.push(CUR.inst.kind);ST.seenk[card.id]={v,k};if(kOn(card).some(i=>!k.includes(i)))return;}updSeenAll(card.id);}
 /* what changed on a card, by version: shown in teacher view until the card is answered (Alina, Dec 28). Call why() right after the lines that raise CARD_V */
 const WHY={};
-const why=(ids,t)=>[].concat(ids).forEach(id=>{if(CARD_V[id])(WHY[id]=WHY[id]||[]).push([CARD_V[id],t]);});
-const whyOf=c=>TEACHER&&changed(c)&&((ST.seenv||{})[c.id]||(ST.cards[c.id]||{}).n)?[...new Set([...(WHY[c.id]||[]).filter(x=>x[0]>((ST.seenv||{})[c.id]||0)),...(WHYD[DEVK()][c.id]||[]).filter(x=>x[0]>devSeen(c.id))].map(x=>x[1]).reverse())].slice(0,3):[];
+/* g = is this version of the card (its CUR.inst) one that shows the change? Needed when only some versions do: the card then comes from the "updated" list in such a version, and the line stands only on such versions */
+const why=(ids,t,g)=>[].concat(ids).forEach(id=>{if(CARD_V[id])(WHY[id]=WHY[id]||[]).push([CARD_V[id],t,g]);});
+const whyL=c=>{const s=(ST.seenv||{})[c.id]||0,u=new Set();return changed(c)&&(s||(ST.cards[c.id]||{}).n)?[...(WHY[c.id]||[]).filter(x=>x[0]>s),...(WHYD[DEVK()][c.id]||[]).filter(x=>x[0]>devSeen(c.id))].reverse().filter(x=>!u.has(x[1])&&u.add(x[1])):[];};
+const whyT=(x,I)=>{if(!x[2])return true;try{return !!x[2](I||{});}catch(e){return false;}};
+/* the lines that are true for the version on screen, the newest three */
+const whyNow=()=>TEACHER?(CUR.wy||[]).filter(x=>whyT(x,CUR.inst)).slice(0,3).map(x=>x[1]):[];
 /* a change for phones (and tablets) or for computers only: onlyOn('phone',ids,'Front: ...') instead of raising CARD_V and why(). The mark and its line show only there,
    and only an answer there clears them: ST.seend = {phone:{card:version}, computer:{...}} (Alina, Dec 28) */
 const DEVK=()=>matchMedia('(hover:none) and (pointer:coarse)').matches?'phone':'computer';
 const CARD_D={phone:{},computer:{}},WHYD={phone:{},computer:{}};
-const onlyOn=(dev,ids,t)=>[].concat(ids).forEach(id=>{const D=CARD_D[dev],W=WHYD[dev];D[id]=(D[id]||0)+1;if(t)(W[id]=W[id]||[]).push([D[id],t]);});
+const onlyOn=(dev,ids,t,g)=>[].concat(ids).forEach(id=>{const D=CARD_D[dev],W=WHYD[dev];D[id]=(D[id]||0)+1;if(t)(W[id]=W[id]||[]).push([D[id],t,g]);});
 const devN=id=>CARD_D[DEVK()][id]||0,devSeen=id=>((ST.seend||{})[DEVK()]||{})[id]||0,devNew=id=>devN(id)>devSeen(id);
 const updSeenAll=id=>{ST.seenv=ST.seenv||{};if(CARD_V[id])ST.seenv[id]=CARD_V[id];if(devN(id)){ST.seend=ST.seend||{};(ST.seend[DEVK()]=ST.seend[DEVK()]||{})[id]=devN(id);}};
 /* the round of versions of a card that belongs to these changes */
 const updKey=id=>devNew(id)?`${CARD_V[id]||0}${DEVK()}${devN(id)}`:CARD_V[id];
-const changed=c=>canReset()&&((CARD_V[c.id]||0)>((ST.seenv||{})[c.id]||0)||devNew(c.id));
+/* a card that students have is marked only for a change that has its line, why() (Alina, Dec 29: a mark that shows nothing goes away); a draft also without one */
+const changed=c=>{const s=(ST.seenv||{})[c.id]||0;return canReset()&&((CARD_V[c.id]||0)>s&&(!!c.tonly||(WHY[c.id]||[]).some(x=>x[0]>s))||devNew(c.id));};
 /* returns the code to use, or '' if it isn't valid (teacher code exactly as typed; student codes in any case) */
 function resolve(raw){let t='';try{t=decodeURIComponent(String(raw||''));}catch(e){t=String(raw||'');}t=t.trim().replace(/^#/,'');if(!t)return '';
   if(isTeacher(t))return t;const l=t.toLowerCase();return CODE_G[hc(l)]?l:'';}
@@ -1068,14 +1073,14 @@ const SHORTK={'X-PROD':'P','X-QUOT':'Q','X-POW':'PW','X-ZERO':'Z','X-PRODP':'PP'
   'L-BB':'LB','L-B1':'L1','L-BM':'LM','L-CB':'LC','L-PR':'LP','L-QU':'LQ','L-ONE':'LO','L-INV':'LI','L-EXP':'LE','L-DOM-X':'DX','L-DOM-B':'DB','L-EQ-F':'EQF','L-EQ-B':'EQB','N-S2':'N2','N-P2':'NP2','N-S3':'N3','N-P3':'NP3','N-S0':'N0','N-P0':'NP0'};
 function shortId(id){if(SHORTK[id])return SHORTK[id];const m=id.match(/^(.+)-([FB])$/);return m&&SHORTK[m[1]]?SHORTK[m[1]]+m[2]:id;}
 /* a card opened from the "new" list says why it is there; a card with several kinds shows which kind this one is (teacher view; Alina, Dec 23) */
-const newLabel=card=>{if(!TEACHER||!CUR||CUR.card!==card)return '';const w=card.tonly&&!CUR.wasSeen?[]:CUR.why||[];return CUR.fromNew||w.length?`<div class="newl">${card.tonly&&!CUR.wasSeen?'New card':'Updated card'}</div>${w.length?`<div class="whyl">${w.map(t=>`<div>${t}</div>`).join('')}</div>`:''}`:'';};
+const newLabel=card=>{if(!TEACHER||!CUR||CUR.card!==card)return '';const w=card.tonly&&!CUR.wasSeen?[]:whyNow();return CUR.fromNew||w.length?`<div class="newl">${card.tonly&&!CUR.wasSeen?'New card':'Updated card'}</div>${w.length?`<div class="whyl">${w.map(t=>`<div>${t}</div>`).join('')}</div>`:''}`:'';};
 const kindCode=card=>TEACHER&&card.kinds&&CUR&&CUR.card===card&&CUR.inst&&CUR.inst.kind!=null?card.kinds[CUR.inst.kind]:'';
 /* the version on screen, when the classes don't get the same ones */
 const curVer=card=>TEACHER&&CUR&&CUR.card===card&&CUR.inst&&CUR.inst.ver!=null&&VERS[card.id]?CUR.inst.ver:null;
 function header(card){const vn=curVer(card);return `<div class="tag">${esc(levelOf(card).name)}</div><div class="cid" role="button" title="Copy">${kindCode(card)||shortId(card.id)}${vn==null?'':' '+VERS[card.id][vn].n}</div>${newLabel(card)}${TEACHER?`<div class="whog" data-id="${card.id}" data-k="${kindCode(card)}" data-v="${vn==null?'':vn}">${relNames(card,kindCode(card),vn,true)}</div>`:''}`;}
 /* a version left on screen before its kind stopped being this student's: a new one is made */
 const keptOK=card=>{/* left before the card changed: its old back would come back with it (Alina, Dec 28) */if(ST.kept[card.id]&&ST.kept[card.id].cv!==CARD_V[card.id])return false;const o=ST.kept[card.id]&&ST.kept[card.id].inst,v=o&&o.v;if(!v)return true;if(o.kz&&o.kz.dec===1&&NODEC.includes(card.id))return false;if(card.kinds&&!(v.kind!=null&&kOn(card).includes(v.kind)))return false;return !VERS[card.id]||verOK(card,verOf(card,v,o.kz));};
-function showCard(card,preview){RELJT=null;if(UPDATE&&!preview&&!TEACHER){showUpdate();return;}REFK=-1;if(!preview&&FORCE){if(card.id===FORCE.id)FORCE=null;else FORCE.n--;}$('card').classList.remove('plain','ang','bk-ok','bk-no','bk-nt');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);if(!preview){SEEN1.add(card.id);if(RECENT[0]!==card.id)RECENT.unshift(card.id);RECENT.length=Math.min(RECENT.length,8);}CUR={card,why:whyOf(card),fromNew:!preview&&CHG.includes(card.id),T:null,typed:'',t0:Date.now(),made:{},kept:!preview&&!TEACHER&&ST.kept&&keptOK(card)&&ST.kept[card.id]||null};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;CUR.wasSeen=!!((ST.seenv||{})[card.id]||(ST.cards[card.id]||{}).n);
+function showCard(card,preview){RELJT=null;if(UPDATE&&!preview&&!TEACHER){showUpdate();return;}REFK=-1;if(!preview&&FORCE){if(card.id===FORCE.id)FORCE=null;else FORCE.n--;}$('card').classList.remove('plain','ang','bk-ok','bk-no','bk-nt');$('card').classList.toggle('pc',card.cls==='P'||!!card.xe||!!card.R);if(!preview){SEEN1.add(card.id);if(RECENT[0]!==card.id)RECENT.unshift(card.id);RECENT.length=Math.min(RECENT.length,8);}CUR={card,wy:whyL(card),fromNew:!preview&&CHG.includes(card.id),T:null,typed:'',t0:Date.now(),made:{},kept:!preview&&!TEACHER&&ST.kept&&keptOK(card)&&ST.kept[card.id]||null};PREVIEW=preview==='list'?'list':!!preview;lastShown=card.id;CUR.wasSeen=!!((ST.seenv||{})[card.id]||(ST.cards[card.id]||{}).n);
   const el=$('card');
   if(card.R){CUR.noSched=false;card.R.show(card);return;}
   if(card.cls==='P'||card.xe){xShow(card);return;}
@@ -1208,7 +1213,7 @@ function cyFit(root){root.querySelectorAll('.ansT').forEach(e=>{const K=e.closes
     e.querySelectorAll('.mbr').forEach(x=>x.remove());e.querySelectorAll('.mwrap').forEach(x=>x.classList.remove('mwrap'));e.classList.remove('two','wr');e.querySelectorAll('.aw').forEach(a=>a.style.margin='0 .3em');
     const wd=()=>Math.max(...[...l.children].concat(l).map(c=>Math.max(c.getBoundingClientRect().width,c.scrollWidth||0))),set=z=>e.style.setProperty('--az',z.toFixed(2)+'em'),fit=(z,lo)=>{for(;z>=lo;z-=.07){set(z);if(wd()<=w)return true;}return false;};
     /* one line with letters down to 1.15, or two lines */
-    if(!fit(1.6,l.querySelector('.ap')?1.13:1)&&(e.classList.add('two'),!fit(1.6,1)))e.classList.add('wr');});frameAns(root);root.querySelectorAll('.cy3').forEach(e=>{const y=e.querySelector(':scope>.cyy'),c=e.querySelector(':scope>.cyc');if(!y||!e.clientWidth)return;const r=y.querySelector('.cyr'),l=y.querySelector('.cylab'),set=z=>{r.style.fontSize=l.style.fontSize=z+'px';},W=e.clientWidth;
+    if(!fit(1.6,l.querySelector('.ap')?1.13:1)&&(e.classList.add('two'),!fit(1.6,1))&&!fit(1,.65)/* four factors on a phone: smaller letters rather than two lines */)e.classList.add('wr');});frameAns(root);root.querySelectorAll('.cy3').forEach(e=>{const y=e.querySelector(':scope>.cyy'),c=e.querySelector(':scope>.cyc');if(!y||!e.clientWidth)return;const r=y.querySelector('.cyr'),l=y.querySelector('.cylab'),set=z=>{r.style.fontSize=l.style.fontSize=z+'px';},W=e.clientWidth;
     if(c&&!e.dataset.und){e.classList.remove('und');e.classList.add('mz');const side=(W-c.offsetWidth)/2;let z=16;set(z);while(z>13&&y.offsetWidth>side)set(--z);const fits=y.offsetWidth<=side;e.classList.remove('mz');if(fits)return;e.classList.add('und');}
     set(16);e.classList.add('mz');let z=16;while(z>13&&y.offsetWidth>W)set(--z);l.style.fontSize='16px';if(y.offsetWidth>W)y.classList.add('wr');e.classList.remove('mz');});}
 /* the frame around the answer (.aw), as big as what is written in it */
@@ -1219,7 +1224,7 @@ function frameAns(root){root.querySelectorAll('.awf').forEach(e=>e.remove());con
     if(x.oval){const ry=h/2+fs*.27;x.ox=Math.max((w/2)/Math.sqrt(1-Math.pow(h/2/ry,2))+fs*.02-w/2,ry*1.12-w/2);x.oy=ry-h/2;}else{x.ox=Math.max(7,fs*.28);x.oy=Math.max(5,fs*.2);}x.a.style.margin=`0 ${(x.ox+3).toFixed(1)}px`;});
   /* room for the frame above and below the row */
   A.forEach(x=>{const p=I(x),R=x.row.getBoundingClientRect(),c=getComputedStyle(x.row),up=R.top-(p.t-x.oy)+1,dn=p.b+x.oy-R.bottom+1;if(x.row.matches('.angval'))return;if(up>0)x.row.style.paddingTop=Math.ceil(parseFloat(c.paddingTop)+up)+'px';if(dn>0)x.row.style.paddingBottom=Math.ceil(parseFloat(c.paddingBottom)+dn)+'px';});
-  A.forEach(x=>{const z=I(x),S=x.row.getBoundingClientRect(),d=document.createElement('span');d.className='awf'+(x.oval?' ov':'');d.setAttribute('aria-hidden','true');d.style.cssText=`left:${(z.l-x.ox-S.left).toFixed(1)}px;top:${(z.t-x.oy-S.top).toFixed(1)}px;width:${(z.r-z.l+2*x.ox).toFixed(1)}px;height:${(z.b-z.t+2*x.oy).toFixed(1)}px`;x.row.appendChild(d);});}
+  A.forEach(x=>{const z=I(x),S=x.row.getBoundingClientRect(),d=document.createElement('span');d.className='awf'+(x.oval?' ov':'');x.row.classList.add('awrw');/* behind the answer (Alina, Dec 29) */d.setAttribute('aria-hidden','true');d.style.cssText=`left:${(z.l-x.ox-S.left).toFixed(1)}px;top:${(z.t-x.oy-S.top).toFixed(1)}px;width:${(z.r-z.l+2*x.ox).toFixed(1)}px;height:${(z.b-z.t+2*x.oy).toFixed(1)}px`;x.row.appendChild(d);});}
 /* a wrong answer that is right except for its sign (Alina, Dec 28): the sign flashes in "Yours"; a missing minus is an empty place in front. Not for signs inside an exponent or a longer sum */
 function sgnFlash(K,s,want){const y=K.querySelector('.cyr'),W=K.querySelectorAll('.ansT .aw');if(!y||W.length!==1||y.querySelector('.sgw,.sgm'))return;
   const PX=/^[a-zα]?(=|[≥≤<>])/,cut=h=>{let t=mCanon(h).replace(/[*°]/g,'');const p=(t.match(PX)||[''])[0];t=t.slice(p.length);const n=/^[⟨(]*-/.test(t);return {p,n,a:n?t.replace('-',''):t};},A=cut(y.innerHTML),B=cut(W[0].innerHTML);
@@ -1256,13 +1261,15 @@ function ansTop(K,card){const V=K.querySelector(':scope>.verdict');if(!V)return;
   const T=document.createElement('div');T.innerHTML=ansR(A,Y,good,w,P,j,t);
   if(cy){if(!drop)cy.before(row);cy.remove();}else if(drop)row.remove();
   V.after(...T.childNodes);}
-function finish(ok,typed){const card=CUR.card,el=$('card'),idk=typed==="(I don't know)",nt=idk&&!ok&&!!NORULE[card.id];CUR.fin=true;CUR.okNow=!!ok;if(!PREVIEW){if(ST.kept)delete ST.kept[card.id];if(sqOn()&&card.set===38)sqCount(card,ok);}
+function finish(ok,typed){const card=CUR.card,el=$('card'),fl=!!CUR.flip,idk=typed==="(I don't know)"||fl,nt=idk&&!ok&&!!NORULE[card.id];CUR.fin=true;CUR.okNow=!!ok;if(!PREVIEW){if(ST.kept)delete ST.kept[card.id];if(sqOn()&&card.set===38)sqCount(card,ok);}
   if(!PREVIEW&&!CUR.noSched){const now=Date.now();const s=cs(card.id);const dueB=dueCount(now);/* from the "new" list, a card that isn't due keeps its schedule (Alina, Dec 23) */const early=CUR.fromNew&&s.mode!=='new'&&!s.again&&!isDue(s,now);if(!early){if(s.mode==='new'){const k=todayKey();ST.intro[k]=(ST.intro[k]||0)+1;}if(nt)idkLater(s,now);else{if(card.gate1&&CUR.inst&&CUR.inst.first)gateRun(s,'g1',ok,now,card.gate1);schedule(s,ok,now,card);}REPEAT=s.again?card.id:null;}if(nt){}else if(card.kinds&&CUR.inst&&CUR.inst.kind!=null)kLearn(card.id,CUR.inst.kind,ok);if(CUR.kz&&!nt)Object.entries(CUR.kz).forEach(([d,k])=>{kLearn(card.id+':'+d,k,ok);easyStep(card,d,k,ok);});if(!TEACHER)sessRec(card,nt?null:ok,now,CUR.t0);if(CARD_V[card.id])seenNow(card);saveStore();
     clogAdd({q:card.set===1||card.set===5?`${card.f||card.side} (${CUR.T.side.CA},${CUR.T.side.CB},${CUR.T.side.AB})`:card.id,t:now,level:logLevel(card),card:card.id,res:nt?"I don't know":ok?'right':'wrong',typed,
       /* for the parents' daily report: seconds on this card (at most 8), due cards before and after this answer */
       sec:Math.round(Math.min(8000,Math.max(0,now-(CUR.t0||now)))/100)/10,dueB,dueA:dueCount(now)});}
   /* opened from the teacher bar: an answer takes the card off the "updated" list too; the schedule and progress stay as they are (Alina, Dec 24) */
   if(PREVIEW&&canReset()&&!CUR.noSched&&(CARD_V[card.id]||devN(card.id))){seenNow(card);saveStore();}
+  /* "Flip" in teacher view: counted as right above, but the back is the one of a card without an answer (Alina, Dec 29) */
+  if(fl){ok=false;CUR.okNow=false;}
   let body='';
   const WORD={opp:'opposite',adj:'adjacent',hyp:'hypotenuse'};
   /* SOH CAH TOA answered wrong: the student's letters, wrong ones in red */
@@ -1293,9 +1300,9 @@ function finish(ok,typed){const card=CUR.card,el=$('card'),idk=typed==="(I don't
   const dotNote=((card.cls==='P'||card.xe)&&ok?xNote():'')+(card.xe?spNote(card):'');
   const sc=!PREVIEW&&card.streak?ST.cards[card.id]:null;const streak=sc?(sc.mode==='done'?`<div class="yours">🏁 ${card.streak} in a row — you won't see this card again!</div>`:ok?`<div class="yours">${sc.st} of ${card.streak} in a row</div>`:''):'';
   ED=null;XE=null;
-  el.innerHTML=header(card)+`<div class="verdict ${nt?'nt':ok?'ok':'no'}">${nt?(NORULE[card.id]===2?"This one can't be factored":'There is no rule for this one'):card.R&&card.R.verdict?card.R.verdict(card,ok):ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div class="t2remind" style="margin:4px 0 10px">Tangent and cotangent are reciprocals.</div>':''}${inAbsNote(ok)}${plainNote(ok)}${simpNote(ok)}${unfNote(ok,idk)}${dotNote}${streak}${body}
+  el.innerHTML=header(card)+`<div class="verdict ${nt||fl?'nt':ok?'ok':'no'}">${fl?'Flipped':nt?(NORULE[card.id]===2?"This one can't be factored":'There is no rule for this one'):card.R&&card.R.verdict?card.R.verdict(card,ok):ok?'✓ Correct!':CUR.noSched?'Answer in the same units':'✗ Not quite'}</div>${card.id==='ID-TC'?'<div class="t2remind" style="margin:4px 0 10px">Tangent and cotangent are reciprocals.</div>':''}${inAbsNote(ok)}${plainNote(ok)}${simpNote(ok)}${unfNote(ok,idk)}${dotNote}${streak}${body}
     <div class="ftr"><button class="btn primary" id="nx">${PREVIEW==='list'?(RANDQ?'Done':'Close preview'):'Next'}</button></div>`;
-  const sgS=(card.cls==='P'||card.xe)&&!CUR.word?xside(card).want:'';ansTop(el,card);if(!ok&&!idk&&!CUR.word)sgnFlash(el,CUR.lastS,sgS);el.classList.add(nt?'bk-nt':ok?'bk-ok':'bk-no');if(!nt)el.insertAdjacentHTML('beforeend',`<div class="bkflash" style="color:var(--${ok?'good':'bad'})">${ok?'✓':'✗'}</div>`);
+  const sgS=(card.cls==='P'||card.xe)&&!CUR.word?xside(card).want:'';ansTop(el,card);if(!ok&&!idk&&!CUR.word)sgnFlash(el,CUR.lastS,sgS);el.classList.add(nt||fl?'bk-nt':ok?'bk-ok':'bk-no');if(!nt&&!fl)el.insertAdjacentHTML('beforeend',`<div class="bkflash" style="color:var(--${ok?'good':'bad'})">${ok?'✓':'✗'}</div>`);
   if(PREVIEW==='list'&&RANDQ&&RANDQ.length)$('nx').textContent=`Next ${RANDN}card (${RANDQ.length} left)`;
   $('nx').onclick=e=>{/* Next has just taken the place of Check: the second click of a double click doesn't count */if(e.detail&&WIDE.matches&&Date.now()-FINT<500)return;const wasP=PREVIEW==='list';if(wasP&&RANDQ){if(RANDQ.length)nextInQ();else endQ();return;}RANDQ=null;PREVIEW=false;if(wasP)showHome();else go();};setTimeout(()=>$('nx')&&$('nx').focus({preventScroll:true}),30);paintStats();}
 
@@ -1316,8 +1323,8 @@ const NODEC=['T7-RT','SQ-ADD','R-ABS-G','R-SQA-F','SQ-EQ5','AV-EXP','AV-EQ','AV-
 const dDig=x=>dn(Math.abs(x)).replace('.','').replace(/^0+|0+$/g,'').length,dHard=(a,b)=>Math.min(dDig(a),dDig(b))>1||Math.max(dDig(a),dDig(b))>2;
 /* dividing by a decimal: both parts times 2 or 4 (Alina, Dec 28), 0 for eighths: they become fractions */
 const dMul=b=>qI(b*2)?2:qI(b*4)?4:0;
-const decNew=()=>!!(CUR&&CUR.fromNew&&!VF.id&&CUR.card&&DECN.has(CUR.card.id)&&!SHOWV[CUR.card.id]);
-function DCM(w){const k=kDim('dec',w||[1,1]);if(CUR&&CUR.fromNew&&CUR.card&&DECN.has(CUR.card.id)&&!SHOWV[CUR.card.id]){CUR.kz.dec=1;return true;}return k===1;}
+const DECT=I=>/\d\.\d/.test(JSON.stringify([I.L,I.q,I.sub,I.P,I.top,I.den])),decNew=()=>!!(CUR&&(CUR.tst||[]).some(x=>x[2]===DECT)&&!(CUR.tj>300));
+function DCM(w){const k=kDim('dec',w||[1,1]);if(decNew()){CUR.kz.dec=1;return true;}return k===1;}
 function dDim(d,base,k){const x=kDim(d,base);if(decNew()&&base[k]){CUR.kz[d]=k;return k;}return x;}
 /* a decimal and the fraction it is: [text, top, bottom] */
 const D8=[['0.5',1,2],['0.25',1,4],['0.75',3,4],['0.125',1,8],['0.375',3,8],['0.625',5,8],['0.875',7,8]],D8B=[...D8,['1.5',3,2],['2.5',5,2],['1.25',5,4],['0.2',1,5]];
@@ -1359,7 +1366,7 @@ const I_=s=>s.replace(/([a-z])/g,'<i>$1</i>');
 const TPOW=()=>({root:[{t:'b',v:'a',p:'',lock:true}],pw:0,expOnly:true});           /* a^[ ] : only the power is typed */
 const TROOT=()=>({root:[{t:'rad',idx:'',in:[],lock:true,noidx:true}],cur:'rad'});
 const TFRAC=()=>({root:[{t:'frac',n:[],d:[],lock:true}],cur:'n',home:'root'});  /* [ ] over [ ] */      /* √[ ] */
-const TLOGARG=b=>()=>({root:[{t:'log',lock:true,base:[{t:'v',v:b,lock:true}],arg:[]}],cur:'arg'});   /* log_b [ ] */
+const TLOGARG=b=>Object.assign(()=>({root:[{t:'log',lock:true,base:[{t:'v',v:b,lock:true}],arg:[]}],cur:'arg'}),{nobox:1});   /* log_b [ ] */
 const TLOGBASE=a=>()=>({root:[{t:'log',lock:true,base:[],arg:[{t:'v',v:a,lock:true}],free:true}],cur:'base'}); /* log_[ ] a */
 const XRULES=[
   {k:'PROD',
@@ -1492,12 +1499,21 @@ function tanWhy(f){const R='#dc2626',G='#16a34a',cl=(c,h)=>`<span style="color:$
     <text x="95" y="120" font-size="17" font-style="italic" fill="${G}" font-family="Times New Roman" text-anchor="middle">b</text><text x="180" y="70" font-size="17" font-style="italic" fill="${R}" font-family="Times New Roman">a</text><text x="86" y="56" font-size="17" font-style="italic" fill="var(--ink)" font-family="Times New Roman">c</text></svg>`;
   const row=f==='tan'?M(fnH('tan')+' = '+fr(a,b)+' = '+fr(fr(a,c),fr(b,c))+' = '+fr(cl(R,fnH('sin')),cl(G,fnH('cos')))):M(fnH('cot')+' = '+fr(b,a)+' = '+fr(fr(b,c),fr(a,c))+' = '+fr(cl(G,fnH('cos')),cl(R,fnH('sin'))));
   return `${svg}<div class="msg" style="margin:0">Why: divide the top and the bottom of the definition fraction by the hypotenuse <i>c</i>:</div><div class="eqrow ctr" style="font-size:20px">${row}</div>`;}
-/* periods: f(α ± 2π), f(±2π + α) (π for tan and cot); answer with a button: f α */
+/* periods: f(α ± 2π), f(±2π + α) (π for tan and cot); the answer f α is typed, with the four functions as keys (Alina, Dec 29) */
+const P2F=['sin','cos','tan','cot'];
+/* any correct answer: the same value for every angle, with no work left */
+const p2ok=(f,s)=>{if(s===f+'a')return true;try{if(s.includes('=')||gxOne(s,trTree))return false;const x=trTree(s),W=trTree(f+'a');return !GX.todo(x).length&&TRA.every(e=>{const u=GX.val(x,e),v=GX.val(W,e);return Math.abs(u-v)<1e-10*Math.max(1,Math.abs(u));});}catch(e){return false;}};
+const p2unf=(f,s)=>{try{const x=trTree(s),W=trTree(f+'a');return TRA.every(e=>{const u=GX.val(x,e),v=GX.val(W,e);return Math.abs(u-v)<1e-10*Math.max(1,Math.abs(u));})?UNF+'simplify it.':'';}catch(e){return '';}};
 const R_PER2={show(card){const f=card.f,P=f==='tan'||f==='cot'?'π':'2π',forms=[`<i>α</i> + ${P}`,`<i>α</i> − ${P}`,`${P} + <i>α</i>`,`−${P} + <i>α</i>`];const g=CUR.inst=RU('inst',()=>({form:forms[kDim('form',[1,1,1,1])]}));
-    $('card').innerHTML=header(card)+`<div class="eqrow bl" style="font-size:28px"><span class="m" style="white-space:nowrap">${f}(${g.form}) =</span></div>
-      <div class="chs" style="flex-direction:row;flex-wrap:wrap;justify-content:center">${['sin','cos','tan','cot'].map(h=>`<button class="btn chb" style="width:auto;min-width:72px;padding:10px 12px;white-space:nowrap" data-h="${h}"><span class="m" style="font-size:22px">${h} <i>α</i></span></button>`).join('')}</div>`;
-    document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{CUR.ph=b.dataset.h;finish(CUR.ph===f,CUR.ph+' α');});},
-  answer(card){const f=card.f,g=CUR.inst,P=f==='tan'||f==='cot'?'π':'2π';return `${ansR(f+' <i>α</i>',CUR.ph&&CUR.ph!==f?M(CUR.ph+' <i>α</i>'):'',false,0,`${f}(${g.form})`)}${YB(`The period of ${M(f)} is ${M(P)}.`)}<div class="msg">Adding or subtracting ${M(P)} doesn't change the value.</div>${perMore()}`;},yours(){return '';}};
+    xNew(null);XE.trig=P2F;XE.fpar=true;XE.steps=true;
+    $('card').innerHTML=header(card)+`<div class="eqrow bl" style="font-size:28px"><span class="m" style="white-space:nowrap">${f}(${g.form}) =</span>
+      <div class="xwrap"><div class="ed xed slim steps" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div></div>
+      <div class="keys fgrid" id="keys" style="grid-template-columns:repeat(4,minmax(0,1fr))">${P2F.map(h=>`<button class="key" data-xk="fn:${h}:">${M(fnH(h))}</button>`).join('')}</div><div class="p2eq">${EQKEY}</div>${t2Ftr}`;
+    xPaint();xBind();
+    $('chk').onclick=()=>{if(!XE.root.length){$('xin').focus();return;}const s=xTrigStr(),ok=p2ok(f,s);CUR.p2s=s;CUR.p2h=M(xHTML(lastSeg(),false))||'(empty)';CUR.unf=ok?'':p2unf(f,s);finish(ok,s.replace(/(sin|cos|tan|cot)(\^\d+)?a/g,'$1$2 α'));};
+    $('idk').onclick=()=>finish(false,"(I don't know)");},
+  answer(card){const f=card.f,g=CUR.inst,P=f==='tan'||f==='cot'?'π':'2π';return `${ansR(f+' <i>α</i>',CUR.cyY,CUR.okNow,0,`${f}(${g.form})`)}${YB(`The period of ${M(f)} is ${M(P)}.`)}<div class="msg">Adding or subtracting ${M(P)} doesn't change the value.</div>${perMore()}`;},
+  okY(card){return CUR.p2s===card.f+'a'?'':CUR.p2h||'';},yours(){return CUR.p2h||'';}};
 ['sin','cos','tan','cot'].forEach(f=>{const c={id:'PER2-'+f.toUpperCase(),set:34,f,R:R_PER2,tonly:true};CARDS.push(c);});
 /* ===== new log cards (Dec 16 draft; teacher-only until released) ===== */
 /* parentheses only where the argument needs them: a sum, a difference, a negative number, a product (Alina, Dec 24) */
@@ -1541,7 +1557,7 @@ addP({id:'L-CBS',set:22,spec:{q:'Write with a single variable in the base.',L:LG
 const SPLITR='The splitting rule only works for multiplication and division.';
 /* the same sentences on every back (Alina, Dec 24) */
 const BIGSQ=w=>`<div>Factor out the biggest perfect ${w}.</div>`; /* Alina, Dec 28 */
-const YB=t=>`<div class="t2remind">${t}</div>`,YNEG=YB('The square root of a negative number is undefined.'),YSQ=YB(BIGSQ('square')),YCUB=YB(BIGSQ('cube')),YZERO=YB("We don't divide by zero.");
+const YB=t=>`<div class="t2remind">${t}</div>`,YNEG=YB('The square root of a negative number is undefined.'),YSQ=BIGSQ('square'),YCUB=BIGSQ('cube'),YZERO=YB("We don't divide by zero.");
 const TRAP=(id,set,L,note,cmp)=>addP({id,set,spec:{gen:()=>{const o=pm();return {q:'Simplify.',L:L(o),R:WD("can't be simplified"),A:['cant'],note:note(o),cmp:cmp?cmp(o):''};}}});
 addP({id:'TR-LSQ',set:22,spec:{q:'Simplify.',L:`<span class="lg">log<span class="lss"><span>2</span><span>${vi('b')}</span></span></span><span class="lgarg">${vi('a')}</span>`,R:WD("can't be simplified"),A:['cant'],note:"The square of a logarithm can't be simplified and is treated as is."}});
 TRAP('TR-LARG',22,o=>LG(vi('b'),`(${vi('a')} ${o} ${vi('c')})`),o=>`There is no rule for the logarithm of a ${o==='+'?'sum':'difference'}.`,
@@ -1797,8 +1813,8 @@ addP({id:'T-FX',set:24,spec:{pow:true,gen:()=>{const v=VL(1)[0],m=rnd(3,7),n=rnd
   const vp=(k)=>k===1?`${v}`:`${v}^{${k}}`,H=k=>k===1?vi(v):XP(v,String(k));
   const want=`${vp(n)}*[${vp(d)}${pl?'+':'-'}1]`;
   /* the answer goes on where it is a difference of squares: x²(x² − 1) = x²(x − 1)(x + 1), x(x⁴ − 1) = x(x² + 1)(x − 1)(x + 1), x(x⁶ − 1) = x(x³ − 1)(x³ + 1) (Alina, Dec 28) */
-  const P=(k,o)=>`(${H(k)} ${o} 1)`,ds=pl||d%2?[]:d===4?[`${H(n)}${P(2,'−')}${P(2,'+')}`,`${H(n)}${P(1,'−')}${P(1,'+')}${P(2,'+')}`]:[`${H(n)}${P(d/2,'−')}${P(d/2,'+')}`];
-  const I={q:'Factor the expression.',L:`${H(m)} ${pl?'+':'−'} ${H(n)}`,R:ds[ds.length-1]||`${H(n)}(${H(d)} ${pl?'+':'−'} 1)`,A:[],want,
+  const P=(k,o)=>`(${H(k)} ${o} 1)`,cb=d===3||d===6,/* x³ ∓ 1 and x⁶ ± 1 are factored to the end too (Alina, Dec 29) */Q=(k,o)=>`(${H(2*k)} ${o==='−'?'+':'−'} ${H(k)} + 1)`,ds=d===3?[`${H(n)}${P(1,pl?'+':'−')}${Q(1,pl?'+':'−')}`]:d===6?(pl?[`${H(n)}${P(2,'+')}${Q(2,'+')}`]:[`${H(n)}${P(3,'−')}${P(3,'+')}`,`${H(n)}${P(1,'−')}${Q(1,'−')}${P(1,'+')}${Q(1,'+')}`]):pl||d%2?[]:d===4?[`${H(n)}${P(2,'−')}${P(2,'+')}`,`${H(n)}${P(1,'−')}${P(1,'+')}${P(2,'+')}`]:[`${H(n)}${P(d/2,'−')}${P(d/2,'+')}`];
+  const I={cb,q:'Factor the expression.',L:`${H(m)} ${pl?'+':'−'} ${H(n)}`,R:ds[ds.length-1]||`${H(n)}(${H(d)} ${pl?'+':'−'} 1)`,A:[],want,
     form:/^([a-z](\^\{\d+\})?\[[^\[\]]+\]|\[[^\[\]]+\][a-z](\^\{\d+\})?)$/,extra:t=>/[+-]1\]|\[-?1[+-]/.test(t),
     note:(()=>{const o=pl?'+':'−',F=RB(H(n));return RBX([`${H(m)} ${o} ${H(n)}`,`${F}·${H(d)} ${o} ${F}`,`${F}·${H(d)} ${o} ${F}·1`,RBD,`${F}·(${H(d)} ${o} 1)`,`${H(n)}(${H(d)} ${o} 1)`,...ds]);})()};I.check=vcheck(I);return I;}}});
 /* tap cards (Alina, Dec 18): tap the radicand or the index of a root; tap the base, the exponent or the argument of a logarithm (teacher-only) */
@@ -2039,6 +2055,7 @@ function xType0(ch){
   /* trig cards: sin, cos… typed letter by letter; ^ opens the power of the function before the cursor; the power takes digits only */
   if(XE.trig){
     if(XE.pw){if(/^[0-9]$/.test(ch)){xPwType(ch);return;}XE.pw=null;}
+    if(XE.fpar&&/^[()α]$/.test(ch)){XE.buf='';return;}/* sin(α) typed with parentheses: α is there already */
     if(/^[a-z]$/.test(ch)){const nb=XE.buf+ch,F=XE.trig;
       if(F.some(f=>f.startsWith(nb))){if(F.includes(nb)){XE.buf='';xFn(nb,'');}else XE.buf=nb;}else XE.buf=F.some(f=>f.startsWith(ch))?ch:'';return;}
     XE.buf='';
@@ -2472,7 +2489,10 @@ function lineWhy(I,s){try{const L=lineSols(s);if(!Array.isArray(L)||!L.some(a=>a
 /* boxes for periods and triangle sides: right once the work left is done */
 const boxUnf=(ok,near,n)=>!ok&&near?UNF.replace('value',n>1?'values':'value')+(n>1?'simplify them.':'simplify it.'):'';
 const unfNote=(ok,idk)=>!ok&&!idk&&!CUR.word&&CUR.unf?`<div class="t2remind" style="margin:4px 0 10px"><div>${CUR.unf}</div></div>`:'';
-function xCheck(card){XFL={};const s=xStr(lastSeg());/* step cards: only the last part after = is the answer */const dot=s.includes('*');const S=xside(card),s2=s.replace(/\*/g,'');let ok=S.check?S.check(s2,s):S.A.includes(s2);
+/* a multiplication sign that stands between two numbers, 4·3⁴, is needed, so it gets no "next time you don't need it" (Alina, Dec 29) */
+const DOTL=/(\d|\d\^\{[^{}]*\}|\[-?\d+\]\^\{[^{}]*\}|\(\d+\)\/\(\d+\)|\[\(\d+\)\/\(\d+\)\](\^\{[^{}]*\})?)$/,DOTR=/^(\d|\(\d+\)\/\(\d|\[-?\d+\]\^|\[\(\d+\)\/\(\d+\)\])/,
+  dotX=s=>[...s].some((c,i)=>c==='*'&&!(DOTL.test(s.slice(0,i))&&DOTR.test(s.slice(i+1))));
+function xCheck(card){XFL={};const s=xStr(lastSeg());/* step cards: only the last part after = is the answer */const dot=dotX(s);const S=xside(card),s2=s.replace(/\*/g,'');let ok=S.check?S.check(s2,s):S.A.includes(s2);
   /* extra parentheses that change nothing: around one letter or number, or around the whole answer */
   if(!ok){const un=t=>{let u=t.replace(/\(([a-z]|\d+)\)(?!\^)/g,'$1');const m=u.match(/^\((.*)\)$/);if(m){let d=0,okk=true;for(const c of m[1]){if(c==='(')d++;if(c===')'){d--;if(d<0){okk=false;break;}}}if(okk&&d===0)u=m[1];}return u;};const u2=un(s2),u1=un(s);if(u2!==s2)ok=S.check?S.check(u2,u1):S.A.includes(u2);}
   const pl=!!(CUR&&CUR.plainOk),g=gxCheck(card,pl?{...S,plainHit:1}:S,s,ok);ok=g.ok;if(CUR){CUR.simp=!!g.simp;CUR.myOk=ok;CUR.unf=ok?'':gxWhy(card,S,s);}
@@ -2631,7 +2651,7 @@ function xCardHTML(card){const S=xside(card);
   const btns=`${(card.set===21||card.set===32||card.spec.rad)&&(!S.tmpl||S.tmpl===TFRAC)?'<span class="rcol"><button class="key word" data-xk="rad" title="Root"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><path d="M2 12 L5.5 10 L9.5 19 L14 3 H28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="7" width="10" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button><span class="rhint">type r for √</span></span>':''}${(card.set===22||S.log)&&!S.tmpl?'<button class="key word" data-xk="log">log</button>':''}${(S.pow||card.spec.pow||S.numPow||card.spec.numPow)&&!S.tmpl?'<span class="rcol"><button class="key word" data-xk="pow" title="Power"><svg viewBox="0 0 30 22" width="32" height="23" style="display:block"><text x="3" y="19" font-size="16" font-style="italic" font-family="Georgia,serif" fill="currentColor">x</text><rect x="15" y="2" width="11" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.6"/></svg></button><span class="rhint">or type ^</span></span>':''}${S.fkey?`<span class="rcol"><button class="key word" data-xk="ch:/" title="Fraction">${FRICON}</button><span class="rhint">or type /</span></span>`:''}`;
   return header(card)+`${S.q?`<div class="q">${S.q}</div>`:''}${S.sub?`<div class="sm" style="text-align:center">${S.sub}</div>`:''}${xTip(card)}${S.pic&&!S.picLast?`<div style="text-align:center">${S.pic}</div>`:''}
     ${S.mul?cjHTML(S):S.cond&&S.absE?`<div class="eqrow bl rgc">${M(S.L+',')}<span class="cnd">${M(S.cond)}</span></div><div class="eqrow bl"><span class="eqg"><span class="m eqd">=</span>`:S.inl?`<div class="eqrow ctr inl">${M(S.L+' ·')} <span class="eqg">`:S.askEq?`<div class="eqrow bl">${M(S.L)}</div><div class="eqrow bl">${M(S.askEq)} <span class="eqg"><span class="m eqd">=</span>`:S.ask?`<div class="eqrow bl">${M(S.L)}</div><div class="eqrow bl"><span style="font:700 20px Nunito,sans-serif">${S.ask}:</span>`:S.eq?`<div class="eqrow bl">${M(S.L)}</div><div class="eqrow bl">`:`<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M(S.L)} <span class="eqg"><span class="m${/class="frac"/.test(S.L+S.R)?'':' eqd'}">=</span>`}
-      ${S.mul?'':`<div class="xwrap"><div class="ed xed ${S.tmpl===TPOW?'bare':'slim'}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div>${S.inl?`<span class="m">= 1</span></span>`:S.askEq||!(S.ask||S.eq)?'</span>':''}</div>`}
+      ${S.mul?'':`<div class="xwrap"><div class="ed xed ${S.tmpl===TPOW?'bare':'slim'}${S.tmpl&&S.tmpl.nobox?' nobox':''}" id="xed"></div><input id="xin" class="xin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text" aria-label="Your answer"></div>${S.inl?`<span class="m">= 1</span></span>`:S.askEq||!(S.ask||S.eq)?'</span>':''}</div>`}
     ${btns||isSteps(card)||S.tmpl?`<div class="xkeys${btns?'':' eqonly'}">${btns}${isSteps(card)||S.tmpl?EQKEY:''}</div>`:''}
     ${S.pic&&S.picLast?`<div style="text-align:center;margin-top:10px">${S.pic}</div>`:''}
     ${FTR(card.cls==='P'&&!S.tmpl&&!S.eq)}`;}
@@ -2747,7 +2767,7 @@ const RST=(()=>{const v=x=>`<i>${x}</i>`,N=x=>v(x)+' ≠ 0',P=x=>v(x)+' > 0',G=x
 /* which fronts show a condition (Alina, Dec 27: "if we assume that what we are given is defined, and we don't introduce undefined expressions with our answer, let's skip it"): a root, a log or a
    power is split up, a fraction is turned over, or a letter becomes the base of a log. All other cards show nothing: the line "Assume all variables have valid values." is gone (Alina, Dec 28) */
 const RSK=(()=>{const v=x=>`<i>${x}</i>`,N=x=>v(x)+' ≠ 0',P=x=>v(x)+' > 0',G=x=>v(x)+' ≥ 0',U=x=>v(x)+' ≠ 1',k=(...L)=>()=>L,ab=k(N('a'),N('b')),mn=k(P('m'),P('n'));
-  return {'R-SQP-F':k(G('a'),G('b')),'R-SQQ-F':k(G('a'),P('b')),'R-SQA-B':k(G('a')),'X-INV-F':ab,'X-INV-B':ab,'X-NEGQ-F':ab,'X-NEGQ-B':ab,'L-PR-F':mn,'L-QU-F':mn,'L-PW-F':k(P('a')),'L-CB-F':k(P('b')),
+  return {'R-SQP-F':k(G('a'),G('b')),'R-SQQ-F':k(G('a'),P('b')),'R-SQA-B':k(G('a')),'X-INV-F':ab,'X-INV-B':ab,'X-NEGQ-F':ab,'X-NEGQ-B':ab,'L-PW-F':k(P('a')),'L-CB-F':k(P('b')),
     'L-CBR':k(U('a')),'L-CBS':k(U('b')),'L-EQ-F':k(P('b')+', '+U('b')),'L-RW':S=>{const m=String(S.A[0]).match(/^log_\{([a-z])\}/);return m?[P(m[1])+', '+U(m[1])]:[];}};})();
 const rstOf=card=>{const f=card&&RST[card.id];return f?f(xside(card)):[];},rskOf=card=>{const f=card&&RSK[card.id];return f?f(xside(card)):[];};
 /* puts the lines into the card; the front only: "we don't need restrictions on the backs" (Alina, Dec 26). The root rules keep "for a ≥ 0, b ≥ 0 only" there, in a line under the rule ("414a keep") */
@@ -2766,7 +2786,7 @@ function rstPlace(){const K=$('card'),d=K&&K.querySelector('.rst');if(!d)return;
   const k=K.getBoundingClientRect(),c=(K.querySelector('#chk')||F||K).getBoundingClientRect(),sg=K.querySelector('.hown'),W=howWalls(K,true).concat(sg&&sg.style.visibility!=='hidden'?[(q=>({left:q.left-7,right:q.right+7,top:q.top-3,bottom:q.bottom+3}))(sg.getBoundingClientRect())]:[]),
     free=(x,y,w,h)=>!W.some(q=>q.right>x-7&&q.left<x+w+7&&q.bottom>y+1&&q.top<y+h-1),
     put=(x,y)=>{d.style.cssText=`left:${Math.round(x-k.left-K.clientLeft)}px;top:${Math.round(y-k.top-K.clientTop)}px`;};
-  if(!F){for(const m of cm?[1]:n>4?[2,1,0]:n>1?[1,2,0]:[1]){look(m);const w=d.offsetWidth,h=d.offsetHeight,x0=k.left+k.width*.83-w/2,t=k.top+30,y0=Math.max(t,(t+k.bottom-10-h)/2);
+  if(!F){for(const m of cm?[1]:n>4?[2,1,0]:n>1?[1,2,0]:[1]){look(m);const w=d.offsetWidth,h=d.offsetHeight,x0=k.left+k.width*.83-w/2,t=k.top+30,y0=Math.max(t,(t+Math.min(k.bottom,k.top+430)-10-h)/2);
       /* the middle of the right part, then as near to it as there is room */
       for(let s=0;s<k.width*.5;s+=6)for(const x of [x0+s,x0-s])if(x+w<=k.right-14)for(let u=0;u<=k.height/2;u+=6)for(const y of [y0+u,y0-u])if(y>=t-4&&y+h<=k.bottom-8&&free(x,y,w,h))return put(x,y);}
     d.style.visibility='hidden';return;}
@@ -2797,7 +2817,7 @@ function xAnswerHTML(card){const S=xside(card);if(S.back){setTimeout(()=>documen
   if(S.ask)return `<div class="eqrow bl ansL"><span>${S.ask}: ${M(S.R)}</span></div>${S.note?`<div class="msg">${S.note}</div>`:''}`;
   if(S.A&&(S.A[0]==='undefined'||S.A[0]==='cant'))return `<div class="eqrow bl"><span>${M(S.L)} ${WD(S.A[0]==='undefined'?'is undefined.':'→ mission impossible')}</span></div>${S.yel||''}${S.note?`<div class="msg">${S.note}</div>`:''}${S.cmp&&!CUR.okNow?`<div class="msg cmp">Compare to:<div>${M(S.cmp)}</div></div>`:''}`;
   if(S.eq)return `<div class="eqrow bl${/class="frac"/.test(S.L+S.R)||S.kind===0?' eqwf':''}">${M(S.L.replace(' = ',XEQ))} <span class="m" style="margin:0 10px">⇔</span> ${M(S.R.replace(' = ',XEQ))}</div>${S.dw?`<div class="msg">${S.dw}</div>`:''}`;
-  return `<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M((S.Lb||S.L)+(/class="frac"/.test(S.L+S.R)?' = ':XEQ)+(S.sqy?'':S.R))}${S.sqy?SQY(S.R):''}</div>${S.rule?`<div class="msg">${S.ruleW||'It is the rule'} ${M(S.rule.replace(' = ',XEQ))} read backwards.</div>`:''}${S.bad&&!CUR.okNow&&!CUR.unf?S.bad:''}${S.traps&&!CUR.okNow&&trapHit(S)?YB(S.yel):''}${S.mul&&!CUR.okNow?cjWhy(S):''}${S.note?`<div class="msg">${S.note}</div>`:''}${S.yb||''}`;}
+  return `<div class="eqrow ${/class="frac"/.test(S.L+S.R)?'ctr':'bl'}">${M((S.Lb||S.L)+(/class="frac"/.test(S.L+S.R)?' = ':XEQ)+(S.sqy?'':S.R))}${S.sqy?SQY(S.R):''}</div>${S.rule?`<div class="msg">${S.ruleW||'It is the rule'} ${M(S.rule.replace(' = ',XEQ))} read backwards.</div>`:''}${S.bad&&!CUR.okNow&&!CUR.unf?S.bad:''}${S.traps&&!CUR.okNow&&trapHit(S)?YB(S.yel):''}${S.mul&&!CUR.okNow?cjWhy(S):''}${S.yb?`<div class="msg ybp">${S.yb}</div>`:''/* plain, right under the line (Alina, Dec 29) */}${S.note?`<div class="msg">${S.note}</div>`:''}`;}
 function xYours(card){if(CUR&&CUR.word)return esc(CUR.word);if(XE&&XE.trig)return M(xHTML(lastSeg(),false))||'(empty)';const S=xside(card);
   /* only the last box that has something in it */
   return M(xHTML(lastSeg(),false))||'(empty)';}
@@ -3279,7 +3299,7 @@ const R_PER={
       const h=!a||a.bad||a.none?0:a.rad?a.rad[0]/a.rad[1]:a.deg/180,k=h/(half?1:2);CUR.perk=!c.val&&k!==0&&Number.isInteger(k);CUR.unf=boxUnf(c.val,cmpA(parseAx(s),half?{rad:[1,1]}:{rad:[2,1]}).val);finish(c.val,v);});},
   answer(card){const half=card.f==='tan'||card.f==='cot',P=half?'π':'2π';if(!half)setTimeout(()=>perAnim(false),0);
     return `${CUR.perk?`<div class="t2remind">That's true, but the period is the smallest positive number that works: ${M(P)}.</div>`:''}${cyC(ansRow_(awH(M(`${P} (${half?'180°':'360°'})`)),'','<span class="ansK">Period:</span>'))}${perY(half)}
-      ${perLine(card.f,`<span class="m">${P}</span>`)}${half?'':`<div class="perbox"></div>`}${perMore()}`;},
+      ${perLine(card.f,`<span class="m">${P}</span>`)}${half?'':`<div class="perbox"></div><div class="msg">After a full turn (${M('2π')}) in either direction, the terminal side of the angle is the same, so all trig values repeat.</div>`}${perMore()}`;},
   okY(card){const half=card.f==='tan'||card.f==='cot';return (half?['π','180']:['2π','360']).includes(angNz(CUR.typed))?'':M(esc(CUR.typed||''));},
   yours(){return esc(CUR.typed||'');}};
 
@@ -3363,6 +3383,13 @@ function rfSVG(k,I,back,tap){const c=170,P=(r,d)=>pt(c,r,d),n=v=>v.toFixed(1),a=
   /* what moves: the side, the arrow for α, and + and − at the end of the axis */
   const pm=(g,u,c)=>{const [bx,by]=P(134,u),dx=Math.cos((u+90)*Math.PI/180)*g,dy=-Math.sin((u+90)*Math.PI/180)*g,[mx,my]=P(119,u),X=t=>n(bx+dx*t),Y=t=>n(by+dy*t),nx=-dy*2.7,ny=dx*2.7,sx=mx+dx*17,sy=my+dy*17;
     return `<g class="pm ${c}" data-g="${g}"><path d="M${n(bx)} ${n(by)} L${X(29)} ${Y(29)}"/><path class="hd" d="M${n(bx+dx*18+nx)} ${n(by+dy*18+ny)} L${X(29)} ${Y(29)} L${n(bx+dx*18-nx)} ${n(by+dy*18-ny)}"/><path class="sg" d="M${n(sx-6.5)} ${n(sy)} h13${g>0?` M${n(sx)} ${n(sy-6.5)} v13`:''}"/></g>`;};
+  /* the angle itself, green, at the end of the green side: as near to the end as there is room between the sides, the axes and their letters (Alina, Dec 29) */
+  {const z=21,X=k===1?['π','2',13]:k===3?['3π','2',24]:k===2?['π','',13]:['2π','',24],A=['<tspan font-style="italic">α</tspan>',13],op=h=>[h,23,1],Z=I.o===2?[['−',11],A]:I.o?[...(I.s<0?[['−',11]]:[]),A,op('+'),X]:[X,op(I.s<0?'−':'+'),A],
+      wd=x=>x===X?X[2]+2:x[1],w=Z.reduce((q,x)=>q+wd(x),0),h=Z.includes(X)&&X[1]?46:22,fd=e+I.s*a,tip=P(LEN,fd),pts=[];
+    for(let x=0;x<4;x++)for(const g of [1,-1])for(let r=20;r<=LEN+2;r+=4)pts.push(P(r,x*90+g*a));for(let r=0;r<=162;r+=4)for(let x=0;x<4;x++)pts.push(P(r,x*90));pts.push([326,172],[326,180],[182,6],[182,14],[176,16]);
+    let b=null,bd=1e9;for(let x=w/2+4;x<=336-w/2;x+=2)for(let y=h/2+3;y<=337-h/2;y+=2){const q=Math.hypot(x-tip[0],y-tip[1]);if(q<bd&&!pts.some(([u,v])=>Math.abs(u-x)<w/2+5&&Math.abs(v-y)<h/2+4)){bd=q;b=[x,y];}}
+    if(b){let x=b[0]-w/2;const y=b[1],t=(u,v,q)=>`<text x="${n(u)}" y="${n(v)}" text-anchor="middle" font-size="${z}" fill="${GR}" font-family="${F}">${q}</text>`;
+      s+=`<g class="rff rfe">${Z.map(p=>{const q=wd(p),m=x+q/2;x+=q;return p===X&&X[1]?t(m,y-4,X[0])+`<path d="M${n(m-q/2+1)} ${n(y+.5)} h${n(q-2)}" stroke="${GR}" stroke-width="1.6" fill="none"/>`+t(m,y+18,X[1]):t(m,y+7,p[0]);}).join('')}</g>`;}}
   return s+`<g class="rfa">${I.o===2?'':pm(1,0,'pp')+pm(-1,0,'pp')}${pm(1,I.o===2?0:e,'pa')}${pm(-1,I.o===2?0:e,'pa')}<path class="hd ga" stroke="${GR}" style="stroke-width:2.2"/><path class="hd gh" stroke="${GR}"/>${ln(0,'mvs')}</g></svg>`;}
 /* the back (Alina, Dec 28), first for the multiple of π, then for α: + and − come at the side; the sign in front of that part flashes in the formula (a gray + if nothing is written there);
    the right one of the two flashes at the side; the side moves. Both stay until it has moved. −α alone has only the second part. The final picture stays 3 s, then all again until the next card.
@@ -3828,9 +3855,9 @@ function signPlace(){document.querySelectorAll('#card>.ftr').forEach(f=>f.style.
     W=howWalls(K,true).filter(q=>!dr.some(d=>d.left===q.left&&d.top===q.top&&d.width===q.width)).concat(...D.map(e=>[...e.querySelectorAll('path,line,circle,ellipse,rect,polygon,polyline,text')].filter(n=>!n.closest('defs')).map(n=>n.getBoundingClientRect()))),
     pl=parseFloat(getComputedStyle(K).paddingLeft)+4,side=K.querySelector(':scope>.sidecol'),f=K.querySelector('.ftr'),hd=(K.querySelector('.tag')||K.firstElementChild).getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight,
     L=k.left+pl,R=(side&&side.offsetWidth?side.getBoundingClientRect().left:k.right)-pl-w,low=(f&&!f.closest('.sidecol')?f.getBoundingClientRect().top-6:k.bottom-9)-h;
-  const free=(x,y,g)=>!W.some(q=>q.right>x-g&&q.left<x+w+g&&q.bottom>y-1&&q.top<y+h+1),P=[],bx=[...K.querySelectorAll('.ed.xed')].filter(e=>e.offsetWidth&&!e.closest('.mla')).pop(),sg=bx&&[...bx.querySelectorAll('.xseg')].filter(e=>e.offsetWidth).pop();
+  const free=(x,y,g)=>!W.some(q=>q.right>x-g&&q.left<x+w+g&&q.bottom>y-1&&q.top<y+h+1),P=[],bx=[...K.querySelectorAll('.ed.xed')].filter(e=>e.offsetWidth&&!e.closest('.mla')).at(K.matches('.ang')?0:-1)/* ANG-: beside the angle, not the reference angle (Alina, Dec 29) */,sg=bx&&[...bx.querySelectorAll('.xseg')].filter(e=>e.offsetWidth).pop();
   if(bx){const a=(sg||bx).getBoundingClientRect(),y=(a.top+a.bottom-h)/2;
-    for(let g=20;g<=70;g+=4)P.push([a.right+g,y]);for(let g=17;g>=11;g-=3)P.push([a.right+g,y]);P.push([Math.min(a.right-w,R),a.bottom+6]);}
+    for(let g=bx.closest('.cvd')?32:20;g<=(K.matches('.ang')?130:70);g+=4)P.push([a.right+g,y]);for(let g=17;g>=11;g-=3)P.push([a.right+g,y]);const lb=K.matches('.ang')&&bx.closest('.p').querySelector('label');if(lb){const c=document.createRange();c.selectNodeContents(lb);P.push([c.getBoundingClientRect().left-w-16,y]);}P.push([Math.min(a.right-w,R),a.bottom+6]);}
   P.push([R,low],[L,low],[L,low+3],[L,hd.bottom+3],[R,hd.bottom+3]);const ins=a=>a[0]<=R+8&&a[0]>=k.left+8,q=P.find(a=>ins(a)&&a[1]!==low&&free(...a,13))||P.find(a=>ins(a)&&free(...a,8))||P.find(a=>ins(a)&&free(...a,3));
   b.dataset.f=q?P.indexOf(q):'x';b.style.cssText=q?`left:${Math.round(q[0]-k.left-K.clientLeft)}px;top:${Math.round(q[1]-k.top-K.clientTop)}px`:'visibility:hidden';}
 /* ===== "mission impossible" explained (Alina, Dec 26): on the 10th card of a session, once a day at most, three times; after that once a week.
@@ -3906,20 +3933,25 @@ const kbLeft=()=>setTimeout(()=>{if($('mkb')&&!kbBox(document.activeElement))kbC
 document.addEventListener('pointerdown',e=>{if($('mkb')&&e.target.closest&&!e.target.closest('#mkb'))kbMenu();if($('mkb')&&e.target.closest&&!e.target.closest('#mkb,button,input,.cid,.xed,.xwrap,.tbx,.xrows,.angans,.hpop,svg,a')){const a=document.activeElement;if(kbBox(a))a.blur();}},true);
 document.addEventListener('keydown',e=>{if(e.isTrusted&&$('mkb')&&!/^(Unidentified|Shift|Control|Alt|Meta)$/.test(e.key)){document.body.classList.remove('kbt');kbClose();}},true);
 {const f=()=>{if(kbOn())document.querySelectorAll('#card input').forEach(i=>{if(kbBox(i)&&i.inputMode!=='none')i.inputMode='none';});if($('mkb'))kbLeft();};new MutationObserver(f).observe($('card'),{childList:true,subtree:true});}
-/* ===== teacher view: Back and Skip (nothing is saved) ===== */
+/* ===== teacher view: Back, Flip and Skip (Back and Skip save no answer; Flip counts as a right one) ===== */
 /* wide screens: the card's buttons move to the column beside it (it is inside #card, so code that looks for them there still finds them) */
 const WIDE=matchMedia('(min-width:1020px)');
 /* True/False and Positive/Negative: on one line with "I don't know" when the buttons are inside the card (Alina, Dec 27) */
 function ansRow(K){const k=K.querySelector('.t2keys:has([data-tf],[data-sg]),.t2keys.ansk'),f=K.querySelector('.ftr');if(!k||!f)return;const w=WIDE.matches,L=[...K.querySelectorAll('[data-tf],[data-sg]')];
   if(L.every(b=>(w?k:f).contains(b)))return;k.classList.add('ansk');f.classList.toggle('ans3',!w);L.forEach(b=>(w?k:f).appendChild(b));}
-function sideMove(){const K=$('card');ansRow(K);let c=K.querySelector(':scope>.sidecol');if(!WIDE.matches){if(c){[...c.firstChild.children].forEach(e=>K.insertBefore(e,c));c.remove();}return;}
-  if(!CUR||!CUR.card)return;const L=[...K.querySelectorAll('.ftr,.tnav')].filter(e=>!e.closest('.sidecol')&&!e.querySelector('.tf,#upd,#mok'));if(!L.length)return;
-  if(!c){c=document.createElement('div');c.className='sidecol';c.innerHTML='<div class="sidein"></div>';K.appendChild(c);}L.forEach(e=>c.firstChild.appendChild(e));rstPlace();}
+/* the places of buttons that this side of the card doesn't use stay, gray */
+function sideGh(d){const G=(cl,need,h)=>{const g=d.querySelector('.'+cl);if(need&&!g)d.insertAdjacentHTML('beforeend',h);else if(!need&&g)g.remove();};
+  G('gh1',!d.querySelector('.ftr .btn.primary'),'<button class="btn primary sgh gh1" disabled tabindex="-1">Check</button>');G('gh2',!d.querySelector('#idk'),'<button class="btn sgh gh2" disabled tabindex="-1">I don\'t know</button>');
+  G('gh3',!!d.querySelector('.tnav')&&!d.querySelector('.ftr [data-xw]'),MIBTN.replace('key word','key word sgh gh3').replace(' data-xw="cant"',' disabled tabindex="-1" aria-hidden="true"'));}
+function sideMove(){const K=$('card');ansRow(K);let c=K.querySelector(':scope>.sidecol');if(!WIDE.matches){if(c){c.querySelectorAll('.sgh').forEach(e=>e.remove());[...c.firstChild.children].forEach(e=>K.insertBefore(e,c));c.remove();}return;}
+  if(!CUR||!CUR.card)return;const L=[...K.querySelectorAll('.ftr,.tnav')].filter(e=>!e.closest('.sidecol')&&!e.querySelector('.tf,#upd,#mok'));if(!L.length){if(c)sideGh(c.firstChild);return;}
+  if(!c){c=document.createElement('div');c.className='sidecol';c.innerHTML='<div class="sidein"></div>';K.appendChild(c);}L.forEach(e=>c.firstChild.appendChild(e));sideGh(c.firstChild);rstPlace();}
 new MutationObserver(sideMove).observe($('card'),{childList:true,subtree:true});WIDE.addEventListener('change',sideMove);
 const THIST=[];let TBACK=false;
 function addTNav(){if(!TEACHER||!CUR||!CUR.card||$('tnav'))return;const el=$('card');
   const d=document.createElement('div');d.id='tnav';d.className='tnav';
-  d.innerHTML=`<button class="btn" id="tback" ${THIST.length>1?'':'disabled style="opacity:.4"'}>← Back</button><button class="btn" id="tskip">Skip →</button>`;el.appendChild(d);
+  d.innerHTML=`<button class="btn" id="tback" ${THIST.length>1?'':'disabled style="opacity:.4"'}>← Back</button><button class="btn" id="tflip" ${CUR.fin||CUR.card.id==='PER-REF'?'disabled style="opacity:.4"':''}>Flip</button><button class="btn" id="tskip">Skip →</button>`;el.appendChild(d);
+  $('tflip').onclick=()=>{if(CUR.fin)return;CUR.flip=true;finish(true,'(flipped)');};
   $('tback').onclick=()=>{if(THIST.length<2)return;THIST.pop();const id=THIST[THIST.length-1];TBACK=true;showCard(byId(id),true);};
   /* Skip counts the card as reviewed (it leaves the "new" list) but changes no schedule */
   $('tskip').onclick=()=>{if(PREVIEW==='list'&&RANDQ){if(RANDQ.length)nextInQ();else endQ();return;}const cur=CUR&&CUR.card;if(cur)TSKIP.add(cur.id);if(cur&&(CARD_V[cur.id]||devN(cur.id))){updSeenAll(cur.id);try{saveStore();}catch(e){}}const c=nextCard();if(c)showCard(c);else showHome();};}
@@ -3973,12 +4005,13 @@ const plain=v=>typeof v!=='function'&&(!v||typeof v!=='object'||Object.values(v)
 /* the last version shown of every card, on this device: what the student sees of it, shortened */
 let LASTV=null;const lastVer=()=>{if(!LASTV||LASTV.pid!==PID){LASTV={pid:PID,m:{}};try{LASTV.m=JSON.parse(localStorage.getItem('lastver_'+PID))||{};}catch(e){}}return LASTV.m;};
 const verKey=v=>hsh(v&&typeof v==='object'&&v.L?[v.L,v.claim||'',CUR.card.R===R_DOM?'':v.q||'',v.sub||'',v.ask||''].join('|'):JSON.stringify(v)||'');
-/* a card from the "updated" list comes up in a version that shows the change (Alina, Dec 28): id -> is it such a version? */
-const SHOWV={};
+/* a card from the "updated" list comes up in a version that shows the changes named on it (Alina, Dec 28): all of them, or else the newest ones that go together */
 function RU(k,f){const old=CUR.kept&&CUR.kept[k];if(old&&'v' in old){const v=JSON.parse(JSON.stringify(old.v));if(old.kz)CUR.kz={...old.kz};CUR.made[k]={...old};return v;}
   /* never the same version twice in a row (Alina, Dec 23): make another one while it equals the last one shown. A card with one version stays as it is */
-  const id=CUR.card.id+':'+k,sv=k==='inst'&&CUR.fromNew&&!VF.id&&SHOWV[CUR.card.id],LV=lastVer(),kz0=CUR.kz?{...CUR.kz}:null,kf0={...KF};let seed,v,key;
-  for(let j=0;j<(sv?600:40);j++){if(j){CUR.kz=kz0?{...kz0}:null;Object.assign(KF,kf0);}seed=old?old.seed:Math.floor(Math.random()*4294967296);v=seeded(seed,f);key=verKey(v);if(old||(key!==LV[id]||j>450)&&(!sv||sv(v)))break;}
+  const id=CUR.card.id+':'+k,W=k==='inst'&&CUR.fromNew&&!VF.id&&!old?(CUR.wy||[]).filter(x=>x[2]).slice(0,3):[],all=2**W.length-1,LV=lastVer(),kz0=CUR.kz?{...CUR.kz}:null,kf0={...KF};let seed,v,key,bs=-1,B=null;CUR.tst=W;
+  for(let j=0;j<(W.length?600:40);j++){CUR.tj=j;if(j){CUR.kz=kz0?{...kz0}:null;Object.assign(KF,kf0);}seed=old?old.seed:Math.floor(Math.random()*4294967296);v=seeded(seed,f);key=verKey(v);if(old)break;if(key===LV[id]&&j<=450)continue;if(!W.length)break;
+    const s=W.reduce((a,x,i)=>a+(whyT(x,v)?2**(W.length-1-i):0),0);if(s>bs){bs=s;B={seed,v,key,kz:CUR.kz};}if(s===all)break;}
+  if(B){({seed,v,key}=B);CUR.kz=B.kz;}
   VF.id='';if(LV[id]!==key){LV[id]=key;try{localStorage.setItem('lastver_'+PID,JSON.stringify(LV));}catch(e){}}
   CUR.made[k]=plain(v)?{v,...(CUR.kz?{kz:{...CUR.kz}}:{})}:{seed};return v;}
 function keepCard(card){if(!CUR||CUR.card!==card||CUR.fin||PREVIEW)return;ST.kept=ST.kept||{};
@@ -4146,7 +4179,7 @@ const KF={id:'',k:0}; /* the teacher asked to see this kind */
 const kwOf=id=>{ST.kw=ST.kw||{};return ST.kw[id]=ST.kw[id]||{w:{},t:0};};
 function kPick(id,n){if(KF.id===id){KF.id='';return Math.min(KF.k,n-1);}
   /* "new" list: the kinds not looked at yet come first */
-  if(CUR&&CUR.fromNew){const seen=seenKinds(id),vk=byId(id).vk,left=[...Array(n).keys()].filter(k=>!seen.includes(k)&&(!vk||vk.includes(k)));if(left.length)return left[Math.floor(Math.random()*left.length)];}
+  if(CUR&&CUR.fromNew){const seen=seenKinds(id),vk=byId(id).vk,left=[...Array(n).keys()].filter(k=>((CUR.tst||[]).length||!seen.includes(k))&&(!vk||vk.includes(k)));if(left.length)return left[Math.floor(Math.random()*left.length)];}
   const W=((ST.kw||{})[id]||{w:{}}).w,C=byId(id),on=kOn(C),l=C.noTwice&&on.length>2?((ST.kw||{})[id]||{}).l:null,w=[...Array(n).keys()].map(k=>on.includes(k)&&k!==l?(W[k]==null?1:W[k])*(C.kbase?C.kbase[k]:1):0);/* noTwice: never the same kind twice in a row */let t=w.reduce((a,b)=>a+b,0)*Math.random();for(let k=0;k<n;k++){t-=w[k];if(w[k]&&t<=0)return k;}return on[0]||0;}
 function kLearn(id,k,ok){const K=kwOf(id),w=K.w[k]==null?1:K.w[k];K.w[k]=ok?Math.max(.15,w*.6):Math.min(3,w*2);if(ok)delete K.m;else K.m=k;const c=byId(id);if(c&&c.noTwice)K.l=k;K.t=Date.now();}
 /* easy first (Alina, Dec 24): card.easy = {d: () => the kinds of d from easy to hard}. A student starts with the first one only. The next kind opens, for good, after the
@@ -4553,7 +4586,7 @@ function monoWork(m,L0,s){const {order,g}=m,dg=t=>`<b class="dgp">${t}</b>`,sup=
   let out='',mid='',pp=false,chg=false;const T=[],E=[];
   order.forEach((f,i)=>{const G=mInG(m,i),k=G?g.pw:1;if(G)chg=true;if(G&&!g.pw){if(i===g.s){const z=(out?MDOT:'')+'1'+(i+g.len<order.length&&!order[i+g.len].n?MDOT:'');out+=z;mid+=z;}return;}
     if(f.n){const w=G?k:f.x,n=f.n,h=(n.p<0?'−':'')+mH(n),z=(out?MDOT:'')+(mQ(n)>1||(n.p<0&&(out||w))?XPG(h,w?SUP(String(w)):''):h+(w?SUP(String(w)):''));out+=z;mid+=z;return;}
-    const e=k>1?f.e+'·'+k:String(f.e);if(f.e===1&&!G)chg=true;T.push(e);E.push(f.e*k);out+=vi(f.v)+SUP(dg(e));/* first every factor to the outside power, then the powers multiplied (Alina, Dec 28) */if(k>1&&f.e>1)pp=true;const nx=order[i+1];mid+=(k>1&&mid&&!mid.endsWith(MDOT)?MDOT:'')+(k>1?f.e>1?XPG(vi(f.v)+SUP(dg(String(f.e))),SUP(dg(String(k)))):vi(f.v)+SUP(dg(String(k))):vi(f.v)+SUP(dg(String(f.e))))+(k>1&&nx&&!nx.n&&!mInG(m,i+1)?MDOT:'');});
+    const e=String(f.e*k);/* z¹² at once, no z^(4·3) (Alina, Dec 29) */if(f.e===1&&!G)chg=true;T.push(e);E.push(f.e*k);out+=vi(f.v)+SUP(dg(e));/* first every factor to the outside power, then the powers as numbers */if(k>1&&f.e>1)pp=true;const nx=order[i+1];mid+=(k>1&&mid&&!mid.endsWith(MDOT)?MDOT:'')+(k>1?f.e>1?XPG(vi(f.v)+SUP(dg(String(f.e))),SUP(dg(String(k)))):vi(f.v)+SUP(dg(String(k))):vi(f.v)+SUP(dg(String(f.e))))+(k>1&&nx&&!nx.n&&!mInG(m,i+1)?MDOT:'');});
   const pl=A=>A.map(dg).join(' + '),S=[pl(T)];if(T.join()!==E.join()&&E.length>1)S.push(pl(E));if(T.join()!==String(s.deg))S.push(String(s.deg));
   return WK(EQS(chg?[L,...(pp?[mid]:[]),out]:[out]),S.length>1?`<b>${EQS(S)}</b>`:'');}
 /* degree: Algebra I and (Dec 22) all Pre-Calc groups; the other monomial cards are Algebra I only */
@@ -4971,7 +5004,7 @@ CARD_V['RD-4']=(CARD_V['RD-4']||0)+1;
 CARD_V['R-ABS-G']=(CARD_V['R-ABS-G']||0)+1; /* reasons for π and logarithms */
 /* Dec 26: restrictions small above Check, and on more cards */
 Object.keys(RST).forEach(id=>{if(byId(id))CARD_V[id]=(CARD_V[id]||0)+1;});
-why(Object.keys(RST).filter(k=>RSK[k]&&!/^(T7-DIVX|L-WB-)/.test(k)),'Front: a small condition above the Check button');why(Object.keys(RST).filter(k=>!RSK[k]&&!/^(T7-DIVX|L-WB-)/.test(k)),'Front: the line “Assume all variables…” under the question');
+why(Object.keys(RST).filter(k=>RSK[k]&&!/^(T7-DIVX|L-WB-)/.test(k)),'Front: a small condition above the Check button');
 /* Dec 26, evening. The bigger restrictions and the bigger "=" alone don't count as a change of a card */
 ['L-CBS','L-CBX-B','X-PROD-F','X-PROD-B','X-QUOT-F','X-QUOT-B','X-POW-F','X-POW-B','RF-1','RF-2','RF-3','RF-4','SOH','ANG-T','ANG-I','T-MSQ','T-MDS'].forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;});CARD_V['R-ABS-G']=(CARD_V['R-ABS-G']||0)+2;
 why('SOH','Back: more space between the fractions');why('L-CBS','Back: parentheses in the answer, everything on one line');why('L-CBX-B','Back: “It’s the change of base formula… read backwards”');
@@ -4979,25 +5012,26 @@ why(['RF-1','RF-2','RF-3','RF-4'],'Back: the animation goes step by step');why([
 /* Dec 27: decimals */
 ['N-S2','N-P2','N-S3','N-P3','N-S0','N-P0','XN-PROD','XN-QUOT','XN-POW','XN-PRODP-B','XN-QUOTP-B','XN-INV-3','XN-NEGQ-3','XE-AXX','EQ-AX1','SQ-EQ1','SQ-EQ2','SQ-EQ3','SQ-EQ5','SQ-NEG','SQ-SMALL','SQ-ADD','RS-4','R-SQA-F','R-ABS-G','AV-EXP','T7-RT','RD-3',
   'R-RAT-F','L-RW','L-RD','L-AXB','L-UND-NB','L-WB-LOG','L-WB-LN','L-LIM','T7-SGN','T7-DIVX','T7-RECX','AV-EQ','AV-NEG','AV-GE','AV-LE','AV-S','MON-DEG','MON-STD','MON-SQ','MON-IS','T7-PMON','T-FDS','T-MSQ','T-MDS'].forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;if(!NODEC.includes(id))DECN.add(id);});
-why([...DECN],'Front: some versions have decimals');
+why([...DECN],'Front: some versions have decimals',DECT);
+const whyR=re=>I=>re.test(String(I.note||'')+String(I.work||'')),whyF=I=>/class="frac/.test(String(I.note||'')+String(I.work||''));
 ['N-S2','N-P2','N-S3','N-P3','XN-PRODP-B','XN-QUOTP-B','XE-AXX','R-SQA-F','R-RAT-F','R-ABS-G','AV-EXP','SQ-EQ1','SQ-EQ2','SQ-EQ5','T7-RT','RD-3','T7-PMON','DP-SQ','DP-RT'].forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;}); /* fractions in the work with decimals */
-why(['DP-SQ','DP-RT'],'Back: the rule blinks, fractions in the work');
+why(['DP-SQ','DP-RT'],'Back: the rule blinks, fractions in the work',whyF);
 ['SQ-SMALL','R-RAT-F','MON-SQ','N-S2','N-P2','N-S3','N-P3','SQ-EQ1','SQ-EQ2','XN-PRODP-B','XN-QUOTP-B','T7-PMON','T7-SGN','MON-STD'].forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;}); /* the rule about decimal places, fewer fractions in the work */
-why(['N-S2','N-P2','SQ-EQ1','SQ-EQ2'],'Back: “Squaring doubles…”, fewer fractions in the work');why(['SQ-SMALL','R-RAT-F','MON-SQ'],'Back: “A square root cuts…”');
-why(['N-S3','N-P3','XN-PRODP-B','XN-QUOTP-B','T7-PMON'],'Back: fractions in the work only where they help');why(['MON-STD','T7-PMON'],'Back: “Squaring doubles…”');why('T7-SGN','Front: small numbers, often two decimals');why(NODEC,'Front: whole numbers only, no decimals');
+why(['N-S2','N-P2','SQ-EQ1','SQ-EQ2'],'Back: “Squaring doubles…”, fewer fractions in the work',whyR(/Squaring doubles/));why(['SQ-SMALL','R-RAT-F'],'Back: “A square root cuts…”',whyR(/square root cuts/));why('MON-SQ','Back: “A square root cuts…”',I=>/\d\.\d/.test(I.R));
+why(['N-S3','N-P3','XN-PRODP-B','XN-QUOTP-B','T7-PMON'],'Back: fractions in the work only where they help',I=>DECT(I)&&whyF(I));why(['MON-STD','T7-PMON'],'Back: “Squaring doubles…”',whyR(/Squaring doubles/));why('T7-SGN','Front: small numbers, often two decimals',I=>/\d\.\d\d/.test(I.L));why(NODEC,'Front: whole numbers only, no decimals');
 CARD_V['T7-EXTF']=(CARD_V['T7-EXTF']||0)+1; /* a gap before the statement */
 ['T7-EXTF','AV-S'].forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;}); /* bigger True or false? */
 why(['T7-EXTF','AV-S'],'Front: bigger “True or false?”');
 /* Dec 28: backs of the monomial cards; the answer on the first line of every back (about 150 cards): only one card of each kind is marked for that */
 ['MON-DEG','MON-STD','N-S0','N-P0','T7-PMON','L-WB-LOG','L-WB-LN'].forEach(id=>{CARD_V[id]++;});
-why('MON-DEG','Back: arrows for the outside exponent, a shorter sentence');why(['MON-STD','N-S0','N-P0'],'Back: “Anything to zero power is 1” when parentheses have the power 0');why('T7-PMON','Back: arrows for the outside exponent');
+why('MON-DEG','Back: arrows for the outside exponent, a shorter sentence',I=>/\)<\/span><\/span><sup/.test(I.L));why(['MON-STD','N-S0','N-P0'],'Back: “Anything to zero power is 1” when parentheses have the power 0',whyR(/zp1/));why('T7-PMON','Back: arrows for the outside exponent');
 {const F=['MON-DEG','L-WB-LOG','L-WB-LN','T7-EXTF','MON-IS','PER-SIN','CONV-D','SP-S30','D-MIX','SQ-EQ3','SN-196','X-PROD-F','SQ-FACT','T-FQ'];F.slice(3).forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;});why(F,'Back: the answer is on the first line');}
 /* Dec 28, second build */
 ['T7-EXTF','AV-S','DP-OD','N-S2','N-P2','N-S3','N-P3','R-RAT-F'].forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;});
 why(['T7-EXTF','AV-S'],'Back: much bigger “True” or “False”');why('DP-OD','Front: a plain reminder after Check if the radicand isn’t natural');
-why(['N-S2','N-P2','N-S3','N-P3'],'Front: a fraction’s exponent opens by itself; 1/2³ gets “Not completely simplified yet.”');why('R-RAT-F','Front: a power left in the answer, like 2³, gets “Not completely simplified yet.”');
+why(['N-S2','N-P2','N-S3','N-P3'],'Front: a fraction’s exponent opens by itself; 1/2³ gets “Not completely simplified yet.”',I=>/class="frac/.test(I.L+I.R));why('R-RAT-F','Front: a power left in the answer, like 2³, gets “Not completely simplified yet.”');
 /* Dec 29. What changed on all cards (the frame, the height, the space between lines, the reminder, "=" and the flashing sign) is marked on one card of each kind only */
-{const up=(ids,t)=>{ids=[].concat(ids).filter(id=>byId(id));ids.forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;});why(ids,t);},has=re=>I=>re.test(String(I.note||'')+String(I.work||'')),sv=(ids,g)=>[].concat(ids).forEach(id=>{SHOWV[id]=g;});
+{const up=(ids,t,g)=>{ids=[].concat(ids).filter(id=>byId(id));ids.forEach(id=>{CARD_V[id]=(CARD_V[id]||0)+1;});why(ids,t,g);},has=re=>I=>re.test(String(I.note||'')+String(I.work||'')),sv=(ids,g)=>[].concat(ids).forEach(id=>{WHY[id][WHY[id].length-1][2]=g;});
 up(['MON-DEG','L-WB-LOG','T7-EXTF','MON-IS','PER-SIN','CONV-D','SP-S30','D-MIX','SQ-EQ3','SN-196','X-PROD-F','SQ-FACT','E-TAN','ANG-D'],'Back: the problem and its answer on the first line, the answer in a frame');
 up('SQ-EQ3','Front and back: the same height as most cards');up('RD-3','Back: more space between the lines');
 up(['N-S3','T-NR'],'Front: a bigger “Not completely simplified yet.”, it flashes at the next Check');up('N-P3','Front: “=” opens a box even when no box is selected');up('N-P2','Back: a wrong sign flashes in “Yours”');
@@ -5010,13 +5044,20 @@ up('MON-IS','Front: “If not, tap the part…” in bigger letters');
 up(['T7-PMON','MON-DEG'],'Back: a step with every factor to the outside power');sv(['T7-PMON','MON-DEG'],has(/<span class="xpar">\(<\/span><i>\w<\/i><sup>/));
 up('T7-SGN','Back: each way in its own frame');sv('T7-SGN',has(/sgbs/));up('D7-SGN','Back: the way has a frame');
 {const X='Back: each example in its own frame',b=has(/wkb/);up(['R-HALF-F','R-HALF-B','R-THIRD-F','R-THIRD-B'],X);['XN-PROD','XN-QUOT','XN-POW','XN-PRODP-1F','R-SQA-F'].forEach(id=>{if(byId(id)){up(id,X);if(id!=='R-SQA-F')sv(id,b);}});}
-up(['RF-1','RF-2','RF-3','RF-4'],'Back: first the multiple of π, then α; + and − stay until the side has moved');
-up(['PER2-COS','PER2-SIN','PER-SIN','PER-COS'],'Back: the line about a full turn is gone');up(['PER-SIN','PER-COS','PER-TAN','PER-COT'],'Back: only the first line in yellow');up('PER-BOTH','Front: the lines aren’t bold');
+up(['RF-1','RF-2','RF-3','RF-4'],'Back: first the multiple of π, then α; + and − stay until the side has moved',I=>I.o!==2);
+up(['PER2-COS','PER2-SIN'],'Back: the line about a full turn is gone');['PER-SIN','PER-COS'].forEach(id=>{CARD_V[id]++;});/* that line is back there */up(['PER-SIN','PER-COS','PER-TAN','PER-COT'],'Back: only the first line in yellow');up('PER-BOTH','Front: the lines aren’t bold');
 up(['SQ-FACT','RD-1','RD-2','RD-3'],'Back: “Factor out the biggest perfect square.”');
 up(['T-NR','R-RAT-F','R-HALF-F','R-THIRD-F'],'Front: “radical” instead of “root”');up('T-NR','Front: the box for the power opens by itself');sv('T-NR',I=>!!I.numPow);
 up(['L-UND-B0','L-UND-B1','L-UND-A0','L-UND-AN','L-UND-NB','L-UND-AA','L-LIM','L-DOM-X','L-DOM-B'],'Back: only the first line in yellow');
-up(['T-FX','T-FQ','T-FC','T-FDS'],'Front: any correct factoring is right');up(['T-FX','T-FDS'],'Back: our answer is factored completely');sv('T-FX',I=>(String(I.R).match(/\(/g)||[]).length>1);}
-/* the kinds that have them */['XN-PROD','XN-QUOT','XN-POW','XN-PRODP-B','XN-QUOTP-B','RS-4'].forEach(id=>{byId(id).vk=[2];});byId('R-RAT-F').vk=[1,2];byId('L-RW').vk=[0];
+up(['T-FX','T-FQ','T-FC','T-FDS'],'Front: any correct factoring is right');up(['T-FX','T-FDS'],'Back: our answer is factored completely');sv(['T-FX'],I=>(String(I.R).match(/\(/g)||[]).length>1);sv('T-FDS',I=>/^\d+\(/.test(I.R));
+/* Dec 29, second build. The circle around the answer, the bigger "= ?" and the taller cards with fixed buttons are on all cards: the circle has no mark, the others one on one or two cards */
+up('CONV-D','Front: a bigger “= ?”');onlyOn('computer',['SQ-EQ3','ANG-T'],'Front and back: a taller card, every button has its fixed place');
+up('PER-BOTH','Front: the sentences in a plain color, only what is typed is blue');up(['ANG-D','ANG-R'],'Front and back: words in the font of PER-BOTH; “= ?” beside the angle');
+up('T-FX','Back: sums and differences of cubes are factored too',I=>!!I.cb);up(['PER2-SIN','PER2-COS','PER2-TAN','PER2-COT'],'Front: a box to type the answer');
+up(['PER-SIN','PER-COS'],'Back: the line about a full turn is back');up(['L-B1-B','L-BB-B','L-BM-B'],'Front: no box, only the cursor');up(['L-QU-F','L-PR-F'],'Front: no conditions');
+up(['RF-1','RF-2','RF-3','RF-4'],'Back: the angle in green at the end of its side');up(['SQ-FACT','RD-1','RD-2','RD-3'],'Back: “Factor out…” is plain and stands right under the line');
+up('MON-DEG','Back: powers of powers as one number, no multiplication in the exponent',has(/<span class="xpar">\(<\/span><i>\w<\/i><sup>/));}
+/* the kinds that have them */['XN-PRODP-B','XN-QUOTP-B','RS-4'].forEach(id=>{byId(id).vk=[2];});byId('R-RAT-F').vk=[1,2];byId('L-RW').vk=[0];
 /* ===== the "Release" button (Alina, Dec 24) =====
    A draft (tonly) that the teacher releases from its card goes to exactly the groups in its line, without a new build.
    REL = {card id: {on, t}}, the newest t counts. It is part of the teacher's own saved progress (ST.rel, code teacher-trig), which every app can read,
@@ -5098,7 +5139,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 28, 10:43 PM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 29, 12:52 AM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <button class="chip" id="wswb" title="Which cards a class or group gets">Who sees what</button> <select class="chip vsel" id="vsel" title="Only to look at. Nothing is saved." style="display:none"></select> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
