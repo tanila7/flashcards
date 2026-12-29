@@ -519,7 +519,7 @@ const VIEWQ=(()=>{try{return /[?&]view=1(&|$)/.test(location.search)&&window.par
 if(VIEWQ){const S=Storage.prototype;S.setItem=S.removeItem=S.clear=()=>{};S.getItem=()=>null;const f=window.fetch.bind(window);window.fetch=(u,o)=>o&&o.method&&o.method!=='GET'?new Promise(()=>{}):f(u,o);if(navigator.sendBeacon)navigator.sendBeacon=()=>false;}
 const CODE_C={"1bk9hya.1kc0sbv":"TP","km6i4b.lopg3l":"TP","ffl8di.fruvxm":"TP","1xdfzov.15weln0":"TP","17aedcd.18guujn":"TP","jfguo4.1darpje":"P","sc903i.10dvk2s":"P","132clm4.yh0su1":"P","1c7d8zu.5tyy3":"P","of3s2g.1butozk":"P","m1r4em.n0l5jp":"P","1it8orb.1tjz504":"P"};
 /* Algebra I (/7) students: class 7_2 or 7_3 and group A/B/C inside the class, e.g. '3B' (Dec 21) */
-const CODE_7={"1c18rfv.1rl5ypw":"3C","1u0e869.gcrbei":"3C","1fsecbd.1xqz0rx":"3C","uryril.11a8vxk":"3B","qrtqnq.d5uf1k":"3A","1aa4b1r.p5an6j":"3A","j0s717.13eoan1":"3B","1in5l3t.1lzfoan":"3C","1sc74f0.1b0739e":"3C","1ad4mrr.k7xgm1":"3C","aoelit.p87860":"3B","2ijaim.4jfflc":"3C","gxzc1x.1tuyg97":"3C","1ox3khg.12nofz5":"3C","11qyy1c.1ze5rn":"3A","11y36s8.1nmp4h2":"3C","193pwx.geh3i5":"3C","2yzb5x.rjdax2":"3B","v3bch8.zyts31":"3A","126u93m.b6p2te":"3C","qi5kf.16tpiwu":"3A","sv41yb.1wy7dgr":"3B","dw5euc.watelh":"3C","th4ofd.1sfuuz5":"3C","z94hsi.ygrc57":"3C","h34gqo.1g0rxdm":"3C","42qur.1m5nr6r":"3B","1g7oqwk.dofbp9":"3A","qckzom.3o7002":"3C","1kvgvez.18umq82":"3A","15ij2x9.pl7rj":"3C","dvvrgt.22r3r5":"3C","1o4mml3.frff27":"3B","bizp0e.1mrhijj":"2B","vfm21p.d1ju5c":"2A","wq914x.l522cg":"2C","26r26.v44bkb":"2A","g1eu17.2cah5q":"2A","p329ge.gpt5hf":"2C","80u83f.1n5park":"2C","10v8dtp.uennfr":"2A","1y1qtgb.1qj27hi":"2C","14rpi4q.1dw2ldt":"2B","1pspg4b.p29myp":"2B","1v2i3sg.1fqtvff":"2C","sy8tvv.uuuqxx":"2B"};
+const CODE_7={"1yzjb0y.sxa67t":"1","xe1isu.ma240p":"1","cxeze1.1lb1wbf":"1","19e86dk.1tqtxk8":"1","1ac7qtk.zd4x6j":"1","1p8p6oi.1shltsm":"1","cl05bt.1yhxhpf":"1","1c18rfv.1rl5ypw":"3C","1u0e869.gcrbei":"3C","1fsecbd.1xqz0rx":"3C","uryril.11a8vxk":"3B","qrtqnq.d5uf1k":"3A","1aa4b1r.p5an6j":"3A","j0s717.13eoan1":"3B","1in5l3t.1lzfoan":"3C","1sc74f0.1b0739e":"3C","1ad4mrr.k7xgm1":"3C","aoelit.p87860":"3B","2ijaim.4jfflc":"3C","gxzc1x.1tuyg97":"3C","1ox3khg.12nofz5":"3C","11qyy1c.1ze5rn":"3A","11y36s8.1nmp4h2":"3C","193pwx.geh3i5":"3C","2yzb5x.rjdax2":"3B","v3bch8.zyts31":"3A","126u93m.b6p2te":"3C","qi5kf.16tpiwu":"3A","sv41yb.1wy7dgr":"3B","dw5euc.watelh":"3C","th4ofd.1sfuuz5":"3C","z94hsi.ygrc57":"3C","h34gqo.1g0rxdm":"3C","42qur.1m5nr6r":"3B","1g7oqwk.dofbp9":"3A","qckzom.3o7002":"3C","1kvgvez.18umq82":"3A","15ij2x9.pl7rj":"3C","dvvrgt.22r3r5":"3C","1o4mml3.frff27":"3B","bizp0e.1mrhijj":"2B","vfm21p.d1ju5c":"2A","wq914x.l522cg":"2C","26r26.v44bkb":"2A","g1eu17.2cah5q":"2A","p329ge.gpt5hf":"2C","80u83f.1n5park":"2C","10v8dtp.uennfr":"2A","1y1qtgb.1qj27hi":"2C","14rpi4q.1dw2ldt":"2B","1pspg4b.p29myp":"2B","1v2i3sg.1fqtvff":"2C","sy8tvv.uuuqxx":"2B"};
 Object.keys(CODE_7).forEach(h=>{CODE_G[h]=CODE_G[h]||'A';CODE_C[h]='X';});
 const TEACHER_H='mdnouv.1ygyd9e';
 const _HC={};function hc(s){if(_HC[s])return _HC[s];let a=0x811c9dc5,b=0x9747b28c;for(let r=0;r<3000;r++){for(let k=0;k<s.length;k++){const c=s.charCodeAt(k);a=Math.imul(a^c,16777619)>>>0;b=Math.imul(b^c,2246822519)>>>0;}a=Math.imul(a^(b>>>15),2654435761)>>>0;b=Math.imul(b^(a>>>13),1597334677)>>>0;}return _HC[s]=a.toString(36)+'.'+b.toString(36);}
@@ -580,9 +580,10 @@ const byId=id=>CARDS.find(c=>c.id===id);
 const CODE_PG={'ffl8di.fruvxm':'A','17aedcd.18guujn':'A','1bk9hya.1kc0sbv':'A','132clm4.yh0su1':'B','1c7d8zu.5tyy3':'B','of3s2g.1butozk':'B','m1r4em.n0l5jp':'B'};let PGRP='';
 /* Algebra I (7th grade, Dec 20): exponent rules, negative bases (−3², (−3)², ...), √(ab), √(a/b); Dec 21: √(a²) = |a| and a^½ */
 const ALG1=/^(X-|N-|R-SQP-|R-SQQ-|R-SQA-|R-HALF-)/;
+/* 7_1 (no groups) only gets cards made for it (g7) or given to it by a tap on its name (Alina, Dec 29) */
 /* Algebra I class limits: no72 = not for 7_2; from72 = 7_2 gets it from that date; only73 = 7_3 only */
 let G7='';
-const x7ok=(c,g7)=>!((c.g7&&!c.g7.includes(g7))||(c.no72||c.only73)&&g7[0]!=='3'||(c.from72&&g7[0]==='2'&&Date.now()<c.from72));
+const x7ok=(c,g7)=>!((c.g7?!c.g7.includes(g7):g7[0]==='1')||(c.no72||c.only73)&&g7[0]!=='3'||(c.from72&&g7[0]==='2'&&Date.now()<c.from72));
 const isAlg1=c=>c.cls==='P'&&(ALG1.test(c.id)||!!c.alg1);
 /* the one rule for who gets a card, by class (CLS), Trig group (GRP), Pre-Calc group (PGRP) and Algebra I class (G7);
    MYC uses it for the student, grps() uses it for the names the teacher sees on every card */
@@ -604,7 +605,6 @@ const relId=(c,k,v)=>(k||c.id)+(v==null?'':'~'+VERS[c.id][v].n);
 /* the codes that a card, a kind (k) or a version (v) on screen stands for */
 const relIds=(c,k,v)=>v!=null?[relId(c,k,v)]:c.kinds&&!k?c.kinds.flatMap(x=>relIds(c,x)):(V=>V.length?V.map(i=>relId(c,k,i)):[relId(c,k)])(versOf(c,k));
 /* for every group that can have the card: {g, on: they have it, who: its students (a part of a class: 7_3 A, B), all, date: they get it then, pl: made for them, not released} */
-const P71=['1','1A','1B','1C'].map(G7=>({CLS:'X',GRP:'A',PGRP:'',G7}));
 function grps(c0,k,v){
   if(v==null){const V=versOf(c0,k),L=c0.kinds&&!k?c0.kinds.map(x=>grps(c0,x)):V.length?V.map(i=>grps(c0,k,i)):null;
     if(L){const m={};L.flat().forEach(x=>{const y=m[x.g];if(!y){m[x.g]={...x};return;}
@@ -612,7 +612,6 @@ function grps(c0,k,v){
   const c1=k?kcOf(c0,k):c0,c=v==null?c1:verC(c1,VERS[c0.id][v]),out=!c0.draft||(k?!(c0.kt&&c0.kt[k]):c0.relB),nodate={...c,from72:0},m={};
   if(c.hidden)return [];
   whop().forEach(p=>{const g=gkOf(c,p);if(!g)return;const x=m[g]=m[g]||{g,all:[],pn:[]};x.all.push(p);if(fits(nodate,p))x.pn.push(p);});
-  /* 7_1 has no student codes yet: its own cards show it all the same, so they can be released (Alina, Dec 29) */if(!m['71']&&isAlg1(c)&&c.g7&&c.g7.some(g=>g[0]==='1')){const all=P71.filter(p=>c.g7.includes(p.G7));m['71']={g:'71',all,pn:all};}
   return Object.keys(GN).filter(g=>m[g]).map(g=>{const {all,pn}=m[g],o=REL[relId(c0,k,v)+'@'+g],d=g==='72'&&c.from72||0,has=pn.length>0,late=d>Date.now();
     /* taken away before the date: back to the plan, they get it on that day */
     const on=o&&o.on?true:o&&!(d&&o.t<d)?false:out&&has&&!late;
@@ -5141,7 +5140,7 @@ document.addEventListener('keydown',e=>{if(REFK<0||!document.querySelector('.ref
    if(Math.abs(dx)>60&&Math.abs(dx)>2*Math.abs(dy)){const x=refStep(REFK,dx<0?1:-1);if(x>=0)showRef(x);}},{passive:true});}
 function paintStats(){if(!ST)return;const now=Date.now();
   $('stats').innerHTML=`<span class="stat">Due now: <b>${dueCount(now)}</b></span><span class="stat">Learned: <b>${learnedCount()}</b> / ${MYC().length}</span>`;}
-const BUILD='Dec 29, 1:50 AM'; /* shown to the teacher, so she can tell which version she has */
+const BUILD='Dec 29, 2:05 AM'; /* shown to the teacher, so she can tell which version she has */
 function teacherBar(){if(!TEACHER){$('tbar').innerHTML='';return;}
   $('tbar').innerHTML=`<span class="sm" style="color:var(--muted)">Version: ${BUILD}</span> <button class="chip" id="trand">Show 10 random cards</button> <button class="chip" id="tonlyb" title="Cards that students don't have yet. Doesn't change your schedule.">Only in teacher view (${tonlyCards().length})</button> <button class="chip" id="wswb" title="Which cards a class or group gets">Who sees what</button> <select class="chip vsel" id="vsel" title="Only to look at. Nothing is saved." style="display:none"></select> <span style="position:relative;display:inline-block"><input id="tsrch" class="tsin" placeholder="🔍 Find a card" autocomplete="off"><div id="tsres" class="tsres"></div></span> <details class="tprev"><summary class="chip">Preview a card ▾</summary><div class="sm" style="margin:6px 0 4px">Doesn't change your schedule.</div><div class="tlist">${CARDS.filter(c=>!c.hidden).flatMap(c=>c.kinds?c.kinds.map((n,k)=>`<button class="chip" data-p="${c.id}" data-kd="${k}">${n}</button>`):`<button class="chip" data-p="${c.id}">${shortId(c.id)}</button>`).join('')}
     <button class="chip" id="treset" style="color:var(--bad)">Reset my progress</button></div></details>`;
@@ -5171,8 +5170,8 @@ function viewList(){if(!TEACHER||!SAVE_URL)return;const fill=()=>{const s=$('vse
   let k='';try{k=localStorage.getItem(CODEKEY)||'';}catch(e){}if(!isTeacher(k))return;
   VNP=fetch(SAVE_URL+'?code='+encodeURIComponent(k)).then(r=>r.json()).then(j=>{const D=j&&j.ok&&j.data?JSON.parse(j.data):{},seen=new Set(),L=[];
     (D.names||[]).forEach(([c,n])=>{const x=resolve(c),h=x&&hc(x);if(!x||isTeacher(x)||seen.has(x)||h===TEST_H||(V7&&!CODE_7[h]))return;seen.add(x);const C=CODE_C[h]||'T',s7=CODE_7[h];
-      L.push({c:x,n:String(n||'').replace(/\s*\([^)]*code[^)]*\)/ig,'').trim()||'?',g:s7?'7_'+s7[0]:C==='P'?'Pre-Calc':C==='TP'?'Trig and Pre-Calc':'Trig',s:s7?s7[1]:C==='P'?CODE_PG[h]||'C':CODE_G[h]});});
-    const O=['7_2','7_3','Pre-Calc','Trig and Pre-Calc','Trig'];VNAMES=L.sort((a,b)=>O.indexOf(a.g)-O.indexOf(b.g)||a.n.localeCompare(b.n));fill();}).catch(()=>{}).then(()=>{VNP=null;});}
+      L.push({c:x,n:String(n||'').replace(/\s*\([^)]*code[^)]*\)/ig,'').trim()||'?',g:s7?'7_'+s7[0]:C==='P'?'Pre-Calc':C==='TP'?'Trig and Pre-Calc':'Trig',s:s7?s7[1]||'':C==='P'?CODE_PG[h]||'C':CODE_G[h]});});
+    const O=['7_1','7_2','7_3','Pre-Calc','Trig and Pre-Calc','Trig'];VNAMES=L.sort((a,b)=>O.indexOf(a.g)-O.indexOf(b.g)||a.n.localeCompare(b.n));fill();}).catch(()=>{}).then(()=>{VNP=null;});}
 const viewLab=x=>x.n+(VNAMES.some(y=>y!==x&&y.n===x.n)?` (${VNAMES.some(y=>y!==x&&y.n===x.n&&y.g===x.g)?x.g+' '+x.s:x.g})`:'');
 const viewOpts=on=>`<option value="">See a student's map</option>`+[...new Set(VNAMES.map(x=>x.g))].map(g=>`<optgroup label="${g}">${VNAMES.map((x,i)=>x.g===g?`<option value="${i}"${i===on?' selected':''}>${esc(viewLab(x))}</option>`:'').join('')}</optgroup>`).join('');
 function viewOpen(i){const x=VNAMES[i];viewClose();if(!x)return;window.fcView={code:x.c};const d=document.createElement('div');d.id='vwbox';
@@ -5212,7 +5211,7 @@ function wswOpen(){const old=document.querySelector('.wsw');if(old)old.remove();
 /* over a card opened from the list: back to the list */
 function wswBack(on){document.querySelectorAll('.wswback').forEach(x=>x.remove());if(!on)return;const d=document.createElement('div');d.className='wswback';d.innerHTML='<button class="chip">← Back to the list</button>';d.firstChild.onclick=()=>wswOpen();$('card').insertAdjacentElement('beforebegin',d);}
 /* which groups get a card (or one version, kd): the same rule as on the card */
-function whoSet(c,kd,ver){const S=new Set();grps(c,kd,ver).forEach(x=>{if(!x.on&&!x.pl)return;const [n,p]=GN[x.g];if(p){S.add(p.trim());S.add(p+n);}else{S.add(n);x.who.forEach(q=>S.add(n+' '+q.G7[1]));}});
+function whoSet(c,kd,ver){const S=new Set();grps(c,kd,ver).forEach(x=>{if(!x.on&&!x.pl)return;const [n,p]=GN[x.g];if(p){S.add(p.trim());S.add(p+n);}else{S.add(n);x.who.forEach(q=>q.G7[1]&&S.add(n+' '+q.G7[1]));}});
   return S;}
 function wswRows(){whop();const g=(f,k)=>[...new Set(WHOP.filter(f).map(k))].sort(),rows=[];
   CARDS.filter(c=>!c.hidden&&(!V7||isAlg1(c))).forEach(c=>variants(c).forEach(x=>rows.push({sec:levelOf(c).name,o:LEVELS.indexOf(levelOf(c)),code:x.n,name:esc(x.t),rel:relOut(x),set:whoSet(c,x.kd,x.v),who:relNames(c,x.kd,x.v),
