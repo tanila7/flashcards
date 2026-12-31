@@ -491,7 +491,7 @@ ol li,.msg li{text-wrap:pretty}#support{white-space:nowrap;font-size:min(16px,3.
 /* our own keyboard, teacher view on phones and tablets only (Alina, Dec 26) */
 #mkb{position:fixed;left:0;right:0;bottom:0;z-index:99;background:#d5d8de;border-top:1px solid #c3c7cf;padding:6px max(4px,calc(50% - 380px)) calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #mkb .r{display:flex;gap:4px}#mkb button{flex:1 1 0;min-width:0;height:45px;border:0;border-radius:6px;background:#fff;color:#1f2433;font:600 21px Nunito,sans-serif;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 0 #9197a3;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-#mkb .kl,#mkb .ki{font:italic 23px 'Times New Roman',serif}#mkb .kf{font-size:17px}#mkb .kn{font-weight:800}#mkb .kp:before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor;margin-top:14px}#mkb .kx{font-weight:700}#mkb .kl{background:#e5ecfa}#mkb .kn{background:#e6f2e6}#mkb .ko{background:#fbe9d9}#mkb .ks{background:#ede4f6}#mkb .kt{background:#fbf5d6}#mkb .kq{background:#f6eab2}#mkb .kg{background:#b3b8c3}#mkb .kt{letter-spacing:-.2px}#mkb sup{font-size:11px;line-height:0;position:relative;top:-6px;vertical-align:baseline}#mkb .k2{font-size:19px;gap:3px}#mkb .k2 i{font-style:normal}#mkb button.dn,#mkb button.on{background:#9fb8ea}
+#mkb .kl,#mkb .ki{font:italic 23px 'Times New Roman',serif}#mkb .ku{font:600 22px Nunito,sans-serif}#mkb .r9{padding:0 5%}#mkb .ku~.kg,#mkb .kg:has(+.ku){flex-grow:1.45}#mkb .kf{font-size:17px}#mkb .kn{font-weight:800}#mkb .kp:before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor;margin-top:14px}#mkb .kx{font-weight:700}#mkb .kl{background:#e5ecfa}#mkb .kn{background:#e6f2e6}#mkb .ko{background:#fbe9d9}#mkb .ks{background:#ede4f6}#mkb .kt{background:#fbf5d6}#mkb .kq{background:#f6eab2}#mkb .kg{background:#b3b8c3}#mkb .kt{letter-spacing:-.2px}#mkb sup{font-size:11px;line-height:0;position:relative;top:-6px;vertical-align:baseline}#mkb .k2{font-size:19px;gap:3px}#mkb .k2 i{font-style:normal}#mkb button.dn,#mkb button.on{background:#9fb8ea}
 .kpop{position:absolute;display:flex;gap:5px;background:#fff;border-radius:11px;padding:6px;box-shadow:0 3px 14px rgba(0,0,0,.38);z-index:2}#mkb .kpop button{flex:none;width:48px;height:48px;background:#eef0f4;font-size:24px}#mkb .kpop button.dn{background:#9fb8ea}
 #mkb svg{width:34px!important;height:27px!important}#mkb .k2 svg{width:18px!important;height:20px!important}@media(max-width:350px){#mkb .k2{font-size:16px;gap:2px}#mkb .k2 svg{width:14px!important;height:17px!important}#mkb .kt{font-size:15px}#mkb sup{font-size:10px}#mkb .kpop button{width:44px}}
 @media(prefers-color-scheme:dark){#mkb{background:#23262e;border-color:#3a3e49}#mkb button{background:#6b7182;color:#f3f5f9;box-shadow:0 1px 0 #111}#mkb .kl{background:#3e475d}#mkb .kn{background:#3b4e46}#mkb .ko{background:#594a3e}#mkb .ks{background:#4f4662}#mkb .kt{background:#53532f}#mkb .kq{background:#656531}#mkb .kg{background:#343843}#mkb button.dn,#mkb button.on,#mkb .kpop button.dn{background:#3b72e0}.kpop{background:#15171c}#mkb .kpop button{background:#6b7182}}
@@ -3907,16 +3907,18 @@ const kbOn=()=>matchMedia('(hover:none) and (pointer:coarse)').matches,kbBox=e=>
    The sign keys open a small menu, the same on every card, so that they give nothing away. */
 const KBROWS=[['a','b','c','1','2','3','(',')','⌫'],['m','n','k','4','5','6','+','−','^'],['x','y','z','7','8','9','·','/','√']],KBTRIG=['sin','cos','tan','cot','sec','csc','sin²','cos²','tan²'],
   KBMENU={lt:['<','≤'],gt:['>','≥'],cmp:['<','>','≤','≥'],abs:['|','≠'],all:['|','<','>','≤','≥','≠']};
-function kbRows(top){const p=top.filter(k=>/^(log|e|π)$/.test(k)),q=top.filter(k=>!p.includes(k)),l=p.filter(k=>k!=='π');
+/* SCT: all 26 letters, capitals, so that the keys give nothing away (Alina, Dec 31) */
+const KBAZ=['QWERTYUIOP','ASDFGHJKL','↵ZXCVBNM⌫'].map(r=>[...r]);
+function kbRows(top){if(top[0]==='A-Z')return KBAZ;const p=top.filter(k=>/^(log|e|π)$/.test(k)),q=top.filter(k=>!p.includes(k)),l=p.filter(k=>k!=='π');
   return [...(q.length?[/^[a-z]{3}$/.test(q[0])?KBTRIG:q]:[]),...KBROWS,[...(p.length>1?['all','π',l[0]]:p.length?['cmp','abs',p[0]]:['lt','gt','abs']),'.','0','=','←','→','↵']];}
 function kbMenu(b){const d=$('mkb'),o=d.querySelector('.kpop'),same=o&&o.of===b;if(o){o.remove();o.of.classList.remove('on');}if(!b||same)return;
   const m=document.createElement('div');m.className='kpop';m.of=b;m.innerHTML=KBMENU[b.dataset.m].map(kbBtn).join('');b.classList.add('on');d.appendChild(m);
   m.style.left=Math.max(4,Math.min(b.offsetLeft,d.clientWidth-m.offsetWidth-4))+'px';m.style.top=b.offsetTop-m.offsetHeight-8+'px';}
 const KBNAME={'|':'Absolute value','^':'Power','√':'Root','/':'Fraction','·':'Multiply','.':'Decimal point','⌫':'Delete','←':'Left','→':'Right','↵':'New line'};
-function kbBtn(k){const m=KBMENU[k],t=c=>c==='<'?'&lt;':c==='>'?'&gt;':c,cl=m?'k2':/^[0-9]$/.test(k)?'kn':k==='.'?'kp':/^(log|e|π)$/.test(k)?'ks'+(k==='log'?' kf':' ki'):/^[a-z]$/.test(k)?'kl':/^[a-z]{3}/.test(k)?'kf kt'+(k[3]?' kq':''):/^[+−·/]$/.test(k)?'ko'+(k==='·'?' kx':''):/^[←→⌫↵]$/.test(k)?'kg':'';
+function kbBtn(k){const m=KBMENU[k],t=c=>c==='<'?'&lt;':c==='>'?'&gt;':c,cl=m?'k2':/^[0-9]$/.test(k)?'kn':k==='.'?'kp':/^(log|e|π)$/.test(k)?'ks'+(k==='log'?' kf':' ki'):/^[A-Z]$/.test(k)?'kl ku':/^[a-z]$/.test(k)?'kl':/^[a-z]{3}/.test(k)?'kf kt'+(k[3]?' kq':''):/^[+−·/]$/.test(k)?'ko'+(k==='·'?' kx':''):/^[←→⌫↵]$/.test(k)?'kg':'';
   const h=m?{lt:'&lt;<i>≤</i>',gt:'&gt;<i>≥</i>',cmp:'&lt;<i>≥</i>',abs:ABSICON+'<i>≠</i>',all:ABSICON+'<i>≥</i>'}[k]:{'^':LINEKEYS.pow,'√':RADICON,'/':FRICON,'|':ABSICON,'·':'×','.':' '}[k]||(k[3]==='²'?k.slice(0,3)+'<sup>2</sup>':t(k)),n=m?m.map(c=>KBNAME[c]||c).join(', '):KBNAME[k];
   return `<button type="button" tabindex="-1" class="${cl}" ${m?'data-m':'data-k'}="${t(k)}"${n?` aria-label="${n.replace(/</g,'&lt;')}"`:''}>${h}</button>`;}
-function kbTop(){const K=$('card'),id=CUR&&CUR.card&&CUR.card.id,has=q=>!!K.querySelector(q),o=[];if(id==='SOH')return ['s','o','h','t'];
+function kbTop(){const K=$('card'),id=CUR&&CUR.card&&CUR.card.id,has=q=>!!K.querySelector(q),o=[];if(id==='SOH')return ['A-Z'];
   K.querySelectorAll('.fgrid [data-xk^="fn:"]').forEach(b=>{const f=b.dataset.xk.split(':')[1];if(!o.includes(f))o.push(f);});
   /* L-AXB: not for 7_2, whose versions never have a logarithm as the answer (Alina, Dec 27). e: on both "What is the base" cards, so that it gives nothing away */
   if((id==='L-AXB'&&(CUR.inst||{}).log)||id==='R-ABS-G'||(!/^L-WB/.test(id)&&has('[data-xk="log"]')))o.push('log');if(/^L-WB/.test(id))o.push('e');if(id==='R-ABS-G'||has('[data-xk="ch:π"]'))o.push('π');return o;}
@@ -3926,7 +3928,7 @@ function kbFit(){const d=$('mkb'),v=window.visualViewport;if(!d||!v)return;const
 if(window.visualViewport)['resize','scroll'].forEach(n=>visualViewport.addEventListener(n,kbFit));
 function kbClose(){clearInterval(KBREP);const d=$('mkb');if(!d)return;d.remove();document.body.classList.remove('kb');howPlace();}
 function kbOpen(){if(!kbOn()||$('mkb'))return;
-  const d=document.createElement('div');d.id='mkb';d.innerHTML=kbRows(kbTop()).map(r=>`<div class="r">${r.map(kbBtn).join('')}</div>`).join('');
+  const d=document.createElement('div');d.id='mkb';d.innerHTML=kbRows(kbTop()).map(r=>`<div class="r${r[0]==='A'?' r9':''}">${r.map(kbBtn).join('')}</div>`).join('');
   document.body.appendChild(d);document.body.classList.add('kb','kbt');document.body.style.setProperty('--kbh',d.offsetHeight+'px');
   /* the focus stays in the box: nothing here takes it. ⌫ and the arrows repeat while they are held */
   ['mousedown','touchend','contextmenu'].forEach(n=>d.addEventListener(n,e=>e.preventDefault()));let on=null;const up=()=>{clearInterval(KBREP);if(on)on.classList.remove('dn');on=null;};
@@ -5099,7 +5101,7 @@ up(['T-NR','R-RAT-F','R-HALF-F','R-THIRD-F'],'Front: “radical” instead of �
 up(['L-UND-B0','L-UND-B1','L-UND-A0','L-UND-AN','L-UND-NB','L-UND-AA','L-LIM','L-DOM-X','L-DOM-B'],'Back: only the first line in yellow');
 up(['T-FX','T-FQ','T-FC','T-FDS'],'Front: any correct factoring is right');up(['T-FX','T-FDS'],'Back: our answer is factored completely');sv(['T-FX'],I=>(String(I.R).match(/\(/g)||[]).length>1);sv('T-FDS',I=>/^\d+\(/.test(I.R));
 /* Dec 29, second build. The circle around the answer, the bigger "= ?" and the taller cards with fixed buttons are on all cards: the circle has no mark, the others one on one or two cards */
-up('CONV-D','Front: a bigger “= ?”');onlyOn('computer',['SQ-EQ3','ANG-T'],'Front and back: a taller card, every button has its fixed place');
+up('CONV-D','Front: a bigger “= ?”');onlyOn('computer',['SQ-EQ3','ANG-T'],'Front and back: a taller card, every button has its fixed place');onlyOn('phone',['SOH'],'Front: a keyboard with all the letters');
 up('PER-BOTH','Front: the sentences in a plain color, only what is typed is blue');up(['ANG-D','ANG-R'],'Front and back: words in the font of PER-BOTH; “= ?” beside the angle');
 up('T-FX','Back: sums and differences of cubes are factored too',I=>!!I.cb);up(['PER2-SIN','PER2-COS','PER2-TAN','PER2-COT'],'Front: a box to type the answer');
 up(['PER-SIN','PER-COS'],'Back: the line about a full turn is back');up(['L-B1-B','L-BB-B','L-BM-B'],'Front: no box, only the cursor');up(['L-QU-F','L-PR-F'],'Front: no conditions');
