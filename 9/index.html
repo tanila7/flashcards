@@ -674,19 +674,20 @@ function grow(c,iv,now){c.mode='grow';c.iv=iv;c.due=dayDue(iv,now);}
    right the first time: 1 day, 2 days, then x the coefficient each time (1.5 gives 3, 4.5 ..., 2 gives 4, 8 ...)
    angle cards (sched 'once'; Alina, Dec 24): no ladder. The first right answer after a miss ends it for the session:
      1 day, or half of the old interval if that is longer, then 2 days, then x the coefficient
-   wrong: the same card again right away, until it is right or missed 5 times in a row (3 if it has ever been answered right);
-     then it comes back after 5 minutes with a fresh count
-   right after a miss: the ladder STEPS, one step per right answer, then 2 days and x the coefficient again
-   wrong when the interval was 2 days or more: after the repeats, 1 min and 5 min, then half of the old interval (at least 1 day);
-     missing it again there adds one more step
+   learning and relearning changed on Jan 1, 2027 (Alina; until then 1, 5, 10, 30 min, 1, 2, 12, 24 h and 3 misses in a row; 1 and 5 min for relearning)
+   wrong: the same card again right away, until it is right or missed 5 times in a row; then it comes back after the first wait below with a fresh count, and that wait counts as done
+   learning, right after a miss: 5 min, 15 min, 1 h, 3 h, 1 day (STEPS), one step per right answer, then 2 days and x the coefficient again
+   relearning, wrong when the interval was 2 days or more: 10 min, 1 day (RESTEPS), then half of the old interval (at least 1 day); missing it again there starts these two over.
+     A card that is answered later than it was due never loses that half: it stays in relearning until the half is reached
+   cards that were in the middle of the old steps: no due time changed; the next right answer gives the first new step that is longer than the current one
    every right answer: the next interval is never shorter than the coefficient x the time since the last answer;
      more than 24 hours that way leaves the ladder; times over 72 hours count in calendar days (gapOf, dayDue)
    gate cards: passed on a right answer that makes 3+ in a row and comes card.gate+ days after the previous right answer
    streak cards: retired after card.streak right answers in a row
-   saved in a card: mode new / lad / lapse / grow / done, cur = interval on the ladder (ms), iv = interval in days (grow), base and k = old
-     interval and number of steps (lapse), run = misses in a row now, again = comes back before any other card,
+   saved in a card: mode new / lad / lapse / grow / done, cur = interval on the ladder (ms), iv = interval in days (grow), base = the old
+     interval (lapse; k was the number of its steps until Jan 1, 2027), run = misses in a row now, again = comes back before any other card,
      v = the time of the answer this was saved for (see upCards), cf = the coefficient that iv and base were made with (none = 1.5; see coefFix), li = the same step on the ladder used before Dec 22 (only for a page opened before the update) */
-const STEPS=[1*MIN,5*MIN,10*MIN,30*MIN,1*HR,2*HR,12*HR,24*HR],MISS_NEW=5,MISS_MAX=3,MISS_WAIT=5*MIN;
+const STEPS=[5*MIN,15*MIN,1*HR,3*HR,24*HR],RESTEPS=[10*MIN,24*HR],MISS_MAX=5;
 const COEF={A:1.5,B:1.7,C:2},coefOf=card=>TEACHER?1.5:COEF[CLS==='X'?G7[1]:(card.cls||'T')==='P'?PGRP||'C':GRP]||1.5;
 const setCf=(c,x)=>{if(x===1.5)delete c.cf;else c.cf=x;};
 /* saved cards whose interval was made with another coefficient (before Dec 29, or the student changed groups): "recalculate accordingly based on last answer" (Alina). Only what the last right answer gave
@@ -702,7 +703,7 @@ function coefFix(){let ch=false;Object.entries(ST.cards).forEach(([id,c])=>{cons
 function gateRun(c,f,ok,now,days){const g=c[f]=c[f]||{n:0};g.n=ok?g.n+1:0;if(!ok)return;if(g.n>=3&&g.t&&gapOf(g.t,now)>=days*DAY)g.p=g.p||now;g.t=now;}
 const gateMet=(id,f)=>{const s=ST&&ST.cards[id];return !!(s&&s[f]&&s[f].p);};
 function schedule(c,ok,now,card){const X=coefOf(card);setCf(c,X);
-  const fresh=!c.mode||c.mode==='new',open=dueAt(c),gap=fresh||!c.last?0:gapOf(c.last,open!=null&&open<=now?Math.max(now,c.due):now),never=(c.n||0)===(c.w||0);
+  const fresh=!c.mode||c.mode==='new',open=dueAt(c),gap=fresh||!c.last?0:gapOf(c.last,open!=null&&open<=now?Math.max(now,c.due):now);
   /* an extra showing (answered right with a small slip, see CUR.flag): a right answer changes nothing else */
   /* answered before it was due: only in the sections that keep going */
   const early=!fresh&&!c.again&&c.mode!=='done'&&open!=null&&open>now;
@@ -724,14 +725,13 @@ function schedule(c,ok,now,card){const X=coefOf(card);setCf(c,X);
   if(card.gate){const prev=c.prevOk;if(ok)c.prevOk=now;
     if(ok&&c.st>=3&&prev&&gapOf(prev,now)>=card.gate*DAY){c.pass=now;c.mode='done';c.due=null;(card.unlocks||[]).forEach(id=>{ST.cards[id]={mode:'new',last:now};});return;}}
   /* L-LIM: wrong, or "I don't know", is just back in 24 hours, no repeats and no ladder; after that 2 days, 3 days ... (Alina, Dec 24) */
-  if(!ok&&card.miss24){delete c.again;delete c.li;c.run=0;c.mode='lapse';c.base=4;c.k=STEPS.length;c.cur=DAY;c.due=now+DAY;return;}
+  if(!ok&&card.miss24){delete c.again;delete c.li;c.run=0;c.mode='lapse';c.base=4;delete c.k;c.cur=DAY;c.due=now+DAY;return;}
   if(!ok){
     if(!c.run){/* the first miss of a run decides the kind of repeats */
-      if(c.mode==='grow'&&c.iv>=2){c.mode='lapse';c.base=c.iv;c.k=2;}
-      else if(c.mode==='lapse')c.k=Math.min((c.k||2)+1,STEPS.length);
-      else c.mode='lad';}
+      if(c.mode==='grow'&&c.iv>=2){c.mode='lapse';c.base=c.iv;}
+      else if(c.mode!=='lapse')c.mode='lad';delete c.k;}
     c.cur=0;c.li=0;c.run=(c.run||0)+1;
-    if(c.run<(never?MISS_NEW:MISS_MAX)){c.again=true;c.due=now;}else{c.run=0;delete c.again;c.due=now+MISS_WAIT;}
+    if(c.run<MISS_MAX){c.again=true;c.due=now;}else{c.run=0;delete c.again;c.cur=(c.mode==='lapse'&&card.sched!=='once'?RESTEPS:STEPS)[0];c.due=now+c.cur;}
     return;}
   /* Prime numbers: two cards in a session, every session (sessions at least 12 hours apart), so no growing intervals */
   if(card.sched==='pair'){delete c.cur;delete c.li;delete c.base;delete c.k;c.mode='grow';c.iv=.5;if(!early){c.two=c.two?0:1;c.due=c.two?now:now+12*HR;}return;}
@@ -739,17 +739,16 @@ function schedule(c,ok,now,card){const X=coefOf(card);setCf(c,X);
   if(early&&KEEPS.includes(card.set)){const g=X*gap;if(c.mode==='grow')grow(c,Math.max(c.iv,Math.round(g/DAY*100)/100),now);else c.due=now+Math.round(Math.max(c.cur||STEPS[0],g));return;}
   /* right: the step by the rules, or a number of days */
   const once=card.sched==='once',lad=!once&&(c.mode==='lad'||c.mode==='lapse');
-  const step=lad?STEPS.slice(0,c.mode==='lapse'?c.k||2:STEPS.length).find(x=>x>(c.cur||0)):0;
+  const re=c.mode==='lapse',step=lad?(re?RESTEPS:STEPS).find(x=>x>(c.cur||0)):0;
   const days=c.mode==='lad'?(once?1:2):c.mode==='lapse'?Math.max(1,c.base/2):c.mode==='grow'?(c.iv<1?1:c.iv<2?2:c.iv*X):1;
   const next=Math.max(step||days*DAY,X*gap);
-  if(step&&next<=DAY){c.cur=next;c.li=OLDLAD.filter(x=>x<=next).length-1;c.due=now+Math.round(next);return;}
+  if(step&&(next<=DAY||re&&next<c.base/2*DAY)){c.cur=next;delete c.k;c.li=OLDLAD.filter(x=>x<=next).length-1;c.due=dayDue(next/DAY,now);return;}
   delete c.cur;delete c.li;delete c.base;delete c.k;grow(c,Math.round(next/DAY*100)/100,now);}
 /* cards saved by the app from before Dec 22 (v isn't the time of their last answer): their place on the old ladder becomes the interval itself.
    Due times, counts and long intervals stay exactly as they were. */
 const OLDLAD=[1*MIN,5*MIN,2*HR,12*HR,24*HR];
 function upCards(){let ch=false;Object.values(ST.cards).forEach(c=>{if(!c||!c.mode||c.mode==='new'||c.v===(c.last||0))return;
     if(c.mode==='lad'||c.mode==='lapse')c.cur=OLDLAD[Math.min(c.li||0,4)];else delete c.cur;
-    if(c.mode==='lapse')c.k=STEPS.indexOf(OLDLAD[Math.min(c.k||2,5)-1])+1;
     delete c.run;delete c.again;c.v=c.last||0;ch=true;});return ch;}
 /* the card to show again right after a miss: at once when it was just missed (REPEAT); after leaving, as soon as its subject or section is practiced */
 let REPEAT=null;
