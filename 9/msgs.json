@@ -10,5 +10,12 @@
    "q": "I put root 3 over 2 and 1/2 for the answer, but it still said it was wrong because it wouldn't turn into a fraction. same card basically.",
    "a": "Neither <span class=\"m\">√3/2</span> nor <span class=\"m\">1/2</span> are correct answers for <span class=\"m\" style=\"white-space:nowrap\">tan 60°</span>. Please read the correct answer carefully before you move on."
   }
+ ],
+ "z9a-h2v": [
+  {
+   "id": "m1",
+   "q": "Wouldn't absolute value of |x−1| be x+1 ?",
+   "a": "Hi Kanav,<br>Thank you for asking about <span class=\"m\" style=\"white-space:nowrap\">|<i>x</i> − 1|</span>.<br><br>Absolute value is distance to zero, so it can only be the number itself or its opposite. <span class=\"m\" style=\"white-space:nowrap\">|6| = 6</span>, <span class=\"m\" style=\"white-space:nowrap\">|−6| = 6</span>, for example. So, absolute value of <span class=\"m\" style=\"white-space:nowrap\"><i>x</i> − 1</span> can only be <span class=\"m\" style=\"white-space:nowrap\"><i>x</i> − 1</span> or <span class=\"m\" style=\"white-space:nowrap\">−(<i>x</i> − 1) = 1 − <i>x</i></span>, and nothing else. Which one, depends on whether <span class=\"m\" style=\"white-space:nowrap\"><i>x</i> − 1</span> is positive or negative.<br><br>Hope this helps!"
+  }
  ]
 }
