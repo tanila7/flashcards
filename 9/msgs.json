@@ -17,5 +17,12 @@
    "q": "Wouldn't absolute value of |x−1| be x+1 ?",
    "a": "Hi Kanav,<br>Thank you for asking about <span class=\"m\" style=\"white-space:nowrap\">|<i>x</i> − 1|</span>.<br><br>Absolute value is distance to zero, so it can only be the number itself or its opposite. <span class=\"m\" style=\"white-space:nowrap\">|6| = 6</span>, <span class=\"m\" style=\"white-space:nowrap\">|−6| = 6</span>, for example. So, absolute value of <span class=\"m\" style=\"white-space:nowrap\"><i>x</i> − 1</span> can only be <span class=\"m\" style=\"white-space:nowrap\"><i>x</i> − 1</span> or <span class=\"m\" style=\"white-space:nowrap\">−(<i>x</i> − 1) = 1 − <i>x</i></span>, and nothing else. Which one, depends on whether <span class=\"m\" style=\"white-space:nowrap\"><i>x</i> − 1</span> is positive or negative.<br><br>Hope this helps!"
   }
+ ],
+ "hap6-g5qk": [
+  {
+   "id": "m1",
+   "q": "there is no absolute value sign",
+   "a": "Hi Krishiv,<br>Thank you for your question. On a computer, type <span class=\"m\" style=\"white-space:nowrap\">|</span> before and after the letter, like <span class=\"m\" style=\"white-space:nowrap\">|<i>a</i>|</span>. The <span class=\"m\" style=\"white-space:nowrap\">|</span> key is above Enter: hold Shift and press it."
+  }
  ]
 }
