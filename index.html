@@ -569,7 +569,9 @@ body{padding:10px 10px 40px}body.tabs .top{margin:0 -8px}body.tabs #tabpanel{mar
 #card .inlsent.kbl.kfr,.kfrm{box-sizing:border-box;border:1.5px solid var(--line);border-radius:12px;padding:8px 16px 12px}.kfrm{margin:0 auto 10px;width:fit-content;max-width:100%}.kfrm .kthn{font-size:20px;text-align:center}.kfrm p{margin:2px 0 0;font-size:18px;line-height:1.4}
 .kfrm .csgo svg.fig{width:200px!important;height:auto!important;flex:none!important;max-width:none!important}#card.roomy:has(.kcq) .kq{font-size:18px;line-height:1.38;margin-bottom:8px}#card.roomy:has(.kcq) .kq.sp{margin-top:14px}#card.roomy:has(.kcq) .inlsent.kbl{line-height:2.1;font-size:19px;margin-top:4px}#card.roomy:has(.kcq){padding-top:32px;padding-bottom:26px}
 #thdeck .rtref svg{max-width:190px!important}#thdeck .rtref .rcap{text-align:center!important}
-.k1s{color:var(--k-fol);font-weight:800}#card .kq.sp{margin-top:20px}
+:root{--k1s:#c96a00}@media(prefers-color-scheme:dark){:root{--k1s:#ffab52}}
+.opts.w8,.sba>.opts.w8{grid-template-columns:1fr 1fr!important}#card .opts.w8 .opt-btn{font-size:17px;line-height:1.2;text-wrap:balance}@media(max-width:600px){#card .opts.w8{gap:8px}#card .opts.w8 .opt-btn{font-size:15px;padding:6px 5px}}
+.k1s{color:var(--k1s);font-weight:800}#card .kq.sp{margin-top:20px}
 .kcq{border:0;background:none;padding:0;color:var(--accent);font:600 15px Nunito,sans-serif;text-decoration:underline;cursor:pointer;white-space:nowrap}
 .kcov{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:10px}.kcov>div{background:var(--card);color:var(--ink);border-radius:18px;padding:18px 20px 16px;max-width:660px;width:100%;max-height:calc(100svh - 20px);overflow:auto;text-align:center}
 @media(max-width:600px){.kfrm .csgo svg.fig{width:calc(50vw - 56px)!important}.rtprem{font-size:min(15.5px,4vw)!important;white-space:nowrap}#card .kfr .thnm,#card .kfr .thnm .tj{white-space:normal;line-height:1.4}#card .kfr>div:first-child:not(:only-child){line-height:1.4;margin:6px 0}#card.roomy:has(.kcq) .kq{font-size:16.5px}.kfrm .kthn{font-size:17px}.kfrm p{font-size:16px}#card .inlsent.kbl.kfr{padding:6px 10px 10px}.bq{font-size:14px}.kcov .cvx{font-size:16px}}
@@ -2316,8 +2318,8 @@ const zIdea2=()=>{const T=[{t:{angle:0,fl:1},n:'A Z'},{t:{angle:0,fl:-1},col:ZCO
   return {kind:'flip',front:TERMQ('Does a Z have to look exactly like the letter Z?'),back:`<div class="grid zgrid">${tiles.map((t,k)=>`<div>${t}<span>${T[k].n}</span></div>`).join('')}</div>`+
     DEF('No! Backwards, tilted, squished, stretched, even if it\'s a bit crooked: it\'s still a Z shape, with 2 angles inside its corners.')};};
 const zIdea3=()=>{const a=fig(zFig({small:true,marks:true,col:ZCOL[1]}),{angle:0,fl:1},{W:220,H:150,pad:14}),b=fig(zFig({small:true,shade:true,tilt:-9,col:RED}),{angle:0,fl:1},{W:220,H:150,pad:14});
-  return {kind:'flip',front:TERMQ('What are Z-angles?'),back:`<div class="grid zgrid"><div>${a}<span><b class="zbl">Parallel</b> legs: <b class="zbl">Z-angles</b> ✓ (congruent)</span></div><div>${b}<span><b class="zbl">Not parallel</b>: just <b class="zbl">Z-shape</b> angles</span></div></div>`+
-    DEF('Believe it or not, there is a difference between <b style="white-space:nowrap">Z-shape angles</b> and <b style="white-space:nowrap">Z-angles</b>.<br>You already know what Z-shape angles are. They become just <b style="white-space:nowrap">Z-angles</b> when they are congruent! And that happens when the <span style="white-space:nowrap">Z-legs</span> are parallel.','Official name: alternate interior angles. No parallel marks (and no "a ∥ b") means they are NOT Z-angles, even if the lines look parallel.')};};
+  return {kind:'flip',front:TERMQ('What are Z-angles?'),back:DEF('Believe it or not, there is a difference between <b style="white-space:nowrap">Z-shape angles</b> and <b style="white-space:nowrap">Z-angles</b>.<br>You already know what Z-shape angles are. They become just <b style="white-space:nowrap">Z-angles</b> when they are congruent! And that happens when the <span style="white-space:nowrap">Z-legs</span> are parallel.')+
+    `<div class="grid zgrid"><div>${a}<span><b class="zbl">Parallel</b> legs: <b class="zbl">Z-angles</b> ✓ (congruent)</span></div><div>${b}<span><b class="zbl">Not parallel</b>: just <b class="zbl">Z-shape</b> angles</span></div></div>`+DEF(`<span class="sm">${'Official name: alternate interior angles. No parallel marks (and no "a ∥ b") means they are NOT Z-angles, even if the lines look parallel.'}</span>`)};};
 const Z_IDEAS=[zIdea1,zIdea2,zIdea3];
 
 /* ---------- practice shapes ---------- */
@@ -3476,7 +3478,7 @@ function frontHTML(s,q){
   else if(q.kind==='zpairs'){s.zp=s.zp||[];h+=q.render(s.zp)+`<div class="numrow"><span class="selinfo" id="zinfo">${q.one?'':`${s.zp.length} pair${s.zp.length===1?'':'s'} picked · click an angle again to un-pick`}</span>${q.one||done?'':'<button class="btn primary chk" id="zcheck">Check</button>'}</div>`;}
   else if(q.kind==='click'&&q.groups){s.gsel=s.gsel||[];s.gord=s.gord||q.groups.map(g=>g.ord||optOrder(g.opts));h+=q.groups.map((g,gi)=>`<div class="ask2">${g.q}</div><div class="gopts${g.ord?' g3n':''}">${s.gord[gi].map(k=>[g.opts[k],k]).map(([o,k])=>`<button class="gopt ${s.gsel[gi]===k?'picked':''}" data-g="${gi}" data-k="${k}" ${done?'disabled':''}>${o}</button>`).join('')}</div>`).join('')+`<div class="numrow"><span class="selinfo" id="selinfo">${s.sel?s.sel.size:0} of 2 angles picked</span>${done?'':`<button class="btn primary chk" id="checkclick" disabled>Check</button>`}</div>`;}
   else if(q.kind==='click'){h+=(s.more&&!done?`<div class="missone moremsg"${s.sel&&s.sel.size>1?' style="visibility:hidden"':''}>There is another answer to this. Find it too.</div>`:'')+`<div class="numrow"><span class="selinfo" id="selinfo">${s.sel?s.sel.size:0} picked</span>${done?'':`<button class="btn primary chk" id="checkclick" ${(s.sel&&s.sel.size)?'':'disabled'}>Check</button>`}</div>`;}
-  else if(q.kind==='multi'){const cls=q.figOpts?(q.cols===3?'figopts g3':'figopts'):q.cols===4?'four':q.cols===3?'three':'';s.msel=s.msel||new Set();
+  else if(q.kind==='multi'){const cls=q.w8?'w8':q.figOpts?(q.cols===3?'figopts g3':'figopts'):q.cols===4?'four':q.cols===3?'three':'';s.msel=s.msel||new Set();
     h+=`<div class="opts ${cls}">${q.opts.map((o,k)=>{let c=s.msel.has(k)?'picked':'';if(done){c=q.correct.includes(k)?(s.msel.has(k)?'right':'missed'):s.msel.has(k)?'wrong':'';}
       return `<button class="opt-btn ${c}" data-m="${k}" ${done?'disabled':''}>${o}</button>`;}).join('')}</div>${done?'':`<div class="numrow">${q.beside||''}<button class="btn primary chk" id="checkmulti">Check</button></div>`}`;}
   else if(q.kind==='two'){s.pa=s.pa??null;s.pb=s.pb??null;const row=(part,key)=>`<div class="twolab">${part.label}</div><div class="opts four">${part.opts.map((o,k)=>{let c=s[key]===k?'picked':'';if(done)c=part.ok.includes(k)?'right':s[key]===k?'wrong':'';
@@ -4837,6 +4839,8 @@ const UPDATES=[
   {n:69,step:'rt2',who:'teacher',why:{"rsas": "Front: a first line, “Let’s apply our congruence rules to right triangles.”", "rasa": "Front: a first line, “Let’s apply our congruence rules to right triangles.”", "raas": "Front: a first line, “Let’s apply our congruence rules to right triangles.”"},specs:()=>["rsas", "rasa", "raas"].map(srSpec)},
   {n:69,step:'cz',who:'teacher',why:{"c43M": "Back: new text, blinking words. The question on top"},specs:()=>["c43M"].map(srSpec)},
   {n:69,step:'iso3',fresh:1,who:'teacher',specs:()=>[srSpec('kcrt')]},
+  {n:70,step:'iso3',who:'teacher',why:{"kbld": "Front: “one special segment” is orange, not pink", "kex1": "Front: the answers stand in 4 rows of 2", "kex2": "Front: the answers stand in 3 rows of 2"},specs:()=>["kbld","kex1","kex2"].map(srSpec)},
+  {n:70,step:'cz',who:'teacher',why:{"c43M": "Back: the text first, then the drawings, then the official name"},specs:()=>["c43M"].map(srSpec)},
 ];
 
 /* ================= Mastery: graduate → green, master → gold ================= */
@@ -4906,7 +4910,7 @@ let TH=null;
 const thOK=s=>(TEACHER||isDone(s.id))&&thIds(s.id).length>0;
 const thLevels=()=>STEPS.filter(thOK);
 /* teacher only: which reference sheets changed, and when (a dot on the 📖 button until you open that sheet) */
-const REF_CHANGED={'Ref: rt2-1':['Jan 1','new page: the 4 rules for right triangles'],'Ref: conc-names':['Dec 28, later','link to the pink triangle'],'Ref: iso2-1':['Jan 1','the equilateral triangle is gone'],'Ref: iso3-1':['Dec 29','each theorem in its own frame: what is given → everything'],'Ref: iso3-2':['Jan 1','the line “We can write…” is gone'],'Ref: b3-1':['Dec 25','m∠ABC no longer says "in degrees"'],'Ref: l1-1':['Dec 24','the transversal is easier to see in dark mode'],'Ref: l1-2':['Dec 24','the transversal is easier to see in dark mode'],'Ref: l3-2':['Dec 24','the 90° drawing is gone'],'Ref: c1-1':['Dec 24','the Play buttons no longer cover the names on a phone']};
+const REF_CHANGED={'Ref: rt2-1':['Jan 1, later','two drawings for leg and angle, touching and opposite'],'Ref: conc-names':['Dec 28, later','link to the pink triangle'],'Ref: iso2-1':['Jan 1, later','the line under the theorems is gone'],'Ref: iso3-1':['Dec 29','each theorem in its own frame: what is given → everything'],'Ref: iso3-2':['Jan 1','the line “We can write…” is gone'],'Ref: b3-1':['Dec 25','m∠ABC no longer says "in degrees"'],'Ref: l1-1':['Dec 24','the transversal is easier to see in dark mode'],'Ref: l1-2':['Dec 24','the transversal is easier to see in dark mode'],'Ref: l3-2':['Dec 24','the 90° drawing is gone'],'Ref: c1-1':['Dec 24','the Play buttons no longer cover the names on a phone']};
 const refChgKey=id=>id+'|'+(REF_CHANGED[id]||[''])[0];
 /* the dot goes away when the deck is opened, the "Changed" line shows only the first time the card is opened (Alina, Dec 24) */
 const refChgIn=sid=>TEACHER?[...new Set((thIds(sid)||[]).flat(3).filter(sp=>sp&&REF_CHANGED[sp.id]).map(sp=>refChgKey(sp.id)))]:[];
@@ -6052,7 +6056,7 @@ const ISO_MORE={ileg:I_LEG,ibase:I_BASE,ipera:I_PERA},ISO2_CARDS={jcnv:J_CONV,jb
 ISO_MORE.iperx=I_PERX;
 const ISO2_STEP={id:'iso2',topic:'Triangles',name:'Level 6: Base Angles Theorem and Converse',teacherOnly:true,req:['iso1'],groups:()=>[orderedCtrl(srLv('iso2').map(k=>SRS[k]))]};
 {const _t=triInstall;triInstall=function(){_t();const at=STEPS.findIndex(s=>s.id==='iso2');if(!(TEACHER||ISO2_ON)){if(at>=0)STEPS.splice(at,1);return;}if(at<0){const j=STEPS.findIndex(s=>s.id==='iso1');if(j>=0)STEPS.splice(j+1,0,ISO2_STEP);}};}
-REF_PAGES.iso2=[(()=>{return REFP('iso2-1','Base Angles Theorem and Converse',rGrid([rCell(isoGo(false),'<b>Base Angles Theorem</b><br>If a triangle is isosceles, then its base angles are congruent.'),rCell(isoGo(true),'<b>Base Angles Theorem Converse</b><br>If two angles in a triangle are congruent, then the triangle is isosceles. The sides <b>opposite</b> the angles are congruent.')])+rNote('To get the converse, switch the <b>if</b> part and the <b>then</b> part. When a theorem is true, its converse can be true or false.'));})()];
+REF_PAGES.iso2=[(()=>{return REFP('iso2-1','Base Angles Theorem and Converse',rGrid([rCell(isoGo(false),'<b>Base Angles Theorem</b><br>If a triangle is isosceles, then its base angles are congruent.'),rCell(isoGo(true),'<b>Base Angles Theorem Converse</b><br>If two angles in a triangle are congruent, then the triangle is isosceles. The sides <b>opposite</b> the angles are congruent.')]));})()];
 /* ================= Isosceles 3: Coincidence Theorems and Converse (Alina, Dec 26) =================
    New cards: students get them when ISO3_ON is true. */
 const ISO3_ON=true;/* released Dec 28, 2026 */
@@ -6124,7 +6128,7 @@ const K_GROUP=S_('Coincidence: name of the group',()=>typedQ('What do we call th
   'Coincidence Theorems',csGo(csFig({iso:'g',seg:0,W:270,H:170}),csFig({iso:'g',seg:'f',mk:{median:'f',bis:'f',alt:'f'},W:270,H:170}),'big')+DEF('<b>Coincidence Theorems</b>','They say that in an isosceles triangle, the special segments to the base <b>coincide</b>: they are the same segment.'),'Type the name'));
 /* names for the Statement | Reason format: the first time a card to read, in review "Tap all the names we can use" */
 const EQV='<b>≡</b> means <b>coincides with</b>. Median ≡ Height: the median and the height are the same segment.',kNames=L=>`<div class="kns">${L.map(x=>`<div>${x}</div>`).join('')}</div>`;
-function kTap(q,good,bad,back,o){const L=shuffle([...good.map(t=>[t,1]),...bad.map(t=>[t,0])]);return multi(q,'',L.map(x=>/△/.test(x[0])?`<span>${x[0]}</span>`:x[0]),L.map((x,j)=>x[1]?j:-1).filter(j=>j>=0),back,{cols:o||2,ansText:''});}
+function kTap(q,good,bad,back,o){const L=shuffle([...good.map(t=>[t,1]),...bad.map(t=>[t,0])]);return {...multi(q,'',L.map(x=>/△/.test(x[0])?`<span>${x[0]}</span>`:x[0]),L.map((x,j)=>x[1]?j:-1).filter(j=>j>=0),back,{cols:o||2,ansText:''}),w8:1};}
 /* the part in parentheses comes and goes: both ways of writing the name are fine (Alina, Dec 29) */
 const cyc=(n,t)=>`${n} <span class="kcyc">(${t})</span>`;
 const K_EX=S_('Coincidence: names in Statement | Reason',()=>{const ex=[kThm('bis'),cyc('Coincidence Theorem','Median to the Base'),'Altitude to the Base Theorem'],[a,b]=twoSeg(),q='What names can we use for a <b>Coincidence Theorem</b> in the Statement | Reason format?';
@@ -6326,7 +6330,10 @@ const R_TYPE=S_('Right triangles: type the rules, no hints',()=>({kind:'custom',
   mount(card,s){if(s.answered)return;const x=card.querySelector('.rtty');x.onclick=e=>e.stopPropagation();x.oninput=()=>{s.rt=x.value;};$('cstcheck').onclick=e=>{e.stopPropagation();s.inst.onEnter(s);};},
   onEnter(s){const x=$('card').querySelector('.rtty');if(s.answered||!x)return;const t=x.value.trim();if(!t){x.focus();return;}s.given=t;answered(rtAll(rtList(t)));}}));
 /* one page with the 4 rules, like the page of Congruence 3 (Alina, Dec 30) */
-REF_PAGES.rt2=[REFP('rt2-1','The 4 congruence rules for right triangles',`<div class="rgrid r22 rtref">${[[0,'leg, leg'],[1,'leg, angle'],[2,'hypotenuse, angle'],[4,'leg, hypotenuse']].map(([k,t])=>rCellN(rtLL(RT_5[k][1]),rtPic(RT_5[k][2],RT_5[k][3]),`(${t})`)).join('')}</div>`)];
+/* LA twice in one frame: the angle touches the leg, or is opposite to it. The second one is turned around so that both fit (Alina, Jan 1) */
+const rtLA2=()=>{const f=(p,k)=>[E.poly(p),rtSeg(p,k,rtC(k)),rtAc(p),rtSq(p,WARN)],T=rtAt(36),p=T.map(q=>add(q,P(-33,29))),o=T.map(q=>add(mul(q,-1),P(33,-29))),L=(a,b,dy,t)=>E.txt(P((a.x+b.x)/2,a.y+dy),t,{size:19});
+  return draw([...f(p,'l1'),...f(o,'l2'),L(p[0],p[1],20,'touching'),L(o[0],o[1],-15,'opposite')],{W:230,H:215,pad:8});};
+REF_PAGES.rt2=[REFP('rt2-1','The 4 congruence rules for right triangles',`<div class="rgrid r22 rtref">${[[0,'leg, leg'],[1,'leg, angle'],[2,'hypotenuse, angle'],[4,'leg, hypotenuse']].map(([k,t])=>rCellN(rtLL(RT_5[k][1]),k===1?rtLA2():rtPic(RT_5[k][2],RT_5[k][3]),`(${t})`)).join('')}</div>`)];
 const RT1_CARDS={rclk:R_CLICK,rleg:R_LEG,rhyp:R_HYP,rmny:R_MANY,racu:R_ACUTE},RT2_CARDS={rgiv:R_GIVEN,rpar:R_PAIR,rwhy:R_WHY,rhow:R_HOW,rtwo:R_TWO,rsas:R_SAS,rasa:R_ASA,raas:R_AAS,rssa:R_SSA,rsss:R_SSS,rcnt:R_COUNT,rsam:R_SAME,rabc:R_ABC,rtyp:R_TYPE};
 /* these two only teach: right or wrong is said, but nothing counts as a miss */
 [R_COUNT,R_ABC].forEach(s=>CONC_NAMES.add(s.id));
